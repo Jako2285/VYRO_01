@@ -3,885 +3,1937 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#24150d">
-<title>MOYAED BARBER STUDIO</title>
+<meta name="theme-color" content="#120c08">
+<title>MOAYED BARBER</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
 *{
   box-sizing:border-box;
   -webkit-tap-highlight-color:transparent;
 }
+
+:root{
+  --bg:#0e0906;
+  --bg2:#18100b;
+  --card:rgba(30,19,12,.92);
+  --card2:#24170f;
+  --gold:#c79a68;
+  --gold2:#e0bd91;
+  --cream:#f5eadc;
+  --muted:#9d8671;
+  --line:rgba(199,154,104,.20);
+  --danger:#9d5748;
+  --success:#71816a;
+}
+
 body{
   margin:0;
-  background:
-    radial-gradient(circle at top,#4b2d1d 0,#24150d 38%,#140c08 100%);
-  color:#f5eadf;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
   min-height:100vh;
+  background:
+    radial-gradient(circle at 50% -10%,rgba(154,102,55,.28),transparent 40%),
+    radial-gradient(circle at 0 50%,rgba(102,58,29,.13),transparent 35%),
+    linear-gradient(145deg,#0c0805,#17100b 48%,#0b0705);
+  color:var(--cream);
+  font-family:Cairo,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
+
 button,input{
-  font:inherit;
+  font-family:inherit;
 }
+
 button{
   cursor:pointer;
 }
+
+button:active{
+  transform:scale(.975);
+}
+
+.hidden{
+  display:none!important;
+}
+
 .app{
   width:100%;
   max-width:760px;
   min-height:100vh;
   margin:auto;
-  padding:24px 17px 40px;
+  padding:20px 16px 45px;
 }
-.hidden{
-  display:none!important;
+
+/* =========================
+   GLOBAL
+========================= */
+
+.page{
+  animation:pageIn .3s ease;
 }
+
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:4px 0 15px;
+}
+
+.back-btn{
+  border:0;
+  background:transparent;
+  color:var(--gold2);
+  font-size:14px;
+  padding:7px 0;
+}
+
+.brand-mini{
+  font-size:12px;
+  letter-spacing:3px;
+  color:var(--gold);
+  font-weight:800;
+}
+
+.card{
+  background:
+    linear-gradient(145deg,rgba(39,25,16,.96),rgba(20,13,9,.96));
+  border:1px solid var(--line);
+  border-radius:27px;
+  box-shadow:
+    0 25px 70px rgba(0,0,0,.35),
+    inset 0 1px rgba(255,255,255,.025);
+}
+
+.section-card{
+  padding:22px;
+}
+
+.title{
+  font-family:"Playfair Display",serif;
+  font-size:28px;
+  margin:0;
+  color:#f8ead8;
+  letter-spacing:.3px;
+}
+
+.subtitle{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+  margin:7px 0 0;
+}
+
+.gold{
+  color:var(--gold2);
+}
+
+.label{
+  display:block;
+  color:#b69b82;
+  font-size:11px;
+  font-weight:700;
+  margin:22px 0 9px;
+}
+
+.input{
+  width:100%;
+  border:1px solid rgba(190,145,95,.22);
+  outline:none;
+  border-radius:15px;
+  background:#110b07;
+  color:#fff;
+  padding:14px 15px;
+  font-size:13px;
+  transition:.2s;
+}
+
+.input:focus{
+  border-color:rgba(210,166,113,.7);
+  box-shadow:0 0 0 3px rgba(199,154,104,.06);
+}
+
+.main-btn{
+  width:100%;
+  border:1px solid rgba(225,186,138,.28);
+  border-radius:17px;
+  padding:15px;
+  color:#fff6e9;
+  background:
+    linear-gradient(135deg,#9a6b43,#5d3924);
+  font-weight:800;
+  font-size:14px;
+  box-shadow:0 13px 35px rgba(0,0,0,.24);
+}
+
+.main-btn.dark{
+  background:#19100a;
+  border-color:rgba(199,154,104,.22);
+}
+
+.main-btn + .main-btn{
+  margin-top:10px;
+}
+
+.small-btn{
+  border:1px solid var(--line);
+  background:#1a100a;
+  color:#d8b995;
+  border-radius:12px;
+  padding:9px 12px;
+  font-size:11px;
+}
+
+.icon{
+  font-size:20px;
+  line-height:1;
+}
+
+/* =========================
+   HOME
+========================= */
+
+.hero{
+  min-height:calc(100vh - 65px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
 .logo{
   text-align:center;
-  padding:18px 0 28px;
+  margin-bottom:36px;
 }
-.logo-mark{
-  width:68px;
-  height:68px;
-  margin:auto;
-  border:1px solid #b8895d;
+
+.logo-emblem{
+  width:92px;
+  height:92px;
+  margin:0 auto 20px;
+  border:1px solid rgba(213,171,119,.58);
   border-radius:50%;
+  position:relative;
   display:flex;
   align-items:center;
   justify-content:center;
-  color:#d9a978;
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:2px;
-  box-shadow:0 0 35px rgba(184,137,93,.12);
+  background:
+    radial-gradient(circle,rgba(169,110,59,.15),transparent 68%);
+  box-shadow:
+    0 0 0 7px rgba(199,154,104,.025),
+    0 0 45px rgba(183,125,69,.12);
 }
-.logo h1{
-  margin:14px 0 4px;
-  font-size:23px;
-  letter-spacing:3px;
+
+.logo-emblem:before{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px solid rgba(199,154,104,.17);
+  border-radius:50%;
 }
-.logo p{
-  margin:0;
-  color:#bca08b;
-  font-size:12px;
-  letter-spacing:2px;
-}
-.card{
-  background:rgba(39,24,15,.88);
-  border:1px solid rgba(191,143,98,.24);
-  border-radius:25px;
-  padding:22px;
-  box-shadow:0 20px 55px rgba(0,0,0,.25);
-  backdrop-filter:blur(15px);
-}
-.home-card{
-  margin-top:20px;
-}
-.main-btn{
-  width:100%;
-  border:0;
-  border-radius:18px;
-  padding:18px 16px;
-  color:#fff8f1;
-  background:linear-gradient(135deg,#8b5a37,#5d3823);
-  font-weight:800;
-  font-size:17px;
-  box-shadow:0 10px 25px rgba(0,0,0,.2);
-  margin-bottom:14px;
-}
-.main-btn:last-child{
-  margin-bottom:0;
-}
-.main-btn.secondary{
-  background:linear-gradient(135deg,#4a2d1d,#302016);
-  border:1px solid #8b6445;
-}
-.main-btn:active,
-.action-btn:active,
-.choice:active,
-.time-slot:active{
-  transform:scale(.97);
-}
-.section-title{
-  margin:0 0 16px;
-  font-size:19px;
-}
-.sub{
-  color:#bda28c;
-  font-size:12px;
-  margin:-8px 0 19px;
-}
-.back{
-  border:0;
-  background:transparent;
-  color:#d6ae87;
-  padding:5px 0 18px;
+
+.logo-letter{
+  font-family:"Playfair Display",serif;
+  font-size:39px;
+  color:#e1bd8f;
   font-weight:700;
 }
-.label{
-  display:block;
-  color:#cdb29c;
-  font-size:13px;
-  margin:18px 0 9px;
+
+.logo h1{
+  font-family:"Playfair Display",serif;
+  font-size:32px;
+  letter-spacing:5px;
+  margin:0;
+  color:#f4e4d0;
 }
-.input{
+
+.logo p{
+  margin:8px 0 0;
+  color:#967b65;
+  font-size:9px;
+  letter-spacing:5px;
+}
+
+.home-menu{
+  display:grid;
+  gap:11px;
+}
+
+.menu-btn{
   width:100%;
-  background:#1d120c;
-  border:1px solid #5b3c28;
-  border-radius:14px;
-  padding:14px;
+  min-height:78px;
+  border:1px solid rgba(199,154,104,.19);
+  border-radius:20px;
+  background:
+    linear-gradient(145deg,rgba(39,25,16,.95),rgba(18,11,7,.96));
   color:#fff;
-  outline:none;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:16px 18px;
+  text-align:right;
 }
-.input:focus{
-  border-color:#b17c4d;
+
+.menu-btn .menu-icon{
+  width:48px;
+  height:48px;
+  flex:none;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold2);
+  background:rgba(199,154,104,.08);
+  border:1px solid rgba(199,154,104,.13);
+  font-size:19px;
 }
-.grid{
+
+.menu-btn .menu-text{
+  flex:1;
+}
+
+.menu-btn .menu-title{
+  display:block;
+  font-weight:800;
+  font-size:14px;
+}
+
+.menu-btn .menu-sub{
+  display:block;
+  color:#8f7762;
+  font-size:10px;
+  margin-top:3px;
+}
+
+.menu-btn .arrow{
+  color:#806550;
+  font-size:18px;
+}
+
+.home-footer{
+  text-align:center;
+  color:#5d4939;
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:35px;
+}
+
+/* =========================
+   BOOKING
+========================= */
+
+.place-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
 }
+
 .choice{
-  border:1px solid #5c3d28;
-  background:#21150e;
-  color:#d9c0aa;
-  border-radius:15px;
+  border:1px solid rgba(199,154,104,.18);
+  border-radius:16px;
+  background:#130c08;
+  color:#b89d83;
   padding:14px 10px;
-  font-weight:700;
-}
-.choice.active{
-  background:linear-gradient(135deg,#875733,#5d3823);
-  border-color:#c18a58;
-  color:#fff;
-}
-.days{
-  display:flex;
-  gap:9px;
-  overflow-x:auto;
-  padding:4px 2px 9px;
-  scrollbar-width:none;
-}
-.days::-webkit-scrollbar{
-  display:none;
-}
-.day{
-  flex:0 0 82px;
-  border:1px solid #5b3c28;
-  background:#1e130d;
-  color:#c9ad95;
-  border-radius:17px;
-  padding:12px 8px;
-  text-align:center;
-}
-.day .dow{
   font-size:12px;
+  font-weight:800;
 }
-.day .num{
-  font-size:23px;
-  font-weight:900;
-  margin-top:3px;
-}
-.day .month{
-  font-size:10px;
-  color:#987b65;
-}
-.day.active{
-  background:linear-gradient(145deg,#8b5a37,#55331f);
+
+.choice.active{
+  background:linear-gradient(145deg,#865a38,#4d2f1e);
+  border-color:rgba(221,179,129,.55);
   color:#fff;
-  border-color:#c08a58;
+  box-shadow:0 8px 25px rgba(0,0,0,.2);
 }
-.day.disabled{
-  opacity:.35;
-  pointer-events:none;
-}
+
 .service-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:9px;
 }
+
 .service{
-  border:1px solid #5a3b28;
-  background:#21150e;
-  color:#d8bfa9;
-  border-radius:14px;
-  padding:13px 9px;
-  font-size:13px;
+  border:1px solid rgba(199,154,104,.18);
+  background:#130c08;
+  color:#b99f87;
+  border-radius:15px;
+  padding:13px 8px;
+  font-size:11px;
   font-weight:700;
 }
+
 .service.active{
+  background:linear-gradient(145deg,#7f5433,#4b2e1d);
+  border-color:rgba(218,173,121,.55);
   color:#fff;
-  border-color:#bf8756;
-  background:linear-gradient(135deg,#825332,#56331f);
 }
+
+.days{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding:2px 1px 5px;
+}
+
+.days::-webkit-scrollbar{
+  display:none;
+}
+
+.day{
+  flex:0 0 78px;
+  border:1px solid rgba(199,154,104,.17);
+  background:#130c08;
+  color:#a99078;
+  border-radius:17px;
+  padding:11px 5px;
+  text-align:center;
+}
+
+.day.active{
+  background:linear-gradient(145deg,#8d603d,#4f301e);
+  border-color:rgba(221,179,129,.62);
+  color:#fff;
+  box-shadow:0 8px 25px rgba(0,0,0,.25);
+}
+
+.day.disabled{
+  opacity:.3;
+}
+
+.day-name{
+  font-size:10px;
+  font-weight:700;
+}
+
+.day-number{
+  font-size:22px;
+  font-weight:900;
+  font-family:"Playfair Display",serif;
+  margin:1px 0;
+}
+
+.day-month{
+  font-size:8px;
+  color:#826a56;
+}
+
+.day.active .day-month{
+  color:#ddbd98;
+}
+
 .times{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:9px;
+  gap:8px;
 }
-.time-slot{
-  border:1px solid #5b3c28;
-  background:#1d120c;
-  color:#e8d4c3;
+
+.time{
+  border:1px solid rgba(199,154,104,.17);
+  background:#130c08;
+  color:#d5bba2;
   border-radius:14px;
   padding:13px 5px;
+  font-size:12px;
   font-weight:800;
 }
-.time-slot.active{
-  background:#9a6840;
-  border-color:#d09a65;
+
+.time.active{
+  background:#9a6b43;
   color:#fff;
+  border-color:#d4a875;
 }
-.time-slot.full{
-  display:none;
-}
+
 .empty{
-  text-align:center;
-  padding:18px;
-  border:1px dashed #5c402c;
-  border-radius:16px;
-  color:#a88e78;
-  font-size:13px;
-}
-.confirm{
-  margin-top:24px;
-}
-.notice{
-  background:#3a2517;
-  border:1px solid #67452e;
+  width:100%;
+  border:1px dashed rgba(199,154,104,.22);
   border-radius:15px;
-  padding:12px;
-  color:#d6bda7;
-  font-size:12px;
-  line-height:1.7;
+  color:#806b59;
+  text-align:center;
+  padding:17px 10px;
+  font-size:11px;
+  grid-column:1/-1;
 }
+
+.confirm-box{
+  margin-top:20px;
+  padding:13px;
+  border-radius:15px;
+  border:1px solid rgba(199,154,104,.13);
+  background:rgba(15,9,6,.55);
+  color:#806b59;
+  font-size:10px;
+  line-height:1.9;
+}
+
+/* =========================
+   SUCCESS
+========================= */
+
 .success{
   text-align:center;
+  padding:28px 20px;
 }
-.success .check{
-  width:70px;
-  height:70px;
+
+.success-icon{
+  width:75px;
+  height:75px;
+  margin:0 auto 18px;
   border-radius:50%;
-  margin:4px auto 16px;
   display:flex;
   align-items:center;
   justify-content:center;
-  border:1px solid #b8895d;
-  color:#d6a473;
-  font-size:30px;
+  color:#d9b487;
+  border:1px solid rgba(214,170,116,.6);
+  background:rgba(199,154,104,.06);
+  font-size:28px;
+  box-shadow:0 0 35px rgba(199,154,104,.08);
 }
-.code{
+
+.booking-code{
+  font-family:"Playfair Display",serif;
+  font-size:26px;
+  color:#dfb887;
+  letter-spacing:3px;
+  margin:16px 0;
+}
+
+.success-info{
+  display:grid;
+  gap:8px;
+  text-align:right;
+}
+
+.info-row{
+  background:#120b07;
+  border:1px solid rgba(199,154,104,.12);
+  border-radius:15px;
+  padding:12px 14px;
+}
+
+.info-label{
+  color:#806a57;
+  font-size:9px;
+}
+
+.info-value{
+  color:#f0dfcc;
+  font-size:13px;
+  font-weight:800;
+  margin-top:3px;
+}
+
+.countdown{
+  margin:15px 0;
+  border-radius:18px;
+  border:1px solid rgba(199,154,104,.22);
+  background:linear-gradient(145deg,#2a1a10,#150c07);
+  padding:16px;
+}
+
+.countdown-label{
+  color:#8d745f;
+  font-size:9px;
+}
+
+.countdown-value{
+  color:#ddb17e;
   font-size:24px;
   font-weight:900;
-  letter-spacing:2px;
-  color:#dca875;
-  margin:12px 0 20px;
-}
-.details{
-  text-align:right;
-  background:#1d120c;
-  border-radius:18px;
-  border:1px solid #523722;
-  padding:15px;
-}
-.detail{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  padding:11px 0;
-  border-bottom:1px solid rgba(150,105,70,.18);
-}
-.detail:last-child{
-  border-bottom:0;
-}
-.detail span:first-child{
-  color:#a98d77;
-  font-size:12px;
-}
-.detail span:last-child{
-  color:#f2dfcd;
-  font-weight:700;
-  text-align:left;
-  max-width:65%;
-}
-.countdown{
-  margin-top:17px;
-  border:1px solid #775033;
-  background:#352116;
-  border-radius:17px;
-  padding:15px;
-}
-.countdown-title{
-  font-size:11px;
-  color:#aa8b73;
-}
-.countdown-time{
-  font-size:25px;
-  font-weight:900;
-  margin-top:4px;
-  color:#dba775;
-}
-.staff-login{
-  text-align:center;
-}
-.password{
-  text-align:center;
   direction:ltr;
-  letter-spacing:2px;
+  margin-top:3px;
 }
-.staff-head{
+
+/* =========================
+   PROMO
+========================= */
+
+.promo-hero{
+  text-align:center;
+  padding:27px 15px;
+  border-radius:24px;
+  background:
+    radial-gradient(circle at 50% 0,rgba(201,151,95,.17),transparent 60%),
+    linear-gradient(145deg,#2a1a10,#130b07);
+  border:1px solid rgba(199,154,104,.22);
+  margin-bottom:13px;
+}
+
+.promo-icon{
+  width:66px;
+  height:66px;
+  margin:0 auto 14px;
+  border-radius:20px;
+  border:1px solid rgba(213,171,119,.4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#e0b989;
+  font-size:26px;
+  transform:rotate(-5deg);
+}
+
+.promo-title{
+  font-family:"Playfair Display",serif;
+  font-size:30px;
+  color:#f2dfc9;
+}
+
+.promo-text{
+  color:#8f7762;
+  font-size:11px;
+  margin-top:4px;
+}
+
+.promo-result{
+  text-align:center;
+  padding:26px 15px;
+}
+
+.promo-result .percent{
+  font-family:"Playfair Display",serif;
+  color:#e3b77f;
+  font-size:50px;
+  font-weight:700;
+  line-height:1;
+}
+
+.promo-result .win{
+  font-size:16px;
+  font-weight:800;
+  margin-top:10px;
+}
+
+.promo-result .date{
+  color:#947a64;
+  font-size:11px;
+  margin-top:8px;
+}
+
+.promo-code{
+  direction:ltr;
+  text-align:center;
+  letter-spacing:4px;
+  font-weight:900;
+  text-transform:uppercase;
+}
+
+/* =========================
+   MY TURN
+========================= */
+
+.turn-card{
+  text-align:center;
+  padding:25px 18px;
+}
+
+.turn-logo{
+  width:65px;
+  height:65px;
+  border-radius:20px;
+  margin:0 auto 15px;
+  border:1px solid rgba(199,154,104,.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#dbb07e;
+  font-size:25px;
+}
+
+.turn-number{
+  font-family:"Playfair Display",serif;
+  color:#e0b47f;
+  font-size:52px;
+  line-height:1;
+  margin:15px 0 4px;
+}
+
+.turn-label{
+  color:#8c745f;
+  font-size:10px;
+}
+
+.turn-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:20px;
+}
+
+.turn-stat{
+  background:#120b07;
+  border:1px solid rgba(199,154,104,.14);
+  border-radius:16px;
+  padding:14px 8px;
+}
+
+.turn-stat b{
+  display:block;
+  font-size:19px;
+  color:#ead8c3;
+}
+
+.turn-stat span{
+  color:#806b58;
+  font-size:9px;
+}
+
+.turn-warning{
+  margin-top:15px;
+  color:#9b806a;
+  font-size:10px;
+  line-height:1.8;
+}
+
+/* =========================
+   STAFF LOGIN
+========================= */
+
+.login{
+  margin-top:30vh;
+  padding:26px 21px;
+  text-align:center;
+}
+
+.staff-lock{
+  width:62px;
+  height:62px;
+  margin:0 auto 16px;
+  border-radius:20px;
+  border:1px solid rgba(199,154,104,.28);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#d6ab78;
+  font-size:24px;
+}
+
+/* =========================
+   STAFF
+========================= */
+
+.staff-header{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:10px;
-  margin-bottom:16px;
+  padding:8px 0 17px;
 }
-.staff-head h2{
-  margin:0;
+
+.staff-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.staff-brand-icon{
+  width:43px;
+  height:43px;
+  border-radius:14px;
+  border:1px solid rgba(199,154,104,.32);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#d5aa78;
+  font-family:"Playfair Display",serif;
   font-size:20px;
 }
-.small-btn{
-  border:1px solid #6b4931;
-  background:#25170f;
-  color:#d4b395;
-  border-radius:12px;
-  padding:9px 12px;
+
+.staff-brand-text b{
+  display:block;
+  font-size:13px;
 }
+
+.staff-brand-text span{
+  color:#765f4d;
+  font-size:8px;
+  letter-spacing:2px;
+}
+
+.staff-card{
+  padding:18px;
+}
+
 .stats{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin-bottom:17px;
+  gap:7px;
+  margin-bottom:13px;
 }
+
 .stat{
-  background:#1d120c;
-  border:1px solid #503521;
-  border-radius:15px;
-  padding:12px 7px;
+  background:#120b07;
+  border:1px solid rgba(199,154,104,.13);
+  border-radius:16px;
+  padding:12px 4px;
   text-align:center;
 }
+
 .stat b{
   display:block;
-  color:#d8a170;
+  color:#d9ad79;
   font-size:21px;
 }
+
 .stat span{
-  color:#9f856f;
+  color:#755e4c;
+  font-size:8px;
+}
+
+.staff-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:14px;
+}
+
+.staff-action{
+  border:1px solid rgba(199,154,104,.15);
+  background:#160e09;
+  color:#c8a98a;
+  border-radius:14px;
+  padding:12px 7px;
   font-size:10px;
+  font-weight:800;
 }
-.booking{
-  background:#1d120c;
-  border:1px solid #523722;
-  border-radius:18px;
+
+.search{
+  margin-bottom:14px;
+}
+
+.booking-item{
+  border:1px solid rgba(199,154,104,.15);
+  background:
+    linear-gradient(145deg,#21150e,#130b07);
+  border-radius:20px;
   padding:15px;
-  margin-bottom:10px;
-  cursor:pointer;
-  transition:.15s;
+  margin-bottom:9px;
+  transition:.2s;
 }
-.booking:active{
-  transform:scale(.985);
+
+.booking-item.active-turn{
+  border-color:rgba(207,163,109,.58);
+  box-shadow:0 0 0 1px rgba(199,154,104,.06);
 }
-.booking-top{
+
+.booking-main{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.booking-avatar{
+  width:43px;
+  height:43px;
+  flex:none;
+  border-radius:14px;
+  background:linear-gradient(145deg,#8b5c39,#4d2f1e);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-weight:900;
+}
+
+.booking-client{
+  flex:1;
+  min-width:0;
+}
+
+.booking-client b{
+  display:block;
+  font-size:13px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.booking-client span{
+  display:block;
+  color:#806956;
+  font-size:9px;
+  margin-top:3px;
+}
+
+.booking-clock{
+  text-align:left;
+}
+
+.booking-clock b{
+  display:block;
+  color:#d9ad79;
+  font-size:14px;
+}
+
+.booking-clock span{
+  display:block;
+  color:#735b48;
+  font-size:8px;
+}
+
+.booking-bottom{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:10px;
+  gap:8px;
+  margin-top:12px;
+  padding-top:11px;
+  border-top:1px solid rgba(199,154,104,.09);
 }
-.booking-name{
-  font-size:17px;
-  font-weight:900;
-}
-.booking-time{
-  color:#d7a06e;
-  font-weight:900;
-}
-.booking-meta{
-  margin-top:9px;
-  color:#a98d77;
-  font-size:11px;
+
+.booking-service{
+  color:#b69a80;
+  font-size:9px;
   line-height:1.7;
 }
-.booking-services{
-  margin-top:9px;
-  color:#d7c0ad;
-  font-size:12px;
+
+.status{
+  padding:5px 8px;
+  border-radius:9px;
+  font-size:8px;
+  font-weight:800;
+  white-space:nowrap;
 }
-.badge{
-  display:inline-block;
-  margin-top:8px;
-  padding:5px 9px;
-  border-radius:10px;
-  background:#382318;
-  color:#c89b72;
+
+.status.waiting{
+  background:rgba(199,154,104,.08);
+  color:#bd9970;
+}
+
+.status.ready{
+  background:rgba(111,126,100,.15);
+  color:#a9bb9c;
+}
+
+.status.done{
+  background:rgba(100,100,100,.12);
+  color:#777;
+}
+
+.done-btn{
+  width:100%;
+  margin-top:11px;
+  border:1px solid #444;
+  background:#333;
+  color:#777;
+  border-radius:13px;
+  padding:11px;
   font-size:10px;
+  font-weight:900;
+  cursor:not-allowed;
 }
+
+.done-btn.ready{
+  background:linear-gradient(145deg,#6f8065,#465344);
+  border-color:#8b9c80;
+  color:#fff;
+  cursor:pointer;
+}
+
+.done-btn.finished{
+  background:#292929;
+  border-color:#383838;
+  color:#777;
+  cursor:default;
+}
+
+/* =========================
+   STAFF DETAIL MODAL
+========================= */
+
 .modal{
   position:fixed;
   inset:0;
-  z-index:100;
-  background:rgba(7,4,2,.78);
+  z-index:50;
+  background:rgba(3,2,1,.82);
   display:flex;
   align-items:flex-end;
   justify-content:center;
-  padding:15px;
-  backdrop-filter:blur(7px);
+  padding:13px;
+  backdrop-filter:blur(10px);
 }
+
 .modal-box{
   width:100%;
-  max-width:720px;
-  max-height:90vh;
+  max-width:700px;
+  max-height:92vh;
   overflow:auto;
-  background:#24160e;
-  border:1px solid #765033;
-  border-radius:26px;
+  border-radius:29px 29px 20px 20px;
+  background:
+    linear-gradient(150deg,#2a1a10,#120b07 75%);
+  border:1px solid rgba(199,154,104,.28);
   padding:22px;
-  box-shadow:0 -20px 80px rgba(0,0,0,.5);
+  box-shadow:0 -25px 90px rgba(0,0,0,.5);
 }
-.modal-title{
+
+.modal-top{
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  margin-bottom:17px;
+  justify-content:space-between;
+  margin-bottom:19px;
 }
-.modal-title h3{
-  margin:0;
-  font-size:24px;
+
+.modal-profile{
+  display:flex;
+  align-items:center;
+  gap:13px;
 }
+
+.modal-avatar{
+  width:58px;
+  height:58px;
+  border-radius:18px;
+  background:linear-gradient(145deg,#986541,#4f301e);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:21px;
+  font-weight:900;
+}
+
+.modal-name{
+  font-family:"Playfair Display",serif;
+  font-size:22px;
+  color:#f3dfca;
+}
+
+.modal-code{
+  color:#806754;
+  font-size:9px;
+  margin-top:2px;
+  direction:ltr;
+}
+
 .close{
-  width:40px;
-  height:40px;
+  width:39px;
+  height:39px;
   border-radius:50%;
-  border:1px solid #67452e;
-  background:#1a100a;
-  color:#d6b293;
+  border:1px solid rgba(199,154,104,.18);
+  background:#160e09;
+  color:#c9a884;
   font-size:20px;
 }
-.big-info{
-  display:grid;
-  gap:10px;
-}
-.big-row{
-  background:#1b100a;
-  border:1px solid #4c321f;
-  border-radius:15px;
-  padding:14px;
-}
-.big-row .k{
-  color:#a88a72;
-  font-size:11px;
-  margin-bottom:6px;
-}
-.big-row .v{
-  color:#f4e4d5;
-  font-size:18px;
-  font-weight:900;
-  line-height:1.5;
-}
-.modal-actions{
-  margin-top:17px;
-}
-.danger{
-  width:100%;
-  border:1px solid #754333;
-  background:#301912;
-  color:#e5b6a3;
-  border-radius:14px;
-  padding:13px;
-  font-weight:800;
-}
-.settings-section{
-  margin-bottom:22px;
-}
-.settings-title{
-  color:#d6a172;
-  font-weight:900;
-  margin-bottom:12px;
-}
-.session{
-  background:#1c110a;
-  border:1px solid #4e3422;
-  border-radius:17px;
-  padding:15px;
-  margin-bottom:10px;
-}
-.session-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:10px;
-}
-.session-head strong{
-  font-size:15px;
-}
-.session-time{
+
+.detail-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:9px;
 }
-.time-input{
-  width:100%;
-  border:1px solid #5c3e29;
-  background:#27180f;
-  color:#fff;
-  border-radius:12px;
-  padding:12px;
-  outline:none;
-  direction:ltr;
+
+.detail-box{
+  background:#100a06;
+  border:1px solid rgba(199,154,104,.12);
+  border-radius:16px;
+  padding:13px;
+}
+
+.detail-box.full{
+  grid-column:1/-1;
+}
+
+.detail-box .label2{
+  color:#765e4c;
+  font-size:8px;
+  margin-bottom:4px;
+}
+
+.detail-box .value2{
+  color:#ead9c6;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.6;
+  word-break:break-word;
+}
+
+.detail-box.highlight .value2{
+  color:#dbad78;
+  font-size:17px;
+}
+
+.modal-status{
+  margin-top:14px;
+  padding:14px;
+  border-radius:16px;
+  background:#160e09;
+  border:1px solid rgba(199,154,104,.12);
   text-align:center;
 }
-.toggle{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  background:#1c110a;
-  border:1px solid #4e3422;
+
+.modal-status-title{
+  color:#79614f;
+  font-size:9px;
+}
+
+.modal-status-value{
+  color:#ddb17e;
+  font-size:18px;
+  font-weight:900;
+  margin-top:3px;
+}
+
+.modal-action{
+  margin-top:14px;
+}
+
+.modal-done{
+  width:100%;
+  border:1px solid #444;
+  background:#333;
+  color:#777;
   border-radius:15px;
   padding:14px;
+  font-weight:900;
+  cursor:not-allowed;
 }
-.toggle-text{
-  color:#d5bca6;
-  font-size:13px;
+
+.modal-done.ready{
+  background:linear-gradient(145deg,#718268,#485446);
+  border-color:#92a187;
+  color:#fff;
+  cursor:pointer;
 }
+
+.modal-done.finished{
+  background:#282828;
+  color:#777;
+}
+
+/* =========================
+   SETTINGS
+========================= */
+
+.settings-group{
+  margin-top:18px;
+}
+
+.group-title{
+  color:#d4aa78;
+  font-size:12px;
+  font-weight:900;
+  margin-bottom:9px;
+}
+
+.session{
+  background:#120b07;
+  border:1px solid rgba(199,154,104,.13);
+  border-radius:18px;
+  padding:14px;
+  margin-bottom:9px;
+}
+
+.session-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:11px;
+}
+
+.session-head b{
+  font-size:12px;
+}
+
 .switch{
   position:relative;
-  width:47px;
-  height:26px;
+  width:46px;
+  height:25px;
 }
+
 .switch input{
-  opacity:0;
-  width:0;
-  height:0;
+  display:none;
 }
+
 .slider{
   position:absolute;
   inset:0;
-  background:#38251a;
   border-radius:30px;
-  border:1px solid #67452e;
+  background:#2b2119;
+  border:1px solid #493727;
 }
+
 .slider:before{
   content:"";
   position:absolute;
-  width:18px;
-  height:18px;
-  right:3px;
+  width:17px;
+  height:17px;
   top:3px;
-  background:#a57a55;
+  right:3px;
   border-radius:50%;
+  background:#84684f;
   transition:.2s;
 }
+
 .switch input:checked+.slider{
-  background:#70492d;
+  background:#66472e;
 }
+
 .switch input:checked+.slider:before{
   transform:translateX(-21px);
-  background:#e0ae7d;
+  background:#d4aa78;
 }
-.holiday-list{
+
+.time-inputs{
   display:grid;
+  grid-template-columns:1fr 1fr;
   gap:8px;
 }
-.holiday-day{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  background:#1c110a;
-  border:1px solid #4e3422;
-  border-radius:15px;
-  padding:13px;
-}
-.holiday-info{
-  display:flex;
-  gap:10px;
-  align-items:center;
-}
-.holiday-info b{
-  font-size:13px;
-}
-.holiday-info span{
-  color:#a98d77;
-  font-size:11px;
-}
-.save{
+
+.time-input{
   width:100%;
-  margin-top:15px;
-  border:0;
-  background:linear-gradient(135deg,#9a6740,#5e3823);
+  border:1px solid rgba(199,154,104,.17);
+  border-radius:13px;
+  background:#1a100a;
   color:#fff;
+  padding:11px;
+  text-align:center;
+  direction:ltr;
+  outline:none;
+}
+
+.holiday{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#120b07;
+  border:1px solid rgba(199,154,104,.13);
   border-radius:15px;
+  padding:12px;
+  margin-bottom:7px;
+}
+
+.holiday-name b{
+  display:block;
+  font-size:10px;
+}
+
+.holiday-name span{
+  display:block;
+  color:#735c49;
+  font-size:8px;
+  margin-top:2px;
+}
+
+/* =========================
+   PROMO STAFF
+========================= */
+
+.promo-staff{
+  background:#120b07;
+  border:1px solid rgba(199,154,104,.13);
+  border-radius:19px;
   padding:15px;
+  margin-bottom:9px;
+}
+
+.promo-staff-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.promo-staff-head b{
+  color:#e0b27e;
+  font-size:12px;
+}
+
+.promo-status{
+  font-size:8px;
+  color:#7d6652;
+}
+
+.promo-fields{
+  display:grid;
+  grid-template-columns:1fr .65fr;
+  gap:8px;
+}
+
+.promo-code-input{
+  direction:ltr;
+  text-align:center;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+.promo-percent{
+  direction:ltr;
+  text-align:center;
+}
+
+.promo-used{
+  margin-top:9px;
+  font-size:9px;
+  color:#8d755f;
+}
+
+.promo-used b{
+  color:#b99772;
+}
+
+.save-btn{
+  width:100%;
+  margin-top:17px;
+  border:0;
+  border-radius:15px;
+  padding:14px;
+  background:linear-gradient(145deg,#9a6b43,#573521);
+  color:#fff;
   font-weight:900;
 }
+
+/* =========================
+   TOAST
+========================= */
+
 .toast{
   position:fixed;
+  z-index:100;
   left:50%;
-  bottom:25px;
-  transform:translateX(-50%) translateY(30px);
+  bottom:24px;
+  transform:translate(-50%,25px);
   opacity:0;
   pointer-events:none;
-  background:#3a2517;
-  border:1px solid #815b3c;
-  color:#f2dfcd;
-  padding:12px 18px;
+  background:#2b1b10;
+  border:1px solid rgba(199,154,104,.3);
+  color:#f0dfcc;
+  padding:11px 17px;
   border-radius:14px;
-  z-index:300;
-  transition:.25s;
-  font-size:12px;
+  font-size:10px;
   white-space:nowrap;
+  transition:.25s;
 }
+
 .toast.show{
   opacity:1;
-  transform:translateX(-50%) translateY(0);
+  transform:translate(-50%,0);
 }
-.footer{
-  text-align:center;
-  color:#705946;
-  font-size:10px;
-  margin-top:24px;
-}
+
 @media(max-width:380px){
   .times{
     grid-template-columns:repeat(2,1fr);
   }
-  .service-grid{
+
+  .detail-grid{
     grid-template-columns:1fr;
+  }
+
+  .detail-box.full{
+    grid-column:auto;
+  }
+
+  .logo h1{
+    font-size:27px;
   }
 }
 </style>
 </head>
 
 <body>
+
 <div class="app">
 
-<!-- HOME -->
-<section id="homePage">
-  <div class="logo">
-    <div class="logo-mark">M</div>
-    <h1>MOYAED BARBER STUDIO</h1>
-    <p>BARBER • STYLE • PREMIUM</p>
-  </div>
+<!-- ================= HOME ================= -->
 
-  <div class="card home-card">
-    <button class="main-btn" onclick="goBooking()">Rendezvous</button>
-    <button class="main-btn secondary" onclick="openStaff()">STAF</button>
-  </div>
+<section id="homePage" class="page">
+  <div class="hero">
 
-  <div class="footer">Premium Barber Experience</div>
-</section>
+    <div class="logo">
+      <div class="logo-emblem">
+        <div class="logo-letter">M</div>
+      </div>
 
-<!-- BOOKING -->
-<section id="bookingPage" class="hidden">
-  <button class="back" onclick="goHome()">‹ Retour</button>
-
-  <div class="card">
-    <h2 class="section-title">Prendre rendez-vous</h2>
-    <p class="sub">Choisissez votre emplacement et votre créneau.</p>
-
-    <span class="label">Emplacement</span>
-    <div class="grid">
-      <button class="choice active" id="salonBtn" onclick="setPlace('salon')">Au salon</button>
-      <button class="choice" id="homeBtn" onclick="setPlace('home')">À domicile</button>
+      <h1>MOAYED</h1>
+      <p>BARBER • GROOMING • EXPERIENCE</p>
     </div>
 
-    <span class="label">Nom complet *</span>
-    <input id="clientName" class="input" type="text" placeholder="Votre nom">
+    <div class="home-menu">
 
-    <span class="label">Téléphone <span id="phoneRequired">*</span></span>
-    <input id="clientPhone" class="input" type="tel" inputmode="tel" placeholder="Votre numéro">
+      <button class="menu-btn" onclick="openBooking()">
+        <div class="menu-icon">✦</div>
 
-    <div id="addressBox" class="hidden">
-      <span class="label">Adresse *</span>
-      <input id="clientAddress" class="input" type="text" placeholder="Votre adresse">
+        <div class="menu-text">
+          <span class="menu-title">Rendezvous</span>
+          <span class="menu-sub">Réservez votre séance</span>
+        </div>
+
+        <div class="arrow">‹</div>
+      </button>
+
+      <button class="menu-btn" onclick="openPromo()">
+        <div class="menu-icon">%</div>
+
+        <div class="menu-text">
+          <span class="menu-title">PROMO</span>
+          <span class="menu-sub">Profitez de votre réduction</span>
+        </div>
+
+        <div class="arrow">‹</div>
+      </button>
+
+      <button class="menu-btn" onclick="openMyTurn()">
+        <div class="menu-icon">⌛</div>
+
+        <div class="menu-text">
+          <span class="menu-title">MY TURN</span>
+          <span class="menu-sub">Suivez votre tour en direct</span>
+        </div>
+
+        <div class="arrow">‹</div>
+      </button>
+
+      <button class="menu-btn" onclick="openStaff()">
+        <div class="menu-icon">♜</div>
+
+        <div class="menu-text">
+          <span class="menu-title">STAF</span>
+          <span class="menu-sub">Espace professionnel</span>
+        </div>
+
+        <div class="arrow">‹</div>
+      </button>
+
     </div>
 
-    <span class="label">Services</span>
-    <div class="service-grid">
-      <button class="service" data-service="حلاقة شعر" onclick="toggleService(this)">حلاقة شعر</button>
-      <button class="service" data-service="حلاقة لحية" onclick="toggleService(this)">حلاقة لحية</button>
-      <button class="service" data-service="سشوار" onclick="toggleService(this)">سشوار</button>
-      <button class="service" data-service="تسريحة فقط" onclick="toggleService(this)">تسريحة فقط</button>
-      <button class="service" data-service="اخرى" onclick="toggleService(this)">اخرى</button>
+    <div class="home-footer">
+      MOAYED BARBER EXPERIENCE
     </div>
 
-    <span class="label">اليوم</span>
-    <div id="days" class="days"></div>
-
-    <span class="label">الوقت</span>
-    <div id="times" class="times"></div>
-
-    <div class="notice confirm">
-      لا يمكن اختيار موعد غير متاح. كل موعد محجوز يختفي تلقائياً من القائمة.
-    </div>
-
-    <button class="main-btn confirm" onclick="confirmBooking()">Confirmer le rendez-vous</button>
-  </div>
-</section>
-
-<!-- SUCCESS -->
-<section id="successPage" class="hidden">
-  <button class="back" onclick="goHome()">‹ Accueil</button>
-
-  <div class="card success">
-    <div class="check">✓</div>
-    <h2 class="section-title">Rendez-vous confirmé</h2>
-    <p class="sub">Votre réservation a été enregistrée.</p>
-
-    <div class="code" id="successCode"></div>
-
-    <div class="details" id="successDetails"></div>
-
-    <div class="countdown">
-      <div class="countdown-title">Temps restant avant le rendez-vous</div>
-      <div class="countdown-time" id="countdown">--:--:--</div>
-    </div>
-
-    <button class="main-btn confirm" onclick="goHome()">Retour à l'accueil</button>
   </div>
 </section>
 
-<!-- STAFF LOGIN -->
-<section id="staffLoginPage" class="hidden">
-  <button class="back" onclick="goHome()">‹ Accueil</button>
+<!-- ================= BOOKING ================= -->
 
-  <div class="card staff-login">
-    <h2 class="section-title">STAF</h2>
-    <p class="sub">Accès réservé au personnel</p>
+<section id="bookingPage" class="page hidden">
+
+  <div class="topbar">
+    <button class="back-btn" onclick="goHome()">‹ Accueil</button>
+    <div class="brand-mini">MOAYED</div>
+  </div>
+
+  <div class="card section-card">
+
+    <h2 class="title">Rendezvous</h2>
+    <p class="subtitle">Choisissez votre séance avec MOAYED.</p>
+
+    <span class="label">EMPLACEMENT</span>
+
+    <div class="place-grid">
+      <button id="salonBtn" class="choice active" onclick="setPlace('salon')">
+        AU SALON
+      </button>
+
+      <button id="homeBtn" class="choice" onclick="setPlace('home')">
+        À DOMICILE
+      </button>
+    </div>
+
+    <span class="label">NOM COMPLET *</span>
 
     <input
-      id="staffPassword"
-      class="input password"
-      type="password"
-      placeholder="Mot de passe"
+      id="clientName"
+      class="input"
+      type="text"
+      placeholder="Votre nom"
+      autocomplete="name"
+    >
+
+    <span class="label">
+      TÉLÉPHONE <span id="phoneLabel">OPTIONNEL</span>
+    </span>
+
+    <input
+      id="clientPhone"
+      class="input"
+      type="tel"
+      inputmode="tel"
+      placeholder="Votre numéro"
+      autocomplete="tel"
+    >
+
+    <div id="addressBox" class="hidden">
+      <span class="label">ADRESSE *</span>
+
+      <input
+        id="clientAddress"
+        class="input"
+        type="text"
+        placeholder="Votre adresse"
+      >
+    </div>
+
+    <span class="label">SERVICES</span>
+
+    <div class="service-grid">
+
+      <button class="service" data-service="حلاقة شعر" onclick="toggleService(this)">
+        حلاقة شعر
+      </button>
+
+      <button class="service" data-service="حلاقة لحية" onclick="toggleService(this)">
+        حلاقة لحية
+      </button>
+
+      <button class="service" data-service="سشوار" onclick="toggleService(this)">
+        سشوار
+      </button>
+
+      <button class="service" data-service="تسريحة فقط" onclick="toggleService(this)">
+        تسريحة فقط
+      </button>
+
+      <button class="service" data-service="اخرى" onclick="toggleService(this)">
+        اخرى
+      </button>
+
+    </div>
+
+    <span class="label">JOUR</span>
+
+    <div id="days" class="days"></div>
+
+    <span class="label">HEURE</span>
+
+    <div id="times" class="times"></div>
+
+    <div class="confirm-box">
+      Les créneaux affichés sont uniquement les créneaux disponibles.
+    </div>
+
+    <button class="main-btn" style="margin-top:15px" onclick="confirmBooking()">
+      Confirmer le rendez-vous
+    </button>
+
+  </div>
+</section>
+
+<!-- ================= SUCCESS ================= -->
+
+<section id="successPage" class="page hidden">
+
+  <div class="topbar">
+    <button class="back-btn" onclick="goHome()">‹ Accueil</button>
+    <div class="brand-mini">MOAYED</div>
+  </div>
+
+  <div class="card success">
+
+    <div class="success-icon">✓</div>
+
+    <h2 class="title" style="font-size:25px">
+      Rendez-vous confirmé
+    </h2>
+
+    <p class="subtitle">
+      Votre réservation est enregistrée.
+    </p>
+
+    <div id="successCode" class="booking-code"></div>
+
+    <div id="successInfo" class="success-info"></div>
+
+    <div class="countdown">
+      <div class="countdown-label">
+        TEMPS RESTANT AVANT VOTRE TOUR
+      </div>
+
+      <div id="successCountdown" class="countdown-value">
+        --:--:--
+      </div>
+    </div>
+
+    <button class="main-btn" onclick="goHome()">
+      Retour à l'accueil
+    </button>
+
+  </div>
+</section>
+
+<!-- ================= PROMO ================= -->
+
+<section id="promoPage" class="page hidden">
+
+  <div class="topbar">
+    <button class="back-btn" onclick="goHome()">‹ Accueil</button>
+    <div class="brand-mini">MOAYED</div>
+  </div>
+
+  <div class="card section-card">
+
+    <div class="promo-hero">
+
+      <div class="promo-icon">%</div>
+
+      <div class="promo-title">PROMO</div>
+
+      <div class="promo-text">
+        Entrez votre code personnel
+      </div>
+
+    </div>
+
+    <span class="label">CODE PROMO</span>
+
+    <input
+      id="promoInput"
+      class="input promo-code"
+      type="text"
+      maxlength="30"
+      placeholder="PROMO CODE"
       autocomplete="off"
     >
 
-    <button class="main-btn confirm" onclick="staffLogin()">Entrer</button>
+    <button class="main-btn" style="margin-top:14px" onclick="usePromo()">
+      Vérifier mon code
+    </button>
+
+    <div id="promoResult"></div>
+
   </div>
 </section>
 
-<!-- STAFF DASHBOARD -->
-<section id="staffPage" class="hidden">
-  <div class="staff-head">
-    <h2>STAF</h2>
-    <button class="small-btn" onclick="staffLogout()">Déconnexion</button>
+<!-- ================= MY TURN ================= -->
+
+<section id="myTurnPage" class="page hidden">
+
+  <div class="topbar">
+    <button class="back-btn" onclick="goHome()">‹ Accueil</button>
+    <div class="brand-mini">MOAYED</div>
   </div>
 
-  <div class="card">
-    <div class="stats">
-      <div class="stat">
-        <b id="todayCount">0</b>
-        <span>Aujourd'hui</span>
+  <div class="card turn-card">
+
+    <div class="turn-logo">⌛</div>
+
+    <h2 class="title" style="font-size:25px">
+      MY TURN
+    </h2>
+
+    <p class="subtitle">
+      Entrez le code reçu après votre réservation.
+    </p>
+
+    <input
+      id="turnInput"
+      class="input promo-code"
+      type="text"
+      maxlength="30"
+      placeholder="VOTRE CODE"
+      autocomplete="off"
+      style="margin-top:18px"
+    >
+
+    <button class="main-btn" style="margin-top:13px" onclick="findMyTurn()">
+      Voir mon tour
+    </button>
+
+    <div id="turnResult"></div>
+
+  </div>
+</section>
+
+<!-- ================= STAFF LOGIN ================= -->
+
+<section id="staffLoginPage" class="page hidden">
+
+  <div class="topbar">
+    <button class="back-btn" onclick="goHome()">‹ Accueil</button>
+    <div class="brand-mini">STAFF</div>
+  </div>
+
+  <div class="card login">
+
+    <div class="staff-lock">♜</div>
+
+    <h2 class="title" style="font-size:24px">
+      Espace STAF
+    </h2>
+
+    <p class="subtitle">
+      Accès professionnel
+    </p>
+
+    <input
+      id="staffPassword"
+      class="input"
+      type="password"
+      placeholder="Mot de passe"
+      style="margin-top:20px;text-align:center;direction:ltr"
+    >
+
+    <button class="main-btn" style="margin-top:12px" onclick="staffLogin()">
+      Entrer
+    </button>
+
+  </div>
+</section>
+
+<!-- ================= STAFF ================= -->
+
+<section id="staffPage" class="page hidden">
+
+  <div class="staff-header">
+
+    <div class="staff-brand">
+
+      <div class="staff-brand-icon">M</div>
+
+      <div class="staff-brand-text">
+        <b>MOAYED BARBER</b>
+        <span>STAFF MANAGEMENT</span>
       </div>
-      <div class="stat">
-        <b id="upcomingCount">0</b>
-        <span>À venir</span>
-      </div>
-      <div class="stat">
-        <b id="totalCount">0</b>
-        <span>Total</span>
-      </div>
+
     </div>
 
-    <button class="main-btn" onclick="openSettings()">Horaires & jours</button>
+    <button class="small-btn" onclick="staffLogout()">
+      Déconnexion
+    </button>
+
+  </div>
+
+  <div class="card staff-card">
+
+    <div class="stats">
+
+      <div class="stat">
+        <b id="todayCount">0</b>
+        <span>AUJOURD'HUI</span>
+      </div>
+
+      <div class="stat">
+        <b id="waitingCount">0</b>
+        <span>EN ATTENTE</span>
+      </div>
+
+      <div class="stat">
+        <b id="totalCount">0</b>
+        <span>TOTAL</span>
+      </div>
+
+    </div>
+
+    <div class="staff-actions">
+
+      <button class="staff-action" onclick="openSchedule()">
+        ⏱ HORAIRES
+      </button>
+
+      <button class="staff-action" onclick="openPromoSettings()">
+        % PROMOS
+      </button>
+
+    </div>
 
     <input
       id="staffSearch"
-      class="input"
+      class="input search"
       type="text"
-      placeholder="Rechercher un client..."
-      oninput="renderBookings()"
+      placeholder="Rechercher un client, code..."
+      oninput="renderStaffBookings()"
     >
 
-    <div style="height:14px"></div>
-    <div id="bookingsList"></div>
+    <div id="staffBookings"></div>
+
   </div>
 </section>
 
-<!-- STAFF SETTINGS -->
-<section id="settingsPage" class="hidden">
-  <button class="back" onclick="backStaff()">‹ Retour STAF</button>
+<!-- ================= STAFF SCHEDULE ================= -->
 
-  <div class="card">
-    <h2 class="section-title">Horaires de travail</h2>
-    <p class="sub">Le client verra uniquement les créneaux disponibles.</p>
+<section id="schedulePage" class="page hidden">
 
-    <div class="settings-section">
-      <div class="settings-title">Session du matin</div>
+  <div class="topbar">
+    <button class="back-btn" onclick="backToStaff()">‹ STAF</button>
+    <div class="brand-mini">HORAIRES</div>
+  </div>
+
+  <div class="card section-card">
+
+    <h2 class="title" style="font-size:25px">
+      Horaires
+    </h2>
+
+    <p class="subtitle">
+      Le client verra uniquement les créneaux disponibles.
+    </p>
+
+    <div class="settings-group">
+
+      <div class="group-title">
+        SESSION DU MATIN
+      </div>
 
       <div class="session">
+
         <div class="session-head">
-          <strong>Matin</strong>
+          <b>Matin</b>
 
           <label class="switch">
-            <input type="checkbox" id="morningEnabled">
+            <input id="morningEnabled" type="checkbox">
             <span class="slider"></span>
           </label>
         </div>
 
-        <div class="session-time">
+        <div class="time-inputs">
           <input id="morningStart" class="time-input" type="time">
           <input id="morningEnd" class="time-input" type="time">
         </div>
+
       </div>
+
     </div>
 
-    <div class="settings-section">
-      <div class="settings-title">Session du soir</div>
+    <div class="settings-group">
+
+      <div class="group-title">
+        SESSION DU SOIR
+      </div>
 
       <div class="session">
+
         <div class="session-head">
-          <strong>Soir</strong>
+          <b>Soir</b>
 
           <label class="switch">
-            <input type="checkbox" id="eveningEnabled">
+            <input id="eveningEnabled" type="checkbox">
             <span class="slider"></span>
           </label>
         </div>
 
-        <div class="session-time">
+        <div class="time-inputs">
           <input id="eveningStart" class="time-input" type="time">
           <input id="eveningEnd" class="time-input" type="time">
         </div>
+
       </div>
+
     </div>
 
-    <div class="settings-section">
-      <div class="settings-title">Jours de repos</div>
-      <div class="holiday-list" id="holidayList"></div>
+    <div class="settings-group">
+
+      <div class="group-title">
+        JOURS DE REPOS
+      </div>
+
+      <div id="holidayList"></div>
+
     </div>
 
-    <button class="save" onclick="saveSettings()">Enregistrer les horaires</button>
+    <button class="save-btn" onclick="saveSchedule()">
+      Enregistrer les horaires
+    </button>
+
+  </div>
+</section>
+
+<!-- ================= STAFF PROMOS ================= -->
+
+<section id="promoSettingsPage" class="page hidden">
+
+  <div class="topbar">
+    <button class="back-btn" onclick="backToStaff()">‹ STAF</button>
+    <div class="brand-mini">PROMOS</div>
+  </div>
+
+  <div class="card section-card">
+
+    <h2 class="title" style="font-size:25px">
+      PROMO
+    </h2>
+
+    <p class="subtitle">
+      Jusqu'à 3 codes actifs. Chaque code ne peut être utilisé qu'une seule fois.
+    </p>
+
+    <div id="promoSettingsList"></div>
+
+    <button class="save-btn" onclick="savePromoSettings()">
+      Enregistrer les PROMOS
+    </button>
+
   </div>
 </section>
 
 </div>
 
-<!-- BOOKING MODAL -->
-<div id="bookingModal" class="modal hidden" onclick="closeModalOutside(event)">
+<!-- ================= BOOKING DETAIL MODAL ================= -->
+
+<div id="bookingModal" class="modal hidden" onclick="outsideModal(event)">
+
   <div class="modal-box">
-    <div class="modal-title">
-      <h3>Détails du rendez-vous</h3>
-      <button class="close" onclick="closeBookingModal()">×</button>
+
+    <div class="modal-top">
+
+      <div class="modal-profile">
+
+        <div id="modalAvatar" class="modal-avatar">
+          M
+        </div>
+
+        <div>
+          <div id="modalName" class="modal-name">
+            Client
+          </div>
+
+          <div id="modalCode" class="modal-code">
+            MOY-0000
+          </div>
+        </div>
+
+      </div>
+
+      <button class="close" onclick="closeModal()">
+        ×
+      </button>
+
     </div>
 
-    <div id="modalContent" class="big-info"></div>
+    <div id="modalDetails" class="detail-grid"></div>
 
-    <div class="modal-actions">
-      <button class="danger" onclick="cancelSelectedBooking()">Annuler ce rendez-vous</button>
+    <div class="modal-status">
+
+      <div class="modal-status-title">
+        ÉTAT DU RENDEZ-VOUS
+      </div>
+
+      <div id="modalStatus" class="modal-status-value">
+        En attente
+      </div>
+
     </div>
+
+    <div class="modal-action">
+
+      <button
+        id="modalDoneBtn"
+        class="modal-done"
+        disabled
+        onclick="finishFromModal()"
+      >
+        تم
+      </button>
+
+    </div>
+
   </div>
+
 </div>
 
 <div id="toast" class="toast"></div>
 
 <script>
-const STORAGE_KEY = "moyaed_barber_bookings_v2";
-const SETTINGS_KEY = "moyaed_barber_settings_v2";
+/* =========================================================
+   MOAYED BARBER
+   Static version using localStorage.
+========================================================= */
+
+const STORAGE_KEY = "MOAYED_BARBER_BOOKINGS_V3";
+const SETTINGS_KEY = "MOAYED_BARBER_SETTINGS_V3";
+const PROMO_KEY = "MOAYED_BARBER_PROMOS_V3";
 
 const CONFIG = {
-  staffPassword: "MOYAED 123",
-  serviceDuration: 45,
-  bufferMinutes: 13
+  staffPassword:"MOYAED 123",
+  duration:45,
+  buffer:13
 };
 
 let currentPlace = "salon";
@@ -890,31 +1942,38 @@ let selectedTime = "";
 let selectedBookingId = "";
 let countdownTimer = null;
 
-const DAY_NAMES = [
-  "Dimanche",
-  "Lundi",
-  "Mardi",
-  "Mercredi",
-  "Jeudi",
-  "Vendredi",
-  "Samedi"
+const DAYS = [
+  "الأحد",
+  "الإثنين",
+  "الثلاثاء",
+  "الأربعاء",
+  "الخميس",
+  "الجمعة",
+  "السبت"
 ];
 
-const MONTH_NAMES = [
-  "Janvier","Février","Mars","Avril","Mai","Juin",
-  "Juillet","Août","Septembre","Octobre","Novembre","Décembre"
+const MONTHS = [
+  "جانفي","فيفري","مارس","أفريل","ماي","جوان",
+  "جويلية","أوت","سبتمبر","أكتوبر","نوفمبر","ديسمبر"
 ];
+
+/* =========================================================
+   SOUND
+========================================================= */
 
 function sound(type="click"){
   try{
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if(!AudioCtx) return;
+    const AudioContext =
+      window.AudioContext ||
+      window.webkitAudioContext;
 
-    if(!window.__audioCtx){
-      window.__audioCtx = new AudioCtx();
+    if(!AudioContext) return;
+
+    if(!window.audioContext){
+      window.audioContext = new AudioContext();
     }
 
-    const ctx = window.__audioCtx;
+    const ctx = window.audioContext;
 
     if(ctx.state === "suspended"){
       ctx.resume();
@@ -925,45 +1984,79 @@ function sound(type="click"){
 
     osc.type = "sine";
 
-    if(type === "success"){
+    if(type==="success"){
       osc.frequency.setValueAtTime(520,ctx.currentTime);
-      osc.frequency.linearRampToValueAtTime(760,ctx.currentTime+.09);
-    }else if(type === "error"){
+      osc.frequency.linearRampToValueAtTime(
+        780,
+        ctx.currentTime+.1
+      );
+    }else if(type==="error"){
       osc.frequency.setValueAtTime(180,ctx.currentTime);
-      osc.frequency.linearRampToValueAtTime(130,ctx.currentTime+.1);
+      osc.frequency.linearRampToValueAtTime(
+        120,
+        ctx.currentTime+.1
+      );
     }else{
       osc.frequency.setValueAtTime(430,ctx.currentTime);
-      osc.frequency.linearRampToValueAtTime(560,ctx.currentTime+.055);
+      osc.frequency.linearRampToValueAtTime(
+        560,
+        ctx.currentTime+.06
+      );
     }
 
-    gain.gain.setValueAtTime(.0001,ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.008);
-    gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.09);
+    gain.gain.setValueAtTime(
+      .0001,
+      ctx.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      .035,
+      ctx.currentTime+.01
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      .0001,
+      ctx.currentTime+.09
+    );
 
     osc.connect(gain);
     gain.connect(ctx.destination);
 
     osc.start();
     osc.stop(ctx.currentTime+.1);
+
   }catch(e){}
 }
 
-document.addEventListener("click",function(e){
-  if(e.target.closest("button,.day,.time-slot,.service,.booking,.small-btn,.close")){
-    sound("click");
+document.addEventListener("click",e=>{
+  if(
+    e.target.closest(
+      "button,.day,.time,.service,.booking-item,.switch"
+    )
+  ){
+    sound();
   }
 });
 
+/* =========================================================
+   STORAGE
+========================================================= */
+
 function getBookings(){
   try{
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
   }catch(e){
     return [];
   }
 }
 
-function saveBookings(bookings){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(bookings));
+function saveBookings(data){
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(data)
+  );
 }
 
 function defaultSettings(){
@@ -973,40 +2066,128 @@ function defaultSettings(){
       start:"09:00",
       end:"12:00"
     },
+
     evening:{
       enabled:true,
       start:"13:00",
       end:"23:00"
     },
+
     holidays:{}
   };
 }
 
 function getSettings(){
   try{
-    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+    const saved =
+      JSON.parse(
+        localStorage.getItem(SETTINGS_KEY)
+      );
+
     const base = defaultSettings();
 
     return {
-      morning:{...base.morning,...(saved?.morning || {})},
-      evening:{...base.evening,...(saved?.evening || {})},
-      holidays:{...(saved?.holidays || {})}
+      morning:{
+        ...base.morning,
+        ...(saved?.morning || {})
+      },
+
+      evening:{
+        ...base.evening,
+        ...(saved?.evening || {})
+      },
+
+      holidays:{
+        ...(saved?.holidays || {})
+      }
     };
+
   }catch(e){
     return defaultSettings();
   }
 }
 
-function saveSettingsData(settings){
-  localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));
+function saveSettings(data){
+  localStorage.setItem(
+    SETTINGS_KEY,
+    JSON.stringify(data)
+  );
 }
+
+function defaultPromos(){
+  return [
+    {
+      code:"",
+      percent:"",
+      used:false,
+      usedBy:"",
+      usedDate:""
+    },
+
+    {
+      code:"",
+      percent:"",
+      used:false,
+      usedBy:"",
+      usedDate:""
+    },
+
+    {
+      code:"",
+      percent:"",
+      used:false,
+      usedBy:"",
+      usedDate:""
+    }
+  ];
+}
+
+function getPromos(){
+  try{
+    const saved =
+      JSON.parse(
+        localStorage.getItem(PROMO_KEY)
+      );
+
+    if(!Array.isArray(saved)){
+      return defaultPromos();
+    }
+
+    const base = defaultPromos();
+
+    return base.map((x,i)=>({
+      ...x,
+      ...(saved[i] || {})
+    }));
+
+  }catch(e){
+    return defaultPromos();
+  }
+}
+
+function savePromos(data){
+  localStorage.setItem(
+    PROMO_KEY,
+    JSON.stringify(data)
+  );
+}
+
+/* =========================================================
+   UTILITIES
+========================================================= */
 
 function pad(n){
   return String(n).padStart(2,"0");
 }
 
 function dateKey(date){
-  return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
+  return (
+    date.getFullYear() +
+    "-" +
+    pad(date.getMonth()+1) +
+    "-" +
+    pad(date.getDate())
+  );
 }
 
 function todayKey(){
@@ -1014,13 +2195,59 @@ function todayKey(){
 }
 
 function formatDate(key){
-  const d = new Date(key+"T12:00:00");
-  return `${DAY_NAMES[d.getDay()]} ${d.getDate()} ${MONTH_NAMES[d.getMonth()]}`;
+  const d = new Date(
+    key+"T12:00:00"
+  );
+
+  return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
 }
 
-function formatShortDate(key){
-  const d = new Date(key+"T12:00:00");
-  return `${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
+function minutes(t){
+  const [h,m] = t.split(":").map(Number);
+  return h*60+m;
+}
+
+function timeFromMinutes(v){
+  return (
+    pad(Math.floor(v/60)) +
+    ":" +
+    pad(v%60)
+  );
+}
+
+function escapeHTML(value){
+  return String(value || "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+function initials(name){
+  const p = String(name || "M")
+    .trim()
+    .split(/\s+/);
+
+  return (
+    (p[0]?.[0] || "M") +
+    (p[1]?.[0] || "")
+  ).toUpperCase();
+}
+
+function showToast(text){
+  const t =
+    document.getElementById("toast");
+
+  t.textContent = text;
+  t.classList.add("show");
+
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer =
+    setTimeout(()=>{
+      t.classList.remove("show");
+    },2300);
 }
 
 function showPage(id){
@@ -1028,199 +2255,271 @@ function showPage(id){
     "homePage",
     "bookingPage",
     "successPage",
+    "promoPage",
+    "myTurnPage",
     "staffLoginPage",
     "staffPage",
-    "settingsPage"
+    "schedulePage",
+    "promoSettingsPage"
   ].forEach(x=>{
-    document.getElementById(x).classList.add("hidden");
+    document.getElementById(x)
+      .classList.add("hidden");
   });
 
-  document.getElementById(id).classList.remove("hidden");
+  document.getElementById(id)
+    .classList.remove("hidden");
+
   window.scrollTo(0,0);
 }
 
+/* =========================================================
+   HOME
+========================================================= */
+
 function goHome(){
+  if(countdownTimer){
+    clearInterval(countdownTimer);
+  }
+
   showPage("homePage");
 }
 
-function goBooking(){
+/* =========================================================
+   BOOKING
+========================================================= */
+
+function openBooking(){
   showPage("bookingPage");
 
-  currentPlace = "salon";
-  selectedDate = "";
-  selectedTime = "";
+  currentPlace="salon";
+  selectedDate="";
+  selectedTime="";
 
-  document.getElementById("clientName").value = "";
-  document.getElementById("clientPhone").value = "";
-  document.getElementById("clientAddress").value = "";
+  document.getElementById("clientName").value="";
+  document.getElementById("clientPhone").value="";
+  document.getElementById("clientAddress").value="";
 
-  document.querySelectorAll(".service").forEach(x=>x.classList.remove("active"));
+  document
+    .querySelectorAll(".service")
+    .forEach(x=>x.classList.remove("active"));
 
   updatePlaceUI();
+
   renderDays();
 
-  const dates = getNext14Days();
-  if(dates.length){
-    selectDate(dates[0]);
+  const days = getNext14Days();
+
+  if(days.length){
+    selectDate(days[0]);
   }
 }
 
 function setPlace(place){
-  currentPlace = place;
+  currentPlace=place;
   updatePlaceUI();
 }
 
 function updatePlaceUI(){
-  document.getElementById("salonBtn").classList.toggle("active",currentPlace==="salon");
-  document.getElementById("homeBtn").classList.toggle("active",currentPlace==="home");
+  document
+    .getElementById("salonBtn")
+    .classList.toggle(
+      "active",
+      currentPlace==="salon"
+    );
 
-  const addressBox = document.getElementById("addressBox");
-  addressBox.classList.toggle("hidden",currentPlace!=="home");
+  document
+    .getElementById("homeBtn")
+    .classList.toggle(
+      "active",
+      currentPlace==="home"
+    );
 
-  document.getElementById("phoneRequired").textContent =
-    currentPlace === "home" ? "*" : "(اختياري)";
+  document
+    .getElementById("addressBox")
+    .classList.toggle(
+      "hidden",
+      currentPlace!=="home"
+    );
+
+  document.getElementById("phoneLabel")
+    .textContent =
+    currentPlace==="home"
+      ? "OBLIGATOIRE"
+      : "OPTIONNEL";
 }
 
-function toggleService(btn){
-  btn.classList.toggle("active");
+function toggleService(el){
+  el.classList.toggle("active");
 }
 
 function getNext14Days(){
-  const result = [];
-  const now = new Date();
+  const result=[];
+  const now=new Date();
 
   for(let i=0;i<14;i++){
-    const d = new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      now.getDate()+i
+    result.push(
+      dateKey(
+        new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate()+i
+        )
+      )
     );
-
-    result.push(dateKey(d));
   }
 
   return result;
 }
 
 function renderDays(){
-  const container = document.getElementById("days");
-  container.innerHTML = "";
+  const box =
+    document.getElementById("days");
 
-  const settings = getSettings();
+  box.innerHTML="";
+
+  const settings=getSettings();
 
   getNext14Days().forEach(key=>{
-    const d = new Date(key+"T12:00:00");
-    const btn = document.createElement("button");
-    btn.className = "day";
+
+    const d =
+      new Date(key+"T12:00:00");
+
+    const btn =
+      document.createElement("button");
+
+    btn.className="day";
+
+    if(key===selectedDate){
+      btn.classList.add("active");
+    }
 
     if(settings.holidays[key]){
       btn.classList.add("disabled");
     }
 
-    if(key === selectedDate){
-      btn.classList.add("active");
-    }
+    btn.innerHTML=`
+      <div class="day-name">
+        ${DAYS[d.getDay()]}
+      </div>
 
-    btn.innerHTML = `
-      <div class="dow">${DAY_NAMES[d.getDay()]}</div>
-      <div class="num">${d.getDate()}</div>
-      <div class="month">${MONTH_NAMES[d.getMonth()]}</div>
+      <div class="day-number">
+        ${d.getDate()}
+      </div>
+
+      <div class="day-month">
+        ${MONTHS[d.getMonth()]}
+      </div>
     `;
 
-    btn.onclick = ()=>{
-      if(!settings.holidays[key]){
+    if(!settings.holidays[key]){
+      btn.onclick=()=>{
         selectDate(key);
-      }
-    };
+      };
+    }
 
-    container.appendChild(btn);
+    box.appendChild(btn);
   });
 }
 
 function selectDate(key){
-  selectedDate = key;
-  selectedTime = "";
+  selectedDate=key;
+  selectedTime="";
+
   renderDays();
   renderTimes();
 }
 
-function minutesFromTime(t){
-  const [h,m] = t.split(":").map(Number);
-  return h*60+m;
+function generateSessionSlots(start,end){
+  const arr=[];
+  const s=minutes(start);
+  const e=minutes(end);
+
+  const step =
+    CONFIG.duration +
+    CONFIG.buffer;
+
+  for(
+    let t=s;
+    t+CONFIG.duration<=e;
+    t+=step
+  ){
+    arr.push(timeFromMinutes(t));
+  }
+
+  return arr;
 }
 
-function timeFromMinutes(min){
-  const h = Math.floor(min/60);
-  const m = min%60;
-  return `${pad(h)}:${pad(m)}`;
-}
+function isBlocked(date,time){
+  const bookings=getBookings();
 
-function isBookingBlocked(date,time){
-  const bookings = getBookings();
-
-  const start = minutesFromTime(time);
+  const target=minutes(time);
 
   return bookings.some(b=>{
-    if(b.date !== date) return false;
 
-    const existing = minutesFromTime(b.time);
+    if(
+      b.date!==date ||
+      b.status==="completed"
+    ){
+      return false;
+    }
 
-    const distance = Math.abs(start-existing);
+    const existing=minutes(b.time);
 
-    return distance < (CONFIG.serviceDuration + CONFIG.bufferMinutes);
+    return Math.abs(
+      target-existing
+    ) < (
+      CONFIG.duration+
+      CONFIG.buffer
+    );
   });
 }
 
-function isDatePast(date){
-  return date < todayKey();
-}
+function availableTimes(date){
+  const settings=getSettings();
 
-function generateSlotsForSession(start,end){
-  const result = [];
-
-  let current = minutesFromTime(start);
-  const endMinutes = minutesFromTime(end);
-  const step = CONFIG.serviceDuration + CONFIG.bufferMinutes;
-
-  while(current + CONFIG.serviceDuration <= endMinutes){
-    result.push(timeFromMinutes(current));
-    current += step;
+  if(settings.holidays[date]){
+    return [];
   }
 
-  return result;
-}
-
-function getAvailableTimes(date){
-  const settings = getSettings();
-
-  if(settings.holidays[date]) return [];
-
-  const all = [];
+  let result=[];
 
   if(settings.morning.enabled){
-    all.push(...generateSlotsForSession(
-      settings.morning.start,
-      settings.morning.end
-    ));
+    result.push(
+      ...generateSessionSlots(
+        settings.morning.start,
+        settings.morning.end
+      )
+    );
   }
 
   if(settings.evening.enabled){
-    all.push(...generateSlotsForSession(
-      settings.evening.start,
-      settings.evening.end
-    ));
+    result.push(
+      ...generateSessionSlots(
+        settings.evening.start,
+        settings.evening.end
+      )
+    );
   }
 
-  const unique = [...new Set(all)].sort();
+  result=[
+    ...new Set(result)
+  ].sort();
 
-  return unique.filter(time=>{
-    if(isBookingBlocked(date,time)) return false;
+  const now=new Date();
 
-    if(date === todayKey()){
-      const now = new Date();
-      const currentMinutes = now.getHours()*60+now.getMinutes();
+  return result.filter(t=>{
 
-      if(minutesFromTime(time) <= currentMinutes){
+    if(isBlocked(date,t)){
+      return false;
+    }
+
+    if(date===todayKey()){
+
+      const current =
+        now.getHours()*60+
+        now.getMinutes();
+
+      if(minutes(t)<=current){
         return false;
       }
     }
@@ -1230,125 +2529,160 @@ function getAvailableTimes(date){
 }
 
 function renderTimes(){
-  const container = document.getElementById("times");
-  container.innerHTML = "";
+  const box =
+    document.getElementById("times");
+
+  box.innerHTML="";
 
   if(!selectedDate){
-    container.innerHTML = `<div class="empty">اختر اليوم أولاً</div>`;
+    box.innerHTML=
+      `<div class="empty">اختر اليوم أولاً</div>`;
     return;
   }
 
-  const settings = getSettings();
+  const settings=getSettings();
 
   if(settings.holidays[selectedDate]){
-    container.innerHTML = `<div class="empty">لا توجد مواعيد متاحة لهذا اليوم</div>`;
+    box.innerHTML=
+      `<div class="empty">
+        لا توجد مواعيد متاحة لهذا اليوم
+      </div>`;
     return;
   }
 
-  const times = getAvailableTimes(selectedDate);
+  const times =
+    availableTimes(selectedDate);
 
   if(!times.length){
-    container.innerHTML = `<div class="empty">لا توجد أوقات متاحة لهذا اليوم</div>`;
+    box.innerHTML=
+      `<div class="empty">
+        لا توجد أوقات متاحة لهذا اليوم
+      </div>`;
     return;
   }
 
-  times.forEach(time=>{
-    const btn = document.createElement("button");
-    btn.className = "time-slot";
-    if(time === selectedTime) btn.classList.add("active");
+  times.forEach(t=>{
 
-    btn.textContent = time;
+    const btn=
+      document.createElement("button");
 
-    btn.onclick = ()=>{
-      selectedTime = time;
+    btn.className="time";
+
+    if(t===selectedTime){
+      btn.classList.add("active");
+    }
+
+    btn.textContent=t;
+
+    btn.onclick=()=>{
+      selectedTime=t;
       renderTimes();
     };
 
-    container.appendChild(btn);
+    box.appendChild(btn);
   });
 }
 
-function getSelectedServices(){
-  return [...document.querySelectorAll(".service.active")]
-    .map(x=>x.dataset.service);
+/* =========================================================
+   BOOKING CONFIRMATION
+========================================================= */
+
+function selectedServices(){
+  return [
+    ...document
+      .querySelectorAll(".service.active")
+  ].map(x=>x.dataset.service);
 }
 
-function validateBooking(){
-  const name = document.getElementById("clientName").value.trim();
-  const phone = document.getElementById("clientPhone").value.trim();
-  const address = document.getElementById("clientAddress").value.trim();
-  const services = getSelectedServices();
+function generateCode(prefix="MOY"){
+  return (
+    prefix+
+    "-" +
+    Math.random()
+      .toString(36)
+      .substring(2,7)
+      .toUpperCase()
+  );
+}
+
+function confirmBooking(){
+
+  const name =
+    document.getElementById("clientName")
+      .value.trim();
+
+  const phone =
+    document.getElementById("clientPhone")
+      .value.trim();
+
+  const address =
+    document.getElementById("clientAddress")
+      .value.trim();
 
   if(!name){
     showToast("الاسم إجباري");
     sound("error");
-    return false;
+    return;
   }
 
-  if(currentPlace==="home" && !phone){
+  if(
+    currentPlace==="home" &&
+    !phone
+  ){
     showToast("رقم الهاتف إجباري للمنزل");
     sound("error");
-    return false;
+    return;
   }
 
-  if(currentPlace==="home" && !address){
+  if(
+    currentPlace==="home" &&
+    !address
+  ){
     showToast("العنوان إجباري");
     sound("error");
-    return false;
+    return;
   }
 
   if(!selectedDate){
     showToast("اختر اليوم");
     sound("error");
-    return false;
+    return;
   }
 
   if(!selectedTime){
     showToast("اختر الوقت");
     sound("error");
-    return false;
+    return;
   }
 
-  if(isBookingBlocked(selectedDate,selectedTime)){
-    showToast("هذا الوقت أصبح غير متاح");
-    renderTimes();
-    sound("error");
-    return false;
-  }
-
-  return true;
-}
-
-function generateCode(){
-  return "MOY-" + Math.random().toString(36).substring(2,6).toUpperCase();
-}
-
-function confirmBooking(){
-  if(!validateBooking()) return;
-
-  const booking = {
-    id: Date.now().toString(),
-    code: generateCode(),
-    name: document.getElementById("clientName").value.trim(),
-    phone: document.getElementById("clientPhone").value.trim(),
-    address: document.getElementById("clientAddress").value.trim(),
-    place: currentPlace,
-    date: selectedDate,
-    time: selectedTime,
-    services: getSelectedServices(),
-    createdAt: Date.now()
-  };
-
-  const bookings = getBookings();
-
-  if(isBookingBlocked(booking.date,booking.time)){
-    showToast("هذا الموعد تم حجزه للتو");
+  if(isBlocked(
+    selectedDate,
+    selectedTime
+  )){
+    showToast("هذا الوقت لم يعد متاحاً");
     renderTimes();
     sound("error");
     return;
   }
 
+  const booking={
+    id:Date.now()+"_"+Math.random(),
+    code:generateCode("MOY"),
+    name,
+    phone,
+    address,
+    place:currentPlace,
+    date:selectedDate,
+    time:selectedTime,
+    services:selectedServices(),
+    status:"waiting",
+    createdAt:Date.now()
+  };
+
+  const bookings=getBookings();
+
   bookings.push(booking);
+
   saveBookings(bookings);
 
   sound("success");
@@ -1357,538 +2691,1530 @@ function confirmBooking(){
 }
 
 function showSuccess(booking){
-  document.getElementById("successCode").textContent = booking.code;
 
-  const serviceText =
+  document.getElementById(
+    "successCode"
+  ).textContent=booking.code;
+
+  const services =
     booking.services.length
-    ? booking.services.join(" • ")
-    : "Aucun service";
+      ? booking.services.join(" • ")
+      : "—";
 
-  document.getElementById("successDetails").innerHTML = `
-    <div class="detail">
-      <span>الاسم</span>
-      <span>${escapeHTML(booking.name)}</span>
-    </div>
+  document.getElementById(
+    "successInfo"
+  ).innerHTML=`
 
-    <div class="detail">
-      <span>المكان</span>
-      <span>${booking.place==="salon" ? "Au salon" : "À domicile"}</span>
-    </div>
-
-    <div class="detail">
-      <span>الهاتف</span>
-      <span>${escapeHTML(booking.phone || "—")}</span>
-    </div>
-
-    ${
-      booking.address
-      ? `
-      <div class="detail">
-        <span>العنوان</span>
-        <span>${escapeHTML(booking.address)}</span>
+    <div class="info-row">
+      <div class="info-label">CLIENT</div>
+      <div class="info-value">
+        ${escapeHTML(booking.name)}
       </div>
-      `
-      : ""
-    }
-
-    <div class="detail">
-      <span>اليوم</span>
-      <span>${formatDate(booking.date)}</span>
     </div>
 
-    <div class="detail">
-      <span>الوقت</span>
-      <span>${booking.time}</span>
+    <div class="info-row">
+      <div class="info-label">JOUR</div>
+      <div class="info-value">
+        ${formatDate(booking.date)}
+      </div>
     </div>
 
-    <div class="detail">
-      <span>الخدمات</span>
-      <span>${escapeHTML(serviceText)}</span>
+    <div class="info-row">
+      <div class="info-label">HEURE</div>
+      <div class="info-value">
+        ${booking.time}
+      </div>
     </div>
+
+    <div class="info-row">
+      <div class="info-label">LIEU</div>
+      <div class="info-value">
+        ${
+          booking.place==="salon"
+            ? "Au salon"
+            : "À domicile"
+        }
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">SERVICES</div>
+      <div class="info-value">
+        ${escapeHTML(services)}
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">CODE MY TURN</div>
+      <div class="info-value" style="direction:ltr">
+        ${booking.code}
+      </div>
+    </div>
+
   `;
 
   showPage("successPage");
-  startCountdown(booking);
+
+  startSuccessCountdown(booking);
 }
 
-function startCountdown(booking){
+function startSuccessCountdown(booking){
+
   if(countdownTimer){
     clearInterval(countdownTimer);
   }
 
   function update(){
-    const target = new Date(
-      `${booking.date}T${booking.time}:00`
-    ).getTime();
 
-    let diff = target - Date.now();
+    const target =
+      new Date(
+        `${booking.date}T${booking.time}:00`
+      ).getTime();
 
-    if(diff <= 0){
-      document.getElementById("countdown").textContent = "Le rendez-vous est maintenant";
+    let diff=
+      target-Date.now();
+
+    if(diff<=0){
+
+      document.getElementById(
+        "successCountdown"
+      ).textContent=
+        "Votre tour est maintenant";
+
       clearInterval(countdownTimer);
+
       return;
     }
 
-    const days = Math.floor(diff/86400000);
-    diff %= 86400000;
+    const d=
+      Math.floor(diff/86400000);
 
-    const hours = Math.floor(diff/3600000);
-    diff %= 3600000;
+    diff%=86400000;
 
-    const mins = Math.floor(diff/60000);
-    const secs = Math.floor((diff%60000)/1000);
+    const h=
+      Math.floor(diff/3600000);
 
-    document.getElementById("countdown").textContent =
-      `${days ? days+"j " : ""}${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+    diff%=3600000;
+
+    const m=
+      Math.floor(diff/60000);
+
+    const s=
+      Math.floor(
+        (diff%60000)/1000
+      );
+
+    document.getElementById(
+      "successCountdown"
+    ).textContent=
+      `${d ? d+"j " : ""}${pad(h)}:${pad(m)}:${pad(s)}`;
   }
 
   update();
-  countdownTimer = setInterval(update,1000);
+
+  countdownTimer=
+    setInterval(update,1000);
 }
+
+/* =========================================================
+   PROMO CLIENT
+========================================================= */
+
+function openPromo(){
+  showPage("promoPage");
+
+  document.getElementById(
+    "promoInput"
+  ).value="";
+
+  document.getElementById(
+    "promoResult"
+  ).innerHTML="";
+}
+
+function usePromo(){
+
+  const code=
+    document.getElementById(
+      "promoInput"
+    ).value
+      .trim()
+      .toUpperCase();
+
+  if(!code){
+    showToast("أدخل كود PROMO");
+    sound("error");
+    return;
+  }
+
+  const promos=getPromos();
+
+  const index=
+    promos.findIndex(
+      p =>
+        p.code &&
+        p.code.toUpperCase()===code
+    );
+
+  if(index===-1){
+    showToast("كود PROMO غير صحيح");
+    sound("error");
+    return;
+  }
+
+  const promo=promos[index];
+
+  if(promo.used){
+    showToast("هذا الكود تم استعماله");
+    sound("error");
+    return;
+  }
+
+  const today=new Date();
+
+  const dateText=
+    `${today.getDate()} ${MONTHS[today.getMonth()]} ${today.getFullYear()}`;
+
+  promo.used=true;
+  promo.usedDate=dateKey(today);
+
+  promo.usedBy=
+    "استعمل من العميل";
+
+  savePromos(promos);
+
+  sound("success");
+
+  document.getElementById(
+    "promoResult"
+  ).innerHTML=`
+
+    <div class="promo-result">
+
+      <div class="success-icon">
+        ✓
+      </div>
+
+      <div class="win">
+        مبروك! ربحت PROMO بقيمة
+      </div>
+
+      <div class="percent">
+        ${escapeHTML(promo.percent)}%
+      </div>
+
+      <div class="date">
+        ${dateText}
+      </div>
+
+      <div class="confirm-box">
+        تم تسجيل استعمال هذا الكود.
+      </div>
+
+    </div>
+
+  `;
+
+  document.getElementById(
+    "promoInput"
+  ).value="";
+}
+
+/* =========================================================
+   MY TURN
+========================================================= */
+
+function openMyTurn(){
+
+  showPage("myTurnPage");
+
+  document.getElementById(
+    "turnInput"
+  ).value="";
+
+  document.getElementById(
+    "turnResult"
+  ).innerHTML="";
+}
+
+function findMyTurn(){
+
+  const code=
+    document.getElementById(
+      "turnInput"
+    ).value
+      .trim()
+      .toUpperCase();
+
+  if(!code){
+    showToast("أدخل كودك");
+    sound("error");
+    return;
+  }
+
+  const bookings=
+    getBookings();
+
+  const booking=
+    bookings.find(
+      b =>
+        b.code.toUpperCase()===code
+    );
+
+  if(!booking){
+    showToast("الكود غير موجود");
+    sound("error");
+    return;
+  }
+
+  renderMyTurn(booking);
+}
+
+function getPeopleBefore(booking){
+
+  const bookings=
+    getBookings();
+
+  const target=
+    new Date(
+      `${booking.date}T${booking.time}:00`
+    ).getTime();
+
+  return bookings.filter(b=>{
+
+    if(
+      b.id===booking.id ||
+      b.date!==booking.date ||
+      b.status==="completed"
+    ){
+      return false;
+    }
+
+    const t=
+      new Date(
+        `${b.date}T${b.time}:00`
+      ).getTime();
+
+    return t<target;
+
+  }).length;
+}
+
+function renderMyTurn(booking){
+
+  const before=
+    getPeopleBefore(booking);
+
+  const target=
+    new Date(
+      `${booking.date}T${booking.time}:00`
+    ).getTime();
+
+  let diff=
+    target-Date.now();
+
+  let countdown="";
+
+  if(booking.status==="completed"){
+    countdown="تم الانتهاء";
+  }else if(diff<=0){
+    countdown="دورك الآن";
+  }else{
+
+    const d=
+      Math.floor(diff/86400000);
+
+    diff%=86400000;
+
+    const h=
+      Math.floor(diff/3600000);
+
+    diff%=3600000;
+
+    const m=
+      Math.floor(diff/60000);
+
+    const s=
+      Math.floor(
+        (diff%60000)/1000
+      );
+
+    countdown=
+      `${d ? d+"j " : ""}${pad(h)}:${pad(m)}:${pad(s)}`;
+  }
+
+  document.getElementById(
+    "turnResult"
+  ).innerHTML=`
+
+    <div class="turn-card" style="padding:20px 5px 5px">
+
+      <div class="turn-number">
+        ${before}
+      </div>
+
+      <div class="turn-label">
+        PERSONNES AVANT VOUS
+      </div>
+
+      <div class="turn-grid">
+
+        <div class="turn-stat">
+          <b>${booking.time}</b>
+          <span>HEURE</span>
+        </div>
+
+        <div class="turn-stat">
+          <b>${formatDate(booking.date)}</b>
+          <span>JOUR</span>
+        </div>
+
+      </div>
+
+      <div class="countdown">
+
+        <div class="countdown-label">
+          TEMPS RESTANT
+        </div>
+
+        <div class="countdown-value">
+          ${countdown}
+        </div>
+
+      </div>
+
+      <div class="turn-warning">
+        ${
+          booking.status==="completed"
+            ? "تم إنهاء هذا rendez-vous."
+            : before===0
+              ? "أنت التالي. يرجى الاستعداد."
+              : `يوجد ${before} شخص قبلك في الدور.`
+        }
+      </div>
+
+      ${
+        booking.status!=="completed"
+        ? `
+          <button
+            class="main-btn dark"
+            style="margin-top:15px"
+            onclick="deleteMyBooking('${booking.id}')"
+          >
+            حذف موعدي
+          </button>
+        `
+        : ""
+      }
+
+    </div>
+
+  `;
+
+  window.currentTurnBooking=booking;
+
+  if(
+    booking.status!=="completed"
+  ){
+    clearInterval(
+      window.turnInterval
+    );
+
+    window.turnInterval=
+      setInterval(()=>{
+
+        const fresh=
+          getBookings().find(
+            b=>b.id===booking.id
+          );
+
+        if(fresh){
+          renderMyTurn(fresh);
+        }
+
+      },1000);
+  }
+}
+
+function deleteMyBooking(id){
+
+  const booking=
+    getBookings().find(
+      b=>b.id===id
+    );
+
+  if(!booking) return;
+
+  if(booking.status==="completed"){
+    showToast("لا يمكن حذف موعد منتهي");
+    return;
+  }
+
+  const ok=
+    confirm(
+      "هل تريد حذف موعدك؟"
+    );
+
+  if(!ok) return;
+
+  const updated=
+    getBookings().filter(
+      b=>b.id!==id
+    );
+
+  saveBookings(updated);
+
+  sound("success");
+
+  document.getElementById(
+    "turnResult"
+  ).innerHTML="";
+
+  showToast("تم حذف موعدك");
+
+  setTimeout(()=>{
+    openMyTurn();
+  },500);
+}
+
+/* =========================================================
+   STAFF LOGIN
+========================================================= */
 
 function openStaff(){
   showPage("staffLoginPage");
-  document.getElementById("staffPassword").value = "";
+
+  document.getElementById(
+    "staffPassword"
+  ).value="";
 }
 
 function staffLogin(){
-  const pass = document.getElementById("staffPassword").value;
 
-  if(pass === CONFIG.staffPassword){
-    sessionStorage.setItem("moyaed_staff","1");
+  const password=
+    document.getElementById(
+      "staffPassword"
+    ).value;
+
+  if(
+    password===CONFIG.staffPassword
+  ){
+    sessionStorage.setItem(
+      "MOAYED_STAFF",
+      "1"
+    );
+
     sound("success");
+
     showStaff();
+
   }else{
+
     showToast("Mot de passe incorrect");
+
     sound("error");
   }
 }
 
 function showStaff(){
-  if(sessionStorage.getItem("moyaed_staff") !== "1"){
-    showPage("staffLoginPage");
+
+  if(
+    sessionStorage.getItem(
+      "MOAYED_STAFF"
+    )!=="1"
+  ){
+    openStaff();
     return;
   }
 
   showPage("staffPage");
-  renderBookings();
+
+  renderStaffBookings();
 }
 
 function staffLogout(){
-  sessionStorage.removeItem("moyaed_staff");
+
+  sessionStorage.removeItem(
+    "MOAYED_STAFF"
+  );
+
   goHome();
 }
 
-function renderBookings(){
-  const list = document.getElementById("bookingsList");
-  const search = (document.getElementById("staffSearch")?.value || "")
-    .trim()
-    .toLowerCase();
+/* =========================================================
+   STAFF BOOKINGS
+========================================================= */
 
-  let bookings = getBookings();
+function bookingTimeStamp(b){
+  return new Date(
+    `${b.date}T${b.time}:00`
+  ).getTime();
+}
 
-  bookings.sort((a,b)=>{
-    return `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`);
-  });
+function remainingText(b){
 
-  const now = Date.now();
+  if(b.status==="completed"){
+    return "Terminé";
+  }
 
-  const today = todayKey();
+  let diff=
+    bookingTimeStamp(b)-Date.now();
 
-  document.getElementById("todayCount").textContent =
-    bookings.filter(b=>b.date===today).length;
+  if(diff<=0){
+    return "DURÉE DU TOUR";
+  }
 
-  document.getElementById("upcomingCount").textContent =
-    bookings.filter(b=>{
-      const t = new Date(`${b.date}T${b.time}:00`).getTime();
-      return t > now;
-    }).length;
+  const d=
+    Math.floor(diff/86400000);
 
-  document.getElementById("totalCount").textContent = bookings.length;
+  diff%=86400000;
+
+  const h=
+    Math.floor(diff/3600000);
+
+  diff%=3600000;
+
+  const m=
+    Math.floor(diff/60000);
+
+  return d
+    ? `${d}j ${h}h ${m}min`
+    : `${h}h ${m}min`;
+}
+
+function canFinish(b){
+
+  if(b.status==="completed"){
+    return false;
+  }
+
+  return Date.now()>=bookingTimeStamp(b);
+}
+
+function renderStaffBookings(){
+
+  const list=
+    document.getElementById(
+      "staffBookings"
+    );
+
+  const search=
+    (
+      document.getElementById(
+        "staffSearch"
+      )?.value || ""
+    )
+      .trim()
+      .toLowerCase();
+
+  let bookings=
+    getBookings();
+
+  const today=
+    todayKey();
+
+  document.getElementById(
+    "todayCount"
+  ).textContent=
+    bookings.filter(
+      b=>b.date===today
+    ).length;
+
+  document.getElementById(
+    "waitingCount"
+  ).textContent=
+    bookings.filter(
+      b=>b.status!=="completed"
+    ).length;
+
+  document.getElementById(
+    "totalCount"
+  ).textContent=
+    bookings.length;
+
+  bookings.sort(
+    (a,b)=>
+      bookingTimeStamp(a)-
+      bookingTimeStamp(b)
+  );
 
   if(search){
-    bookings = bookings.filter(b=>{
-      const text = [
-        b.name,
-        b.phone,
-        b.address,
-        b.code,
-        b.place,
-        ...(b.services || [])
-      ].join(" ").toLowerCase();
 
-      return text.includes(search);
-    });
+    bookings=
+      bookings.filter(b=>{
+
+        const text=[
+          b.name,
+          b.phone,
+          b.address,
+          b.code,
+          b.place,
+          ...(b.services || [])
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        return text.includes(search);
+      });
   }
 
   if(!bookings.length){
-    list.innerHTML = `
+
+    list.innerHTML=`
       <div class="empty">
         لا توجد طلبات
       </div>
     `;
+
     return;
   }
 
-  list.innerHTML = "";
+  list.innerHTML="";
 
-  bookings.forEach(booking=>{
-    const el = document.createElement("div");
-    el.className = "booking";
+  bookings.forEach(b=>{
 
-    const serviceText =
-      booking.services?.length
-      ? booking.services.join(" • ")
-      : "Aucun service";
+    const ready=
+      canFinish(b);
 
-    const target = new Date(`${booking.date}T${booking.time}:00`).getTime();
-    const diff = target-Date.now();
+    const isToday=
+      b.date===today;
 
-    let remaining = "";
+    const item=
+      document.createElement("div");
 
-    if(diff > 0){
-      const d = Math.floor(diff/86400000);
-      const h = Math.floor((diff%86400000)/3600000);
-      const m = Math.floor((diff%3600000)/60000);
+    item.className=
+      "booking-item"+
+      (
+        ready &&
+        b.status!=="completed"
+          ? " active-turn"
+          : ""
+      );
 
-      remaining =
-        d > 0
-        ? `${d}j ${h}h ${m}min`
-        : `${h}h ${m}min`;
-    }else{
-      remaining = "Terminé";
+    const serviceText=
+      b.services?.length
+        ? b.services.join(" • ")
+        : "—";
+
+    let statusText=
+      "EN ATTENTE";
+
+    let statusClass=
+      "waiting";
+
+    if(b.status==="completed"){
+      statusText="TERMINÉ";
+      statusClass="done";
+    }else if(ready){
+      statusText="À VOUS";
+      statusClass="ready";
     }
 
-    el.innerHTML = `
-      <div class="booking-top">
-        <div class="booking-name">${escapeHTML(booking.name)}</div>
-        <div class="booking-time">${booking.time}</div>
+    item.innerHTML=`
+
+      <div class="booking-main">
+
+        <div class="booking-avatar">
+          ${escapeHTML(initials(b.name))}
+        </div>
+
+        <div class="booking-client">
+          <b>${escapeHTML(b.name)}</b>
+
+          <span>
+            ${isToday ? "Aujourd'hui" : formatDate(b.date)}
+            • ${b.place==="salon" ? "Salon" : "Domicile"}
+          </span>
+        </div>
+
+        <div class="booking-clock">
+
+          <b>${b.time}</b>
+
+          <span>
+            ${remainingText(b)}
+          </span>
+
+        </div>
+
       </div>
 
-      <div class="booking-meta">
-        ${formatDate(booking.date)}
-        • ${booking.place==="salon" ? "Salon" : "Domicile"}
+      <div class="booking-bottom">
+
+        <div class="booking-service">
+          ${escapeHTML(serviceText)}
+        </div>
+
+        <div class="status ${statusClass}">
+          ${statusText}
+        </div>
+
       </div>
 
-      <div class="booking-services">
-        ${escapeHTML(serviceText)}
-      </div>
+      ${
+        b.status==="completed"
+          ? `
+            <button
+              class="done-btn finished"
+              disabled
+            >
+              تم الانتهاء
+            </button>
+          `
+          : `
+            <button
+              class="done-btn ${ready ? "ready" : ""}"
+              ${ready ? "" : "disabled"}
+              onclick="finishBooking(event,'${b.id}')"
+            >
+              تم
+            </button>
+          `
+      }
 
-      <span class="badge">
-        Temps restant : ${remaining}
-      </span>
     `;
 
-    el.onclick = ()=>{
-      openBookingModal(booking.id);
-    };
+    item.addEventListener(
+      "click",
+      e=>{
+        if(
+          e.target.closest(".done-btn")
+        ){
+          return;
+        }
 
-    list.appendChild(el);
+        openBookingDetails(b.id);
+      }
+    );
+
+    list.appendChild(item);
   });
 }
 
-function openBookingModal(id){
-  const booking = getBookings().find(b=>b.id===id);
+/* =========================================================
+   STAFF DETAIL MODAL
+========================================================= */
 
-  if(!booking) return;
+function openBookingDetails(id){
 
-  selectedBookingId = id;
+  const b=
+    getBookings().find(
+      x=>x.id===id
+    );
 
-  const serviceText =
-    booking.services?.length
-    ? booking.services.join(" • ")
-    : "Aucun service";
+  if(!b) return;
 
-  const target = new Date(`${booking.date}T${booking.time}:00`).getTime();
-  let diff = target-Date.now();
+  selectedBookingId=id;
 
-  let remaining = "Terminé";
+  document.getElementById(
+    "modalAvatar"
+  ).textContent=
+    initials(b.name);
 
-  if(diff > 0){
-    const days = Math.floor(diff/86400000);
-    diff %= 86400000;
+  document.getElementById(
+    "modalName"
+  ).textContent=
+    b.name;
 
-    const hours = Math.floor(diff/3600000);
-    diff %= 3600000;
+  document.getElementById(
+    "modalCode"
+  ).textContent=
+    b.code;
 
-    const mins = Math.floor(diff/60000);
+  const services=
+    b.services?.length
+      ? b.services.join(" • ")
+      : "—";
 
-    remaining =
-      days
-      ? `${days} jour(s) • ${hours} h • ${mins} min`
-      : `${hours} h • ${mins} min`;
-  }
+  document.getElementById(
+    "modalDetails"
+  ).innerHTML=`
 
-  document.getElementById("modalContent").innerHTML = `
-    <div class="big-row">
-      <div class="k">CLIENT</div>
-      <div class="v">${escapeHTML(booking.name)}</div>
+    <div class="detail-box highlight">
+      <div class="label2">HEURE</div>
+      <div class="value2">${b.time}</div>
     </div>
 
-    <div class="big-row">
-      <div class="k">DATE</div>
-      <div class="v">${formatDate(booking.date)}</div>
+    <div class="detail-box highlight">
+      <div class="label2">DATE</div>
+      <div class="value2">
+        ${formatDate(b.date)}
+      </div>
     </div>
 
-    <div class="big-row">
-      <div class="k">HEURE</div>
-      <div class="v">${booking.time}</div>
+    <div class="detail-box full">
+      <div class="label2">SERVICES</div>
+      <div class="value2">
+        ${escapeHTML(services)}
+      </div>
     </div>
 
-    <div class="big-row">
-      <div class="k">TEMPS RESTANT</div>
-      <div class="v">${remaining}</div>
+    <div class="detail-box">
+      <div class="label2">TÉLÉPHONE</div>
+      <div class="value2">
+        ${escapeHTML(b.phone || "—")}
+      </div>
     </div>
 
-    <div class="big-row">
-      <div class="k">SERVICES</div>
-      <div class="v">${escapeHTML(serviceText)}</div>
-    </div>
-
-    <div class="big-row">
-      <div class="k">LIEU</div>
-      <div class="v">${booking.place==="salon" ? "Au salon" : "À domicile"}</div>
-    </div>
-
-    <div class="big-row">
-      <div class="k">TÉLÉPHONE</div>
-      <div class="v">${escapeHTML(booking.phone || "—")}</div>
+    <div class="detail-box">
+      <div class="label2">LIEU</div>
+      <div class="value2">
+        ${
+          b.place==="salon"
+            ? "Au salon"
+            : "À domicile"
+        }
+      </div>
     </div>
 
     ${
-      booking.address
+      b.address
       ? `
-      <div class="big-row">
-        <div class="k">ADRESSE</div>
-        <div class="v">${escapeHTML(booking.address)}</div>
-      </div>
+        <div class="detail-box full">
+          <div class="label2">ADRESSE</div>
+          <div class="value2">
+            ${escapeHTML(b.address)}
+          </div>
+        </div>
       `
       : ""
     }
 
-    <div class="big-row">
-      <div class="k">CODE</div>
-      <div class="v">${escapeHTML(booking.code)}</div>
+    <div class="detail-box full">
+      <div class="label2">CODE MY TURN</div>
+      <div class="value2" style="direction:ltr">
+        ${escapeHTML(b.code)}
+      </div>
     </div>
+
   `;
 
-  document.getElementById("bookingModal").classList.remove("hidden");
+  updateModalStatus(b);
+
+  document.getElementById(
+    "bookingModal"
+  ).classList.remove("hidden");
 }
 
-function closeBookingModal(){
-  document.getElementById("bookingModal").classList.add("hidden");
-  selectedBookingId = "";
-}
+function updateModalStatus(b){
 
-function closeModalOutside(e){
-  if(e.target.id === "bookingModal"){
-    closeBookingModal();
+  const status=
+    document.getElementById(
+      "modalStatus"
+    );
+
+  const btn=
+    document.getElementById(
+      "modalDoneBtn"
+    );
+
+  if(b.status==="completed"){
+
+    status.textContent=
+      "تم إنهاء الحلاقة";
+
+    status.style.color="#777";
+
+    btn.textContent=
+      "تم الانتهاء";
+
+    btn.disabled=true;
+
+    btn.className=
+      "modal-done finished";
+
+    return;
+  }
+
+  if(canFinish(b)){
+
+    status.textContent=
+      "دور العميل الآن";
+
+    status.style.color="#aebf9f";
+
+    btn.textContent=
+      "تم";
+
+    btn.disabled=false;
+
+    btn.className=
+      "modal-done ready";
+
+  }else{
+
+    status.textContent=
+      "في الانتظار • "+remainingText(b);
+
+    status.style.color="#ddb17e";
+
+    btn.textContent=
+      "تم";
+
+    btn.disabled=true;
+
+    btn.className=
+      "modal-done";
   }
 }
 
-function cancelSelectedBooking(){
-  if(!selectedBookingId) return;
+function closeModal(){
+  document.getElementById(
+    "bookingModal"
+  ).classList.add("hidden");
 
-  const booking = getBookings().find(b=>b.id===selectedBookingId);
-
-  if(!booking) return;
-
-  const ok = confirm(
-    `Annuler le rendez-vous de ${booking.name} ?`
-  );
-
-  if(!ok) return;
-
-  const bookings = getBookings().filter(
-    b=>b.id!==selectedBookingId
-  );
-
-  saveBookings(bookings);
-
-  closeBookingModal();
-  renderBookings();
-
-  showToast("Rendez-vous annulé");
+  selectedBookingId="";
 }
 
-function openSettings(){
-  showPage("settingsPage");
-  renderSettings();
-}
+function outsideModal(e){
 
-function backStaff(){
-  showStaff();
-}
-
-function renderSettings(){
-  const settings = getSettings();
-
-  document.getElementById("morningEnabled").checked =
-    !!settings.morning.enabled;
-
-  document.getElementById("morningStart").value =
-    settings.morning.start;
-
-  document.getElementById("morningEnd").value =
-    settings.morning.end;
-
-  document.getElementById("eveningEnabled").checked =
-    !!settings.evening.enabled;
-
-  document.getElementById("eveningStart").value =
-    settings.evening.start;
-
-  document.getElementById("eveningEnd").value =
-    settings.evening.end;
-
-  renderHolidayList();
-}
-
-function renderHolidayList(){
-  const list = document.getElementById("holidayList");
-  const settings = getSettings();
-
-  list.innerHTML = "";
-
-  getNext14Days().forEach(key=>{
-    const d = new Date(key+"T12:00:00");
-
-    const row = document.createElement("div");
-    row.className = "holiday-day";
-
-    row.innerHTML = `
-      <div class="holiday-info">
-        <b>${DAY_NAMES[d.getDay()]}</b>
-        <span>${d.getDate()} ${MONTH_NAMES[d.getMonth()]}</span>
-      </div>
-
-      <label class="switch">
-        <input
-          type="checkbox"
-          class="holidayCheck"
-          data-date="${key}"
-          ${settings.holidays[key] ? "checked" : ""}
-        >
-        <span class="slider"></span>
-      </label>
-    `;
-
-    list.appendChild(row);
-  });
-}
-
-function saveSettings(){
-  const settings = getSettings();
-
-  settings.morning.enabled =
-    document.getElementById("morningEnabled").checked;
-
-  settings.morning.start =
-    document.getElementById("morningStart").value;
-
-  settings.morning.end =
-    document.getElementById("morningEnd").value;
-
-  settings.evening.enabled =
-    document.getElementById("eveningEnabled").checked;
-
-  settings.evening.start =
-    document.getElementById("eveningStart").value;
-
-  settings.evening.end =
-    document.getElementById("eveningEnd").value;
-
-  settings.holidays = {};
-
-  document.querySelectorAll(".holidayCheck").forEach(check=>{
-    if(check.checked){
-      settings.holidays[check.dataset.date] = true;
-    }
-  });
-
-  if(settings.morning.enabled){
-    if(
-      !settings.morning.start ||
-      !settings.morning.end ||
-      minutesFromTime(settings.morning.start) >=
-      minutesFromTime(settings.morning.end)
-    ){
-      showToast("تحقق من أوقات الفترة الصباحية");
-      sound("error");
-      return;
-    }
+  if(e.target.id==="bookingModal"){
+    closeModal();
   }
+}
 
-  if(settings.evening.enabled){
-    if(
-      !settings.evening.start ||
-      !settings.evening.end ||
-      minutesFromTime(settings.evening.start) >=
-      minutesFromTime(settings.evening.end)
-    ){
-      showToast("تحقق من أوقات الفترة المسائية");
-      sound("error");
-      return;
-    }
-  }
+function finishBooking(event,id){
 
-  if(!settings.morning.enabled && !settings.evening.enabled){
-    showToast("يجب تفعيل فترة واحدة على الأقل");
+  event.stopPropagation();
+
+  const bookings=
+    getBookings();
+
+  const b=
+    bookings.find(
+      x=>x.id===id
+    );
+
+  if(!b) return;
+
+  if(!canFinish(b)){
+    showToast("لا يمكن إنهاء الحلاقة قبل دور العميل");
     sound("error");
     return;
   }
 
-  saveSettingsData(settings);
+  b.status="completed";
+  b.completedAt=Date.now();
+
+  saveBookings(bookings);
 
   sound("success");
-  showToast("تم حفظ أوقات العمل");
 
-  setTimeout(()=>{
-    showStaff();
-  },500);
+  showToast("تم إنهاء الحلاقة");
+
+  renderStaffBookings();
 }
 
-function escapeHTML(str){
-  return String(str || "")
-    .replaceAll("&","&amp;")
-    .replaceAll("<","&lt;")
-    .replaceAll(">","&gt;")
-    .replaceAll('"',"&quot;")
-    .replaceAll("'","&#039;");
+function finishFromModal(){
+
+  if(!selectedBookingId){
+    return;
+  }
+
+  const bookings=
+    getBookings();
+
+  const b=
+    bookings.find(
+      x=>x.id===selectedBookingId
+    );
+
+  if(!b) return;
+
+  if(!canFinish(b)){
+    showToast("زر تم متاح فقط عند وصول الدور");
+    sound("error");
+    return;
+  }
+
+  b.status="completed";
+  b.completedAt=Date.now();
+
+  saveBookings(bookings);
+
+  sound("success");
+
+  closeModal();
+
+  renderStaffBookings();
+
+  showToast("تم إنهاء الحلاقة");
 }
 
-function showToast(message){
-  const toast = document.getElementById("toast");
+/* =========================================================
+   STAFF SCHEDULE
+========================================================= */
 
-  toast.textContent = message;
-  toast.classList.add("show");
+function openSchedule(){
 
-  clearTimeout(window.__toastTimer);
+  showPage("schedulePage");
 
-  window.__toastTimer = setTimeout(()=>{
-    toast.classList.remove("show");
-  },2200);
+  const s=getSettings();
+
+  document.getElementById(
+    "morningEnabled"
+  ).checked=
+    s.morning.enabled;
+
+  document.getElementById(
+    "morningStart"
+  ).value=
+    s.morning.start;
+
+  document.getElementById(
+    "morningEnd"
+  ).value=
+    s.morning.end;
+
+  document.getElementById(
+    "eveningEnabled"
+  ).checked=
+    s.evening.enabled;
+
+  document.getElementById(
+    "eveningStart"
+  ).value=
+    s.evening.start;
+
+  document.getElementById(
+    "eveningEnd"
+  ).value=
+    s.evening.end;
+
+  renderHolidayList();
 }
 
-document.getElementById("staffPassword")
-  .addEventListener("keydown",e=>{
-    if(e.key==="Enter"){
-      staffLogin();
-    }
+function backToStaff(){
+  showStaff();
+}
+
+function renderHolidayList(){
+
+  const box=
+    document.getElementById(
+      "holidayList"
+    );
+
+  const s=getSettings();
+
+  box.innerHTML="";
+
+  getNext14Days().forEach(key=>{
+
+    const d=
+      new Date(key+"T12:00:00");
+
+    const row=
+      document.createElement("div");
+
+    row.className="holiday";
+
+    row.innerHTML=`
+
+      <div class="holiday-name">
+
+        <b>${DAYS[d.getDay()]}</b>
+
+        <span>
+          ${d.getDate()}
+          ${MONTHS[d.getMonth()]}
+        </span>
+
+      </div>
+
+      <label class="switch">
+
+        <input
+          class="holidayCheck"
+          data-date="${key}"
+          type="checkbox"
+          ${s.holidays[key] ? "checked" : ""}
+        >
+
+        <span class="slider"></span>
+
+      </label>
+
+    `;
+
+    box.appendChild(row);
   });
+}
+
+function saveSchedule(){
+
+  const s=getSettings();
+
+  s.morning.enabled=
+    document.getElementById(
+      "morningEnabled"
+    ).checked;
+
+  s.morning.start=
+    document.getElementById(
+      "morningStart"
+    ).value;
+
+  s.morning.end=
+    document.getElementById(
+      "morningEnd"
+    ).value;
+
+  s.evening.enabled=
+    document.getElementById(
+      "eveningEnabled"
+    ).checked;
+
+  s.evening.start=
+    document.getElementById(
+      "eveningStart"
+    ).value;
+
+  s.evening.end=
+    document.getElementById(
+      "eveningEnd"
+    ).value;
+
+  s.holidays={};
+
+  document
+    .querySelectorAll(
+      ".holidayCheck"
+    )
+    .forEach(x=>{
+      if(x.checked){
+        s.holidays[
+          x.dataset.date
+        ]=true;
+      }
+    });
+
+  if(
+    !s.morning.enabled &&
+    !s.evening.enabled
+  ){
+    showToast(
+      "فعّل فترة واحدة على الأقل"
+    );
+
+    sound("error");
+
+    return;
+  }
+
+  if(s.morning.enabled){
+
+    if(
+      !s.morning.start ||
+      !s.morning.end ||
+      minutes(s.morning.start)
+      >=
+      minutes(s.morning.end)
+    ){
+
+      showToast(
+        "تحقق من أوقات الصباح"
+      );
+
+      sound("error");
+
+      return;
+    }
+  }
+
+  if(s.evening.enabled){
+
+    if(
+      !s.evening.start ||
+      !s.evening.end ||
+      minutes(s.evening.start)
+      >=
+      minutes(s.evening.end)
+    ){
+
+      showToast(
+        "تحقق من أوقات المساء"
+      );
+
+      sound("error");
+
+      return;
+    }
+  }
+
+  saveSettings(s);
+
+  sound("success");
+
+  showToast(
+    "تم حفظ أوقات العمل"
+  );
+
+  setTimeout(
+    showStaff,
+    500
+  );
+}
+
+/* =========================================================
+   STAFF PROMOS
+========================================================= */
+
+function openPromoSettings(){
+
+  showPage(
+    "promoSettingsPage"
+  );
+
+  renderPromoSettings();
+}
+
+function renderPromoSettings(){
+
+  const box=
+    document.getElementById(
+      "promoSettingsList"
+    );
+
+  const promos=
+    getPromos();
+
+  box.innerHTML="";
+
+  promos.forEach((p,i)=>{
+
+    const div=
+      document.createElement("div");
+
+    div.className=
+      "promo-staff";
+
+    div.innerHTML=`
+
+      <div class="promo-staff-head">
+
+        <b>PROMO ${i+1}</b>
+
+        <span class="promo-status">
+          ${
+            p.used
+              ? "UTILISÉ"
+              : "DISPONIBLE"
+          }
+        </span>
+
+      </div>
+
+      <div class="promo-fields">
+
+        <input
+          id="promoCode${i}"
+          class="input promo-code-input"
+          maxlength="20"
+          value="${escapeHTML(p.code)}"
+          placeholder="CODE"
+          ${p.used ? "disabled" : ""}
+        >
+
+        <input
+          id="promoPercent${i}"
+          class="input promo-percent"
+          type="number"
+          min="1"
+          max="100"
+          value="${escapeHTML(p.percent)}"
+          placeholder="%"
+          ${p.used ? "disabled" : ""}
+        >
+
+      </div>
+
+      ${
+        p.used
+        ? `
+          <div class="promo-used">
+            Utilisé le
+            <b>${p.usedDate || "—"}</b>
+          </div>
+        `
+        : ""
+      }
+
+    `;
+
+    box.appendChild(div);
+  });
+}
+
+function savePromoSettings(){
+
+  const old=
+    getPromos();
+
+  const updated=[];
+
+  for(let i=0;i<3;i++){
+
+    const oldPromo=
+      old[i] || defaultPromos()[i];
+
+    if(oldPromo.used){
+
+      updated.push(oldPromo);
+
+      continue;
+    }
+
+    let code=
+      document.getElementById(
+        `promoCode${i}`
+      ).value
+        .trim()
+        .toUpperCase();
+
+    let percent=
+      document.getElementById(
+        `promoPercent${i}`
+      ).value
+        .trim();
+
+    if(code && !percent){
+
+      showToast(
+        `أدخل نسبة PROMO ${i+1}`
+      );
+
+      sound("error");
+
+      return;
+    }
+
+    if(percent){
+
+      const n=
+        Number(percent);
+
+      if(
+        n<1 ||
+        n>100
+      ){
+
+        showToast(
+          "النسبة يجب أن تكون بين 1 و100"
+        );
+
+        sound("error");
+
+        return;
+      }
+    }
+
+    updated.push({
+      code,
+      percent,
+      used:false,
+      usedBy:"",
+      usedDate:""
+    });
+  }
+
+  const codes=
+    updated
+      .filter(x=>x.code)
+      .map(x=>x.code);
+
+  if(
+    new Set(codes).size!==codes.length
+  ){
+
+    showToast(
+      "لا يمكن تكرار نفس الكود"
+    );
+
+    sound("error");
+
+    return;
+  }
+
+  savePromos(updated);
+
+  sound("success");
+
+  showToast(
+    "تم حفظ PROMOS"
+  );
+
+  setTimeout(
+    showStaff,
+    500
+  );
+}
+
+/* =========================================================
+   STAFF PASSWORD ENTER
+========================================================= */
+
+document
+  .getElementById(
+    "staffPassword"
+  )
+  .addEventListener(
+    "keydown",
+    e=>{
+      if(e.key==="Enter"){
+        staffLogin();
+      }
+    }
+  );
+
+/* =========================================================
+   LIVE UPDATES
+========================================================= */
 
 setInterval(()=>{
-  if(!document.getElementById("staffPage").classList.contains("hidden")){
-    renderBookings();
+
+  if(
+    !document
+      .getElementById("staffPage")
+      .classList
+      .contains("hidden")
+  ){
+    renderStaffBookings();
   }
 
-  if(!document.getElementById("bookingPage").classList.contains("hidden")){
+  if(
+    !document
+      .getElementById("bookingPage")
+      .classList
+      .contains("hidden")
+  ){
     renderTimes();
   }
-},30000);
 
-if(!localStorage.getItem(SETTINGS_KEY)){
-  saveSettingsData(defaultSettings());
+},1000);
+
+/* =========================================================
+   INITIAL DATA
+========================================================= */
+
+if(
+  !localStorage.getItem(
+    SETTINGS_KEY
+  )
+){
+  saveSettings(
+    defaultSettings()
+  );
+}
+
+if(
+  !localStorage.getItem(
+    PROMO_KEY
+  )
+){
+  savePromos(
+    defaultPromos()
+  );
 }
 
 showPage("homePage");
