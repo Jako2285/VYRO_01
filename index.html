@@ -10,39 +10,51 @@
 :root{
   --bg:#030406;
   --panel:#0d1015;
-  --panel2:#11161d;
+  --panel2:#11151b;
   --line:#202832;
-  --muted:#8d96a3;
-  --white:#f5f7fa;
+  --muted:#8b929d;
+  --white:#f7f9fc;
   --blue:#168bff;
-  --blue-soft:#72c5ff;
-  --blue-dim:#168bff18;
+  --blue2:#75c7ff;
+  --blueSoft:rgba(22,139,255,.11);
   --green:#28d17c;
   --yellow:#f3c84b;
-  --red:#d94d59;
+  --danger:#d94b57;
+  --dangerSoft:rgba(217,75,87,.12);
 }
 
 *{box-sizing:border-box}
+
 html{
   scroll-behavior:smooth;
-  -webkit-tap-highlight-color:transparent
+  -webkit-tap-highlight-color:transparent;
 }
+
 body{
   margin:0;
   background:
-    radial-gradient(circle at 50% -10%,#0d1724 0%,transparent 42%),
+    radial-gradient(circle at 50% -10%,rgba(22,139,255,.055),transparent 35%),
     var(--bg);
   color:var(--white);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Arial,Helvetica,sans-serif;
   letter-spacing:.1px;
 }
+
 button,input,textarea,select{font:inherit}
+
 button{
   cursor:pointer;
-  transition:transform .18s ease,background .2s ease,border-color .2s ease,opacity .2s ease
+  transition:
+    transform .18s ease,
+    background .2s ease,
+    border-color .2s ease,
+    opacity .2s ease,
+    box-shadow .2s ease;
 }
+
 button:active{transform:scale(.97)}
-button:disabled{opacity:.5;cursor:not-allowed}
+button:disabled{opacity:.45;cursor:not-allowed}
+
 .hidden{display:none!important}
 
 header{
@@ -51,35 +63,41 @@ header{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid var(--line);
+  border-bottom:1px solid rgba(255,255,255,.07);
   position:sticky;
   top:0;
-  background:rgba(3,4,6,.94);
-  backdrop-filter:blur(22px);
-  -webkit-backdrop-filter:blur(22px);
+  background:rgba(3,4,6,.91);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
   z-index:10;
 }
 
-.logo{
+.logo-wrap{
   display:flex;
   align-items:center;
-  gap:9px;
+  gap:11px;
+}
+
+.brand-logo{
+  width:34px;
+  height:34px;
+  object-fit:contain;
+  display:block;
+}
+
+.logo{
   font-weight:950;
   font-size:18px;
-  letter-spacing:2px;
-}
-.logo img{
-  width:32px;
-  height:32px;
-  object-fit:contain;
-}
-.logo-text{
+  letter-spacing:2.1px;
   white-space:nowrap;
 }
-.logo-text span{
+
+.logo span{
   color:var(--blue);
-  font-size:.65em;
+  font-size:10px;
   letter-spacing:1.5px;
+  margin-left:4px;
+  opacity:.85;
 }
 
 .actions{
@@ -88,42 +106,48 @@ header{
 }
 
 .btn{
-  border:1px solid #e9edf2;
-  background:#f4f6f8;
+  border:1px solid rgba(255,255,255,.82);
+  background:var(--white);
   color:#050608;
   padding:12px 17px;
   font-weight:850;
   border-radius:13px;
-  box-shadow:0 2px 10px #0004;
+  box-shadow:0 4px 18px rgba(0,0,0,.2);
 }
-.btn:hover{opacity:.88}
+
+.btn:hover{
+  box-shadow:0 5px 25px rgba(22,139,255,.14);
+  border-color:var(--blue2);
+}
 
 .outline{
-  background:#ffffff08;
-  color:white;
-  border-color:#303943;
+  background:rgba(255,255,255,.035);
+  color:var(--white);
+  border-color:#29313b;
+  box-shadow:none;
 }
+
 .outline:hover{
-  border-color:#4b5867;
-  background:#ffffff0d;
+  background:var(--blueSoft);
+  border-color:rgba(22,139,255,.55);
 }
 
 .blue{
   background:var(--blue);
-  color:white;
   border-color:var(--blue);
+  color:#fff;
 }
 
 .danger{
-  background:var(--red);
-  border-color:var(--red);
-  color:white;
+  background:var(--dangerSoft);
+  color:#ff8c96;
+  border-color:rgba(217,75,87,.4);
 }
 
 .small{
   padding:9px 12px;
-  font-size:12px;
-  border-radius:11px;
+  font-size:11px;
+  border-radius:10px;
 }
 
 .hero{
@@ -133,26 +157,28 @@ header{
   align-items:center;
   justify-content:center;
   text-align:center;
-  padding:50px 20px;
+  padding:45px 20px;
+  background:
+    radial-gradient(circle at 50% 25%,rgba(22,139,255,.10),transparent 31%),
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.018),transparent 46%),
+    #030406;
   position:relative;
   overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% 35%,#0b2038 0%,#080d14 34%,#030406 74%);
 }
 
 .hero:before{
   content:"";
   position:absolute;
-  width:380px;
-  height:380px;
-  border:1px solid #168bff1c;
+  width:420px;
+  height:420px;
+  border:1px solid rgba(22,139,255,.13);
   border-radius:50%;
-  top:9%;
+  top:7%;
   left:50%;
   transform:translateX(-50%);
   box-shadow:
-    0 0 100px #168bff0d,
-    inset 0 0 80px #168bff08;
+    0 0 100px rgba(22,139,255,.055),
+    inset 0 0 90px rgba(22,139,255,.025);
   pointer-events:none;
 }
 
@@ -161,40 +187,42 @@ header{
   position:absolute;
   width:240px;
   height:1px;
-  background:linear-gradient(90deg,transparent,var(--blue),transparent);
-  top:27%;
+  background:linear-gradient(90deg,transparent,rgba(117,199,255,.55),transparent);
+  top:28%;
   left:50%;
   transform:translateX(-50%) rotate(-22deg);
-  opacity:.5;
+  opacity:.45;
+  pointer-events:none;
 }
 
 .hero-content{
-  max-width:760px;
+  max-width:780px;
   position:relative;
   z-index:1;
   animation:rise .8s ease both;
 }
 
 .hero-logo{
-  width:110px;
-  height:110px;
+  width:min(145px,34vw);
+  height:min(145px,34vw);
   object-fit:contain;
-  margin:0 auto 20px;
-  filter:drop-shadow(0 12px 35px #0008);
+  display:block;
+  margin:0 auto 25px;
+  filter:drop-shadow(0 12px 30px rgba(0,0,0,.6));
 }
 
 .eyebrow{
-  color:#aeb8c4;
+  color:#aeb7c4;
   letter-spacing:3px;
   font-size:10px;
-  font-weight:850;
+  font-weight:900;
 }
 
 .hero h1{
-  font-size:clamp(42px,10vw,90px);
+  font-size:clamp(43px,11vw,100px);
   letter-spacing:-3px;
-  line-height:.95;
-  margin:20px 0 16px;
+  line-height:.92;
+  margin:19px 0 18px;
   font-weight:950;
   text-shadow:0 8px 35px #000;
 }
@@ -204,11 +232,19 @@ header{
 }
 
 .hero p{
-  color:#bfc7d0;
-  line-height:1.8;
+  color:#b8bec7;
+  line-height:1.85;
   font-size:clamp(14px,2vw,17px);
-  max-width:610px;
+  max-width:600px;
   margin:16px auto 0;
+}
+
+.brand-signature{
+  margin-top:17px;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#69717c;
+  font-weight:800;
 }
 
 .hero-buttons{
@@ -219,24 +255,16 @@ header{
   margin-top:29px;
 }
 
-.brand-signature{
-  margin-top:27px;
-  color:#66717e;
-  font-size:9px;
-  letter-spacing:3px;
-  font-weight:800;
-}
-
 .section{
   max-width:1400px;
   margin:auto;
-  padding:40px 5% 65px;
+  padding:42px 5% 70px;
   min-height:70vh;
 }
 
 .heading{
   display:flex;
-  align-items:center;
+  align-items:flex-end;
   justify-content:space-between;
   gap:15px;
   flex-wrap:wrap;
@@ -245,7 +273,7 @@ header{
 
 .heading h2{
   margin:8px 0 0;
-  font-size:clamp(25px,4vw,34px);
+  font-size:clamp(25px,4vw,35px);
   font-weight:950;
   letter-spacing:-.7px;
 }
@@ -259,25 +287,29 @@ header{
 }
 
 .product{
-  background:linear-gradient(145deg,#11161d,#080a0d);
-  border:1px solid #1e2731;
+  background:linear-gradient(145deg,#11151a,#080a0d);
+  border:1px solid #202832;
   min-width:0;
-  border-radius:19px;
+  border-radius:18px;
   overflow:hidden;
-  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
   animation:rise .45s ease both;
 }
 
 .product:hover{
   transform:translateY(-4px);
-  border-color:#168bff45;
-  box-shadow:0 14px 40px #0008;
+  border-color:rgba(22,139,255,.38);
+  box-shadow:0 18px 45px rgba(0,0,0,.42);
 }
 
 .product-image{
   aspect-ratio:4/4.7;
   background:
-    radial-gradient(ellipse at center,#171f29,#080a0d);
+    radial-gradient(circle at center,rgba(255,255,255,.055),transparent 57%),
+    #090b0e;
   position:relative;
   overflow:hidden;
   cursor:pointer;
@@ -293,7 +325,7 @@ header{
 }
 
 .product:hover .product-image img{
-  transform:scale(1.045);
+  transform:scale(1.035);
 }
 
 .image-hint{
@@ -306,9 +338,9 @@ header{
   display:grid;
   place-items:center;
   background:#030406d9;
-  border:1px solid #ffffff25;
+  border:1px solid rgba(255,255,255,.18);
   backdrop-filter:blur(10px);
-  font-size:18px;
+  font-size:17px;
 }
 
 .product-info{
@@ -316,15 +348,15 @@ header{
 }
 
 .product-info h3{
-  margin:0 0 8px;
-  font-size:clamp(14px,1.3vw,17px);
+  margin:0 0 7px;
+  font-size:15px;
   font-weight:900;
 }
 
 .description{
-  font-size:12px;
+  font-size:11px;
   line-height:1.7;
-  color:#aeb7c1;
+  color:#aeb4bd;
   white-space:pre-wrap;
   display:-webkit-box;
   -webkit-line-clamp:2;
@@ -338,33 +370,23 @@ header{
   margin:13px 0;
 }
 
-.price-old{
-  color:#e04d59;
+.price.promo{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+.old-price{
+  color:#d65a63;
   text-decoration:line-through;
   font-size:13px;
   font-weight:800;
-  margin-right:7px;
 }
 
-.price-new{
+.new-price{
   color:var(--green);
-  font-size:19px;
+  font-size:20px;
   font-weight:950;
-}
-
-.promo-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  padding:5px 8px;
-  border:1px solid #168bff38;
-  background:#168bff0e;
-  color:#72c5ff;
-  border-radius:8px;
-  font-size:9px;
-  font-weight:950;
-  letter-spacing:1px;
-  margin-bottom:9px;
 }
 
 .stock{
@@ -374,6 +396,7 @@ header{
   display:flex;
   align-items:center;
   gap:6px;
+  font-weight:800;
 }
 
 .stock:before{
@@ -386,38 +409,33 @@ header{
   flex-shrink:0;
 }
 
-.stock.low{color:#ffbd65}
-.stock.sold{color:#ff6c6c}
+.stock.low{color:#f0bd63}
+.stock.sold{color:#ed727b}
 
 .product .btn{
   width:100%;
-  border-radius:12px;
+  border-radius:11px;
 }
 
 .sizes-mini{
   display:flex;
   flex-wrap:wrap;
-  gap:4px;
-  margin:9px 0 10px;
+  gap:5px;
+  margin:0 0 12px;
 }
 
 .size-mini{
   font-size:9px;
-  font-weight:850;
-  color:#8d98a5;
+  font-weight:900;
+  padding:5px 7px;
   border:1px solid #27303a;
-  padding:4px 6px;
-  border-radius:6px;
-}
-
-.size-mini.available{
-  color:#dce8f5;
-  border-color:#344454;
+  border-radius:7px;
+  color:#aeb7c2;
 }
 
 .empty{
-  border:1px dashed #303942;
-  border-radius:18px;
+  border:1px dashed #2a323b;
+  border-radius:16px;
   padding:35px;
   text-align:center;
   color:#777;
@@ -425,20 +443,19 @@ header{
 }
 
 footer{
-  padding:28px 20px;
+  padding:29px 20px;
   text-align:center;
-  color:#68717c;
-  border-top:1px solid var(--line);
-  font-size:10px;
-  letter-spacing:1.4px;
+  color:#59616b;
+  border-top:1px solid rgba(255,255,255,.06);
+  font-size:9px;
+  letter-spacing:1.5px;
+  font-weight:800;
 }
-
-/* GENERAL MODALS */
 
 .overlay{
   position:fixed;
   inset:0;
-  background:#000c;
+  background:rgba(0,0,0,.78);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
   z-index:20;
@@ -450,15 +467,15 @@ footer{
 }
 
 .modal{
-  width:min(440px,100%);
+  width:min(450px,100%);
   max-height:90vh;
   max-height:90svh;
   overflow:auto;
-  background:linear-gradient(150deg,#11161d,#090b0e);
-  border:1px solid #27313c;
-  border-radius:23px;
+  background:linear-gradient(150deg,#12161b,#090b0e);
+  border:1px solid #29313b;
+  border-radius:22px;
   padding:24px;
-  box-shadow:0 25px 100px #000b;
+  box-shadow:0 25px 100px #0009;
   animation:rise .25s ease;
 }
 
@@ -467,38 +484,37 @@ footer{
   letter-spacing:-.5px;
 }
 
-/* PRODUCT DETAILS */
-
 .modal.product-modal{
-  width:min(1080px,100%);
-  max-height:92vh;
-  max-height:92svh;
+  width:min(1040px,100%);
+  max-height:94vh;
+  max-height:94svh;
   padding:0;
-  overflow:hidden;
+  overflow:auto;
 }
 
 #productDetailContent{
   display:grid;
-  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
-  min-height:570px;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  min-height:520px;
 }
 
 .detail-image{
-  min-height:570px;
+  min-height:520px;
   background:
-    radial-gradient(ellipse at center,#18212c,#080a0d 72%);
+    radial-gradient(circle at center,rgba(255,255,255,.05),transparent 55%),
+    #080a0d;
   position:relative;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:28px;
+  padding:20px;
   overflow:hidden;
 }
 
 .detail-image img{
   width:100%;
   height:100%;
-  max-height:82vh;
+  max-height:75vh;
   object-fit:contain;
   display:block;
 }
@@ -511,8 +527,8 @@ footer{
   width:40px;
   height:40px;
   border-radius:50%;
-  border:1px solid #ffffff35;
-  background:#030406dd;
+  border:1px solid rgba(255,255,255,.2);
+  background:#030406d9;
   color:white;
   font-size:23px;
   display:grid;
@@ -520,138 +536,42 @@ footer{
 }
 
 .detail-content{
-  padding:clamp(24px,4vw,43px);
+  padding:clamp(22px,4vw,42px);
   align-self:center;
-  overflow:auto;
-  max-height:90vh;
 }
 
 .detail-content h2{
-  font-size:clamp(26px,3vw,38px);
+  font-size:clamp(25px,3vw,36px);
   font-weight:950;
   line-height:1.15;
-  margin:13px 0;
+  margin:14px 0;
 }
 
 .detail-description{
   white-space:pre-wrap;
   line-height:1.9;
-  color:#b9c2cc;
+  color:#b9c0c9;
   font-size:14px;
   margin:20px 0;
 }
 
 .detail-price{
-  font-size:30px;
-  font-weight:950;
-  margin:20px 0 5px;
+  margin:18px 0;
 }
 
-.detail-price .price-old{
-  font-size:17px;
-}
-
-.detail-price .price-new{
-  font-size:31px;
-}
-
-.detail-options{
-  border-top:1px solid #202832;
-  margin-top:22px;
-  padding-top:19px;
-}
-
-.option-title{
-  font-size:11px;
-  font-weight:900;
-  color:#aeb8c4;
-  letter-spacing:1px;
-  margin-bottom:9px;
-}
-
-.size-selector{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-}
-
-.size-option{
-  border:1px solid #303b47;
-  background:#0b0e12;
-  color:#dce3ea;
-  min-width:48px;
-  padding:10px 12px;
-  border-radius:10px;
-  font-size:12px;
-  font-weight:900;
-}
-
-.size-option:hover,
-.size-option.selected{
-  border-color:var(--blue);
-  background:#168bff12;
-  color:white;
-}
-
-.size-option.disabled{
-  opacity:.25;
-  text-decoration:line-through;
-  cursor:not-allowed;
-}
-
-.available-note{
-  color:#7e8b99;
-  font-size:10px;
-  margin-top:8px;
-}
-
-.detail-cta{
-  margin-top:22px;
-}
-
-.detail-cta .btn{
-  width:100%;
-}
-
-/* ORDER FORM */
-
-.order-modal{
-  width:min(620px,100%);
-}
-
-.order-product{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  background:#0a0d11;
-  border:1px solid #202832;
-  border-radius:15px;
-  padding:10px;
-  margin-bottom:20px;
-}
-
-.order-product img{
-  width:65px;
-  height:65px;
-  object-fit:contain;
-  border-radius:10px;
-  background:#10151b;
-}
-
-.order-product-info{
-  min-width:0;
-  flex:1;
-}
-
-.order-product-info strong{
+.detail-price .old-price{
   display:block;
-  font-size:14px;
-  margin-bottom:5px;
+  margin-bottom:2px;
 }
 
-.order-product-price{
-  font-size:13px;
-  font-weight:900;
+.detail-price .new-price{
+  display:block;
+  font-size:29px;
+}
+
+.detail-price.normal{
+  font-size:29px;
+  font-weight:950;
 }
 
 .field{
@@ -663,9 +583,9 @@ footer{
 
 .field label{
   font-size:10px;
-  color:#9da7b2;
-  font-weight:850;
-  letter-spacing:.6px;
+  color:#a9b0ba;
+  font-weight:900;
+  letter-spacing:1px;
 }
 
 .field input,
@@ -673,10 +593,10 @@ footer{
 .field select{
   width:100%;
   padding:13px;
-  background:#07090c;
+  background:#06080a;
   color:white;
-  border:1px solid #2b3540;
-  border-radius:12px;
+  border:1px solid #28313b;
+  border-radius:11px;
   outline:none;
   transition:border-color .2s,box-shadow .2s;
 }
@@ -684,8 +604,8 @@ footer{
 .field input:focus,
 .field textarea:focus,
 .field select:focus{
-  border-color:#168bff;
-  box-shadow:0 0 0 3px #168bff10;
+  border-color:rgba(22,139,255,.72);
+  box-shadow:0 0 0 3px rgba(22,139,255,.07);
 }
 
 .field textarea{
@@ -707,80 +627,89 @@ footer{
   min-width:0;
 }
 
-.order-size-grid{
+.size-grid{
   display:grid;
-  grid-template-columns:repeat(5,1fr);
+  grid-template-columns:repeat(5,minmax(0,1fr));
   gap:7px;
 }
 
-.order-size-grid button{
-  border:1px solid #2b3540;
-  background:#090c10;
-  color:#bfc8d2;
-  padding:11px 5px;
-  border-radius:10px;
-  font-size:11px;
+.size-box{
+  min-width:0;
+}
+
+.size-box label{
+  display:block;
+  text-align:center;
+  font-size:10px;
   font-weight:900;
+  color:#9da6b1;
+  margin-bottom:5px;
 }
 
-.order-size-grid button.selected{
-  color:white;
+.size-box input{
+  text-align:center;
+  padding:11px 5px;
+}
+
+.choice-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:7px;
+  margin-top:7px;
+}
+
+.number-option{
+  position:relative;
+}
+
+.number-option input{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+}
+
+.number-option span{
+  min-height:42px;
+  display:grid;
+  place-items:center;
+  border:1px solid #29313b;
+  border-radius:10px;
+  background:#07090b;
+  color:#aeb6c0;
+  font-size:13px;
+  font-weight:900;
+  cursor:pointer;
+  transition:.18s;
+}
+
+.number-option input:checked + span{
+  background:var(--blueSoft);
   border-color:var(--blue);
-  background:#168bff12;
+  color:#fff;
+  box-shadow:0 0 0 1px rgba(22,139,255,.2);
 }
 
-.order-size-grid button.disabled{
+.number-option.disabled span{
   opacity:.25;
   text-decoration:line-through;
   cursor:not-allowed;
 }
 
-.number-grid{
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:6px;
-}
-
-.number-option{
-  border:1px solid #2b3540;
-  background:#090c10;
-  color:#dbe2e9;
-  padding:9px 4px;
-  border-radius:9px;
-  font-size:11px;
-  font-weight:900;
-}
-
-.number-option.selected{
-  border-color:var(--blue);
-  background:#168bff12;
-  color:white;
-}
-
-.number-option.disabled{
-  opacity:.22;
-  text-decoration:line-through;
-  cursor:not-allowed;
-}
-
-.selected-info{
-  background:#168bff0b;
-  border:1px solid #168bff24;
-  border-radius:11px;
-  padding:10px;
-  color:#91a1b2;
+.order-note{
+  padding:10px 12px;
+  border:1px solid #252e38;
+  background:rgba(255,255,255,.025);
+  border-radius:10px;
+  color:#8f98a3;
   font-size:10px;
-  line-height:1.6;
-  margin-top:8px;
+  line-height:1.7;
 }
 
-.order-stock{
-  font-size:10px;
-  color:var(--green);
-  margin:8px 0 14px;
+.order-player{
+  border-left:2px solid rgba(22,139,255,.55);
+  padding-left:11px;
+  margin:15px 0;
 }
-
-/* ADMIN */
 
 .admin-layout{
   display:grid;
@@ -796,13 +725,13 @@ footer{
 
 .admin-nav button{
   text-align:left;
-  border-radius:12px;
+  border-radius:11px;
 }
 
 .admin-nav button.active{
-  border-color:#168bff75;
-  color:#75c5ff;
-  background:#168bff0b;
+  border-color:rgba(22,139,255,.62);
+  color:var(--blue2);
+  background:var(--blueSoft);
 }
 
 .admin-content{
@@ -812,33 +741,35 @@ footer{
 .notice{
   padding:14px;
   background:#0d1116;
-  border:1px solid #27313b;
-  border-radius:14px;
-  color:#aeb7c1;
-  font-size:11px;
+  border:1px solid #242d37;
+  border-radius:13px;
+  color:#969faa;
+  font-size:10px;
   line-height:1.7;
   margin-bottom:20px;
 }
 
 .stats{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:10px;
   margin:20px 0;
 }
 
 .stat{
-  background:linear-gradient(145deg,#11161d,#090c10);
-  border:1px solid #222c36;
+  background:linear-gradient(145deg,#11151a,#0a0c0f);
+  border:1px solid #222b34;
   border-radius:15px;
   padding:16px;
 }
 
 .stat span{
   display:block;
-  color:#7e8894;
-  font-size:10px;
+  color:#7e8792;
+  font-size:9px;
+  letter-spacing:1px;
   margin-bottom:8px;
+  font-weight:800;
 }
 
 .stat strong{
@@ -848,8 +779,8 @@ footer{
 
 .admin-product,
 .order-card{
-  background:linear-gradient(145deg,#11161d,#090c10);
-  border:1px solid #252f39;
+  background:linear-gradient(145deg,#101419,#090b0e);
+  border:1px solid #252e38;
   border-radius:15px;
   padding:16px;
   margin-bottom:12px;
@@ -866,13 +797,13 @@ footer{
   width:65px;
   height:78px;
   object-fit:contain;
-  background:#151a20;
+  background:#07090b;
   border-radius:9px;
 }
 
 .admin-product-info{
   flex:1;
-  min-width:120px;
+  min-width:100px;
 }
 
 .admin-product-info strong{
@@ -887,19 +818,67 @@ footer{
   flex-wrap:wrap;
 }
 
-.stock-size-admin{
+.inventory-line{
   display:flex;
   flex-wrap:wrap;
-  gap:4px;
-  margin-top:7px;
+  gap:5px;
+  margin-top:8px;
 }
 
-.stock-size-admin span{
-  border:1px solid #28323c;
-  border-radius:6px;
-  padding:4px 6px;
+.inventory-pill{
   font-size:9px;
-  color:#8f9ba8;
+  border:1px solid #27303a;
+  padding:4px 6px;
+  border-radius:6px;
+  color:#9ea7b2;
+}
+
+.inventory-pill strong{
+  display:inline;
+  margin:0;
+  color:#fff;
+}
+
+.feature-list{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:12px 0;
+}
+
+.feature{
+  border:1px solid #252e38;
+  background:#080a0d;
+  border-radius:10px;
+  padding:10px;
+  font-size:10px;
+  color:#aeb5bf;
+}
+
+.feature strong{
+  color:#fff;
+  display:block;
+  margin-bottom:4px;
+}
+
+.promo-preview{
+  border:1px solid #28313b;
+  background:#080a0d;
+  border-radius:12px;
+  padding:13px;
+  margin:10px 0;
+}
+
+.promo-preview .old{
+  color:#d65a63;
+  text-decoration:line-through;
+  font-size:12px;
+}
+
+.promo-preview .new{
+  color:var(--green);
+  font-size:19px;
+  font-weight:950;
 }
 
 .order-top{
@@ -917,33 +896,19 @@ footer{
 
 .order-details{
   white-space:pre-wrap;
-  color:#e9edf1;
-  font-size:14px;
-  line-height:1.9;
-  margin:14px 0;
-  font-weight:650;
-  overflow-wrap:anywhere;
-}
-
-.order-items{
-  border-top:1px solid #27313a;
-  padding-top:12px;
+  color:#d9dee5;
   font-size:13px;
   line-height:1.9;
-  color:#dce2e8;
-}
-
-.order-items strong{
-  font-size:14px;
-  font-weight:950;
-  color:#fff;
+  margin:14px 0;
+  font-weight:600;
+  overflow-wrap:anywhere;
 }
 
 .badge{
   font-size:10px;
   font-weight:900;
   padding:7px 10px;
-  background:#292f35;
+  background:#20262d;
   border-radius:8px;
 }
 
@@ -960,9 +925,24 @@ footer{
 }
 
 .badge.status-reject{
-  background:#b6323d;
+  background:#9f2731;
   color:#fff;
-  border:1px solid #d94d59;
+  border:1px solid #d84b57;
+}
+
+.order-items{
+  border-top:1px solid #29313a;
+  padding-top:12px;
+  font-size:12px;
+  line-height:1.9;
+  color:#dfe3e8;
+  overflow-wrap:anywhere;
+}
+
+.order-items strong{
+  font-size:13px;
+  font-weight:950;
+  color:#fff;
 }
 
 .order-status-actions{
@@ -973,10 +953,10 @@ footer{
 }
 
 .order-status-actions button{
-  font-size:12px;
+  font-size:11px;
   font-weight:950;
-  padding:11px 8px;
-  border-radius:11px;
+  padding:12px 8px;
+  border-radius:10px;
   border:1px solid transparent;
 }
 
@@ -993,9 +973,9 @@ footer{
 }
 
 .order-status-actions .status-reject{
-  background:#b6323d;
+  background:#8f2630;
   color:#fff;
-  border-color:#d94d59;
+  border-color:#d84b57;
 }
 
 .order-status-actions button.current{
@@ -1007,86 +987,69 @@ footer{
   display:flex;
   align-items:center;
   gap:9px;
-  font-size:12px;
+  font-size:11px;
+  color:#b2bac4;
 }
 
 .check input{
   width:auto;
 }
 
-.option-card{
-  background:#0c1015;
-  border:1px solid #222c35;
-  border-radius:14px;
-  padding:16px;
-  margin:12px 0;
-}
-
-.option-card h3{
-  margin:0 0 5px;
-  font-size:14px;
-}
-
-.option-card p{
-  color:#7f8995;
-  font-size:10px;
-  line-height:1.6;
-  margin:0 0 13px;
-}
-
-.size-admin-grid{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:7px;
-}
-
-.size-admin-grid .field{
-  margin:0;
-}
-
-.size-admin-grid input{
-  text-align:center;
-}
-
-.number-admin-grid{
-  display:grid;
-  grid-template-columns:repeat(10,1fr);
-  gap:6px;
-}
-
-.number-admin-grid label{
+.switch-row{
   display:flex;
+  justify-content:space-between;
   align-items:center;
-  justify-content:center;
-  gap:4px;
-  background:#090c10;
-  border:1px solid #252f39;
-  border-radius:8px;
-  padding:8px 3px;
-  color:#aab4be;
+  gap:15px;
+  padding:13px 0;
+  border-bottom:1px solid #202832;
+}
+
+.switch-title{
+  font-size:12px;
+  font-weight:900;
+  color:#e9edf2;
+}
+
+.switch-desc{
   font-size:9px;
+  color:#7e8792;
+  line-height:1.6;
+  margin-top:3px;
 }
 
-.number-admin-grid input{
-  width:auto;
+.toggle{
+  appearance:none;
+  width:45px!important;
+  height:25px;
+  background:#262d35;
+  border:1px solid #3a424c!important;
+  border-radius:99px!important;
+  padding:0!important;
+  position:relative;
+  cursor:pointer;
+  flex:none;
 }
 
-.image-preview{
-  width:120px;
-  height:120px;
-  background:#080b0f;
-  border:1px solid #252f39;
-  border-radius:13px;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  margin-top:8px;
+.toggle:after{
+  content:"";
+  width:19px;
+  height:19px;
+  border-radius:50%;
+  background:#aeb5bd;
+  position:absolute;
+  left:2px;
+  top:2px;
+  transition:.2s;
 }
 
-.image-preview img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
+.toggle:checked{
+  background:rgba(22,139,255,.35);
+  border-color:var(--blue)!important;
+}
+
+.toggle:checked:after{
+  left:22px;
+  background:#fff;
 }
 
 #toast{
@@ -1094,15 +1057,16 @@ footer{
   bottom:calc(20px + env(safe-area-inset-bottom));
   left:50%;
   transform:translateX(-50%);
-  background:#f5f6f7;
-  color:#101215;
+  background:#f5f7fa;
+  color:#111318;
   padding:13px 18px;
   z-index:40;
   max-width:90%;
   font-size:12px;
   border-radius:13px;
-  box-shadow:0 8px 35px #0009;
+  box-shadow:0 8px 35px #0008;
   text-align:center;
+  font-weight:700;
 }
 
 @keyframes rise{
@@ -1115,202 +1079,203 @@ footer{
   to{opacity:1}
 }
 
-@media(max-width:900px){
-  .products{
-    grid-template-columns:repeat(3,minmax(0,1fr))
-  }
-
-  .admin-layout{
-    grid-template-columns:1fr
-  }
-
+@media(max-width:1000px){
+  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .admin-layout{grid-template-columns:1fr}
   .admin-nav{
     display:grid;
-    grid-template-columns:repeat(5,minmax(0,1fr))
+    grid-template-columns:repeat(5,minmax(0,1fr));
   }
-
   .admin-nav button{
     text-align:center;
-    font-size:11px;
-    padding:10px 4px
+    font-size:10px;
+    padding:10px 4px;
   }
-
   #productDetailContent{
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr)
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   }
-
-  .detail-image{
-    min-height:500px
-  }
+  .detail-image{min-height:440px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-@media(max-width:600px){
+@media(max-width:650px){
   header{
     height:60px;
-    padding:0 4%
+    padding:0 4%;
+  }
+
+  .brand-logo{
+    width:30px;
+    height:30px;
   }
 
   .logo{
     font-size:15px;
   }
 
-  .logo img{
-    width:29px;
-    height:29px
-  }
-
   .actions{
-    gap:5px
+    gap:5px;
   }
 
   .actions .btn{
     padding:9px 9px;
-    font-size:9px
+    font-size:9px;
   }
 
   .hero{
-    min-height:86vh;
-    min-height:86svh;
-    padding:35px 18px
+    min-height:88vh;
+    min-height:88svh;
+    padding:35px 17px;
+  }
+
+  .hero:before{
+    width:300px;
+    height:300px;
   }
 
   .hero-logo{
-    width:90px;
-    height:90px
+    width:120px;
+    height:120px;
   }
 
   .hero h1{
-    letter-spacing:-2px
+    letter-spacing:-2px;
+  }
+
+  .hero p{
+    font-size:14px;
   }
 
   .section{
-    padding:30px 4% 50px
+    padding:30px 4% 50px;
   }
 
   .products{
     grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px
+    gap:9px;
   }
 
   .product{
-    border-radius:15px
+    border-radius:14px;
   }
 
   .product-image{
-    padding:6px
+    padding:6px;
   }
 
   .product-info{
-    padding:10px
+    padding:10px;
   }
 
   .product-info h3{
-    font-size:13px
+    font-size:13px;
   }
 
   .product-info button{
     font-size:10px;
-    padding:11px 4px
+    padding:11px 4px;
   }
 
   .price{
-    font-size:15px
+    font-size:15px;
   }
 
-  .price-new{
-    font-size:16px
+  .new-price{
+    font-size:17px;
   }
 
   .stock{
-    font-size:9px
+    font-size:9px;
+  }
+
+  .size-mini{
+    font-size:8px;
+    padding:4px 5px;
   }
 
   .stats{
-    grid-template-columns:1fr 1fr
+    grid-template-columns:1fr 1fr;
   }
 
   .stat:last-child{
-    grid-column:1/-1
+    grid-column:1/-1;
   }
 
   .admin-product-actions{
-    width:100%
+    width:100%;
   }
 
   .admin-nav{
-    grid-template-columns:repeat(3,minmax(0,1fr))
-  }
-
-  .modal.product-modal{
-    max-height:94vh;
-    max-height:94svh
+    grid-template-columns:repeat(3,minmax(0,1fr));
   }
 
   #productDetailContent{
     grid-template-columns:1fr;
-    min-height:0
+    min-height:0;
   }
 
   .detail-image{
     min-height:0;
-    height:42vh;
-    max-height:380px;
-    padding:14px
+    height:min(48vh,420px);
+    padding:14px;
   }
 
   .detail-image img{
     height:100%;
-    max-height:40vh
+    max-height:46vh;
   }
 
   .detail-content{
     padding:20px;
-    max-height:none
   }
 
   .detail-content h2{
-    font-size:25px
+    font-size:25px;
   }
 
-  .detail-price{
-    font-size:27px
+  .modal.product-modal{
+    max-height:92vh;
+    max-height:92svh;
   }
 
-  .detail-price .price-new{
-    font-size:28px
-  }
-
-  .order-size-grid{
-    grid-template-columns:repeat(5,1fr)
-  }
-
-  .number-grid{
-    grid-template-columns:repeat(6,1fr)
-  }
-
-  .size-admin-grid{
-    grid-template-columns:repeat(5,1fr)
-  }
-
-  .number-admin-grid{
-    grid-template-columns:repeat(5,1fr)
+  .order-details{
+    font-size:12px;
   }
 
   .order-status-actions{
-    gap:6px
+    gap:6px;
   }
 
   .order-status-actions button{
+    font-size:10px;
+    padding:12px 4px;
+  }
+
+  .size-grid{
+    gap:5px;
+  }
+
+  .choice-grid{
+    grid-template-columns:repeat(5,minmax(0,1fr));
+  }
+
+  .number-option span{
+    min-height:38px;
     font-size:11px;
-    padding:11px 4px
+  }
+
+  .feature-list{
+    grid-template-columns:1fr;
   }
 }
 
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
+  *,
+  *::before,
+  *::after{
     animation-duration:.01ms!important;
     transition-duration:.01ms!important;
-    scroll-behavior:auto!important
+    scroll-behavior:auto!important;
   }
 }
 </style>
@@ -1319,9 +1284,9 @@ footer{
 <body>
 
 <header>
-  <div class="logo">
-    <img id="headerLogo" src="" alt="" class="hidden">
-    <div class="logo-text">
+  <div class="logo-wrap">
+    <img id="headerLogo" class="brand-logo" src="" alt="AZMOUR FOOTBALL ACADEMY">
+    <div class="logo">
       AZMOUR <span>FOOTBALL ACADEMY</span>
     </div>
   </div>
@@ -1337,7 +1302,10 @@ footer{
 <section id="homePage" class="hero">
   <div class="hero-content">
 
-    <img id="heroLogo" class="hero-logo hidden" src="" alt="AZMOUR FOOTBALL ACADEMY">
+    <img id="heroLogo"
+         class="hero-logo hidden"
+         src=""
+         alt="AZMOUR FOOTBALL ACADEMY">
 
     <div class="eyebrow" id="heroTag">
       AZMOUR FOOTBALL ACADEMY
@@ -1348,32 +1316,33 @@ footer{
     </h1>
 
     <p id="heroDescription">
-      Official academy store. Discover the official products of Azmour Football Academy.
+      Official academy collection. Wear your colours, represent your team and support the players of Azmour.
     </p>
+
+    <div class="brand-signature" id="heroSignature">
+      OFFICIAL ACADEMY STORE · LIMITED RELEASES
+    </div>
 
     <div class="hero-buttons">
       <button class="btn" onclick="showPage('shop')">
-        SHOP NOW
+        VIEW COLLECTION
       </button>
 
-      <button class="btn outline" onclick="showPage('home')">
-        ACADEMY
+      <button class="btn outline" onclick="openParameters()">
+        ADMIN
       </button>
-    </div>
-
-    <div class="brand-signature">
-      AZMOUR · FOOTBALL · ACADEMY · OFFICIAL
     </div>
 
   </div>
 </section>
 
+
 <section id="shopPage" class="section hidden">
 
   <div class="heading">
     <div>
-      <div class="eyebrow">OFFICIAL STORE</div>
-      <h2 id="shopTitle">AZMOUR COLLECTION</h2>
+      <div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div>
+      <h2 id="shopTitle">OFFICIAL COLLECTION</h2>
     </div>
 
     <button class="btn outline small" onclick="showPage('home')">
@@ -1386,6 +1355,7 @@ footer{
   <div id="productsGrid" class="products"></div>
 
 </section>
+
 
 <section id="adminPage" class="section hidden">
 
@@ -1441,16 +1411,17 @@ footer{
     <div id="adminContent" class="admin-content"></div>
 
   </div>
+
 </section>
 
 </main>
 
 <footer id="footerText">
-  © 2026 AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE · ALL RIGHTS RESERVED
+  © 2026 AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE · ALL RIGHTS RESERVED.
 </footer>
 
 
-<!-- PASSWORD -->
+<!-- ADMIN PASSWORD -->
 
 <div id="passwordOverlay" class="overlay hidden">
 
@@ -1459,11 +1430,12 @@ footer{
     <h2>ADMIN ACCESS</h2>
 
     <p class="muted">
-      Enter the administrator password.
+      Enter the academy administration password.
     </p>
 
     <div class="field">
       <label>PASSWORD</label>
+
       <input
         id="passwordInput"
         type="password"
@@ -1472,6 +1444,7 @@ footer{
     </div>
 
     <div class="row">
+
       <button
         class="btn outline"
         type="button"
@@ -1484,6 +1457,7 @@ footer{
         type="submit">
         ENTER
       </button>
+
     </div>
 
   </form>
@@ -1495,104 +1469,151 @@ footer{
 
 <div id="orderOverlay" class="overlay hidden">
 
-  <form class="modal order-modal" onsubmit="submitOrder(event)">
+<form class="modal" onsubmit="submitOrder(event)">
 
-    <h2>PLACE YOUR ORDER</h2>
+  <h2>PLACE YOUR ORDER</h2>
 
-    <div id="orderProductBox"></div>
+  <p id="orderSummary" class="muted"></p>
 
-    <div class="field">
-      <label>FULL NAME *</label>
-      <input
-        id="customerName"
-        maxlength="100"
-        required
-        autocomplete="name">
+  <div id="orderPromoSummary"></div>
+
+
+  <div class="field">
+    <label>FULL NAME *</label>
+
+    <input
+      id="customerName"
+      maxlength="100"
+      required
+      autocomplete="name">
+  </div>
+
+
+  <div class="field">
+    <label>PHONE NUMBER *</label>
+
+    <input
+      id="customerPhone"
+      type="tel"
+      maxlength="30"
+      required
+      autocomplete="tel">
+  </div>
+
+
+  <div class="field">
+    <label>DELIVERY ADDRESS *</label>
+
+    <textarea
+      id="customerAddress"
+      maxlength="500"
+      required
+      autocomplete="street-address"></textarea>
+  </div>
+
+
+  <div id="sizeField" class="field hidden">
+
+    <label>SIZE *</label>
+
+    <select id="customerSize"
+            onchange="updateOrderAvailability()">
+
+      <option value="">
+        SELECT SIZE
+      </option>
+
+      <option value="S">S</option>
+      <option value="M">M</option>
+      <option value="L">L</option>
+      <option value="XL">XL</option>
+      <option value="XXL">XXL</option>
+
+    </select>
+
+  </div>
+
+
+  <div id="numberField" class="field hidden">
+
+    <label>PLAYER NUMBER *</label>
+
+    <div id="numberChoices" class="choice-grid"></div>
+
+    <div class="order-note" style="margin-top:8px">
+      Choose the number you want printed on the back of the T-shirt.
     </div>
 
-    <div class="field">
-      <label>PHONE NUMBER *</label>
-      <input
-        id="customerPhone"
-        type="tel"
-        maxlength="30"
-        required
-        autocomplete="tel">
+  </div>
+
+
+  <div id="playerNameField" class="field hidden">
+
+    <label>NOM DE JOUEUR *</label>
+
+    <input
+      id="customerPlayerName"
+      maxlength="40"
+      placeholder="Player name">
+
+    <div class="order-note">
+      This name is used by the academy to identify which player ordered a shirt.
+      It is not printed on the shirt.
     </div>
 
-    <div class="field">
-      <label>DELIVERY ADDRESS *</label>
-      <textarea
-        id="customerAddress"
-        maxlength="500"
-        required
-        autocomplete="street-address"></textarea>
-    </div>
+  </div>
 
-    <div id="orderSizeField" class="field hidden">
-      <label>SIZE *</label>
-      <div id="orderSizeGrid" class="order-size-grid"></div>
-      <div id="selectedSizeInfo" class="selected-info">
-        Select your size.
-      </div>
-    </div>
 
-    <div id="orderNumberField" class="field hidden">
-      <label>PLAYER NUMBER *</label>
-      <div id="orderNumberGrid" class="number-grid"></div>
-      <div class="selected-info">
-        Choose the number you want on the back of the T-shirt.
-      </div>
-    </div>
+  <div class="field">
 
-    <div id="playerNameField" class="field hidden">
-      <label>NOM DE JOUEUR</label>
-      <input
-        id="playerName"
-        maxlength="50"
-        placeholder="Enter player's name">
-      <div class="selected-info">
-        This name is used by the academy to identify the player.
-        It will not be printed automatically.
-      </div>
-    </div>
+    <label>QUANTITY *</label>
 
-    <div class="field">
-      <label>QUANTITY *</label>
-      <input
-        id="customerQuantity"
-        type="number"
-        min="1"
-        step="1"
-        value="1"
-        required>
-    </div>
+    <input
+      id="customerQuantity"
+      type="number"
+      min="1"
+      step="1"
+      value="1"
+      required
+      onchange="updateOrderAvailability()"
+      oninput="updateOrderAvailability()">
 
-    <div id="orderStockInfo" class="order-stock"></div>
+  </div>
 
-    <div class="field">
-      <label>NOTES (OPTIONAL)</label>
-      <textarea
-        id="customerNotes"
-        maxlength="500"></textarea>
-    </div>
 
-    <div class="row">
-      <button
-        class="btn outline"
-        type="button"
-        onclick="closeOrder()">
-        CANCEL
-      </button>
+  <div id="orderStockInfo" class="stock"></div>
 
-      <button
-        class="btn"
-        type="submit">
-        CONFIRM ORDER
-      </button>
-    </div>
 
-  </form>
+  <div class="field">
+
+    <label>NOTES OPTIONAL</label>
+
+    <textarea
+      id="customerNotes"
+      maxlength="500"></textarea>
+
+  </div>
+
+
+  <div class="row">
+
+    <button
+      class="btn outline"
+      type="button"
+      onclick="closeOrder()">
+      CANCEL
+    </button>
+
+    <button
+      id="confirmOrderButton"
+      class="btn"
+      type="submit">
+      CONFIRM ORDER
+    </button>
+
+  </div>
+
+</form>
 
 </div>
 
@@ -1604,7 +1625,9 @@ footer{
      onclick="if(event.target===this)closeProductDetails()">
 
   <div class="modal product-modal">
+
     <div id="productDetailContent"></div>
+
   </div>
 
 </div>
@@ -1619,15 +1642,22 @@ footer{
 <script>
 
 /* =========================================================
-   CONFIGURATION
-========================================================= */
+   AZMOUR FOOTBALL ACADEMY STORE
+   ========================================================= */
 
 const STAFF_PASSWORD = "AZMOUR 2026";
 
 const SIZES = ["S","M","L","XL","XXL"];
 
-const PLAYER_NUMBERS =
-  Array.from({length:99},(_,i)=>String(i+1));
+const PLAYER_NUMBERS = Array.from(
+  {length:99},
+  (_,i)=>String(i+1)
+);
+
+
+/* =========================================================
+   FIREBASE
+   ========================================================= */
 
 const firebaseConfig = {
   apiKey: "AIzaSyBg7mf9-RghLNKwspal_2d9jKHG4VMHy-w",
@@ -1648,15 +1678,25 @@ const configured =
   !firebaseConfig.databaseURL.startsWith("PASTE_") &&
   !firebaseConfig.storageBucket.startsWith("PASTE_");
 
+
+/* =========================================================
+   DEFAULT SETTINGS
+   ========================================================= */
+
 const defaults = {
 
   settings:{
     heroTag:"AZMOUR FOOTBALL ACADEMY",
     heroTitle:"AZMOUR FOOTBALL",
-    heroDescription:"Official academy store. Discover the official products of Azmour Football Academy.",
-    shopTitle:"AZMOUR COLLECTION",
-    shopDescription:"Official products of Azmour Football Academy.",
-    footerText:"© 2026 AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE · ALL RIGHTS RESERVED",
+    heroDescription:
+      "Official academy collection. Wear your colours, represent your team and support the players of Azmour.",
+    heroSignature:
+      "OFFICIAL ACADEMY STORE · LIMITED RELEASES",
+    shopTitle:"OFFICIAL COLLECTION",
+    shopDescription:
+      "Official products of Azmour Football Academy.",
+    footerText:
+      "© 2026 AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE · ALL RIGHTS RESERVED.",
     currency:"TND",
     logo:""
   },
@@ -1666,31 +1706,24 @@ const defaults = {
 };
 
 
-/* =========================================================
-   STATE
-========================================================= */
-
 let state = JSON.parse(JSON.stringify(defaults));
 
 let db = null;
 let storage = null;
 let cloudReady = false;
-let loggedIn = false;
 
+let loggedIn = false;
 let activeTab = "dashboard";
+
 let selectedProduct = null;
 let editingProduct = null;
 
-let selectedOrderSize = "";
-let selectedOrderNumber = "";
-
 let toastTimer = null;
-let audioContext = null;
 
 
 /* =========================================================
    HELPERS
-========================================================= */
+   ========================================================= */
 
 const $ = id => document.getElementById(id);
 
@@ -1700,33 +1733,41 @@ const uid = () =>
 
 
 function esc(v){
-  return String(v ?? "")
-    .replace(/[&<>"']/g,c=>({
+
+  return String(v ?? "").replace(
+    /[&<>"']/g,
+    c => ({
       "&":"&amp;",
       "<":"&lt;",
       ">":"&gt;",
       '"':"&quot;",
       "'":"&#39;"
-    }[c]));
+    }[c])
+  );
+
 }
 
 
 function imageURL(v){
 
-  if(!v)return "";
+  if(!v) return "";
 
   if(String(v).startsWith("data:image/"))
     return String(v);
 
   try{
+
     const u = new URL(v,location.href);
 
-    if(["https:","http:"].includes(u.protocol))
+    if(
+      ["https:","http:"].includes(u.protocol)
+    )
       return u.href;
 
   }catch(e){}
 
   return "";
+
 }
 
 
@@ -1734,70 +1775,90 @@ function money(v){
 
   return (
     Number(v)||0
-  ).toLocaleString(
-    undefined,
-    {maximumFractionDigits:3}
-  ) +
-  " " +
+  ).toLocaleString(undefined,{
+    maximumFractionDigits:3
+  }) + " " +
   (state.settings.currency || "TND");
+
 }
 
 
-function normalizeSizes(p){
+/* =========================================================
+   SIZE INVENTORY
+   ========================================================= */
+
+function normalizeSizes(product){
 
   const result = {};
 
   SIZES.forEach(size=>{
-    result[size] =
-      Math.max(
-        0,
-        Math.floor(
-          Number(p?.sizes?.[size]) || 0
-        )
-      );
+    result[size] = Math.max(
+      0,
+      Math.floor(
+        Number(
+          product &&
+          product.sizes &&
+          product.sizes[size]
+        ) || 0
+      )
+    );
   });
 
   return result;
 }
 
 
-function stockOf(p){
+function stockOf(product){
 
   return Object.values(
-    normalizeSizes(p)
+    normalizeSizes(product)
   ).reduce(
-    (sum,v)=>sum+v,
+    (sum,n)=>sum+n,
     0
   );
+
 }
 
 
-function stockForSize(p,size){
+function stockForSize(product,size){
 
-  return normalizeSizes(p)[size] || 0;
+  if(!SIZES.includes(size))
+    return 0;
+
+  return normalizeSizes(product)[size] || 0;
+
 }
 
 
-function sizeSummary(p){
+function sizeSummary(product){
+
+  const sizes = normalizeSizes(product);
 
   return SIZES
-    .map(size=>`${size}: ${stockForSize(p,size)}`)
+    .filter(size=>sizes[size]>0)
+    .map(size=>`${size} ${sizes[size]}`)
     .join(" · ");
+
 }
 
 
-function normalizeProduct(p){
+function normalizeProduct(product){
 
-  if(!p || typeof p !== "object")
-    return p;
+  const p = {
+    ...product
+  };
 
-  const hadSizes =
-    p.sizes &&
-    typeof p.sizes === "object";
+  /*
+    Legacy products had one "stock" field.
+    We do NOT automatically distribute it among sizes.
+  */
 
-  if(!hadSizes){
+  if(
+    !p.sizes ||
+    typeof p.sizes !== "object"
+  ){
 
-    p.legacyStock =
+    const oldStock =
       Math.max(
         0,
         Math.floor(
@@ -1808,20 +1869,27 @@ function normalizeProduct(p){
     p.sizes = {};
 
     SIZES.forEach(size=>{
-      p.sizes[size]=0;
+      p.sizes[size] = 0;
     });
-  }
-  else{
+
+    if(oldStock>0)
+      p.legacyStock = oldStock;
+
+  }else{
+
     p.sizes = normalizeSizes(p);
+
   }
 
   return p;
+
 }
 
 
-function normalizeStateData(data){
+function normalizeState(data){
 
   return {
+
     settings:{
       ...defaults.settings,
       ...(data?.settings || {})
@@ -1829,16 +1897,24 @@ function normalizeStateData(data){
 
     products:
       Array.isArray(data?.products)
-      ? data.products.map(normalizeProduct)
-      : [],
+        ? data.products.map(normalizeProduct)
+        : [],
 
     orders:
       Array.isArray(data?.orders)
-      ? data.orders
-      : []
+        ? data.orders
+        : []
+
   };
+
 }
 
+
+/* =========================================================
+   AUDIO
+   ========================================================= */
+
+let audioContext = null;
 
 function playClick(){
 
@@ -1848,7 +1924,8 @@ function playClick(){
       window.AudioContext ||
       window.webkitAudioContext;
 
-    if(!AudioCtx)return;
+    if(!AudioCtx)
+      return;
 
     if(!audioContext)
       audioContext = new AudioCtx();
@@ -1862,7 +1939,7 @@ function playClick(){
     const gain =
       audioContext.createGain();
 
-    oscillator.type="sine";
+    oscillator.type = "sine";
 
     oscillator.frequency.setValueAtTime(
       520,
@@ -1893,19 +1970,28 @@ function playClick(){
     gain.connect(audioContext.destination);
 
     oscillator.start();
+
     oscillator.stop(
       audioContext.currentTime+.06
     );
 
   }catch(e){}
+
 }
 
 
-document.addEventListener("click",e=>{
-  if(e.target.closest("button"))
-    playClick();
-});
+document.addEventListener(
+  "click",
+  e=>{
+    if(e.target.closest("button"))
+      playClick();
+  }
+);
 
+
+/* =========================================================
+   TOAST
+   ========================================================= */
 
 function notify(message){
 
@@ -1916,29 +2002,35 @@ function notify(message){
   clearTimeout(toastTimer);
 
   toastTimer =
-    setTimeout(()=>{
-      $("toast").classList.add("hidden");
-    },3000);
+    setTimeout(
+      ()=>$("toast").classList.add("hidden"),
+      3200
+    );
+
 }
 
 
 /* =========================================================
-   LOCAL / CLOUD
-========================================================= */
+   LOCAL STORAGE
+   ========================================================= */
 
 function saveLocal(){
 
   try{
+
     localStorage.setItem(
-      "azmour_academy_store",
+      "azmour_football_academy_store",
       JSON.stringify(state)
     );
+
   }catch(e){
 
     notify(
-      "Storage is full. Try using smaller images."
+      "Storage is full. Use smaller product images."
     );
+
   }
+
 }
 
 
@@ -1949,18 +2041,25 @@ function loadLocal(){
     const d =
       JSON.parse(
         localStorage.getItem(
-          "azmour_academy_store"
+          "azmour_football_academy_store"
         ) || "null"
       );
 
     if(d)
-      state = normalizeStateData(d);
+      state = normalizeState(d);
 
   }catch(e){}
+
 }
 
 
+/* =========================================================
+   SAVE STATE
+   ========================================================= */
+
 async function saveState(){
+
+  state = normalizeState(state);
 
   saveLocal();
 
@@ -1979,70 +2078,82 @@ async function saveState(){
       notify(
         "Cloud save failed. Check Firebase permissions."
       );
+
     }
+
   }
 
   updateNotice();
+
 }
 
 
 /* =========================================================
-   STOREFRONT
-========================================================= */
+   SETTINGS / BRAND
+   ========================================================= */
 
 function renderSettings(){
 
   const s = state.settings;
 
   $("heroTag").textContent =
-    s.heroTag || "";
+    s.heroTag;
 
   $("heroTitle").innerHTML =
-    esc(s.heroTitle || "AZMOUR FOOTBALL")
+    esc(s.heroTitle)
       .replace(
-        /FOOTBALL/i,
-        '<span>FOOTBALL</span>'
+        /\b(FOOTBALL|ACADEMY|AZMOUR)\b/gi,
+        match =>
+          match.toUpperCase()==="FOOTBALL"
+            ? `<span>${esc(match)}</span>`
+            : esc(match)
       );
 
   $("heroDescription").textContent =
-    s.heroDescription || "";
+    s.heroDescription;
+
+  $("heroSignature").textContent =
+    s.heroSignature ||
+    defaults.settings.heroSignature;
 
   $("shopTitle").textContent =
-    s.shopTitle || "";
+    s.shopTitle;
 
   $("shopDescription").textContent =
-    s.shopDescription || "";
+    s.shopDescription;
 
   $("footerText").textContent =
-    s.footerText || "";
+    s.footerText;
 
   document.title =
-    (s.heroTitle || "AZMOUR FOOTBALL") +
+    (s.heroTitle || "AZMOUR FOOTBALL ACADEMY") +
     " | Official Store";
 
 
-  const heroLogo = $("heroLogo");
-  const headerLogo = $("headerLogo");
+  const logo =
+    imageURL(s.logo);
 
-  if(imageURL(s.logo)){
+  if(logo){
 
-    heroLogo.src =
-      imageURL(s.logo);
+    $("headerLogo").src = logo;
+    $("headerLogo").classList.remove("hidden");
 
-    heroLogo.classList.remove("hidden");
-
-    headerLogo.src =
-      imageURL(s.logo);
-
-    headerLogo.classList.remove("hidden");
+    $("heroLogo").src = logo;
+    $("heroLogo").classList.remove("hidden");
 
   }else{
 
-    heroLogo.classList.add("hidden");
-    headerLogo.classList.add("hidden");
+    $("headerLogo").classList.add("hidden");
+    $("heroLogo").classList.add("hidden");
+
   }
+
 }
 
+
+/* =========================================================
+   PAGE NAVIGATION
+   ========================================================= */
 
 function showPage(page){
 
@@ -2064,18 +2175,25 @@ function showPage(page){
       page!=="admin"
     );
 
+
   if(page==="shop")
     renderStore();
 
   if(page==="admin" && loggedIn)
     renderAdmin();
 
+
   window.scrollTo({
     top:0,
     behavior:"smooth"
   });
+
 }
 
+
+/* =========================================================
+   ADMIN LOGIN
+   ========================================================= */
 
 function openParameters(){
 
@@ -2084,6 +2202,7 @@ function openParameters(){
     showPage("admin");
 
     return;
+
   }
 
   $("passwordInput").value = "";
@@ -2091,9 +2210,6 @@ function openParameters(){
   $("passwordOverlay")
     .classList.remove("hidden");
 
-  setTimeout(()=>{
-    $("passwordInput").focus();
-  },50);
 }
 
 
@@ -2101,6 +2217,7 @@ function closePassword(){
 
   $("passwordOverlay")
     .classList.add("hidden");
+
 }
 
 
@@ -2116,6 +2233,7 @@ function login(e){
     notify("Incorrect password.");
 
     return;
+
   }
 
   loggedIn = true;
@@ -2124,7 +2242,8 @@ function login(e){
 
   showPage("admin");
 
-  notify("Welcome to the control panel.");
+  notify("Welcome to the academy control panel.");
+
 }
 
 
@@ -2135,12 +2254,13 @@ function logout(){
   editingProduct = null;
 
   showPage("home");
+
 }
 
 
 /* =========================================================
-   PRODUCT CARDS
-========================================================= */
+   STORE
+   ========================================================= */
 
 function renderStore(){
 
@@ -2148,168 +2268,198 @@ function renderStore(){
 
   const list =
     state.products.filter(
-      p=>p && p.active!==false
+      p => p && p.active!==false
     );
 
   $("productsGrid").innerHTML =
     list.length
-    ? list.map((p,index)=>{
 
-        const stock = stockOf(p);
+      ? list.map(
+          (p,index)=>productCardHTML(
+            p,index
+          )
+        ).join("")
 
-        const sold =
-          stock<=0;
+      :
 
-        const stockClass =
-          sold
-          ? "sold"
-          : stock<=3
-          ? "low"
-          : "";
+        `<div class="empty">
+          No products available yet.
+        </div>`;
 
-        const stockText =
-          sold
-          ? "OUT OF STOCK"
-          : stock<=3
-          ? `ONLY ${stock} LEFT`
-          : `${stock} AVAILABLE`;
+}
 
-        const img =
-          imageURL(p.image);
 
-        const availableSizes =
-          SIZES
-          .filter(
-            size=>stockForSize(p,size)>0
-          );
+function productCardHTML(p,index){
 
-        return `
-        <article
-          class="product"
-          style="animation-delay:${Math.min(index,8)*.045}s">
+  const stock = stockOf(p);
 
-          <div
-            class="product-image"
-            role="button"
-            tabindex="0"
-            onclick="openProductDetails('${esc(p.id)}')"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetails('${esc(p.id)}')}">
+  const sold =
+    stock<=0;
 
-            ${
-              img
-              ?
-              `<img
-                src="${esc(img)}"
-                alt="${esc(p.name)}"
-                loading="lazy">`
-              :
-              `<div style="height:100%;display:grid;place-items:center;color:#666;font-size:11px">
-                NO IMAGE
-              </div>`
-            }
+  const stockClass =
+    sold
+      ? "sold"
+      : stock<=3
+        ? "low"
+        : "";
 
-            <span class="image-hint">
-              ⌕
-            </span>
+  const stockText =
+    sold
+      ? "OUT OF STOCK"
+      : stock<=3
+        ? `ONLY ${stock} LEFT`
+        : `${stock} AVAILABLE`;
 
-          </div>
+  const img =
+    imageURL(p.image);
 
-          <div class="product-info">
+  const sizes =
+    normalizeSizes(p);
 
-            ${
-              p.promo
-              ?
-              `<div class="promo-badge">
-                PROMO
-              </div>`
-              :
-              ""
-            }
+  const availableSizes =
+    SIZES.filter(
+      s=>sizes[s]>0
+    );
 
-            <h3>
-              ${esc(p.name)}
-            </h3>
 
-            <div class="description">
-              ${esc(p.description || "")}
+  return `
+  <article
+    class="product"
+    style="animation-delay:${Math.min(index,8)*.045}s">
+
+    <div
+      class="product-image"
+      role="button"
+      tabindex="0"
+      onclick="openProductDetails('${esc(p.id)}')"
+      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetails('${esc(p.id)}')}">
+
+      ${
+        img
+          ?
+            `<img
+              src="${esc(img)}"
+              alt="${esc(p.name)}"
+              loading="lazy">`
+
+          :
+
+            `<div style="
+              height:100%;
+              display:grid;
+              place-items:center;
+              color:#59616b;
+              font-size:10px;
+              letter-spacing:1px;
+              font-weight:800">
+              PRODUCT IMAGE
+            </div>`
+      }
+
+      <span class="image-hint">
+        ⌕
+      </span>
+
+    </div>
+
+
+    <div class="product-info">
+
+      <h3>
+        ${esc(p.name)}
+      </h3>
+
+      <div class="description">
+        ${esc(p.description || "")}
+      </div>
+
+
+      ${
+        p.promo
+          ?
+            `
+            <div class="price promo">
+
+              <span class="old-price">
+                ${money(p.oldPrice)}
+              </span>
+
+              <span class="new-price">
+                ${money(p.price)}
+              </span>
+
             </div>
+            `
 
+          :
+
+            `
             <div class="price">
-              ${
-                p.promo
-                ?
-                `<span class="price-old">
-                  ${money(p.oldPrice)}
-                </span>
-                <span class="price-new">
-                  ${money(p.price)}
-                </span>`
-                :
-                money(p.price)
-              }
+              ${money(p.price)}
             </div>
+            `
+      }
 
-            ${
-              availableSizes.length
-              ?
-              `<div class="sizes-mini">
-                ${
-                  availableSizes
-                  .map(size=>`
-                    <span class="size-mini available">
-                      ${size}
-                    </span>
-                  `)
+
+      ${
+        availableSizes.length
+          ?
+            `
+            <div class="sizes-mini">
+              ${
+                availableSizes
+                  .map(
+                    s =>
+                      `<span class="size-mini">
+                        ${s}
+                      </span>`
+                  )
                   .join("")
-                }
-              </div>`
-              :
-              ""
-            }
-
-            <div class="stock ${stockClass}">
-              ${stockText}
-            </div>
-
-            <button
-              class="btn ${sold?"outline":""}"
-              ${sold?"disabled":""}
-              onclick="openProductDetails('${esc(p.id)}')">
-
-              ${
-                sold
-                ?
-                "SOLD OUT"
-                :
-                "VIEW & ORDER"
               }
+            </div>
+            `
+          :
+            ""
+      }
 
-            </button>
 
-          </div>
+      <div class="stock ${stockClass}">
+        ${stockText}
+      </div>
 
-        </article>
-        `;
 
-      }).join("")
+      <button
+        class="btn ${sold?"outline":""}"
+        ${sold?"disabled":""}
+        onclick="openOrder('${esc(p.id)}')">
 
-    :
-    `<div class="empty">
-      No products available yet.
-    </div>`;
+        ${
+          sold
+            ? "SOLD OUT"
+            : "ORDER NOW"
+        }
+
+      </button>
+
+    </div>
+
+  </article>
+  `;
+
 }
 
 
 /* =========================================================
    PRODUCT DETAILS
-========================================================= */
+   ========================================================= */
 
 function openProductDetails(id){
 
   const p =
     state.products.find(
-      x=>x.id===id &&
-      x.active!==false
+      x =>
+        x.id===id &&
+        x.active!==false
     );
 
   if(!p){
@@ -2317,21 +2467,26 @@ function openProductDetails(id){
     notify("Product unavailable.");
 
     return;
+
   }
 
   const stock =
     stockOf(p);
 
-  const img =
-    imageURL(p.image);
-
   const sold =
     stock<=0;
 
+  const img =
+    imageURL(p.image);
+
+  const sizes =
+    normalizeSizes(p);
+
   const availableSizes =
     SIZES.filter(
-      size=>stockForSize(p,size)>0
+      s=>sizes[s]>0
     );
+
 
   $("productDetailContent").innerHTML = `
 
@@ -2344,16 +2499,28 @@ function openProductDetails(id){
         ×
       </button>
 
+
       ${
         img
-        ?
-        `<img
-          src="${esc(img)}"
-          alt="${esc(p.name)}">`
-        :
-        `<div style="height:100%;min-height:220px;display:grid;place-items:center;color:#777">
-          NO IMAGE
-        </div>`
+          ?
+
+            `<img
+              src="${esc(img)}"
+              alt="${esc(p.name)}">`
+
+          :
+
+            `<div style="
+              height:100%;
+              min-height:220px;
+              display:grid;
+              place-items:center;
+              color:#59616b;
+              font-size:10px;
+              font-weight:800;
+              letter-spacing:1px">
+              PRODUCT IMAGE
+            </div>`
       }
 
     </div>
@@ -2362,145 +2529,129 @@ function openProductDetails(id){
     <div class="detail-content">
 
       <div class="eyebrow">
-        AZMOUR FOOTBALL ACADEMY
+        AZMOUR FOOTBALL ACADEMY · PRODUCT
       </div>
 
-      ${
-        p.promo
-        ?
-        `<div style="margin-top:13px">
-          <span class="promo-badge">
-            PROMO
-          </span>
-        </div>`
-        :
-        ""
-      }
 
       <h2>
         ${esc(p.name)}
       </h2>
 
 
-      <div class="detail-price">
+      ${
+        p.promo
 
-        ${
-          p.promo
           ?
-          `
-          <span class="price-old">
-            ${money(p.oldPrice)}
-          </span>
 
-          <span class="price-new">
-            ${money(p.price)}
-          </span>
-          `
+            `
+            <div class="detail-price">
+
+              <span class="old-price">
+                ${money(p.oldPrice)}
+              </span>
+
+              <span class="new-price">
+                ${money(p.price)}
+              </span>
+
+            </div>
+            `
+
           :
-          money(p.price)
-        }
 
-      </div>
+            `
+            <div class="detail-price normal">
+              ${money(p.price)}
+            </div>
+            `
+      }
 
 
       <div class="stock ${sold?"sold":stock<=3?"low":""}">
         ${
           sold
-          ?
-          "OUT OF STOCK"
-          :
-          `${stock} PIECE${stock===1?"":"S"} AVAILABLE`
+            ? "OUT OF STOCK"
+            : `${stock} PIECE${stock===1?"":"S"} AVAILABLE`
         }
       </div>
+
+
+      ${
+        availableSizes.length
+
+          ?
+
+            `
+            <div style="margin:15px 0">
+
+              <div
+                class="eyebrow"
+                style="letter-spacing:1px">
+                AVAILABLE SIZES
+              </div>
+
+              <div class="sizes-mini" style="margin-top:8px">
+
+                ${
+                  availableSizes
+                    .map(
+                      s =>
+                        `<span class="size-mini">
+                          ${s} · ${sizes[s]}
+                        </span>`
+                    )
+                    .join("")
+                }
+
+              </div>
+
+            </div>
+            `
+
+          :
+
+            ""
+      }
 
 
       <div class="detail-description">
         ${esc(
           p.description ||
-          "Official Azmour Football Academy product."
+          "No additional description available."
         )}
       </div>
 
 
-      ${
-        p.enableSize
-        ?
-        `
-        <div class="detail-options">
+      <button
+        class="btn ${sold?"outline":""}"
+        style="width:100%"
+        ${sold?"disabled":""}
+        onclick="closeProductDetails();openOrder('${esc(p.id)}')">
 
-          <div class="option-title">
-            SELECT SIZE
-          </div>
+        ${
+          sold
+            ? "SOLD OUT"
+            : "ORDER THIS PRODUCT"
+        }
 
-          <div class="size-selector">
-
-            ${
-              SIZES.map(size=>{
-
-                const available =
-                  stockForSize(p,size)>0;
-
-                return `
-                  <button
-                    type="button"
-                    class="size-option ${available?"":"disabled"}"
-                    ${available?"": "disabled"}
-                    onclick="openOrder('${esc(p.id)}','${size}')">
-
-                    ${size}
-
-                  </button>
-                `;
-
-              }).join("")
-            }
-
-          </div>
-
-          <div class="available-note">
-            Choose your size before ordering.
-          </div>
-
-        </div>
-        `
-        :
-        ""
-      }
+      </button>
 
 
-      <div class="detail-cta">
+      <p class="muted"
+         style="font-size:9px;margin-top:15px;line-height:1.7">
 
-        <button
-          class="btn ${sold?"outline":""}"
-          ${sold?"disabled":""}
-          onclick="closeProductDetails();openOrder('${esc(p.id)}')">
-
-          ${
-            sold
-            ?
-            "SOLD OUT"
-            :
-            "ORDER NOW"
-          }
-
-        </button>
-
-      </div>
-
-
-      <p
-        class="muted"
-        style="font-size:10px;margin-top:15px">
-
-        Official academy product · Limited availability.
+        Product availability is updated automatically
+        according to the academy inventory.
 
       </p>
 
     </div>
   `;
 
+
   $("productDetailOverlay")
     .classList.remove("hidden");
+
 }
 
 
@@ -2508,14 +2659,15 @@ function closeProductDetails(){
 
   $("productDetailOverlay")
     .classList.add("hidden");
+
 }
 
 
 /* =========================================================
    ORDER
-========================================================= */
+   ========================================================= */
 
-function openOrder(id,initialSize=""){
+function openOrder(id){
 
   const p =
     state.products.find(
@@ -2531,102 +2683,135 @@ function openOrder(id,initialSize=""){
     notify("Product unavailable.");
 
     return;
+
   }
+
 
   selectedProduct = id;
 
-  selectedOrderSize = "";
-  selectedOrderNumber = "";
 
-  $("customerName").value="";
-  $("customerPhone").value="";
-  $("customerAddress").value="";
-  $("customerNotes").value="";
-  $("playerName").value="";
+  $("orderSummary").textContent =
+    p.name;
 
-  $("customerQuantity").value="1";
 
-  const img =
-    imageURL(p.image);
+  $("customerQuantity").value =
+    "1";
 
-  $("orderProductBox").innerHTML = `
 
-    <div class="order-product">
+  $("customerQuantity").max =
+    String(stockOf(p));
 
-      ${
-        img
-        ?
-        `<img
-          src="${esc(img)}"
-          alt="">`
-        :
-        `<div style="width:65px;height:65px;background:#151a20;border-radius:10px"></div>`
-      }
 
-      <div class="order-product-info">
+  $("customerSize").value =
+    "";
 
-        <strong>
-          ${esc(p.name)}
-        </strong>
 
-        <div class="order-product-price">
+  $("customerPlayerName").value =
+    "";
 
-          ${
-            p.promo
-            ?
-            `
-            <span class="price-old">
-              ${money(p.oldPrice)}
-            </span>
 
-            <span class="price-new">
-              ${money(p.price)}
-            </span>
-            `
-            :
-            money(p.price)
-          }
+  $("customerNotes").value =
+    "";
 
-        </div>
 
-      </div>
+  $("orderStockInfo").textContent =
+    `${stockOf(p)} piece${stockOf(p)===1?"":"s"} currently available`;
 
-    </div>
-  `;
 
+  [
+    "customerName",
+    "customerPhone",
+    "customerAddress"
+  ].forEach(
+    id => $(id).value=""
+  );
+
+
+  setupOrderOptions(p);
+
+
+  updateOrderAvailability();
+
+
+  $("orderOverlay")
+    .classList.remove("hidden");
+
+}
+
+
+function setupOrderOptions(p){
+
+  const sizes =
+    normalizeSizes(p);
+
+
+  /*
+    SIZE
+  */
 
   if(p.enableSize){
 
-    $("orderSizeField")
+    $("sizeField")
       .classList.remove("hidden");
 
-    renderOrderSizes(
-      p,
-      initialSize
-    );
+    const select =
+      $("customerSize");
+
+    select.innerHTML = `
+      <option value="">
+        SELECT SIZE
+      </option>
+
+      ${
+        SIZES.map(
+          size => `
+            <option
+              value="${size}"
+              ${sizes[size]<=0?"disabled":""}>
+              ${size}
+              ${sizes[size]>0
+                ? ` — ${sizes[size]} available`
+                : " — unavailable"}
+            </option>
+          `
+        ).join("")
+      }
+    `;
 
   }else{
 
-    $("orderSizeField")
+    $("sizeField")
       .classList.add("hidden");
+
+    $("customerSize").value="";
 
   }
 
+
+  /*
+    PLAYER NUMBER
+  */
 
   if(p.enableNumber){
 
-    $("orderNumberField")
+    $("numberField")
       .classList.remove("hidden");
 
-    renderOrderNumbers(p);
+    renderNumberChoices(p);
 
   }else{
 
-    $("orderNumberField")
+    $("numberField")
       .classList.add("hidden");
+
+    $("numberChoices").innerHTML="";
 
   }
 
+
+  /*
+    PLAYER NAME
+  */
 
   if(p.enablePlayerName){
 
@@ -2640,169 +2825,61 @@ function openOrder(id,initialSize=""){
 
   }
 
-
-  $("customerQuantity").max =
-    String(
-      p.enableSize && initialSize
-      ?
-      stockForSize(p,initialSize)
-      :
-      stockOf(p)
-    );
-
-
-  updateOrderAvailability();
-
-  $("orderOverlay")
-    .classList.remove("hidden");
 }
 
 
-function renderOrderSizes(p,initialSize=""){
+function renderNumberChoices(p){
 
-  const grid =
-    $("orderSizeGrid");
+  const unavailable =
+    Array.isArray(p.unavailableNumbers)
+      ? p.unavailableNumbers.map(
+          String
+        )
+      : [];
 
-  grid.innerHTML =
-    SIZES.map(size=>{
 
-      const available =
-        stockForSize(p,size)>0;
+  $("numberChoices").innerHTML =
+    PLAYER_NUMBERS
+      .map(number=>{
 
-      const selected =
-        initialSize===size;
+        const disabled =
+          unavailable.includes(number);
 
-      if(selected && available)
-        selectedOrderSize=size;
+        return `
 
-      return `
-        <button
-          type="button"
-          class="${selected&&available?"selected":""} ${available?"":"disabled"}"
-          ${available?"":"disabled"}
-          onclick="selectOrderSize('${size}')">
+          <label
+            class="number-option ${disabled?"disabled":""}">
 
-          ${size}
+            <input
+              type="radio"
+              name="playerNumber"
+              value="${number}"
+              ${disabled?"disabled":""}>
 
-        </button>
-      `;
+            <span>
+              ${number}
+            </span>
 
-    }).join("");
+          </label>
+        `;
 
-  if(initialSize)
-    updateSelectedSizeInfo(p);
+      })
+      .join("");
+
 }
 
 
-function selectOrderSize(size){
+function getSelectedNumber(){
 
-  const p =
-    state.products.find(
-      x=>x.id===selectedProduct
+  const selected =
+    document.querySelector(
+      'input[name="playerNumber"]:checked'
     );
 
-  if(!p)return;
+  return selected
+    ? selected.value
+    : "";
 
-  if(stockForSize(p,size)<=0)
-    return;
-
-  selectedOrderSize=size;
-
-  document
-    .querySelectorAll(
-      "#orderSizeGrid button"
-    )
-    .forEach(btn=>{
-      btn.classList.toggle(
-        "selected",
-        btn.textContent.trim()===size
-      );
-    });
-
-  updateSelectedSizeInfo(p);
-
-  updateOrderAvailability();
-}
-
-
-function updateSelectedSizeInfo(p){
-
-  if(!selectedOrderSize){
-
-    $("selectedSizeInfo").textContent =
-      "Select your size.";
-
-    return;
-  }
-
-  const available =
-    stockForSize(
-      p,
-      selectedOrderSize
-    );
-
-  $("selectedSizeInfo").textContent =
-    `SIZE ${selectedOrderSize} · ${available} available`;
-}
-
-
-function renderOrderNumbers(p){
-
-  $("orderNumberGrid").innerHTML =
-    PLAYER_NUMBERS.map(number=>{
-
-      const blocked =
-        Array.isArray(p.blockedNumbers) &&
-        p.blockedNumbers.includes(
-          Number(number)
-        );
-
-      return `
-        <button
-          type="button"
-          class="number-option ${blocked?"disabled":""}"
-          ${blocked?"disabled":""}
-          onclick="selectOrderNumber('${number}')">
-
-          ${number}
-
-        </button>
-      `;
-
-    }).join("");
-}
-
-
-function selectOrderNumber(number){
-
-  const p =
-    state.products.find(
-      x=>x.id===selectedProduct
-    );
-
-  if(!p)return;
-
-  const blocked =
-    Array.isArray(p.blockedNumbers) &&
-    p.blockedNumbers.includes(
-      Number(number)
-    );
-
-  if(blocked)return;
-
-  selectedOrderNumber =
-    String(number);
-
-  document
-    .querySelectorAll(
-      "#orderNumberGrid button"
-    )
-    .forEach(btn=>{
-      btn.classList.toggle(
-        "selected",
-        btn.textContent.trim()===selectedOrderNumber
-      );
-    });
 }
 
 
@@ -2813,50 +2890,80 @@ function updateOrderAvailability(){
       x=>x.id===selectedProduct
     );
 
-  if(!p)return;
+  if(!p)
+    return;
+
 
   let available =
     stockOf(p);
 
+
   if(p.enableSize){
 
-    if(!selectedOrderSize){
+    const size =
+      $("customerSize").value;
 
-      $("orderStockInfo").textContent =
-        "Select a size to continue.";
+    if(size)
+      available =
+        stockForSize(p,size);
+    else
+      available=0;
 
-      $("customerQuantity").max="1";
-
-      return;
-    }
-
-    available =
-      stockForSize(
-        p,
-        selectedOrderSize
-      );
   }
+
 
   $("customerQuantity").max =
     String(
-      Math.max(1,available)
+      Math.max(
+        1,
+        available
+      )
     );
 
-  const qty =
+
+  let qty =
     Number(
       $("customerQuantity").value
     ) || 1;
 
-  if(qty>available)
-    $("customerQuantity").value =
-      String(Math.max(1,available));
 
-  $("orderStockInfo").textContent =
-    available>0
-    ?
-    `${available} piece${available===1?"":"s"} available${selectedOrderSize?" in size "+selectedOrderSize:""}`
-    :
-    "OUT OF STOCK";
+  if(
+    available>0 &&
+    qty>available
+  ){
+
+    qty=available;
+
+    $("customerQuantity").value =
+      String(qty);
+
+  }
+
+
+  if(available<=0){
+
+    $("orderStockInfo").textContent =
+      p.enableSize
+        ? "Choose an available size."
+        : "OUT OF STOCK";
+
+    $("orderStockInfo").className =
+      "stock sold";
+
+  }else{
+
+    $("orderStockInfo").textContent =
+      `${available} piece${available===1?"":"s"} available for this selection`;
+
+    $("orderStockInfo").className =
+      "stock";
+
+  }
+
+
+  $("confirmOrderButton").disabled =
+    available<=0;
+
 }
 
 
@@ -2865,10 +2972,8 @@ function closeOrder(){
   $("orderOverlay")
     .classList.add("hidden");
 
-  selectedProduct=null;
+  selectedProduct = null;
 
-  selectedOrderSize="";
-  selectedOrderNumber="";
 }
 
 
@@ -2876,55 +2981,118 @@ async function submitOrder(e){
 
   e.preventDefault();
 
+
   const p =
     state.products.find(
       x=>x.id===selectedProduct
     );
 
-  if(!p || p.active===false){
+
+  if(
+    !p ||
+    p.active===false
+  ){
 
     notify(
       "Product not found or unavailable."
     );
 
     return;
+
   }
 
 
-  if(p.enableSize && !selectedOrderSize){
+  let selectedSize = "";
 
-    notify("Please select a size.");
+  if(p.enableSize){
 
-    return;
+    selectedSize =
+      $("customerSize").value;
+
+    if(!SIZES.includes(selectedSize)){
+
+      notify("Please choose a size.");
+
+      return;
+
+    }
+
   }
 
 
-  if(
-    p.enableNumber &&
-    !selectedOrderNumber
-  ){
+  let selectedNumber = "";
 
-    notify("Please select a player number.");
+  if(p.enableNumber){
 
-    return;
+    selectedNumber =
+      getSelectedNumber();
+
+    if(!selectedNumber){
+
+      notify(
+        "Please choose a player number."
+      );
+
+      return;
+
+    }
+
+
+    const unavailable =
+      Array.isArray(p.unavailableNumbers)
+        ? p.unavailableNumbers.map(String)
+        : [];
+
+
+    if(
+      unavailable.includes(
+        String(selectedNumber)
+      )
+    ){
+
+      notify(
+        "This player number is unavailable."
+      );
+
+      return;
+
+    }
+
   }
 
 
-  const available =
-    p.enableSize
-    ?
-    stockForSize(
-      p,
-      selectedOrderSize
-    )
-    :
-    stockOf(p);
+  let playerName = "";
+
+  if(p.enablePlayerName){
+
+    playerName =
+      $("customerPlayerName")
+        .value
+        .trim();
+
+    if(!playerName){
+
+      notify(
+        "Please enter the player name."
+      );
+
+      return;
+
+    }
+
+  }
 
 
   const qty =
     Number(
       $("customerQuantity").value
     );
+
+
+  const available =
+    p.enableSize
+      ? stockForSize(p,selectedSize)
+      : stockOf(p);
 
 
   if(
@@ -2934,10 +3102,13 @@ async function submitOrder(e){
   ){
 
     notify(
-      `Only ${available} piece${available===1?"":"s"} available.`
+      `Only ${available} piece${available===1?"":"s"} available for this selection.`
     );
 
+    updateOrderAvailability();
+
     return;
+
   }
 
 
@@ -2945,32 +3116,27 @@ async function submitOrder(e){
 
     name:
       $("customerName")
-      .value
-      .trim(),
+        .value
+        .trim(),
 
     phone:
       $("customerPhone")
-      .value
-      .trim(),
+        .value
+        .trim(),
 
     address:
       $("customerAddress")
-      .value
-      .trim(),
+        .value
+        .trim(),
 
     notes:
       $("customerNotes")
-      .value
-      .trim(),
+        .value
+        .trim(),
 
     playerName:
-      p.enablePlayerName
-      ?
-      $("playerName")
-        .value
-        .trim()
-      :
-      ""
+      playerName
+
   };
 
 
@@ -2985,236 +3151,287 @@ async function submitOrder(e){
     );
 
     return;
+
   }
 
 
-  if(
-    p.enablePlayerName &&
-    !customer.playerName
-  ){
-
-    notify(
-      "Enter the player's name."
-    );
-
-    return;
-  }
+  const finalPrice =
+    Number(p.price)||0;
 
 
-  const item = {
+  const orderItem = {
 
-    productId:p.id,
+    productId:
+      p.id,
 
-    name:p.name,
+    name:
+      p.name,
 
     price:
-      Number(p.price)||0,
+      finalPrice,
 
     oldPrice:
       p.promo
-      ?
-      Number(p.oldPrice)||0
-      :
-      null,
+        ? Number(p.oldPrice)||0
+        : null,
 
-    quantity:qty,
+    promo:
+      !!p.promo,
+
+    quantity:
+      qty,
 
     size:
-      p.enableSize
-      ?
-      selectedOrderSize
-      :
-      "",
+      selectedSize,
 
-    playerNumber:
-      p.enableNumber
-      ?
-      Number(selectedOrderNumber)
-      :
-      null
+    number:
+      selectedNumber,
+
+    playerName:
+      playerName
+
   };
 
 
   const order = {
 
-    id:uid(),
+    id:
+      uid(),
 
     createdAt:
       new Date().toISOString(),
 
-    status:"New",
+    status:
+      "New",
 
     customer,
 
-    items:[item],
+    items:[
+      orderItem
+    ],
 
     total:
-      (Number(p.price)||0) *
-      qty,
+      finalPrice*qty,
 
-    stockDeducted:true
+    stockDeducted:
+      true
+
   };
 
 
+  /*
+    DEDUCT EXACT SIZE ONLY
+  */
+
   if(p.enableSize){
 
-    p.sizes =
+    const sizes =
       normalizeSizes(p);
 
-    p.sizes[selectedOrderSize] -= qty;
+    sizes[selectedSize] -= qty;
+
+    p.sizes =
+      sizes;
 
   }else{
 
-    const total =
-      stockOf(p);
+    /*
+      Products without size selection
+      use the total stock represented by
+      the size inventory.
+    */
 
-    let remaining =
-      total-qty;
-
-    p.sizes =
+    const sizes =
       normalizeSizes(p);
+
+    let remaining = qty;
 
     for(const size of SIZES){
 
-      const current =
-        p.sizes[size];
+      if(remaining<=0)
+        break;
 
       const take =
         Math.min(
-          current,
+          sizes[size],
           remaining
         );
 
-      p.sizes[size] -= take;
-
+      sizes[size] -= take;
       remaining -= take;
 
-      if(remaining<=0)
-        break;
     }
+
+    if(remaining>0){
+
+      notify(
+        "Inventory changed. Please try again."
+      );
+
+      return;
+
+    }
+
+    p.sizes =
+      sizes;
+
   }
 
 
   state.orders.unshift(order);
 
+
   closeOrder();
+
 
   await saveState();
 
+
   notify(
     cloudReady
-    ?
-    "Order submitted successfully."
-    :
-    "Order saved on this device only."
+      ? "Order submitted successfully."
+      : "Order saved on this device only."
   );
 
+
   showPage("shop");
+
 }
 
 
 /* =========================================================
-   ADMIN NOTICE
-========================================================= */
+   NOTICE
+   ========================================================= */
 
 function updateNotice(){
 
   const n =
     $("connectionNotice");
 
-  if(!n)return;
+  if(!n)
+    return;
+
 
   n.textContent =
     cloudReady
-    ?
-    "CLOUD CONNECTED — products, logo, settings and orders synchronize through Firebase."
-    :
-    "LOCAL MODE — configure Firebase to share products, logo, settings and orders across phones.";
+
+      ?
+
+        "CLOUD CONNECTED — products, inventory and orders synchronize through Firebase."
+
+      :
+
+        "LOCAL MODE — configure Firebase to share products, inventory and orders across devices.";
+
 }
 
 
 /* =========================================================
-   ADMIN
-========================================================= */
+   ADMIN TABS
+   ========================================================= */
 
 function openTab(tab){
 
-  activeTab=tab;
+  activeTab = tab;
 
   document
     .querySelectorAll("[data-tab]")
-    .forEach(b=>{
-      b.classList.toggle(
-        "active",
-        b.dataset.tab===tab
-      );
-    });
+    .forEach(
+      b =>
+        b.classList.toggle(
+          "active",
+          b.dataset.tab===tab
+        )
+    );
 
   renderAdmin();
+
 }
 
 
 function renderAdmin(){
 
-  if(!loggedIn)return;
+  if(!loggedIn)
+    return;
+
 
   updateNotice();
 
   const c =
     $("adminContent");
 
+
   if(activeTab==="dashboard")
     c.innerHTML =
       dashboardHTML();
+
 
   if(activeTab==="products")
     c.innerHTML =
       productsHTML();
 
+
   if(activeTab==="orders")
     c.innerHTML =
       ordersHTML();
+
 
   if(activeTab==="customize")
     c.innerHTML =
       customizeHTML();
 
+
   if(activeTab==="settings")
     c.innerHTML =
       settingsHTML();
+
 }
 
 
 /* =========================================================
    DASHBOARD
-========================================================= */
+   ========================================================= */
 
 function dashboardHTML(){
 
   const total =
     state.orders.reduce(
-      (sum,o)=>
-        sum+(Number(o.total)||0),
+      (s,o)=>
+        s+(Number(o.total)||0),
       0
     );
 
-  const activeProducts =
-    state.products.filter(
-      p=>p.active!==false
+
+  const activeOrders =
+    state.orders.filter(
+      o=>
+        (o.status||"New")
+        !=="Cancelled"
     ).length;
+
+
+  const totalStock =
+    state.products.reduce(
+      (s,p)=>
+        s+stockOf(p),
+      0
+    );
+
 
   return `
 
     <h2>Dashboard</h2>
+
 
     <div class="stats">
 
       <div class="stat">
         <span>PRODUCTS</span>
         <strong>
-          ${activeProducts}
+          ${state.products.length}
         </strong>
       </div>
+
 
       <div class="stat">
         <span>ORDERS</span>
@@ -3223,10 +3440,19 @@ function dashboardHTML(){
         </strong>
       </div>
 
+
       <div class="stat">
-        <span>ORDER TOTALS</span>
-        <strong style="font-size:18px">
-          ${money(total)}
+        <span>ACTIVE ORDERS</span>
+        <strong>
+          ${activeOrders}
+        </strong>
+      </div>
+
+
+      <div class="stat">
+        <span>TOTAL STOCK</span>
+        <strong>
+          ${totalStock}
         </strong>
       </div>
 
@@ -3235,9 +3461,9 @@ function dashboardHTML(){
 
     <div class="heading">
 
-      <h3>
-        Recent orders
-      </h3>
+      <div>
+        <h3>Recent orders</h3>
+      </div>
 
       <button
         class="btn outline small"
@@ -3250,17 +3476,20 @@ function dashboardHTML(){
 
     ${
       state.orders.length
-      ?
-      state.orders
-        .slice(0,5)
-        .map(orderHTML)
-        .join("")
-      :
-      `
-      <div class="empty">
-        No orders yet.
-      </div>
-      `
+        ?
+
+          state.orders
+            .slice(0,5)
+            .map(orderHTML)
+            .join("")
+
+        :
+
+          `
+          <div class="empty">
+            No orders yet.
+          </div>
+          `
     }
 
 
@@ -3271,13 +3500,15 @@ function dashboardHTML(){
         + ADD PRODUCT
       </button>
     </p>
+
   `;
+
 }
 
 
 /* =========================================================
    PRODUCTS ADMIN
-========================================================= */
+   ========================================================= */
 
 function productsHTML(){
 
@@ -3285,9 +3516,7 @@ function productsHTML(){
 
     <div class="heading">
 
-      <h2>
-        Products
-      </h2>
+      <h2>Products</h2>
 
       <button
         class="btn"
@@ -3297,170 +3526,219 @@ function productsHTML(){
 
     </div>
 
+
     <div id="productEditor"></div>
 
 
     ${
       state.products.length
-      ?
-      state.products
-        .map(p=>`
 
-          <div class="admin-product">
+        ?
 
-            ${
-              imageURL(p.image)
-              ?
-              `<img
-                src="${esc(imageURL(p.image))}"
-                alt="">`
-              :
-              `<div
-                style="
-                width:65px;
-                height:78px;
-                background:#151a20;
-                border-radius:10px">
-              </div>`
-            }
+          state.products
+            .map(
+              p => adminProductHTML(p)
+            )
+            .join("")
 
+        :
 
-            <div class="admin-product-info">
-
-              <strong>
-                ${esc(p.name)}
-              </strong>
-
-              <div class="muted">
-                ${
-                  p.promo
-                  ?
-                  `${money(p.oldPrice)} → ${money(p.price)}`
-                  :
-                  money(p.price)
-                }
-              </div>
-
-              <div class="muted">
-                Total stock:
-                ${stockOf(p)}
-              </div>
-
-              <div class="stock-size-admin">
-
-                ${
-                  SIZES
-                  .map(size=>`
-                    <span>
-                      ${size}: ${stockForSize(p,size)}
-                    </span>
-                  `)
-                  .join("")
-                }
-
-              </div>
-
-              <div class="muted"
-                   style="margin-top:7px">
-
-                ${
-                  p.active===false
-                  ?
-                  "Hidden"
-                  :
-                  "Visible"
-                }
-
-                ${
-                  p.promo
-                  ?
-                  " · Promo"
-                  :
-                  ""
-                }
-
-                ${
-                  p.enableNumber
-                  ?
-                  " · Number"
-                  :
-                  ""
-                }
-
-                ${
-                  p.enablePlayerName
-                  ?
-                  " · Player name"
-                  :
-                  ""
-                }
-
-              </div>
-
-            </div>
-
-
-            <div class="admin-product-actions">
-
-              <button
-                class="btn outline small"
-                onclick="editProduct('${esc(p.id)}')">
-                EDIT
-              </button>
-
-              <button
-                class="btn outline small"
-                onclick="toggleProduct('${esc(p.id)}')">
-
-                ${
-                  p.active===false
-                  ?
-                  "SHOW"
-                  :
-                  "HIDE"
-                }
-
-              </button>
-
-              <button
-                class="btn danger small"
-                onclick="deleteProduct('${esc(p.id)}')">
-                DELETE
-              </button>
-
-            </div>
-
+          `
+          <div class="empty">
+            No products yet.
+            Add your first academy product.
           </div>
-
-        `)
-        .join("")
-      :
-      `
-      <div class="empty">
-        No products yet. Add your first product.
-      </div>
-      `
+          `
     }
 
   `;
+
 }
 
 
+function adminProductHTML(p){
+
+  const sizes =
+    normalizeSizes(p);
+
+  const img =
+    imageURL(p.image);
+
+
+  return `
+
+    <div class="admin-product">
+
+      ${
+        img
+
+          ?
+
+            `<img
+              src="${esc(img)}"
+              alt="">`
+
+          :
+
+            `
+            <div style="
+              width:65px;
+              height:78px;
+              background:#07090b;
+              border-radius:9px;
+              display:grid;
+              place-items:center;
+              color:#59616b;
+              font-size:8px">
+              IMAGE
+            </div>
+            `
+      }
+
+
+      <div class="admin-product-info">
+
+        <strong>
+          ${esc(p.name)}
+        </strong>
+
+
+        <div class="muted">
+
+          ${
+            p.promo
+              ?
+                `<span style="color:#d65a63;text-decoration:line-through">
+                  ${money(p.oldPrice)}
+                </span>
+                →
+                <span style="color:var(--green);font-weight:900">
+                  ${money(p.price)}
+                </span>`
+
+              :
+
+                money(p.price)
+          }
+
+          ·
+
+          ${
+            p.active===false
+              ? "Hidden"
+              : "Visible"
+          }
+
+        </div>
+
+
+        <div class="inventory-line">
+
+          ${
+            SIZES.map(
+              s =>
+                `
+                <span class="inventory-pill">
+                  ${s}
+                  <strong>
+                    ${sizes[s]}
+                  </strong>
+                </span>
+                `
+            ).join("")
+          }
+
+        </div>
+
+
+        <div class="muted"
+             style="margin-top:8px;font-size:9px">
+
+          ${
+            p.enableSize
+              ? "Size selection ON"
+              : "Size selection OFF"
+          }
+
+          ·
+
+          ${
+            p.enableNumber
+              ? "Number ON"
+              : "Number OFF"
+          }
+
+          ·
+
+          ${
+            p.enablePlayerName
+              ? "Nom de joueur ON"
+              : "Nom OFF"
+          }
+
+        </div>
+
+      </div>
+
+
+      <div class="admin-product-actions">
+
+        <button
+          class="btn outline small"
+          onclick="editProduct('${esc(p.id)}')">
+          EDIT
+        </button>
+
+
+        <button
+          class="btn outline small"
+          onclick="toggleProduct('${esc(p.id)}')">
+
+          ${
+            p.active===false
+              ? "SHOW"
+              : "HIDE"
+          }
+
+        </button>
+
+
+        <button
+          class="btn danger small"
+          onclick="deleteProduct('${esc(p.id)}')">
+          DELETE
+        </button>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   PRODUCT EDITOR
+   ========================================================= */
+
 function newProduct(){
 
-  editingProduct=null;
+  editingProduct = null;
 
   openTab("products");
 
-  setTimeout(()=>{
-    productEditor(null);
-  },0);
+  setTimeout(
+    ()=>productEditor(null),
+    0
+  );
+
 }
 
 
 function editProduct(id){
 
-  editingProduct=id;
+  editingProduct = id;
 
   openTab("products");
 
@@ -3475,22 +3753,27 @@ function editProduct(id){
       productEditor(p);
 
   },0);
+
 }
 
-
-/* =========================================================
-   PRODUCT EDITOR
-========================================================= */
 
 function productEditor(p){
 
   const root =
     $("productEditor");
 
-  if(!root)return;
+  if(!root)
+    return;
+
 
   const sizes =
-    normalizeSizes(p||{});
+    normalizeSizes(p);
+
+
+  const unavailableNumbers =
+    Array.isArray(p?.unavailableNumbers)
+      ? p.unavailableNumbers
+      : [];
 
 
   root.innerHTML = `
@@ -3507,28 +3790,13 @@ function productEditor(p){
       </h3>
 
 
-      ${
-        p?.legacyStock
-        ?
-        `
-        <div class="notice">
-          This product comes from an older stock system.
-          Legacy stock: <strong>${p.legacyStock}</strong>.
-          Assign the quantities manually to S / M / L / XL / XXL.
-          The old stock will not be automatically assigned to a size.
-        </div>
-        `
-        :
-        ""
-      }
-
-
       <form
         id="productForm"
         onsubmit="saveProduct(event)">
 
 
         <div class="field">
+
           <label>
             PRODUCT NAME *
           </label>
@@ -3538,10 +3806,12 @@ function productEditor(p){
             required
             maxlength="120"
             value="${esc(p?.name||"")}">
+
         </div>
 
 
         <div class="field">
+
           <label>
             DESCRIPTION
           </label>
@@ -3549,14 +3819,16 @@ function productEditor(p){
           <textarea
             name="description"
             maxlength="2000">${esc(p?.description||"")}</textarea>
+
         </div>
 
 
         <div class="row">
 
           <div class="field">
+
             <label>
-              PRICE *
+              CURRENT PRICE *
             </label>
 
             <input
@@ -3566,41 +3838,134 @@ function productEditor(p){
               step="0.001"
               required
               value="${Number(p?.price||0)}">
+
           </div>
 
+
           <div class="field">
+
             <label>
-              OLD PRICE
+              CURRENCY
             </label>
 
             <input
-              name="oldPrice"
-              type="number"
-              min="0"
-              step="0.001"
-              value="${Number(p?.oldPrice||0)}">
+              value="${esc(state.settings.currency)}"
+              disabled>
+
           </div>
 
         </div>
 
 
-        <div class="option-card">
+        <!-- PROMO -->
 
-          <h3>
-            SIZES STOCK
-          </h3>
+        <div class="switch-row">
 
-          <p>
-            Set the quantity separately for every size.
-            Customers can only order available sizes.
-          </p>
+          <div>
 
-          <div class="size-admin-grid">
+            <div class="switch-title">
+              PROMO
+            </div>
+
+            <div class="switch-desc">
+              Show old price in red and crossed out,
+              and new price in green.
+            </div>
+
+          </div>
+
+          <input
+            id="enablePromo"
+            class="toggle"
+            type="checkbox"
+            ${p?.promo?"checked":""}
+            onchange="togglePromoEditor()">
+
+        </div>
+
+
+        <div
+          id="promoEditor"
+          class="${p?.promo?"":"hidden"}">
+
+          <div class="field">
+
+            <label>
+              OLD PRICE
+            </label>
+
+            <input
+              id="oldPriceInput"
+              name="oldPrice"
+              type="number"
+              min="0"
+              step="0.001"
+              value="${Number(p?.oldPrice||0)}">
+
+          </div>
+
+
+          <div class="promo-preview">
+
+            <div class="old">
+              ${
+                p?.promo
+                  ? money(p.oldPrice)
+                  : "OLD PRICE"
+              }
+            </div>
+
+            <div class="new">
+              ${
+                p
+                  ? money(p.price)
+                  : "NEW PRICE"
+              }
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- SIZE -->
+
+        <div class="switch-row">
+
+          <div>
+
+            <div class="switch-title">
+              SIZE SELECTION
+            </div>
+
+            <div class="switch-desc">
+              Customer must choose S, M, L, XL or XXL before ordering.
+            </div>
+
+          </div>
+
+          <input
+            id="enableSize"
+            class="toggle"
+            type="checkbox"
+            ${p?.enableSize?"checked":""}>
+
+        </div>
+
+
+        <div class="field">
+
+          <label>
+            INVENTORY BY SIZE
+          </label>
+
+          <div class="size-grid">
 
             ${
-              SIZES.map(size=>`
+              SIZES.map(
+                size => `
 
-                <div class="field">
+                <div class="size-box">
 
                   <label>
                     ${size}
@@ -3615,7 +3980,8 @@ function productEditor(p){
 
                 </div>
 
-              `).join("")
+                `
+              ).join("")
             }
 
           </div>
@@ -3623,190 +3989,146 @@ function productEditor(p){
         </div>
 
 
-        <div class="option-card">
+        ${
+          p?.legacyStock
 
-          <h3>
-            PROMO
-          </h3>
-
-          <p>
-            When enabled, the old price is shown crossed out in red
-            and the new price is shown in green.
-          </p>
-
-          <label class="check">
-
-            <input
-              id="promoEnabled"
-              type="checkbox"
-              ${p?.promo?"checked":""}>
-
-            Enable promo for this product
-
-          </label>
-
-        </div>
-
-
-        <div class="option-card">
-
-          <h3>
-            PLAYER NUMBER
-          </h3>
-
-          <p>
-            Enable this if the buyer must choose a number
-            for the back of the T-shirt.
-          </p>
-
-          <label class="check">
-
-            <input
-              id="numberEnabled"
-              type="checkbox"
-              ${p?.enableNumber?"checked":""}>
-
-            Enable player number
-
-          </label>
-
-
-          <div
-            style="margin-top:15px">
-
-            <label
-              style="
-              display:block;
-              font-size:10px;
-              color:#8d96a3;
-              margin-bottom:8px;
-              font-weight:800">
-
-              BLOCK NUMBERS THAT CANNOT BE CHOSEN
-
-            </label>
-
-            <div class="number-admin-grid">
-
-              ${
-                PLAYER_NUMBERS
-                .map(n=>{
-
-                  const checked =
-                    Array.isArray(p?.blockedNumbers) &&
-                    p.blockedNumbers.includes(
-                      Number(n)
-                    );
-
-                  return `
-
-                    <label>
-
-                      <input
-                        type="checkbox"
-                        name="blockedNumber"
-                        value="${n}"
-                        ${checked?"checked":""}>
-
-                      ${n}
-
-                    </label>
-
-                  `;
-
-                })
-                .join("")
-              }
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <div class="option-card">
-
-          <h3>
-            NOM DE JOUEUR
-          </h3>
-
-          <p>
-            The parent can enter the player's name.
-            It is saved with the order so the academy knows
-            which player bought the shirt. It is not printed automatically.
-          </p>
-
-          <label class="check">
-
-            <input
-              id="playerNameEnabled"
-              type="checkbox"
-              ${p?.enablePlayerName?"checked":""}>
-
-            Enable nom de joueur
-
-          </label>
-
-        </div>
-
-
-        <div class="option-card">
-
-          <h3>
-            PRODUCT IMAGE
-          </h3>
-
-          <p>
-            Upload the product image from your phone.
-            The image is controlled from this Admin panel.
-          </p>
-
-          <div class="field">
-
-            <label>
-              UPLOAD IMAGE
-            </label>
-
-            <input
-              id="imageFile"
-              type="file"
-              accept="image/*">
-
-          </div>
-
-
-          <div class="field">
-
-            <label>
-              OR IMAGE URL
-            </label>
-
-            <input
-              name="imageUrl"
-              type="url"
-              value="${esc(p?.image||"")}"
-              placeholder="https://...">
-
-          </div>
-
-
-          ${
-            imageURL(p?.image)
             ?
-            `
-            <div class="image-preview">
-              <img
-                src="${esc(imageURL(p.image))}"
-                alt="">
-            </div>
-            `
+
+              `
+              <div class="notice">
+
+                Legacy stock detected:
+                <strong>
+                  ${p.legacyStock}
+                </strong>
+
+                pieces.
+
+                This old stock was NOT automatically
+                assigned to a size.
+
+                Enter the exact quantities above.
+
+              </div>
+              `
+
             :
-            ""
-          }
+
+              ""
+        }
+
+
+        <!-- PLAYER NUMBER -->
+
+        <div class="switch-row">
+
+          <div>
+
+            <div class="switch-title">
+              PLAYER NUMBER
+            </div>
+
+            <div class="switch-desc">
+              Customer chooses the shirt number.
+              You can disable specific numbers.
+            </div>
+
+          </div>
+
+          <input
+            id="enableNumber"
+            class="toggle"
+            type="checkbox"
+            ${p?.enableNumber?"checked":""}>
 
         </div>
 
+
+        <div
+          id="numberAdminArea"
+          class="${p?.enableNumber?"":"hidden"}">
+
+          <div class="field">
+
+            <label>
+              UNAVAILABLE NUMBERS
+            </label>
+
+            <input
+              id="unavailableNumbers"
+              type="text"
+              maxlength="500"
+              value="${esc(unavailableNumbers.join(", "))}"
+              placeholder="Example: 1, 7, 10, 23">
+
+            <div class="order-note">
+              Enter numbers separated by commas.
+              These numbers will not be selectable by customers.
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- NOM DE JOUEUR -->
+
+        <div class="switch-row">
+
+          <div>
+
+            <div class="switch-title">
+              NOM DE JOUEUR
+            </div>
+
+            <div class="switch-desc">
+              Lets the parent enter the player's name.
+              It is saved only for academy identification and is NOT printed on the shirt.
+            </div>
+
+          </div>
+
+          <input
+            id="enablePlayerName"
+            class="toggle"
+            type="checkbox"
+            ${p?.enablePlayerName?"checked":""}>
+
+        </div>
+
+
+        <!-- IMAGE -->
+
+        <div class="field">
+
+          <label>
+            PRODUCT IMAGE FROM PHONE
+          </label>
+
+          <input
+            id="imageFile"
+            type="file"
+            accept="image/*">
+
+        </div>
+
+
+        <div class="field">
+
+          <label>
+            OR IMAGE URL
+          </label>
+
+          <input
+            name="imageUrl"
+            type="url"
+            value="${esc(p?.image||"")}"
+            placeholder="https://...">
+
+        </div>
+
+
+        <!-- ACTIVE -->
 
         <label class="check">
 
@@ -3820,56 +4142,103 @@ function productEditor(p){
         </label>
 
 
-        <div
-          class="row"
-          style="margin-top:18px">
+        <div class="row"
+             style="margin-top:18px">
 
           <button
             type="button"
             class="btn outline"
             onclick="renderAdmin()">
-
             CANCEL
-
           </button>
+
 
           <button
             type="submit"
             class="btn">
-
             SAVE PRODUCT
-
           </button>
 
         </div>
 
+
       </form>
 
     </div>
+
   `;
+
+
+  togglePromoEditor();
+
+
+  const enableNumber =
+    $("enableNumber");
+
+  if(enableNumber){
+
+    enableNumber.addEventListener(
+      "change",
+      toggleNumberAdmin
+    );
+
+  }
+
 
   root.scrollIntoView({
     behavior:"smooth",
     block:"start"
   });
+
+}
+
+
+function togglePromoEditor(){
+
+  const enabled =
+    $("enablePromo") &&
+    $("enablePromo").checked;
+
+  if($("promoEditor"))
+    $("promoEditor")
+      .classList.toggle(
+        "hidden",
+        !enabled
+      );
+
+}
+
+
+function toggleNumberAdmin(){
+
+  const enabled =
+    $("enableNumber") &&
+    $("enableNumber").checked;
+
+  $("numberAdminArea")
+    ?.classList.toggle(
+      "hidden",
+      !enabled
+    );
+
 }
 
 
 /* =========================================================
    IMAGE UPLOAD
-========================================================= */
+   ========================================================= */
 
 async function uploadImage(file){
 
   if(!file)
     return null;
 
-  if(!file.type.startsWith("image/"))
-    throw Error(
-      "Choose an image file."
-    );
 
-  if(file.size>8*1024*1024)
+  if(!file.type.startsWith("image/"))
+    throw Error("Choose an image file.");
+
+
+  if(file.size > 8*1024*1024)
     throw Error(
       "Image must be smaller than 8 MB."
     );
@@ -3895,6 +4264,7 @@ async function uploadImage(file){
           );
 
         reader.readAsDataURL(file);
+
       }
     );
 
@@ -3918,16 +4288,18 @@ async function uploadImage(file){
 
         image.src =
           original;
+
       }
     );
 
 
-  const maxSide=1000;
+  const maxSide =
+    1200;
 
   const scale =
     Math.min(
       1,
-      maxSide/
+      maxSide /
       Math.max(
         img.width,
         img.height
@@ -3940,6 +4312,7 @@ async function uploadImage(file){
       "canvas"
     );
 
+
   canvas.width =
     Math.max(
       1,
@@ -3947,6 +4320,7 @@ async function uploadImage(file){
         img.width*scale
       )
     );
+
 
   canvas.height =
     Math.max(
@@ -3962,6 +4336,7 @@ async function uploadImage(file){
       "2d"
     );
 
+
   ctx.drawImage(
     img,
     0,
@@ -3973,11 +4348,11 @@ async function uploadImage(file){
 
   const blob =
     await new Promise(
-      resolve=>
+      resolve =>
         canvas.toBlob(
           resolve,
           "image/jpeg",
-          .76
+          .78
         )
     );
 
@@ -4006,19 +4381,24 @@ async function uploadImage(file){
           )
         );
 
-      reader.readAsDataURL(blob);
+      reader.readAsDataURL(
+        blob
+      );
+
     }
   );
+
 }
 
 
 /* =========================================================
    SAVE PRODUCT
-========================================================= */
+   ========================================================= */
 
 async function saveProduct(e){
 
   e.preventDefault();
+
 
   const form =
     e.target;
@@ -4031,9 +4411,11 @@ async function saveProduct(e){
       '[type=submit]'
     );
 
-  submit.disabled=true;
 
-  submit.textContent=
+  submit.disabled =
+    true;
+
+  submit.textContent =
     "SAVING...";
 
 
@@ -4053,29 +4435,25 @@ async function saveProduct(e){
 
     const file =
       $("imageFile")
-      .files[0];
+        .files[0];
 
 
-    if(file){
-
+    if(file)
       image =
         await uploadImage(
           file
         );
 
-    }else if(
+    else if(
       old &&
       !image
-    ){
-
+    )
       image =
-        old.image ||
-        "";
-
-    }
+        old.image || "";
 
 
-    const sizes={};
+    const sizes = {};
+
 
     SIZES.forEach(size=>{
 
@@ -4087,13 +4465,21 @@ async function saveProduct(e){
         );
 
       sizes[size] =
-        Number.isInteger(value) &&
-        value>=0
-        ?
-        value
-        :
-        0;
+        Math.max(
+          0,
+          Math.floor(
+            Number.isFinite(value)
+              ? value
+              : 0
+          )
+        );
+
     });
+
+
+    const promo =
+      $("enablePromo")
+        .checked;
 
 
     const price =
@@ -4108,20 +4494,13 @@ async function saveProduct(e){
       );
 
 
-    const promo =
-      $("promoEnabled")
-      .checked;
-
-
     if(
       !Number.isFinite(price) ||
       price<0
-    ){
-
+    )
       throw Error(
         "Check the product price."
       );
-    }
 
 
     if(
@@ -4130,26 +4509,36 @@ async function saveProduct(e){
         !Number.isFinite(oldPrice) ||
         oldPrice<=price
       )
-    ){
-
+    )
       throw Error(
         "Promo old price must be higher than the new price."
       );
-    }
 
 
-    const blockedNumbers =
-      Array.from(
-        document.querySelectorAll(
-          'input[name="blockedNumber"]:checked'
+    const unavailableRaw =
+      $("unavailableNumbers")
+        ? $("unavailableNumbers").value
+        : "";
+
+
+    const unavailableNumbers =
+      [
+        ...new Set(
+          unavailableRaw
+            .split(",")
+            .map(
+              x=>
+                String(x).trim()
+            )
+            .filter(
+              x=>
+                PLAYER_NUMBERS.includes(x)
+            )
         )
-      )
-      .map(
-        input=>Number(input.value)
-      );
+      ];
 
 
-    const p={
+    const p = {
 
       id:
         editingProduct ||
@@ -4165,43 +4554,64 @@ async function saveProduct(e){
           data.get("description")||""
         ).trim(),
 
-      price,
+      price:
+
+        price,
+
+      promo:
+
+        promo,
 
       oldPrice:
+
         promo
-        ?
-        oldPrice
-        :
-        null,
+          ? oldPrice
+          : null,
 
-      promo,
+      sizes:
 
-      sizes,
+        sizes,
 
-      image,
+      enableSize:
 
-      active:
-        $("productActive")
-        .checked,
-
-      enableSize:true,
+        $("enableSize")
+          .checked,
 
       enableNumber:
-        $("numberEnabled")
-        .checked,
 
-      blockedNumbers,
+        $("enableNumber")
+          .checked,
+
+      unavailableNumbers:
+
+        $("enableNumber")
+          .checked
+            ? unavailableNumbers
+            : [],
 
       enablePlayerName:
-        $("playerNameEnabled")
-        .checked,
+
+        $("enablePlayerName")
+          .checked,
+
+      image:
+
+        image,
+
+      active:
+
+        $("productActive")
+          .checked,
 
       createdAt:
+
         old?.createdAt ||
         new Date().toISOString(),
 
       updatedAt:
+
         new Date().toISOString()
+
     };
 
 
@@ -4211,109 +4621,121 @@ async function saveProduct(e){
       );
 
 
-    if(old){
+    /*
+      CHECK ACTIVE ORDERS.
+      Inventory cannot be lowered beneath
+      already reserved stock for the exact size.
+    */
 
-      /*
-        Check active orders.
-        Size-specific orders are reserved
-        against their exact size.
-      */
+    const reserved =
+      {};
 
-      const reserved={};
-
-      SIZES.forEach(
-        size=>{
-          reserved[size]=0;
-        }
-      );
+    SIZES.forEach(
+      s => reserved[s]=0
+    );
 
 
-      state.orders.forEach(o=>{
+    state.orders.forEach(o=>{
 
-        if(
-          !o.stockDeducted ||
-          (o.status||"New")==="Cancelled"
-        )
-          return;
+      if(
+        !o.stockDeducted ||
+        (o.status||"New")==="Cancelled"
+      )
+        return;
 
 
-        (o.items||[])
+      (o.items||[])
         .forEach(item=>{
 
           if(
-            item.productId !== old.id
+            item.productId!==p.id
           )
             return;
 
 
-          const size =
-            item.size;
+          const qty =
+            Number(
+              item.quantity
+            ) || 0;
 
 
           if(
-            size &&
-            SIZES.includes(size)
+            item.size &&
+            SIZES.includes(
+              item.size
+            )
           ){
 
-            reserved[size] +=
-              Number(item.quantity)||0;
+            reserved[
+              item.size
+            ] += qty;
+
           }
 
         });
 
-      });
+    });
 
 
-      for(const size of SIZES){
+    for(const size of SIZES){
 
-        if(
-          sizes[size] <
-          reserved[size]
-        ){
+      if(
+        sizes[size] <
+        reserved[size]
+      ){
 
-          throw Error(
-            `${size} cannot be lower than ${reserved[size]} pieces reserved by active orders.`
-          );
-        }
+        throw Error(
+          `${size} stock cannot be lower than ${reserved[size]} pieces already reserved by active orders.`
+        );
+
+      }
+
+    }
+
+
+    if(old){
+
+      if(
+        old.legacyStock &&
+        !p.legacyStock
+      ){
+
+        p.legacyStock =
+          0;
 
       }
 
 
-      p.legacyStock =
-        old.legacyStock || null;
-
-
       state.products =
         state.products.map(
-          x=>
+          x =>
             x.id===old.id
-            ?
-            p
-            :
-            x
+              ? p
+              : x
         );
 
     }else{
 
-      state.products.unshift(
-        p
-      );
+      state.products.unshift(p);
+
     }
 
 
-    editingProduct=null;
+    editingProduct = null;
+
 
     await saveState();
 
+
     renderAdmin();
+
 
     notify(
       cloudReady
-      ?
-      "Product saved and synchronized."
-      :
-      "Product saved locally."
+        ? "Product saved and synchronized."
+        : "Product saved locally."
     );
+
 
   }catch(err){
 
@@ -4322,13 +4744,20 @@ async function saveProduct(e){
       "Could not save product."
     );
 
-    submit.disabled=false;
+    submit.disabled =
+      false;
 
-    submit.textContent=
+    submit.textContent =
       "SAVE PRODUCT";
+
   }
+
 }
 
+
+/* =========================================================
+   TOGGLE PRODUCT
+   ========================================================= */
 
 async function toggleProduct(id){
 
@@ -4337,16 +4766,24 @@ async function toggleProduct(id){
       x=>x.id===id
     );
 
-  if(!p)return;
+  if(!p)
+    return;
+
 
   p.active =
     p.active===false;
 
+
   await saveState();
 
   renderAdmin();
+
 }
 
+
+/* =========================================================
+   DELETE PRODUCT
+   ========================================================= */
 
 async function deleteProduct(id){
 
@@ -4354,6 +4791,7 @@ async function deleteProduct(id){
     state.products.find(
       x=>x.id===id
     );
+
 
   if(
     !p ||
@@ -4377,12 +4815,13 @@ async function deleteProduct(id){
   notify(
     "Product deleted."
   );
+
 }
 
 
 /* =========================================================
-   ORDERS ADMIN
-========================================================= */
+   ORDERS
+   ========================================================= */
 
 function ordersHTML(){
 
@@ -4392,9 +4831,7 @@ function ordersHTML(){
 
       <div>
 
-        <h2>
-          Orders
-        </h2>
+        <h2>Orders</h2>
 
         <p class="muted">
           ${state.orders.length} orders
@@ -4402,12 +4839,11 @@ function ordersHTML(){
 
       </div>
 
+
       <button
         class="btn outline small"
         onclick="exportOrders()">
-
         EXPORT CSV
-
       </button>
 
     </div>
@@ -4427,17 +4863,25 @@ function ordersHTML(){
           All orders
         </option>
 
-        <option value="New">
-          انتظار
-        </option>
-
-        <option value="Confirmed">
-          تم
-        </option>
-
-        <option value="Cancelled">
-          رفض
-        </option>
+        ${
+          ["New","Confirmed","Shipped","Completed","Cancelled"]
+            .map(
+              s => `
+                <option value="${s}">
+                  ${
+                    {
+                      New:"انتظار",
+                      Confirmed:"تم",
+                      Shipped:"تم",
+                      Completed:"تم",
+                      Cancelled:"رفض"
+                    }[s]
+                  }
+                </option>
+              `
+            )
+            .join("")
+        }
 
       </select>
 
@@ -4448,21 +4892,28 @@ function ordersHTML(){
 
       ${
         state.orders.length
-        ?
-        state.orders
-          .map(orderHTML)
-          .join("")
-        :
-        `
-        <div class="empty">
-          No orders yet.
-        </div>
-        `
+
+          ?
+
+            state.orders
+              .map(
+                orderHTML
+              )
+              .join("")
+
+          :
+
+            `
+            <div class="empty">
+              No orders yet.
+            </div>
+            `
       }
 
     </div>
 
   `;
+
 }
 
 
@@ -4473,15 +4924,12 @@ function orderHTML(o){
 
   const items =
     Array.isArray(o.items)
-    ?
-    o.items
-    :
-    [];
+      ? o.items
+      : [];
 
 
   const status =
-    o.status ||
-    "New";
+    o.status || "New";
 
 
   const done =
@@ -4498,26 +4946,18 @@ function orderHTML(o){
 
   const label =
     rejected
-    ?
-    "رفض"
-    :
-    done
-    ?
-    "تم"
-    :
-    "انتظار";
+      ? "رفض"
+      : done
+        ? "تم"
+        : "انتظار";
 
 
   const badgeClass =
     rejected
-    ?
-    "status-reject"
-    :
-    done
-    ?
-    "status-done"
-    :
-    "status-wait";
+      ? "status-reject"
+      : done
+        ? "status-done"
+        : "status-wait";
 
 
   return `
@@ -4543,16 +4983,16 @@ function orderHTML(o){
 
       <p
         class="muted"
-        style="font-size:10px;font-weight:700">
+        style="
+          font-size:9px;
+          font-weight:700">
 
         ${esc(
           o.createdAt
-          ?
-          new Date(
-            o.createdAt
-          ).toLocaleString()
-          :
-          ""
+            ? new Date(
+                o.createdAt
+              ).toLocaleString()
+            : ""
         )}
 
       </p>
@@ -4566,9 +5006,9 @@ function orderHTML(o){
 
 العنوان: ${esc(c.address)}
 
-Nom de joueur: ${esc(c.playerName || "—")}
-
 ملاحظات: ${esc(c.notes || "—")}
+
+${c.playerName ? `NOM DE JOUEUR: ${esc(c.playerName)}` : ""}
 
       </div>
 
@@ -4576,51 +5016,106 @@ Nom de joueur: ${esc(c.playerName || "—")}
       <div class="order-items">
 
         ${
-          items
-          .map(i=>`
+          items.map(
+            i => `
 
-            <div>
+              <div
+                style="
+                  margin-bottom:8px">
 
-              <strong>
-                ${esc(i.name)}
-                × ${Number(i.quantity)||1}
-              </strong>
+                <strong>
+                  ${esc(i.name)}
+                  ×
+                  ${Number(i.quantity)||1}
+                </strong>
 
-              ${
-                i.size
-                ?
-                ` · SIZE ${esc(i.size)}`
-                :
-                ""
-              }
+                ${
+                  i.size
+                    ? `
+                      <span
+                        style="
+                          color:var(--blue2);
+                          font-weight:900">
+                        · SIZE ${esc(i.size)}
+                      </span>
+                      `
+                    :
+                      ""
+                }
 
-              ${
-                i.playerNumber
-                ?
-                ` · NUMBER ${esc(i.playerNumber)}`
-                :
-                ""
-              }
+                ${
+                  i.number
+                    ? `
+                      <span
+                        style="
+                          color:#fff;
+                          font-weight:900">
+                        · NUMBER ${esc(i.number)}
+                      </span>
+                      `
+                    :
+                      ""
+                }
 
-              <br>
+                <br>
 
-              ${money(
-                (Number(i.price)||0) *
-                (Number(i.quantity)||1)
-              )}
+                ${
+                  i.playerName
+                    ? `
+                      <span
+                        style="
+                          color:#9fa8b3">
+                        NOM DE JOUEUR:
+                        <strong>
+                          ${esc(i.playerName)}
+                        </strong>
+                      </span>
+                      `
+                    :
+                      ""
+                }
 
-            </div>
+                <br>
 
-          `)
-          .join("")
+                ${
+                  i.promo
+                    ? `
+                      <span
+                        style="
+                          color:#d65a63;
+                          text-decoration:line-through;
+                          font-size:10px">
+                        ${money(i.oldPrice)}
+                      </span>
+
+                      <span
+                        style="
+                          color:var(--green);
+                          font-weight:900">
+                        ${money(i.price)}
+                      </span>
+                      `
+
+                    :
+
+                      money(
+                        (Number(i.price)||0) *
+                        (Number(i.quantity)||1)
+                      )
+                }
+
+              </div>
+
+            `
+          ).join("")
         }
 
 
         <strong
           style="
-          display:block;
-          margin-top:8px;
-          font-size:16px">
+            display:block;
+            margin-top:8px;
+            font-size:16px">
 
           المجموع:
           ${money(o.total)}
@@ -4630,34 +5125,29 @@ Nom de joueur: ${esc(c.playerName || "—")}
       </div>
 
 
-      <div
-        class="order-status-actions">
+      <div class="order-status-actions">
 
         <button
           type="button"
           class="status-done ${done?"current":""}"
           onclick="changeStatus('${esc(o.id)}','Confirmed')">
-
           ✓ تم
-
         </button>
+
 
         <button
           type="button"
           class="status-wait ${status==="New"?"current":""}"
           onclick="changeStatus('${esc(o.id)}','New')">
-
           ◷ انتظار
-
         </button>
+
 
         <button
           type="button"
           class="status-reject ${rejected?"current":""}"
           onclick="changeStatus('${esc(o.id)}','Cancelled')">
-
           ✕ رفض
-
         </button>
 
       </div>
@@ -4665,16 +5155,14 @@ Nom de joueur: ${esc(c.playerName || "—")}
 
       <div
         style="
-        display:flex;
-        justify-content:flex-end;
-        margin-top:12px">
+          display:flex;
+          justify-content:flex-end;
+          margin-top:12px">
 
         <button
           class="btn danger small"
           onclick="deleteOrder('${esc(o.id)}')">
-
           حذف الطلب
-
         </button>
 
       </div>
@@ -4682,8 +5170,13 @@ Nom de joueur: ${esc(c.playerName || "—")}
     </div>
 
   `;
+
 }
 
+
+/* =========================================================
+   FILTER ORDERS
+   ========================================================= */
 
 function filterOrders(){
 
@@ -4700,6 +5193,7 @@ function filterOrders(){
       const status =
         card.dataset.status;
 
+
       const matches =
         f==="all" ||
         status===f ||
@@ -4712,37 +5206,206 @@ function filterOrders(){
           ].includes(status)
         );
 
+
       card.classList.toggle(
         "hidden",
         !matches
       );
 
     });
+
 }
 
 
 /* =========================================================
-   STOCK STATUS CHANGES
-========================================================= */
+   EXACT SIZE STOCK RESTORATION
+   ========================================================= */
 
-async function changeStatus(id,status){
+function restoreItemStock(item){
+
+  const p =
+    state.products.find(
+      x=>x.id===item.productId
+    );
+
+
+  if(!p)
+    return;
+
+
+  const qty =
+    Number(
+      item.quantity
+    ) || 0;
+
+
+  const sizes =
+    normalizeSizes(p);
+
+
+  /*
+    Exact size restoration.
+  */
+
+  if(
+    item.size &&
+    SIZES.includes(item.size)
+  ){
+
+    sizes[item.size] += qty;
+
+  }else{
+
+    /*
+      Legacy / no-size order:
+      restore quantity into the first
+      inventory bucket to avoid losing stock.
+      New orders always contain exact size
+      when size selection is enabled.
+    */
+
+    sizes.S += qty;
+
+  }
+
+
+  p.sizes =
+    sizes;
+
+}
+
+
+/* =========================================================
+   EXACT SIZE DEDUCTION
+   ========================================================= */
+
+function canDeductItemStock(item){
+
+  const p =
+    state.products.find(
+      x=>x.id===item.productId
+    );
+
+
+  if(!p)
+    return false;
+
+
+  const qty =
+    Number(
+      item.quantity
+    ) || 0;
+
+
+  if(
+    item.size &&
+    SIZES.includes(item.size)
+  ){
+
+    return stockForSize(
+      p,
+      item.size
+    ) >= qty;
+
+  }
+
+
+  return stockOf(p)>=qty;
+
+}
+
+
+function deductItemStock(item){
+
+  const p =
+    state.products.find(
+      x=>x.id===item.productId
+    );
+
+
+  if(!p)
+    return;
+
+
+  const qty =
+    Number(
+      item.quantity
+    ) || 0;
+
+
+  const sizes =
+    normalizeSizes(p);
+
+
+  if(
+    item.size &&
+    SIZES.includes(item.size)
+  ){
+
+    sizes[item.size] -= qty;
+
+  }else{
+
+    let remaining =
+      qty;
+
+
+    for(
+      const size of SIZES
+    ){
+
+      if(remaining<=0)
+        break;
+
+
+      const take =
+        Math.min(
+          sizes[size],
+          remaining
+        );
+
+
+      sizes[size] -= take;
+
+      remaining -= take;
+
+    }
+
+  }
+
+
+  p.sizes =
+    sizes;
+
+}
+
+
+/* =========================================================
+   CHANGE ORDER STATUS
+   ========================================================= */
+
+async function changeStatus(
+  id,
+  status
+){
 
   const o =
     state.orders.find(
       x=>x.id===id
     );
 
-  if(!o)return;
+
+  if(!o)
+    return;
 
 
   const oldStatus =
-    o.status ||
-    "New";
+    o.status || "New";
 
 
   /*
     CANCEL:
-    restore exact size stock.
+    restore exact selected size.
   */
 
   if(
@@ -4756,58 +5419,22 @@ async function changeStatus(id,status){
       (o.items||[])
     ){
 
-      const p =
-        state.products.find(
-          x=>x.id===item.productId
-        );
+      restoreItemStock(
+        item
+      );
 
-      if(!p)continue;
-
-
-      if(
-        item.size &&
-        SIZES.includes(item.size)
-      ){
-
-        p.sizes =
-          normalizeSizes(p);
-
-        p.sizes[item.size] +=
-          Number(item.quantity)||0;
-
-      }
-      else{
-
-        /*
-          Legacy orders without
-          a recorded size.
-          Restore safely into
-          legacy-compatible total
-          without assigning a fake size.
-        */
-
-        p.sizes =
-          normalizeSizes(p);
-
-        p.legacyStock =
-          Math.max(
-            0,
-            Number(p.legacyStock)||0
-          ) +
-          (
-            Number(item.quantity)||0
-          );
-      }
     }
 
 
-    o.stockDeducted=false;
+    o.stockDeducted =
+      false;
+
   }
 
 
   /*
     REACTIVATE:
-    deduct exact size stock.
+    verify exact selected size.
   */
 
   else if(
@@ -4821,64 +5448,22 @@ async function changeStatus(id,status){
       (o.items||[])
     ){
 
-      const p =
-        state.products.find(
-          x=>x.id===item.productId
-        );
-
-      const qty =
-        Number(item.quantity)||0;
-
-
-      if(!p){
+      if(
+        !canDeductItemStock(
+          item
+        )
+      ){
 
         notify(
-          `Product not found: ${item.name}.`
+          `Cannot reactivate order: insufficient stock for ${item.name}${item.size?` size ${item.size}`:""}.`
         );
 
         renderAdmin();
 
         return;
-      }
-
-
-      if(
-        item.size &&
-        SIZES.includes(item.size)
-      ){
-
-        if(
-          stockForSize(
-            p,
-            item.size
-          ) < qty
-        ){
-
-          notify(
-            `Cannot reactivate: insufficient ${item.size} stock for ${item.name}.`
-          );
-
-          renderAdmin();
-
-          return;
-        }
 
       }
-      else{
 
-        if(
-          stockOf(p) < qty
-        ){
-
-          notify(
-            `Cannot reactivate: insufficient stock for ${item.name}.`
-          );
-
-          renderAdmin();
-
-          return;
-        }
-      }
     }
 
 
@@ -4887,65 +5472,16 @@ async function changeStatus(id,status){
       (o.items||[])
     ){
 
-      const p =
-        state.products.find(
-          x=>x.id===item.productId
-        );
+      deductItemStock(
+        item
+      );
 
-      const qty =
-        Number(item.quantity)||0;
-
-
-      if(
-        item.size &&
-        SIZES.includes(item.size)
-      ){
-
-        p.sizes =
-          normalizeSizes(p);
-
-        p.sizes[item.size] -=
-          qty;
-
-      }
-      else{
-
-        /*
-          Legacy order:
-          deduct from aggregate sizes
-          without pretending it belonged
-          to a specific size.
-        */
-
-        let remaining=qty;
-
-        p.sizes =
-          normalizeSizes(p);
-
-        for(
-          const size of SIZES
-        ){
-
-          const take =
-            Math.min(
-              p.sizes[size],
-              remaining
-            );
-
-          p.sizes[size]-=
-            take;
-
-          remaining -=
-            take;
-
-          if(remaining<=0)
-            break;
-        }
-      }
     }
 
 
-    o.stockDeducted=true;
+    o.stockDeducted =
+      true;
+
   }
 
 
@@ -4960,12 +5496,13 @@ async function changeStatus(id,status){
   notify(
     "Order updated."
   );
+
 }
 
 
 /* =========================================================
    DELETE ORDER
-========================================================= */
+   ========================================================= */
 
 async function deleteOrder(id){
 
@@ -4973,6 +5510,7 @@ async function deleteOrder(id){
     state.orders.find(
       x=>x.id===id
     );
+
 
   if(
     !o ||
@@ -4982,6 +5520,11 @@ async function deleteOrder(id){
   )
     return;
 
+
+  /*
+    Active order:
+    restore exact inventory before deletion.
+  */
 
   if(
     o.stockDeducted &&
@@ -4993,38 +5536,12 @@ async function deleteOrder(id){
       (o.items||[])
     ){
 
-      const p =
-        state.products.find(
-          x=>x.id===item.productId
-        );
+      restoreItemStock(
+        item
+      );
 
-      if(!p)continue;
-
-
-      if(
-        item.size &&
-        SIZES.includes(item.size)
-      ){
-
-        p.sizes =
-          normalizeSizes(p);
-
-        p.sizes[item.size] +=
-          Number(item.quantity)||0;
-
-      }
-      else{
-
-        p.legacyStock =
-          Math.max(
-            0,
-            Number(p.legacyStock)||0
-          ) +
-          (
-            Number(item.quantity)||0
-          );
-      }
     }
+
   }
 
 
@@ -5041,93 +5558,116 @@ async function deleteOrder(id){
   notify(
     "Order deleted."
   );
+
 }
 
 
 /* =========================================================
-   CSV
-========================================================= */
+   CSV EXPORT
+   ========================================================= */
 
 function exportOrders(){
 
-  const rows=[[
-    "Order ID",
-    "Date",
-    "Status",
-    "Name",
-    "Phone",
-    "Address",
-    "Nom de joueur",
-    "Notes",
-    "Product",
-    "Size",
-    "Player Number",
-    "Quantity",
-    "Total"
-  ]];
+  const rows = [
+
+    [
+      "Order ID",
+      "Date",
+      "Status",
+      "Name",
+      "Phone",
+      "Address",
+      "Notes",
+      "Player Name",
+      "Product",
+      "Quantity",
+      "Size",
+      "Number",
+      "Unit Price",
+      "Old Price",
+      "Promo",
+      "Total"
+    ]
+
+  ];
 
 
   state.orders.forEach(o=>{
 
     const c =
-      o.customer ||
-      {};
+      o.customer || {};
 
 
     (o.items||[])
-    .forEach(i=>{
+      .forEach(i=>{
 
-      rows.push([
+        rows.push([
 
-        o.id,
+          o.id,
 
-        o.createdAt,
+          o.createdAt,
 
-        o.status,
+          o.status,
 
-        c.name,
+          c.name,
 
-        c.phone,
+          c.phone,
 
-        c.address,
+          c.address,
 
-        c.playerName,
+          c.notes,
 
-        c.notes,
+          c.playerName ||
+            i.playerName ||
+            "",
 
-        i.name,
+          i.name,
 
-        i.size,
+          i.quantity,
 
-        i.playerNumber,
+          i.size,
 
-        i.quantity,
+          i.number,
 
-        (
-          Number(i.price)||0
-        ) *
-        (
-          Number(i.quantity)||0
-        )
+          i.price,
 
-      ]);
+          i.oldPrice || "",
 
-    });
+          i.promo
+            ? "YES"
+            : "NO",
+
+          (
+            Number(i.price)||0
+          ) *
+          (
+            Number(i.quantity)||1
+          )
+
+        ]);
+
+      });
 
   });
 
 
   const csv =
     rows
-    .map(r=>
-      r.map(v=>
-        '"' +
-        String(v??"")
-          .replace(/"/g,'""') +
-        '"'
-      ).join(",")
-    )
-    .join("\r\n");
+      .map(
+        r =>
+          r.map(
+            v =>
+              '"' +
+              String(
+                v ?? ""
+              ).replace(
+                /"/g,
+                '""'
+              ) +
+              '"'
+          ).join(",")
+      )
+      .join("\r\n");
 
 
   const url =
@@ -5147,22 +5687,24 @@ function exportOrders(){
       "a"
     );
 
-  a.href=url;
+  a.href =
+    url;
 
-  a.download=
-    "AZMOUR_FOOTBALL_ACADEMY_orders.csv";
+  a.download =
+    "AZMOUR_FOOTBALL_ACADEMY_ORDERS.csv";
 
   a.click();
 
   URL.revokeObjectURL(
     url
   );
+
 }
 
 
 /* =========================================================
    CUSTOMIZE
-========================================================= */
+   ========================================================= */
 
 function customizeHTML(){
 
@@ -5177,69 +5719,17 @@ function customizeHTML(){
     </h2>
 
 
+    <div class="notice">
+
+      Everything below changes the public storefront.
+      Product options such as promo, sizes, numbers and player name
+      are managed inside each product.
+
+    </div>
+
+
     <form
       onsubmit="saveCustomization(event)">
-
-
-      <div class="option-card">
-
-        <h3>
-          ACADEMY LOGO
-        </h3>
-
-        <p>
-          Upload the official academy logo.
-          It will be used in the header and main storefront.
-          PNG with transparent background is recommended.
-        </p>
-
-
-        <div class="field">
-
-          <label>
-            UPLOAD LOGO
-          </label>
-
-          <input
-            id="logoFile"
-            type="file"
-            accept="image/png,image/webp,image/jpeg">
-
-        </div>
-
-
-        <div class="field">
-
-          <label>
-            OR LOGO URL
-          </label>
-
-          <input
-            name="logoUrl"
-            type="url"
-            value="${esc(s.logo||"")}"
-            placeholder="https://...">
-
-        </div>
-
-
-        ${
-          imageURL(s.logo)
-          ?
-          `
-          <div class="image-preview">
-
-            <img
-              src="${esc(imageURL(s.logo))}"
-              alt="Logo">
-
-          </div>
-          `
-          :
-          ""
-        }
-
-      </div>
 
 
       <div class="field">
@@ -5286,6 +5776,23 @@ function customizeHTML(){
       <div class="field">
 
         <label>
+          SMALL SIGNATURE
+        </label>
+
+        <input
+          name="heroSignature"
+          maxlength="150"
+          value="${esc(
+            s.heroSignature ||
+            defaults.settings.heroSignature
+          )}">
+
+      </div>
+
+
+      <div class="field">
+
+        <label>
           SHOP TITLE
         </label>
 
@@ -5318,42 +5825,101 @@ function customizeHTML(){
 
         <input
           name="footerText"
-          maxlength="300"
+          maxlength="250"
           value="${esc(s.footerText)}">
 
       </div>
 
 
+      <div class="field">
+
+        <label>
+          ACADEMY LOGO PNG / IMAGE
+        </label>
+
+        <input
+          id="logoFile"
+          type="file"
+          accept="image/png,image/webp,image/jpeg,image/*">
+
+      </div>
+
+
+      <div class="field">
+
+        <label>
+          OR LOGO IMAGE URL
+        </label>
+
+        <input
+          name="logoUrl"
+          type="url"
+          value="${esc(s.logo||"")}"
+          placeholder="https://...">
+
+      </div>
+
+
+      ${
+        imageURL(s.logo)
+
+          ?
+
+            `
+            <div
+              style="
+                width:120px;
+                height:120px;
+                border:1px solid #27303a;
+                border-radius:14px;
+                background:#07090b;
+                padding:10px;
+                margin-bottom:18px">
+
+              <img
+                src="${esc(imageURL(s.logo))}"
+                style="
+                  width:100%;
+                  height:100%;
+                  object-fit:contain">
+
+            </div>
+            `
+
+          :
+
+            ""
+      }
+
+
       <button
         class="btn"
         type="submit">
-
         SAVE CHANGES
-
       </button>
 
     </form>
 
 
-    <p>
+    <p style="margin-top:15px">
 
       <button
         class="btn outline"
         onclick="showPage('shop')">
-
         PREVIEW STORE
-
       </button>
 
     </p>
 
   `;
+
 }
 
 
 async function saveCustomization(e){
 
   e.preventDefault();
+
 
   const form =
     e.target;
@@ -5362,72 +5928,73 @@ async function saveCustomization(e){
     new FormData(form);
 
 
+  const logoFile =
+    $("logoFile")
+      ?.files[0];
+
+
   let logo =
     String(
       d.get("logoUrl")||""
     ).trim();
 
 
-  const file =
-    $("logoFile")
-    ?.files[0];
+  if(
+    logoFile
+  ){
 
+    logo =
+      await uploadImage(
+        logoFile
+      );
 
-  try{
+  }else if(
+    !logo
+  ){
 
-    if(file){
+    logo =
+      state.settings.logo ||
+      "";
 
-      logo =
-        await uploadImage(
-          file
-        );
-
-    }
-
-
-    state.settings.logo =
-      logo;
-
-
-    [
-      "heroTag",
-      "heroTitle",
-      "heroDescription",
-      "shopTitle",
-      "shopDescription",
-      "footerText"
-    ]
-    .forEach(k=>{
-
-      state.settings[k] =
-        String(
-          d.get(k)||""
-        ).trim();
-
-    });
-
-
-    await saveState();
-
-    renderAdmin();
-
-    notify(
-      "Storefront updated."
-    );
-
-  }catch(err){
-
-    notify(
-      err.message ||
-      "Could not save customization."
-    );
   }
+
+
+  [
+    "heroTag",
+    "heroTitle",
+    "heroDescription",
+    "heroSignature",
+    "shopTitle",
+    "shopDescription",
+    "footerText"
+  ].forEach(k=>{
+
+    state.settings[k] =
+      String(
+        d.get(k)||""
+      ).trim();
+
+  });
+
+
+  state.settings.logo =
+    logo;
+
+
+  await saveState();
+
+  renderAdmin();
+
+  notify(
+    "Storefront updated."
+  );
+
 }
 
 
 /* =========================================================
    SETTINGS
-========================================================= */
+   ========================================================= */
 
 function settingsHTML(){
 
@@ -5457,11 +6024,14 @@ function settingsHTML(){
             "DZD",
             "MAD"
           ]
-          .map(x=>
-            `<option
-              ${state.settings.currency===x?"selected":""}>
-              ${x}
-            </option>`
+          .map(
+            x =>
+              `
+              <option
+                ${state.settings.currency===x?"selected":""}>
+                ${x}
+              </option>
+              `
           )
           .join("")
         }
@@ -5474,17 +6044,15 @@ function settingsHTML(){
     <button
       class="btn"
       onclick="saveSettings()">
-
       SAVE SETTINGS
-
     </button>
 
 
     <hr
       style="
-      border:0;
-      border-top:1px solid #27313a;
-      margin:25px 0">
+        border:0;
+        border-top:1px solid #252e38;
+        margin:25px 0">
 
 
     <h3>
@@ -5497,17 +6065,14 @@ function settingsHTML(){
       <button
         class="btn outline"
         onclick="exportBackup()">
-
         EXPORT
-
       </button>
+
 
       <button
         class="btn outline"
         onclick="$('backupFile').click()">
-
         IMPORT
-
       </button>
 
     </div>
@@ -5523,19 +6088,25 @@ function settingsHTML(){
 
     <p
       class="muted"
-      style="margin-top:20px">
+      style="
+        margin-top:20px;
+        font-size:10px;
+        line-height:1.8">
 
       ${
         cloudReady
-        ?
-        "Firebase cloud synchronization is active."
-        :
-        "Firebase is not configured; data is limited to this browser."
+
+          ?
+            "Firebase cloud synchronization is active."
+
+          :
+            "Firebase is not configured; data is limited to this browser."
       }
 
     </p>
 
   `;
+
 }
 
 
@@ -5544,6 +6115,7 @@ async function saveSettings(){
   state.settings.currency =
     $("currency").value;
 
+
   await saveState();
 
   renderAdmin();
@@ -5551,12 +6123,13 @@ async function saveSettings(){
   notify(
     "Settings saved."
   );
+
 }
 
 
 /* =========================================================
-   BACKUP
-========================================================= */
+   BACKUP EXPORT
+   ========================================================= */
 
 function exportBackup(){
 
@@ -5583,9 +6156,10 @@ function exportBackup(){
       "a"
     );
 
-  a.href=url;
+  a.href =
+    url;
 
-  a.download=
+  a.download =
     "AZMOUR_FOOTBALL_ACADEMY_backup.json";
 
   a.click();
@@ -5593,15 +6167,22 @@ function exportBackup(){
   URL.revokeObjectURL(
     url
   );
+
 }
 
+
+/* =========================================================
+   BACKUP IMPORT
+   ========================================================= */
 
 async function importBackup(e){
 
   const f =
     e.target.files[0];
 
-  if(!f)return;
+
+  if(!f)
+    return;
 
 
   try{
@@ -5619,12 +6200,10 @@ async function importBackup(e){
       !Array.isArray(
         d.orders
       )
-    ){
-
+    )
       throw Error(
         "Invalid backup."
       );
-    }
 
 
     if(
@@ -5636,7 +6215,7 @@ async function importBackup(e){
 
 
     state =
-      normalizeStateData(
+      normalizeState(
         d
       );
 
@@ -5649,6 +6228,7 @@ async function importBackup(e){
       "Backup imported."
     );
 
+
   }catch(err){
 
     notify(
@@ -5658,14 +6238,17 @@ async function importBackup(e){
 
   }finally{
 
-    e.target.value="";
+    e.target.value =
+      "";
+
   }
+
 }
 
 
 /* =========================================================
    FIREBASE
-========================================================= */
+   ========================================================= */
 
 function loadScript(src){
 
@@ -5677,12 +6260,13 @@ function loadScript(src){
           "script"
         );
 
-      s.src=src;
+      s.src =
+        src;
 
-      s.onload=
+      s.onload =
         resolve;
 
-      s.onerror=
+      s.onerror =
         ()=>reject(
           Error(
             "Firebase SDK failed to load."
@@ -5692,8 +6276,10 @@ function loadScript(src){
       document.head.appendChild(
         s
       );
+
     }
   );
+
 }
 
 
@@ -5704,6 +6290,7 @@ async function initFirebase(){
     updateNotice();
 
     return;
+
   }
 
 
@@ -5722,15 +6309,10 @@ async function initFirebase(){
     );
 
 
-    if(
-      !firebase.apps.length
-    ){
-
+    if(!firebase.apps.length)
       firebase.initializeApp(
         firebaseConfig
       );
-
-    }
 
 
     db =
@@ -5760,11 +6342,16 @@ async function initFirebase(){
     ){
 
       state =
-        normalizeStateData(
+        normalizeState(
           cloud
         );
 
     }else{
+
+      state =
+        normalizeState(
+          state
+        );
 
       await ref.set(
         state
@@ -5773,7 +6360,9 @@ async function initFirebase(){
     }
 
 
-    cloudReady=true;
+    cloudReady =
+      true;
+
 
     saveLocal();
 
@@ -5789,6 +6378,7 @@ async function initFirebase(){
         const d =
           s.val();
 
+
         if(
           !d ||
           typeof d!=="object"
@@ -5797,7 +6387,7 @@ async function initFirebase(){
 
 
         state =
-          normalizeStateData(
+          normalizeState(
             d
           );
 
@@ -5826,12 +6416,15 @@ async function initFirebase(){
           err
         );
 
-        cloudReady=false;
+        cloudReady =
+          false;
 
         updateNotice();
 
       }
+
     );
+
 
   }catch(err){
 
@@ -5840,21 +6433,24 @@ async function initFirebase(){
       err
     );
 
-    cloudReady=false;
+    cloudReady =
+      false;
 
     updateNotice();
+
   }
+
 }
 
 
 /* =========================================================
-   INIT
-========================================================= */
+   INITIALIZATION
+   ========================================================= */
 
 loadLocal();
 
 state =
-  normalizeStateData(
+  normalizeState(
     state
   );
 
@@ -5865,30 +6461,34 @@ updateNotice();
 initFirebase();
 
 
+/* =========================================================
+   OVERLAY EVENTS
+   ========================================================= */
+
 $("passwordOverlay")
-.addEventListener(
-  "click",
-  e=>{
-    if(
-      e.target===
-      $("passwordOverlay")
-    )
-      closePassword();
-  }
-);
+  .addEventListener(
+    "click",
+    e=>{
+      if(
+        e.target===
+        $("passwordOverlay")
+      )
+        closePassword();
+    }
+  );
 
 
 $("orderOverlay")
-.addEventListener(
-  "click",
-  e=>{
-    if(
-      e.target===
-      $("orderOverlay")
-    )
-      closeOrder();
-  }
-);
+  .addEventListener(
+    "click",
+    e=>{
+      if(
+        e.target===
+        $("orderOverlay")
+      )
+        closeOrder();
+    }
+  );
 
 
 document.addEventListener(
@@ -5906,13 +6506,6 @@ document.addEventListener(
     }
 
   }
-);
-
-
-$("customerQuantity")
-.addEventListener(
-  "input",
-  updateOrderAvailability
 );
 
 </script>
