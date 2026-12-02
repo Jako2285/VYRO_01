@@ -3,38 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#05070a">
 <title>AZMOUR FOOTBALL ACADEMY</title>
 
 <style>
 :root{
-  --bg:#07090d;
-  --panel:#10141b;
-  --panel2:#0c1016;
-  --line:#242b36;
+  --bg:#05070a;
+  --panel:#0d1117;
+  --panel2:#111720;
+  --line:#202832;
   --muted:#8d96a3;
-  --blue:#168cff;
-  --blue-soft:#68c4ff;
-  --blue-dim:#168cff18;
-  --green:#28d17c;
-  --yellow:#f3c84b;
-  --danger:#d9535d;
   --white:#f7f9fc;
+  --blue:#168bff;
+  --blue2:#72c8ff;
+  --green:#28d17c;
+  --red:#e0525d;
+  --yellow:#f0c75e;
 }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
 body{
   margin:0;
   background:var(--bg);
-  color:#fff;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Arial,Helvetica,sans-serif;
-  letter-spacing:.1px;
+  color:var(--white);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
 }
 button,input,textarea,select{font:inherit}
-button{
-  cursor:pointer;
-  transition:transform .18s ease,background .2s ease,border-color .2s ease,opacity .2s ease;
-}
+button{cursor:pointer;transition:.18s ease}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.45;cursor:not-allowed}
 .hidden{display:none!important}
@@ -48,29 +44,40 @@ header{
   border-bottom:1px solid var(--line);
   position:sticky;
   top:0;
-  background:rgba(7,9,13,.94);
+  z-index:20;
+  background:rgba(5,7,10,.94);
   backdrop-filter:blur(22px);
   -webkit-backdrop-filter:blur(22px);
-  z-index:10;
 }
 
-.logo{
+.logo-area{
   display:flex;
   align-items:center;
-  gap:10px;
-  font-weight:950;
-  font-size:18px;
-  letter-spacing:2px;
+  gap:11px;
+  min-width:0;
 }
-.logo img{
-  width:34px;
-  height:34px;
+
+.logo-img{
+  width:39px;
+  height:39px;
   object-fit:contain;
-  display:none;
+  display:block;
 }
-.logo img.visible{display:block}
+
+.logo-text{
+  font-size:14px;
+  font-weight:950;
+  letter-spacing:1.8px;
+  line-height:1.05;
+  white-space:nowrap;
+}
+
 .logo-text span{
-  color:var(--blue-soft);
+  display:block;
+  color:var(--blue2);
+  font-size:8px;
+  letter-spacing:2.2px;
+  margin-top:4px;
 }
 
 .actions{
@@ -79,39 +86,51 @@ header{
 }
 
 .btn{
-  border:1px solid #fff;
-  background:#fff;
-  color:#07090d;
+  border:1px solid rgba(255,255,255,.9);
+  background:var(--white);
+  color:#05070a;
   padding:12px 17px;
   font-weight:850;
-  border-radius:14px;
-  box-shadow:0 3px 12px #0003;
+  border-radius:13px;
+  box-shadow:0 4px 18px rgba(0,0,0,.22);
 }
-.btn:hover{opacity:.88}
+
+.btn:hover{transform:translateY(-1px)}
 
 .outline{
-  background:#ffffff08;
-  color:#fff;
-  border-color:#39414d;
+  background:#ffffff07;
+  color:var(--white);
+  border-color:#303944;
 }
+
 .outline:hover{
-  border-color:#168cff80;
-  background:#168cff0c;
+  border-color:#49627b;
+  background:#ffffff0c;
 }
+
 .blue{
   background:var(--blue);
-  border-color:var(--blue);
   color:white;
+  border-color:var(--blue);
 }
-.danger{
-  background:#3a1519;
-  color:#ff9da5;
-  border-color:#69242b;
+
+.red{
+  background:var(--red);
+  color:white;
+  border-color:var(--red);
 }
+
 .small{
   padding:9px 12px;
   font-size:12px;
   border-radius:11px;
+}
+
+.eyebrow{
+  color:#9ea8b5;
+  letter-spacing:3px;
+  font-size:9px;
+  font-weight:900;
 }
 
 .hero{
@@ -121,106 +140,73 @@ header{
   align-items:center;
   justify-content:center;
   text-align:center;
-  padding:50px 20px;
+  padding:35px 20px;
   position:relative;
   overflow:hidden;
   background:
-    radial-gradient(ellipse at 50% 25%,#10223b 0%,#0b111b 32%,#080a0f 63%,#07090d 85%);
+    radial-gradient(ellipse at 50% 25%,rgba(22,139,255,.09) 0%,rgba(13,17,23,.45) 30%,transparent 65%),
+    linear-gradient(180deg,#080b10 0%,#05070a 100%);
 }
 
 .hero:before{
   content:"";
   position:absolute;
-  width:390px;
-  height:390px;
-  border:1px solid #168cff22;
+  width:370px;
+  height:370px;
+  border:1px solid rgba(114,200,255,.10);
   border-radius:50%;
-  top:9%;
   left:50%;
+  top:17%;
   transform:translateX(-50%);
-  box-shadow:
-    0 0 100px #168cff0b,
-    inset 0 0 90px #168cff08;
-  pointer-events:none;
-}
-
-.hero:after{
-  content:"";
-  position:absolute;
-  width:240px;
-  height:1px;
-  background:linear-gradient(90deg,transparent,#168cff70,transparent);
-  top:24%;
-  left:50%;
-  transform:translateX(-50%) rotate(-25deg);
-  opacity:.45;
+  box-shadow:0 0 100px rgba(22,139,255,.06);
 }
 
 .hero-content{
-  max-width:780px;
+  width:min(760px,100%);
   position:relative;
   z-index:1;
-  animation:rise .7s ease both;
 }
 
 .hero-logo{
-  width:min(180px,42vw);
-  height:min(180px,42vw);
+  width:105px;
+  height:105px;
   object-fit:contain;
-  display:none;
   margin:0 auto 22px;
-  filter:drop-shadow(0 0 28px #168cff20);
-}
-.hero-logo.visible{display:block}
-
-.eyebrow{
-  color:#aeb8c6;
-  letter-spacing:3px;
-  font-size:10px;
-  font-weight:850;
+  filter:drop-shadow(0 10px 30px rgba(0,0,0,.45));
 }
 
 .hero h1{
-  font-size:clamp(42px,10vw,92px);
-  letter-spacing:-3px;
+  margin:0;
+  font-size:clamp(38px,10vw,88px);
   line-height:.95;
-  margin:22px 0 18px;
+  letter-spacing:-3px;
   font-weight:950;
-  text-shadow:0 8px 35px #000;
 }
 
 .hero h1 span{
-  color:var(--blue-soft);
+  color:var(--blue2);
 }
 
 .hero p{
-  color:#c8ced7;
-  line-height:1.85;
-  font-size:clamp(14px,2vw,18px);
-  max-width:620px;
-  margin:16px auto 0;
+  max-width:610px;
+  margin:19px auto 0;
+  color:#b9c0ca;
+  line-height:1.75;
+  font-size:clamp(14px,2vw,17px);
 }
 
 .hero-buttons{
   display:flex;
   justify-content:center;
-  gap:12px;
+  gap:10px;
   flex-wrap:wrap;
-  margin-top:30px;
-}
-
-.brand-line{
-  margin:25px auto 0;
-  color:#667180;
-  font-size:10px;
-  letter-spacing:3px;
-  font-weight:800;
+  margin-top:27px;
 }
 
 .section{
   max-width:1400px;
   margin:auto;
-  padding:42px 5% 70px;
+  padding:40px 5% 65px;
   min-height:70vh;
 }
 
@@ -230,14 +216,14 @@ header{
   justify-content:space-between;
   gap:15px;
   flex-wrap:wrap;
-  margin-bottom:25px;
+  margin-bottom:24px;
 }
 
 .heading h2{
   margin:8px 0 0;
   font-size:clamp(25px,4vw,34px);
-  font-weight:900;
-  letter-spacing:-.7px;
+  font-weight:950;
+  letter-spacing:-.8px;
 }
 
 .muted{color:var(--muted)}
@@ -245,33 +231,31 @@ header{
 .products{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:19px;
+  gap:17px;
 }
 
 .product{
-  background:linear-gradient(145deg,#121720,#0b0e13);
-  border:1px solid #252d38;
-  min-width:0;
+  background:linear-gradient(145deg,#111720,#090c11);
+  border:1px solid #1e2732;
   border-radius:18px;
   overflow:hidden;
-  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
-  animation:rise .45s ease both;
+  min-width:0;
+  transition:.25s ease;
 }
 
 .product:hover{
-  transform:translateY(-4px);
-  border-color:#168cff55;
-  box-shadow:0 15px 40px #0007;
+  transform:translateY(-3px);
+  border-color:#29405a;
+  box-shadow:0 15px 40px rgba(0,0,0,.35);
 }
 
 .product-image{
-  aspect-ratio:4/4.7;
-  background:
-    radial-gradient(ellipse at center,#151d29,#090c11);
+  aspect-ratio:1/1.13;
+  background:#0b0f14;
   position:relative;
   overflow:hidden;
   cursor:pointer;
-  padding:10px;
+  padding:8px;
 }
 
 .product-image img{
@@ -279,7 +263,7 @@ header{
   height:100%;
   object-fit:contain;
   display:block;
-  transition:transform .5s ease;
+  transition:.4s ease;
 }
 
 .product:hover .product-image img{
@@ -288,33 +272,33 @@ header{
 
 .image-hint{
   position:absolute;
-  right:10px;
-  bottom:10px;
-  width:34px;
-  height:34px;
-  border-radius:50%;
+  right:9px;
+  bottom:9px;
+  width:32px;
+  height:32px;
   display:grid;
   place-items:center;
-  background:#07090dd9;
-  border:1px solid #ffffff35;
-  backdrop-filter:blur(10px);
-  font-size:18px;
+  border-radius:50%;
+  background:#05070acc;
+  border:1px solid #ffffff25;
+  font-size:17px;
 }
 
 .product-info{
-  padding:15px;
+  padding:14px;
 }
 
 .product-info h3{
-  margin:0 0 8px;
-  font-size:16px;
+  margin:0 0 7px;
+  font-size:15px;
   font-weight:900;
 }
 
 .description{
-  font-size:12px;
-  line-height:1.7;
-  color:#aeb5bf;
+  color:#aeb6c1;
+  font-size:11px;
+  line-height:1.6;
+  min-height:35px;
   white-space:pre-wrap;
   display:-webkit-box;
   -webkit-line-clamp:2;
@@ -323,281 +307,292 @@ header{
 }
 
 .price{
-  font-weight:950;
   font-size:18px;
-  margin:13px 0;
+  font-weight:950;
+  margin:12px 0 7px;
 }
 
-.product-info button{
-  width:100%;
+.promo-card{
+  margin-bottom:6px;
+}
+
+.old-price{
+  color:#e0525d;
+  text-decoration:line-through;
+  font-size:13px;
+  font-weight:850;
+}
+
+.new-price{
+  color:var(--green);
+  font-size:20px;
+  font-weight:950;
+  margin-top:2px;
 }
 
 .stock{
-  font-size:11px;
+  font-size:10px;
   color:var(--green);
-  margin-bottom:13px;
-  display:flex;
-  align-items:center;
-  gap:6px;
+  margin:10px 0 12px;
+  font-weight:800;
 }
 
-.stock:before{
-  content:"";
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:currentColor;
-  display:inline-block;
-  flex-shrink:0;
-}
+.stock.low{color:#f0bd62}
+.stock.sold{color:#e0525d}
 
-.stock.low{color:#ffbd65}
-.stock.sold{color:#ff6c6c}
-
-.sizes-mini{
+.size-mini{
   display:flex;
-  gap:5px;
   flex-wrap:wrap;
-  margin-bottom:12px;
+  gap:4px;
+  margin:8px 0;
 }
 
-.size-chip{
+.size-mini span{
+  border:1px solid #28323e;
+  border-radius:7px;
+  padding:4px 7px;
+  color:#b9c1cb;
   font-size:9px;
   font-weight:850;
-  letter-spacing:.5px;
-  border:1px solid #303946;
-  border-radius:7px;
-  padding:4px 6px;
-  color:#b9c2ce;
 }
 
-.size-chip.available{
-  border-color:#168cff45;
-  color:#9dd7ff;
-  background:#168cff08;
+.size-mini span.available{
+  border-color:#31506e;
+  color:#d8e7f7;
+}
+
+.product .btn{
+  width:100%;
 }
 
 .empty{
-  border:1px dashed #343c48;
-  border-radius:18px;
+  border:1px dashed #303944;
+  border-radius:16px;
   padding:35px;
   text-align:center;
-  color:#77808d;
+  color:#7d8792;
   grid-column:1/-1;
 }
 
 footer{
-  padding:28px 20px;
+  padding:25px;
   text-align:center;
-  color:#68717e;
+  color:#68717c;
   border-top:1px solid var(--line);
   font-size:10px;
-  letter-spacing:1.5px;
+  letter-spacing:1px;
 }
+
+/* MODALS */
 
 .overlay{
   position:fixed;
   inset:0;
-  background:#000c;
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  z-index:20;
+  background:rgba(0,0,0,.82);
+  backdrop-filter:blur(13px);
+  -webkit-backdrop-filter:blur(13px);
+  z-index:50;
   display:flex;
   align-items:center;
   justify-content:center;
   padding:18px;
-  animation:fade .2s ease;
 }
 
 .modal{
-  width:min(440px,100%);
-  max-height:90vh;
-  max-height:90svh;
+  width:min(470px,100%);
+  max-height:92vh;
+  max-height:92svh;
   overflow:auto;
-  background:linear-gradient(150deg,#121820,#0c1016);
-  border:1px solid #303946;
-  border-radius:23px;
-  padding:24px;
-  box-shadow:0 25px 100px #0009;
-  animation:rise .25s ease;
+  background:linear-gradient(145deg,#111720,#0a0d12);
+  border:1px solid #28313c;
+  border-radius:21px;
+  padding:22px;
+  box-shadow:0 30px 100px #000b;
 }
 
-.modal h2{
-  margin-top:0;
-  letter-spacing:-.5px;
-}
+/* PRODUCT DETAIL — TWO HALVES */
 
-.modal.product-modal{
-  width:min(1000px,100%);
-  max-height:94vh;
-  max-height:94svh;
+.product-modal{
+  width:min(980px,100%);
+  max-height:91vh;
+  max-height:91svh;
   padding:0;
-  overflow:auto;
-}
-
-#productDetailContent{
-  display:grid;
-  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
-  min-height:500px;
-}
-
-.detail-image{
-  min-height:500px;
-  background:radial-gradient(ellipse at center,#151e2a,#090c11);
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
   overflow:hidden;
 }
 
-.detail-image img{
-  width:100%;
-  height:100%;
-  max-height:75vh;
-  object-fit:contain;
-  display:block;
-}
-
-.close-detail{
-  position:absolute;
-  z-index:2;
-  top:12px;
-  right:12px;
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  border:1px solid #ffffff35;
-  background:#07090dd9;
-  color:white;
-  font-size:23px;
+.product-detail{
   display:grid;
-  place-items:center;
+  grid-template-columns:48% 52%;
+  min-height:600px;
+  height:min(760px,91vh);
 }
 
-.detail-content{
-  padding:clamp(22px,4vw,42px);
-  align-self:center;
-}
-
-.detail-content h2{
-  font-size:clamp(25px,3vw,36px);
-  font-weight:950;
-  line-height:1.15;
-  margin:14px 0;
-}
-
-.detail-description{
-  white-space:pre-wrap;
-  line-height:1.9;
-  color:#c2c8d0;
-  font-size:14px;
-  margin:20px 0;
-}
-
-.detail-price{
-  font-size:30px;
-  font-weight:950;
-  margin:20px 0;
-}
-
-.size-selector{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:7px;
-  margin:10px 0 17px;
-}
-
-.size-option{
+.detail-left{
   position:relative;
-}
-
-.size-option input{
-  position:absolute;
-  opacity:0;
-  pointer-events:none;
-}
-
-.size-option label{
+  background:#090d12;
   display:flex;
   align-items:center;
   justify-content:center;
-  min-height:43px;
-  border:1px solid #343c48;
-  border-radius:11px;
-  color:#aeb7c3;
-  font-size:12px;
-  font-weight:900;
-  cursor:pointer;
-  transition:.18s ease;
+  overflow:hidden;
+  border-right:1px solid #252e38;
 }
 
-.size-option input:checked+label{
-  border-color:var(--blue);
-  color:#fff;
-  background:#168cff15;
-  box-shadow:0 0 0 1px #168cff25;
+.detail-left img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:25px;
 }
 
-.size-option.disabled label{
-  opacity:.28;
+.detail-close{
+  position:absolute;
+  top:13px;
+  right:13px;
+  z-index:5;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1px solid #ffffff35;
+  background:#05070ad9;
+  color:white;
+  font-size:22px;
+}
+
+.detail-right{
+  padding:clamp(20px,3vw,36px);
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.detail-right h2{
+  font-size:clamp(25px,4vw,38px);
+  margin:9px 0 8px;
+  line-height:1.05;
+  font-weight:950;
+}
+
+.detail-description{
+  color:#aeb7c2;
+  line-height:1.7;
+  font-size:13px;
+  white-space:pre-wrap;
+  margin:12px 0 15px;
+}
+
+.detail-price{
+  margin:5px 0 12px;
+}
+
+.detail-price .old{
+  display:block;
+  color:#e0525d;
   text-decoration:line-through;
-  cursor:not-allowed;
+  font-size:14px;
+  font-weight:850;
 }
 
-.size-stock{
+.detail-price .new{
+  display:block;
+  color:var(--green);
+  font-size:29px;
+  line-height:1.1;
+  font-weight:950;
+}
+
+.detail-price .normal{
+  color:white;
+  font-size:29px;
+  font-weight:950;
+}
+
+.option-title{
+  font-size:10px;
+  color:#9ba5b0;
+  font-weight:900;
+  letter-spacing:1.4px;
+  margin-bottom:7px;
+}
+
+.size-options{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+
+.size-option{
+  min-width:43px;
+  padding:9px 10px;
+  border:1px solid #303b48;
+  background:#080b0f;
+  color:#dfe5ec;
+  border-radius:9px;
   font-size:11px;
-  color:#87919f;
-  margin:-4px 0 15px;
+  font-weight:900;
+}
+
+.size-option.selected{
+  border-color:var(--blue);
+  background:rgba(22,139,255,.10);
+  color:#fff;
+  box-shadow:0 0 0 1px rgba(22,139,255,.18);
+}
+
+.size-option.disabled{
+  opacity:.3;
+  text-decoration:line-through;
+}
+
+.choice-section{
+  margin-top:13px;
 }
 
 .field{
   display:flex;
   flex-direction:column;
-  gap:7px;
-  margin:14px 0;
+  gap:6px;
+  margin:12px 0;
 }
 
 .field label{
-  font-size:11px;
-  color:#aeb6c1;
-  font-weight:800;
-  letter-spacing:.4px;
+  font-size:10px;
+  color:#9ea7b2;
+  font-weight:900;
+  letter-spacing:1px;
 }
 
 .field input,
 .field textarea,
 .field select{
   width:100%;
-  padding:13px;
-  background:#080b10;
-  color:#fff;
-  border:1px solid #303946;
-  border-radius:12px;
+  padding:11px 12px;
+  background:#080b0f;
+  color:white;
+  border:1px solid #2b3540;
+  border-radius:10px;
   outline:none;
-  transition:border-color .2s,box-shadow .2s;
+  transition:.2s;
 }
 
 .field input:focus,
 .field textarea:focus,
 .field select:focus{
-  border-color:#168cff90;
-  box-shadow:0 0 0 3px #168cff0d;
+  border-color:#397cb4;
 }
 
 .field textarea{
-  min-height:85px;
+  min-height:72px;
   resize:vertical;
 }
 
 .field input[type=file]{
-  padding:9px;
+  padding:8px;
 }
 
 .row{
   display:flex;
-  gap:9px;
+  gap:8px;
 }
 
 .row>*{
@@ -605,27 +600,55 @@ footer{
   min-width:0;
 }
 
+.order-total{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:12px 0;
+  border-top:1px solid #252d36;
+  margin-top:10px;
+}
+
+.order-total span{
+  color:#8e98a5;
+  font-size:11px;
+}
+
+.order-total strong{
+  font-size:20px;
+}
+
+.form-help{
+  font-size:10px;
+  color:#7f8995;
+  line-height:1.5;
+  margin-top:5px;
+}
+
+/* ADMIN */
+
 .admin-layout{
   display:grid;
-  grid-template-columns:185px minmax(0,1fr);
-  gap:25px;
+  grid-template-columns:180px minmax(0,1fr);
+  gap:24px;
 }
 
 .admin-nav{
   display:flex;
   flex-direction:column;
-  gap:8px;
+  gap:7px;
 }
 
 .admin-nav button{
   text-align:left;
-  border-radius:12px;
+  border-radius:11px;
 }
 
 .admin-nav button.active{
-  border-color:#168cff80;
-  color:#9dd7ff;
-  background:#168cff0c;
+  border-color:rgba(22,139,255,.6);
+  color:#8bcfff;
+  background:rgba(22,139,255,.07);
 }
 
 .admin-content{
@@ -633,50 +656,49 @@ footer{
 }
 
 .notice{
-  padding:14px;
-  background:#0f141b;
-  border:1px solid #29313d;
-  border-radius:14px;
-  color:#aab3bf;
-  font-size:11px;
-  line-height:1.7;
+  padding:13px 14px;
+  background:#0d1117;
+  border:1px solid #27303a;
+  border-radius:13px;
+  color:#9da7b2;
+  font-size:10px;
+  line-height:1.6;
   margin-bottom:20px;
 }
 
 .stats{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
+  gap:9px;
   margin:20px 0;
 }
 
 .stat{
-  background:linear-gradient(145deg,#121820,#0d1117);
-  border:1px solid #29313d;
-  border-radius:16px;
-  padding:16px;
+  background:#0d1117;
+  border:1px solid #252e38;
+  border-radius:14px;
+  padding:15px;
 }
 
 .stat span{
   display:block;
-  color:#808995;
-  font-size:10px;
-  margin-bottom:8px;
-  letter-spacing:.7px;
+  color:#7f8995;
+  font-size:9px;
+  margin-bottom:7px;
+  font-weight:800;
 }
 
 .stat strong{
-  font-size:25px;
-  overflow-wrap:anywhere;
+  font-size:23px;
 }
 
 .admin-product,
 .order-card{
-  background:linear-gradient(145deg,#111720,#0b0f14);
-  border:1px solid #29313d;
-  border-radius:16px;
-  padding:16px;
-  margin-bottom:12px;
+  background:linear-gradient(145deg,#10151c,#090c11);
+  border:1px solid #252e38;
+  border-radius:15px;
+  padding:14px;
+  margin-bottom:10px;
 }
 
 .admin-product{
@@ -687,72 +709,28 @@ footer{
 }
 
 .admin-product img{
-  width:65px;
-  height:78px;
+  width:62px;
+  height:72px;
   object-fit:contain;
-  background:#080b10;
-  border-radius:10px;
+  background:#080b0f;
+  border-radius:9px;
 }
 
 .admin-product-info{
   flex:1;
-  min-width:100px;
+  min-width:110px;
 }
 
 .admin-product-info strong{
   display:block;
-  margin-bottom:6px;
-  font-weight:900;
+  margin-bottom:5px;
+  font-size:13px;
 }
 
 .admin-product-actions{
   display:flex;
-  gap:6px;
+  gap:5px;
   flex-wrap:wrap;
-}
-
-.inventory-grid{
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:7px;
-  margin-top:8px;
-}
-
-.inventory-box{
-  background:#080b10;
-  border:1px solid #29313d;
-  border-radius:10px;
-  padding:9px;
-}
-
-.inventory-box span{
-  display:block;
-  font-size:9px;
-  color:#808995;
-  font-weight:900;
-  margin-bottom:5px;
-}
-
-.inventory-box input{
-  width:100%;
-  background:transparent;
-  border:0;
-  outline:0;
-  color:white;
-  font-size:15px;
-  font-weight:900;
-  padding:0;
-}
-
-.legacy-warning{
-  margin:10px 0;
-  padding:10px;
-  border:1px solid #6a5420;
-  background:#332b12;
-  color:#e9d28a;
-  border-radius:10px;
-  font-size:10px;
-  line-height:1.6;
 }
 
 .order-top{
@@ -764,169 +742,187 @@ footer{
 }
 
 .order-top strong{
-  font-size:16px;
-  font-weight:950;
+  font-size:14px;
 }
 
 .order-details{
   white-space:pre-wrap;
-  color:#dfe4ea;
-  font-size:14px;
-  line-height:1.9;
-  margin:14px 0;
-  font-weight:600;
+  color:#dce2e9;
+  font-size:12px;
+  line-height:1.8;
+  margin:12px 0;
   overflow-wrap:anywhere;
 }
 
 .badge{
-  font-size:10px;
+  font-size:9px;
   font-weight:900;
-  padding:7px 10px;
-  background:#252c35;
-  border-radius:8px;
+  padding:6px 8px;
+  border-radius:7px;
 }
 
-.badge.status-done{
-  background:#157347;
+.status-done{
+  background:#12603e;
   color:#fff;
-  border:1px solid #28a66b;
+  border:1px solid #258a5c;
 }
 
-.badge.status-wait{
-  background:#f3c84b;
-  color:#171717;
-  border:1px solid #f8d66e;
+.status-wait{
+  background:#725d16;
+  color:#fff;
+  border:1px solid #9b7e1e;
 }
 
-.badge.status-reject{
-  background:#552027;
-  color:#ff9da5;
-  border:1px solid #8d3842;
+.status-reject{
+  background:#67252c;
+  color:#fff;
+  border:1px solid #93404a;
 }
 
 .order-items{
-  border-top:1px solid #303844;
-  padding-top:12px;
-  font-size:13px;
-  line-height:1.9;
-  color:#e6eaf0;
-  overflow-wrap:anywhere;
+  border-top:1px solid #27303a;
+  padding-top:10px;
+  font-size:11px;
+  line-height:1.8;
+  color:#d8dee6;
 }
 
 .order-items strong{
-  font-size:15px;
-  font-weight:950;
-  color:#fff;
+  color:white;
 }
 
 .order-status-actions{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:8px;
-  margin-top:15px;
+  gap:6px;
+  margin-top:13px;
 }
 
 .order-status-actions button{
-  font-size:12px;
+  font-size:10px;
   font-weight:950;
-  padding:12px 8px;
-  border-radius:11px;
+  padding:10px 6px;
+  border-radius:9px;
   border:1px solid transparent;
 }
 
-.order-status-actions .status-done{
-  background:#157347;
-  color:#fff;
-  border-color:#28a66b;
-}
-
-.order-status-actions .status-wait{
-  background:#f3c84b;
-  color:#171717;
-  border-color:#f8d66e;
-}
-
-.order-status-actions .status-reject{
-  background:#552027;
-  color:#ff9da5;
-  border-color:#8d3842;
-}
-
 .order-status-actions button.current{
-  outline:2px solid #fff;
-  outline-offset:2px;
+  outline:1px solid white;
+  outline-offset:1px;
 }
 
 .check{
   display:flex;
   align-items:center;
-  gap:9px;
-  font-size:12px;
+  gap:8px;
+  font-size:11px;
 }
 
 .check input{
   width:auto;
 }
 
-.customize-card{
-  background:linear-gradient(145deg,#111720,#0b0f14);
-  border:1px solid #29313d;
-  border-radius:16px;
-  padding:18px;
-  margin-bottom:15px;
-}
-
-.customize-card h3{
-  margin-top:0;
-}
-
-.logo-preview{
-  width:130px;
-  height:130px;
-  border:1px dashed #39414d;
-  border-radius:15px;
+.size-admin{
   display:grid;
-  place-items:center;
-  background:#080b10;
-  overflow:hidden;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:6px;
 }
 
-.logo-preview img{
-  max-width:100%;
-  max-height:100%;
-  object-fit:contain;
+.size-admin .field{
+  margin:0;
 }
 
-#toast{
-  position:fixed;
-  bottom:calc(20px + env(safe-area-inset-bottom));
-  left:50%;
-  transform:translateX(-50%);
-  background:#f6f6f6;
-  color:#111;
-  padding:13px 18px;
-  z-index:40;
-  max-width:90%;
-  font-size:12px;
-  border-radius:14px;
-  box-shadow:0 8px 35px #0008;
+.size-admin label{
   text-align:center;
+}
+
+.size-admin input{
+  text-align:center;
+  padding:10px 4px;
+}
+
+.feature-box{
+  border:1px solid #26313d;
+  border-radius:13px;
+  padding:13px;
+  margin:12px 0;
+  background:#090d12;
+}
+
+.feature-box-title{
+  font-size:11px;
+  font-weight:950;
+  margin-bottom:8px;
+}
+
+.feature-box small{
+  display:block;
+  color:#7f8995;
+  line-height:1.5;
+  margin-top:6px;
+}
+
+.number-admin{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:8px;
+}
+
+.number-admin label{
+  position:relative;
+  cursor:pointer;
+}
+
+.number-admin input{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+}
+
+.number-admin span{
+  display:block;
+  min-width:34px;
+  padding:8px 6px;
+  text-align:center;
+  border:1px solid #2a3440;
+  border-radius:8px;
+  color:#aeb7c2;
+  font-size:10px;
+  font-weight:850;
+}
+
+.number-admin input:checked+span{
+  color:#fff;
+  border-color:var(--blue);
+  background:rgba(22,139,255,.12);
+}
+
+.backup-row{
+  display:flex;
+  gap:8px;
 }
 
 hr{
   border:0;
-  border-top:1px solid #29313d;
+  border-top:1px solid #252e38;
   margin:25px 0;
 }
 
-@keyframes rise{
-  from{opacity:0;transform:translateY(12px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-@keyframes fade{
-  from{opacity:0}
-  to{opacity:1}
+#toast{
+  position:fixed;
+  bottom:calc(18px + env(safe-area-inset-bottom));
+  left:50%;
+  transform:translateX(-50%);
+  background:#f5f7fa;
+  color:#080b0f;
+  padding:11px 16px;
+  z-index:100;
+  max-width:90%;
+  font-size:11px;
+  border-radius:12px;
+  box-shadow:0 8px 35px #0009;
+  text-align:center;
 }
 
 @media(max-width:900px){
@@ -945,16 +941,12 @@ hr{
 
   .admin-nav button{
     text-align:center;
-    font-size:11px;
-    padding:10px 4px;
+    font-size:10px;
+    padding:9px 4px;
   }
 
-  #productDetailContent{
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  }
-
-  .detail-image{
-    min-height:420px;
+  .product-detail{
+    height:min(700px,88vh);
   }
 }
 
@@ -964,81 +956,91 @@ hr{
     padding:0 4%;
   }
 
-  .logo{
-    font-size:15px;
-    letter-spacing:1.5px;
+  .logo-img{
+    width:33px;
+    height:33px;
   }
 
-  .logo img{
-    width:29px;
-    height:29px;
+  .logo-text{
+    font-size:11px;
   }
 
-  .actions{
-    gap:5px;
+  .logo-text span{
+    font-size:7px;
   }
 
   .actions .btn{
-    padding:9px 9px;
+    padding:8px 9px;
     font-size:9px;
   }
 
   .hero{
-    min-height:85vh;
-    min-height:85svh;
-    padding:40px 18px;
-  }
-
-  .hero h1{
-    letter-spacing:-2px;
+    min-height:calc(100svh - 60px);
   }
 
   .hero-logo{
-    width:130px;
-    height:130px;
+    width:82px;
+    height:82px;
+  }
+
+  .hero h1{
+    font-size:46px;
+    letter-spacing:-2px;
+  }
+
+  .hero p{
+    font-size:13px;
   }
 
   .section{
-    padding:30px 4% 50px;
+    padding:28px 4% 50px;
   }
 
   .products{
     grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
+    gap:9px;
   }
 
   .product{
-    border-radius:15px;
+    border-radius:14px;
   }
 
   .product-image{
-    padding:6px;
+    padding:5px;
   }
 
   .product-info{
-    padding:10px;
+    padding:9px;
   }
 
   .product-info h3{
     font-size:13px;
   }
 
-  .product-info button{
-    font-size:10px;
-    padding:11px 4px;
+  .description{
+    font-size:9px;
+    min-height:29px;
   }
 
   .price{
     font-size:15px;
   }
 
+  .new-price{
+    font-size:17px;
+  }
+
   .stock{
     font-size:9px;
   }
 
-  .size-chip{
+  .size-mini span{
     font-size:8px;
     padding:3px 5px;
+  }
+
+  .admin-nav{
+    grid-template-columns:repeat(3,minmax(0,1fr));
   }
 
   .stats{
@@ -1049,85 +1051,132 @@ hr{
     grid-column:1/-1;
   }
 
-  .admin-product-actions{
+  /*
+    On phones the product/order screen remains split:
+    left = image
+    right = choices/form
+    The right side scrolls independently, so the whole page
+    does not need to be dragged downward.
+  */
+  .product-modal{
     width:100%;
+    max-width:none;
+    max-height:92svh;
+    border-radius:17px;
   }
 
-  .admin-nav{
-    grid-template-columns:repeat(3,minmax(0,1fr));
+  .product-detail{
+    grid-template-columns:43% 57%;
+    height:82svh;
+    min-height:0;
   }
 
-  .inventory-grid{
-    grid-template-columns:repeat(5,minmax(0,1fr));
+  .detail-left{
+    min-width:0;
+    border-right:1px solid #252e38;
   }
 
-  .inventory-box{
+  .detail-left img{
+    padding:8px;
+  }
+
+  .detail-right{
+    padding:14px 12px;
+    justify-content:flex-start;
+  }
+
+  .detail-right h2{
+    font-size:20px;
+    margin:6px 0;
+  }
+
+  .detail-description{
+    font-size:9px;
+    line-height:1.55;
+    margin:8px 0;
+  }
+
+  .detail-price .old{
+    font-size:10px;
+  }
+
+  .detail-price .new,
+  .detail-price .normal{
+    font-size:21px;
+  }
+
+  .option-title{
+    font-size:8px;
+    margin-bottom:5px;
+  }
+
+  .size-option{
+    min-width:32px;
     padding:7px 5px;
+    font-size:9px;
   }
 
-  .inventory-box span{
+  .choice-section{
+    margin-top:9px;
+  }
+
+  .field{
+    margin:8px 0;
+    gap:4px;
+  }
+
+  .field label{
     font-size:8px;
   }
 
-  .inventory-box input{
-    font-size:14px;
+  .field input,
+  .field textarea,
+  .field select{
+    padding:8px 8px;
+    font-size:10px;
+    border-radius:8px;
   }
 
-  #productDetailContent{
-    grid-template-columns:1fr;
-    min-height:0;
+  .field textarea{
+    min-height:52px;
   }
 
-  .detail-image{
-    min-height:0;
-    height:min(48vh,420px);
-    padding:14px;
+  .form-help{
+    font-size:8px;
   }
 
-  .detail-image img{
-    height:100%;
-    max-height:46vh;
+  .order-total{
+    padding:9px 0;
   }
 
-  .detail-content{
-    padding:20px;
+  .order-total span{
+    font-size:9px;
   }
 
-  .detail-content h2{
-    font-size:25px;
+  .order-total strong{
+    font-size:16px;
   }
 
-  .detail-price{
-    font-size:27px;
+  .detail-right .btn{
+    padding:10px 7px;
+    font-size:9px;
   }
 
-  .modal.product-modal{
-    max-height:92vh;
-    max-height:92svh;
-  }
-
-  .order-details{
-    font-size:13px;
-  }
-
-  .order-status-actions{
-    gap:6px;
-  }
-
-  .order-status-actions button{
-    font-size:11px;
-    padding:12px 4px;
-  }
-
-  .size-selector{
+  .row{
     gap:5px;
+  }
+
+  .size-admin{
+    gap:4px;
+  }
+
+  .size-admin input{
+    font-size:10px;
   }
 }
 
 @media(prefers-reduced-motion:reduce){
-  *,
-  *::before,
-  *::after{
+  *,*::before,*::after{
     animation-duration:.01ms!important;
     transition-duration:.01ms!important;
     scroll-behavior:auto!important;
@@ -1139,9 +1188,12 @@ hr{
 <body>
 
 <header>
-  <div class="logo">
-    <img id="headerLogo" alt="Academy logo">
-    <div class="logo-text">AZMOUR <span>FOOTBALL ACADEMY</span></div>
+  <div class="logo-area">
+    <img id="headerLogo" class="logo-img hidden" alt="AZMOUR FOOTBALL ACADEMY">
+    <div class="logo-text">
+      AZMOUR FOOTBALL ACADEMY
+      <span>OFFICIAL STORE</span>
+    </div>
   </div>
 
   <div class="actions">
@@ -1155,7 +1207,7 @@ hr{
 <section id="homePage" class="hero">
   <div class="hero-content">
 
-    <img id="heroLogo" class="hero-logo" alt="AZMOUR FOOTBALL ACADEMY">
+    <img id="heroLogo" class="hero-logo hidden" alt="AZMOUR FOOTBALL ACADEMY">
 
     <div class="eyebrow" id="heroTag">AZMOUR FOOTBALL ACADEMY</div>
 
@@ -1164,16 +1216,12 @@ hr{
     </h1>
 
     <p id="heroDescription">
-      Official academy store. Discover the official collection of Azmour Football Academy.
+      Official products of Azmour Football Academy. Wear the colours. Represent the team.
     </p>
 
     <div class="hero-buttons">
-      <button class="btn" onclick="showPage('shop')">SHOP COLLECTION</button>
-      <button class="btn outline" onclick="showPage('home')">ACADEMY</button>
-    </div>
-
-    <div class="brand-line" id="heroSubline">
-      OFFICIAL ACADEMY · LIMITED COLLECTION
+      <button class="btn" onclick="showPage('shop')">SHOP NOW</button>
+      <button class="btn outline" onclick="openParameters()">ADMIN</button>
     </div>
 
   </div>
@@ -1183,13 +1231,11 @@ hr{
 
   <div class="heading">
     <div>
-      <div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div>
-      <h2 id="shopTitle">OFFICIAL COLLECTION</h2>
+      <div class="eyebrow">OFFICIAL STORE</div>
+      <h2 id="shopTitle">AZMOUR COLLECTION</h2>
     </div>
 
-    <button class="btn outline small" onclick="showPage('home')">
-      BACK HOME
-    </button>
+    <button class="btn outline small" onclick="showPage('home')">BACK HOME</button>
   </div>
 
   <p id="shopDescription" class="muted"></p>
@@ -1203,12 +1249,10 @@ hr{
   <div class="heading">
     <div>
       <div class="eyebrow">PRIVATE AREA</div>
-      <h2>ADMIN PANEL</h2>
+      <h2>CONTROL PANEL</h2>
     </div>
 
-    <button class="btn outline small" onclick="logout()">
-      LOG OUT
-    </button>
+    <button class="btn outline small" onclick="logout()">LOG OUT</button>
   </div>
 
   <div id="connectionNotice" class="notice"></div>
@@ -1216,52 +1260,26 @@ hr{
   <div class="admin-layout">
 
     <nav class="admin-nav">
-
-      <button class="btn outline active"
-              data-tab="dashboard"
-              onclick="openTab('dashboard')">
-        Dashboard
-      </button>
-
-      <button class="btn outline"
-              data-tab="products"
-              onclick="openTab('products')">
-        Products
-      </button>
-
-      <button class="btn outline"
-              data-tab="orders"
-              onclick="openTab('orders')">
-        Orders
-      </button>
-
-      <button class="btn outline"
-              data-tab="customize"
-              onclick="openTab('customize')">
-        Customize
-      </button>
-
-      <button class="btn outline"
-              data-tab="settings"
-              onclick="openTab('settings')">
-        Settings
-      </button>
-
+      <button class="btn outline active" data-tab="dashboard" onclick="openTab('dashboard')">Dashboard</button>
+      <button class="btn outline" data-tab="products" onclick="openTab('products')">Products</button>
+      <button class="btn outline" data-tab="orders" onclick="openTab('orders')">Orders</button>
+      <button class="btn outline" data-tab="customize" onclick="openTab('customize')">Customize</button>
+      <button class="btn outline" data-tab="settings" onclick="openTab('settings')">Settings</button>
     </nav>
 
     <div id="adminContent" class="admin-content"></div>
 
   </div>
-
 </section>
 
 </main>
 
 <footer id="footerText">
-  © 2026 AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE · ALL RIGHTS RESERVED
+  © 2026 AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE · ALL RIGHTS RESERVED.
 </footer>
 
-<!-- ADMIN PASSWORD -->
+
+<!-- PASSWORD -->
 
 <div id="passwordOverlay" class="overlay hidden">
 
@@ -1270,36 +1288,23 @@ hr{
     <h2>ADMIN ACCESS</h2>
 
     <p class="muted">
-      Enter your administrator password.
+      Enter the administrator password.
     </p>
 
     <div class="field">
       <label>PASSWORD</label>
-      <input
-        id="passwordInput"
-        type="password"
-        required
-        autocomplete="current-password">
+      <input id="passwordInput" type="password" required autocomplete="current-password">
     </div>
 
     <div class="row">
-      <button
-        class="btn outline"
-        type="button"
-        onclick="closePassword()">
-        CANCEL
-      </button>
-
-      <button
-        class="btn"
-        type="submit">
-        ENTER
-      </button>
+      <button class="btn outline" type="button" onclick="closePassword()">CANCEL</button>
+      <button class="btn" type="submit">ENTER</button>
     </div>
 
   </form>
 
 </div>
+
 
 <!-- ORDER -->
 
@@ -1311,97 +1316,51 @@ hr{
 
     <p id="orderSummary" class="muted"></p>
 
-    <div class="field">
-      <label>SIZE *</label>
-
-      <select id="customerSize" required onchange="updateOrderAvailability()">
-        <option value="">SELECT SIZE</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="XXL">XXL</option>
-      </select>
-    </div>
-
-    <div id="orderSizeStock" class="size-stock">
-      Select your size.
-    </div>
+    <div id="orderOptions"></div>
 
     <div class="field">
       <label>FULL NAME *</label>
-      <input
-        id="customerName"
-        maxlength="100"
-        required
-        autocomplete="name">
+      <input id="customerName" maxlength="100" required autocomplete="name">
     </div>
 
     <div class="field">
       <label>PHONE NUMBER *</label>
-      <input
-        id="customerPhone"
-        type="tel"
-        maxlength="30"
-        required
-        autocomplete="tel">
+      <input id="customerPhone" type="tel" maxlength="30" required autocomplete="tel">
     </div>
 
     <div class="field">
       <label>DELIVERY ADDRESS *</label>
-      <textarea
-        id="customerAddress"
-        maxlength="500"
-        required
-        autocomplete="street-address"></textarea>
+      <textarea id="customerAddress" maxlength="500" required autocomplete="street-address"></textarea>
     </div>
 
     <div class="field">
       <label>QUANTITY *</label>
-      <input
-        id="customerQuantity"
-        type="number"
-        min="1"
-        step="1"
-        value="1"
-        required
-        onchange="updateOrderAvailability()">
+      <input id="customerQuantity" type="number" min="1" step="1" value="1" required oninput="updateOrderTotal()">
     </div>
 
-    <div id="orderStockInfo" class="stock">
-      Select a size.
-    </div>
+    <div id="orderStockInfo" class="stock"></div>
 
     <div class="field">
-      <label>NOTES (OPTIONAL)</label>
-      <textarea
-        id="customerNotes"
-        maxlength="500"></textarea>
+      <label>NOTES</label>
+      <textarea id="customerNotes" maxlength="500" placeholder="Optional"></textarea>
+    </div>
+
+    <div class="order-total">
+      <span>TOTAL</span>
+      <strong id="orderTotal">0 TND</strong>
     </div>
 
     <div class="row">
-
-      <button
-        class="btn outline"
-        type="button"
-        onclick="closeOrder()">
-        CANCEL
-      </button>
-
-      <button
-        id="confirmOrderBtn"
-        class="btn"
-        type="submit">
-        CONFIRM ORDER
-      </button>
-
+      <button class="btn outline" type="button" onclick="closeOrder()">CANCEL</button>
+      <button class="btn blue" id="confirmOrderBtn" type="submit">CONFIRM ORDER</button>
     </div>
 
   </form>
 
 </div>
 
-<!-- PRODUCT DETAILS -->
+
+<!-- PRODUCT DETAIL -->
 
 <div id="productDetailOverlay"
      class="overlay hidden"
@@ -1413,58 +1372,62 @@ hr{
 
 </div>
 
-<div id="toast"
-     class="hidden"
-     role="status"
-     aria-live="polite"></div>
+
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+
 
 <script>
 
 /* =========================================================
-   AZMOUR FOOTBALL ACADEMY STORE
+   AZMOUR FOOTBALL ACADEMY OFFICIAL STORE
    ========================================================= */
 
-const STAFF_PASSWORD="AZMOUR 2026";
+const STAFF_PASSWORD = "AZMOUR 2026";
 
-const SIZES=["S","M","L","XL","XXL"];
-
-const firebaseConfig={
-  apiKey:"AIzaSyBg7mf9-RghLNKwspal_2d9jKHG4VMHy-w",
-  authDomain:"vyro-7d190.firebaseapp.com",
-  databaseURL:"https://vyro-7d190-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId:"vyro-7d190",
-  storageBucket:"vyro-7d190.firebasestorage.app",
-  messagingSenderId:"377590792321",
-  appId:"1:377590792321:web:f15a244aa0db16a7884d80",
-  measurementId:"G-QSB0BL3ECE"
+const firebaseConfig = {
+  apiKey: "AIzaSyBg7mf9-RghLNKwspal_2d9jKHG4VMHy-w",
+  authDomain: "vyro-7d190.firebaseapp.com",
+  databaseURL: "https://vyro-7d190-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "vyro-7d190",
+  storageBucket: "vyro-7d190.firebasestorage.app",
+  messagingSenderId: "377590792321",
+  appId: "1:377590792321:web:f15a244aa0db16a7884d80",
+  measurementId: "G-QSB0BL3ECE"
 };
 
-const SDK="https://www.gstatic.com/firebasejs/10.14.1/";
+const SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
 
-const configured=
+const SIZES = ["S","M","L","XL","XXL"];
+
+const DEFAULT_NUMBERS = Array.from({length:99},(_,i)=>String(i+1));
+
+const configured =
   firebaseConfig.apiKey.startsWith("AIza") &&
   !firebaseConfig.projectId.startsWith("PASTE_") &&
   !firebaseConfig.databaseURL.startsWith("PASTE_") &&
   !firebaseConfig.storageBucket.startsWith("PASTE_");
 
-const defaults={
+
+const defaults = {
+
   settings:{
     heroTag:"AZMOUR FOOTBALL ACADEMY",
     heroTitle:"AZMOUR FOOTBALL",
-    heroDescription:"Official academy store. Discover the official collection of Azmour Football Academy.",
-    heroSubline:"OFFICIAL ACADEMY · LIMITED COLLECTION",
-    shopTitle:"OFFICIAL COLLECTION",
-    shopDescription:"Official products of Azmour Football Academy.",
-    footerText:"© 2026 AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE · ALL RIGHTS RESERVED",
+    heroDescription:"Official products of Azmour Football Academy. Wear the colours. Represent the team.",
+    shopTitle:"AZMOUR COLLECTION",
+    shopDescription:"Official academy products.",
+    footerText:"© 2026 AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE · ALL RIGHTS RESERVED.",
     currency:"TND",
     logo:""
   },
 
   products:[],
+
   orders:[]
 };
 
-let state=JSON.parse(JSON.stringify(defaults));
+
+let state = JSON.parse(JSON.stringify(defaults));
 
 let db=null;
 let storage=null;
@@ -1474,20 +1437,20 @@ let loggedIn=false;
 let activeTab="dashboard";
 let selectedProduct=null;
 let editingProduct=null;
-let toastTimer=null;
-let audioContext=null;
+let selectedSize="";
+let selectedNumber="";
+let toastTimer;
 
 
 /* =========================================================
-   BASIC HELPERS
+   HELPERS
    ========================================================= */
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const uid=()=>{
-  return Date.now().toString(36)+
-    Math.random().toString(36).slice(2,10);
-};
+const uid = () =>
+  Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+
 
 function esc(v){
   return String(v??"").replace(/[&<>"']/g,c=>({
@@ -1498,6 +1461,7 @@ function esc(v){
     "'":"&#39;"
   }[c]));
 }
+
 
 function imageURL(v){
   if(!v)return "";
@@ -1516,15 +1480,19 @@ function imageURL(v){
   return "";
 }
 
+
 function money(v){
   return (
     Number(v)||0
   ).toLocaleString(undefined,{
     maximumFractionDigits:3
-  })+
-  " "+
-  (state.settings.currency||"TND");
+  })+" "+(state.settings.currency||"TND");
 }
+
+
+/* =========================================================
+   SIZE SYSTEM
+   ========================================================= */
 
 function normalizeSizes(p){
 
@@ -1535,8 +1503,8 @@ function normalizeSizes(p){
       0,
       Math.floor(
         Number(
-          p?.sizes?.[size]
-        )||0
+          p?.sizes?.[size] ?? 0
+        )
       )
     );
   });
@@ -1544,141 +1512,91 @@ function normalizeSizes(p){
   return result;
 }
 
+
 function stockOf(p){
 
-  const sizes=normalizeSizes(p);
-
   return SIZES.reduce(
-    (total,size)=>total+sizes[size],
+    (sum,size)=>sum+normalizeSizes(p)[size],
     0
   );
 }
 
+
 function stockForSize(p,size){
 
-  if(!SIZES.includes(size))
-    return 0;
-
-  return normalizeSizes(p)[size];
+  return normalizeSizes(p)[size]||0;
 }
 
-function normalizeProduct(p){
 
-  const product={...p};
+function availableSizes(p){
 
-  if(!p.sizes || typeof p.sizes!=="object"){
+  const sizes=normalizeSizes(p);
 
-    product.legacyStock=Math.max(
-      0,
-      Math.floor(Number(p.stock)||0)
-    );
-
-    product.sizes=normalizeSizes({});
-  }else{
-
-    product.sizes=normalizeSizes(p);
-
-  }
-
-  return product;
+  return SIZES.filter(size=>sizes[size]>0);
 }
 
-function normalizeState(){
-
-  state.settings={
-    ...defaults.settings,
-    ...(state.settings||{})
-  };
-
-  state.products=Array.isArray(state.products)
-    ?state.products.map(normalizeProduct)
-    :[];
-
-  state.orders=Array.isArray(state.orders)
-    ?state.orders
-    :[];
-}
 
 function sizeSummary(p){
 
   const sizes=normalizeSizes(p);
 
-  return SIZES
-    .filter(size=>sizes[size]>0)
-    .map(size=>`${size} ${sizes[size]}`)
+  return SIZES.map(size=>`${size}: ${sizes[size]}`)
     .join(" · ");
 }
 
 
-/* =========================================================
-   SOUND
-   ========================================================= */
+function numberIsAvailable(p,number){
 
-function playClick(){
+  if(!p?.numberOptions?.enabled)
+    return false;
 
-  try{
+  const disabled=(p.numberOptions.disabledNumbers||[])
+    .map(String);
 
-    const AudioCtx=
-      window.AudioContext||
-      window.webkitAudioContext;
-
-    if(!AudioCtx)return;
-
-    if(!audioContext)
-      audioContext=new AudioCtx();
-
-    if(audioContext.state==="suspended")
-      audioContext.resume();
-
-    const oscillator=
-      audioContext.createOscillator();
-
-    const gain=
-      audioContext.createGain();
-
-    oscillator.type="sine";
-
-    oscillator.frequency.setValueAtTime(
-      520,
-      audioContext.currentTime
-    );
-
-    oscillator.frequency.exponentialRampToValueAtTime(
-      390,
-      audioContext.currentTime+.045
-    );
-
-    gain.gain.setValueAtTime(
-      .0001,
-      audioContext.currentTime
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-      .025,
-      audioContext.currentTime+.006
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-      .0001,
-      audioContext.currentTime+.055
-    );
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    oscillator.start();
-
-    oscillator.stop(
-      audioContext.currentTime+.06
-    );
-
-  }catch(e){}
+  return !disabled.includes(String(number));
 }
 
-document.addEventListener("click",e=>{
-  if(e.target.closest("button"))
-    playClick();
-});
+
+/* =========================================================
+   PROMO
+   ========================================================= */
+
+function hasPromo(p){
+
+  return !!(
+    p?.promo?.enabled &&
+    Number(p.promo.oldPrice)>0 &&
+    Number(p.promo.newPrice)>=0
+  );
+}
+
+
+function currentPrice(p){
+
+  return hasPromo(p)
+    ? Number(p.promo.newPrice)
+    : Number(p.price)||0;
+}
+
+
+function priceHTML(p){
+
+  if(hasPromo(p)){
+
+    return `
+      <div class="promo-card">
+        <div class="old-price">${money(p.promo.oldPrice)}</div>
+        <div class="new-price">${money(p.promo.newPrice)}</div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="price">
+      ${money(p.price)}
+    </div>
+  `;
+}
 
 
 /* =========================================================
@@ -1688,7 +1606,6 @@ document.addEventListener("click",e=>{
 function notify(message){
 
   $("toast").textContent=message;
-
   $("toast").classList.remove("hidden");
 
   clearTimeout(toastTimer);
@@ -1703,64 +1620,122 @@ function notify(message){
    LOCAL STORAGE
    ========================================================= */
 
+function normalizeState(data){
+
+  const d=data||{};
+
+  return {
+    settings:{
+      ...defaults.settings,
+      ...(d.settings||{})
+    },
+
+    products:Array.isArray(d.products)
+      ? d.products.map(normalizeProduct)
+      : [],
+
+    orders:Array.isArray(d.orders)
+      ? d.orders
+      : []
+  };
+}
+
+
+function normalizeProduct(p){
+
+  const product={...p};
+
+  /*
+    Legacy products used one "stock" field.
+    We DO NOT silently distribute that old stock
+    among sizes.
+  */
+
+  if(!product.sizes){
+
+    product.legacyStock=Math.max(
+      0,
+      Math.floor(Number(product.stock)||0)
+    );
+
+    product.sizes={
+      S:0,
+      M:0,
+      L:0,
+      XL:0,
+      XXL:0
+    };
+
+  }else{
+
+    product.sizes=normalizeSizes(product);
+
+  }
+
+  if(!product.numberOptions){
+
+    product.numberOptions={
+      enabled:false,
+      disabledNumbers:[]
+    };
+
+  }else{
+
+    product.numberOptions={
+      enabled:!!product.numberOptions.enabled,
+      disabledNumbers:Array.isArray(product.numberOptions.disabledNumbers)
+        ? product.numberOptions.disabledNumbers.map(String)
+        : []
+    };
+
+  }
+
+  product.playerNameEnabled=!!product.playerNameEnabled;
+
+  return product;
+}
+
+
 function saveLocal(){
 
   try{
 
     localStorage.setItem(
-      "azmour_football_academy_store",
+      "azmour_academy_store",
       JSON.stringify(state)
     );
 
   }catch(e){
 
-    notify("Storage is full. Use smaller images.");
+    notify("Storage is full. Use smaller product images.");
 
   }
 }
+
 
 function loadLocal(){
 
   try{
 
     const d=JSON.parse(
-      localStorage.getItem(
-        "azmour_football_academy_store"
-      )||"null"
+      localStorage.getItem("azmour_academy_store")||"null"
     );
 
-    if(d){
-
-      state={
-        settings:{
-          ...defaults.settings,
-          ...(d.settings||{})
-        },
-
-        products:Array.isArray(d.products)
-          ?d.products
-          :[],
-
-        orders:Array.isArray(d.orders)
-          ?d.orders
-          :[]
-      };
-
-      normalizeState();
-
-    }
+    if(d)
+      state=normalizeState(d);
 
   }catch(e){}
+
 }
 
 
 /* =========================================================
-   SAVE STATE
+   FIREBASE
    ========================================================= */
 
 async function saveState(){
 
-  normalizeState();
+  state=normalizeState(state);
 
   saveLocal();
 
@@ -1770,9 +1745,7 @@ async function saveState(){
 
     try{
 
-      await db
-        .ref("azmourFootballAcademy")
-        .set(state);
+      await db.ref("azmourAcademyStore").set(state);
 
     }catch(e){
 
@@ -1783,114 +1756,206 @@ async function saveState(){
       );
 
     }
+
   }
 
   updateNotice();
 }
 
 
+function updateNotice(){
+
+  const n=$("connectionNotice");
+
+  if(!n)return;
+
+  n.textContent=cloudReady
+    ? "CLOUD CONNECTED — products, stock and orders synchronize through Firebase."
+    : "LOCAL MODE — configure Firebase to synchronize products and orders across devices.";
+}
+
+
+function loadScript(src){
+
+  return new Promise((resolve,reject)=>{
+
+    const s=document.createElement("script");
+
+    s.src=src;
+
+    s.onload=resolve;
+
+    s.onerror=()=>{
+      reject(
+        Error("Firebase SDK failed to load.")
+      );
+    };
+
+    document.head.appendChild(s);
+
+  });
+
+}
+
+
+async function initFirebase(){
+
+  if(!configured){
+
+    updateNotice();
+    return;
+
+  }
+
+  try{
+
+    await loadScript(SDK+"firebase-app-compat.js");
+    await loadScript(SDK+"firebase-database-compat.js");
+    await loadScript(SDK+"firebase-storage-compat.js");
+
+    if(!firebase.apps.length)
+      firebase.initializeApp(firebaseConfig);
+
+    db=firebase.database();
+    storage=firebase.storage();
+
+    const ref=db.ref("azmourAcademyStore");
+
+    const snap=await ref.once("value");
+
+    const cloud=snap.val();
+
+    if(cloud&&typeof cloud==="object"){
+
+      state=normalizeState(cloud);
+
+    }else{
+
+      await ref.set(state);
+
+    }
+
+    cloudReady=true;
+
+    saveLocal();
+    renderStore();
+    updateNotice();
+
+    ref.on("value",s=>{
+
+      const d=s.val();
+
+      if(!d||typeof d!=="object")
+        return;
+
+      state=normalizeState(d);
+
+      saveLocal();
+      renderStore();
+
+      if(
+        loggedIn &&
+        !$("adminPage").classList.contains("hidden")
+      ){
+
+        renderAdmin();
+
+      }
+
+    },err=>{
+
+      console.error(err);
+
+      cloudReady=false;
+
+      updateNotice();
+
+    });
+
+  }catch(err){
+
+    console.error(
+      "Firebase initialization error:",
+      err
+    );
+
+    cloudReady=false;
+
+    updateNotice();
+
+  }
+
+}
+
+
 /* =========================================================
-   STORE SETTINGS
+   SETTINGS / BRAND
    ========================================================= */
 
 function renderSettings(){
 
   const s=state.settings;
 
-  $("heroTag").textContent=
-    s.heroTag||"AZMOUR FOOTBALL ACADEMY";
+  $("heroTag").textContent=s.heroTag;
 
   $("heroTitle").innerHTML=
-    formatHeroTitle(
-      s.heroTitle||"AZMOUR FOOTBALL"
-    );
+    esc(s.heroTitle)
+      .replace(/\bFOOTBALL\b/gi,"<span>FOOTBALL</span>");
 
   $("heroDescription").textContent=
-    s.heroDescription||"";
-
-  $("heroSubline").textContent=
-    s.heroSubline||"";
+    s.heroDescription;
 
   $("shopTitle").textContent=
-    s.shopTitle||"OFFICIAL COLLECTION";
+    s.shopTitle;
 
   $("shopDescription").textContent=
-    s.shopDescription||"";
+    s.shopDescription;
 
   $("footerText").textContent=
-    s.footerText||"";
+    s.footerText;
 
   document.title=
-    (s.heroTitle||"AZMOUR FOOTBALL ACADEMY")+
-    " | Official Store";
+    (s.heroTitle||"AZMOUR FOOTBALL ACADEMY")+" | Official Store";
 
-  setLogo(
-    $("headerLogo"),
-    $("heroLogo"),
-    s.logo
+
+  const logo=imageURL(s.logo);
+
+  $("heroLogo").classList.toggle(
+    "hidden",
+    !logo
   );
-}
 
-function formatHeroTitle(title){
+  $("headerLogo").classList.toggle(
+    "hidden",
+    !logo
+  );
 
-  const words=String(title||"").trim().split(/\s+/);
+  if(logo){
 
-  if(words.length<=1)
-    return esc(title);
-
-  const last=words.pop();
-
-  return esc(words.join(" "))+
-    ` <span>${esc(last)}</span>`;
-}
-
-function setLogo(header,hero,url){
-
-  const src=imageURL(url);
-
-  if(src){
-
-    header.src=src;
-    header.classList.add("visible");
-
-    hero.src=src;
-    hero.classList.add("visible");
-
-  }else{
-
-    header.removeAttribute("src");
-    header.classList.remove("visible");
-
-    hero.removeAttribute("src");
-    hero.classList.remove("visible");
+    $("heroLogo").src=logo;
+    $("headerLogo").src=logo;
 
   }
+
 }
 
-
-/* =========================================================
-   NAVIGATION
-   ========================================================= */
 
 function showPage(page){
 
-  $("homePage")
-    .classList.toggle(
-      "hidden",
-      page!=="home"
-    );
+  $("homePage").classList.toggle(
+    "hidden",
+    page!=="home"
+  );
 
-  $("shopPage")
-    .classList.toggle(
-      "hidden",
-      page!=="shop"
-    );
+  $("shopPage").classList.toggle(
+    "hidden",
+    page!=="shop"
+  );
 
-  $("adminPage")
-    .classList.toggle(
-      "hidden",
-      page!=="admin"
-    );
+  $("adminPage").classList.toggle(
+    "hidden",
+    page!=="admin"
+  );
 
   if(page==="shop")
     renderStore();
@@ -1902,6 +1967,7 @@ function showPage(page){
     top:0,
     behavior:"smooth"
   });
+
 }
 
 
@@ -1919,17 +1985,20 @@ function openParameters(){
   }
 
   $("passwordInput").value="";
-  $("passwordOverlay").classList.remove("hidden");
 
-  setTimeout(()=>{
-    $("passwordInput").focus();
-  },50);
+  $("passwordOverlay")
+    .classList.remove("hidden");
+
 }
+
 
 function closePassword(){
+
   $("passwordOverlay")
     .classList.add("hidden");
+
 }
+
 
 function login(e){
 
@@ -1950,13 +2019,15 @@ function login(e){
 
   showPage("admin");
 
-  notify("Welcome to the admin panel.");
+  notify("Welcome to the control panel.");
 
 }
+
 
 function logout(){
 
   loggedIn=false;
+
   editingProduct=null;
 
   showPage("home");
@@ -1972,138 +2043,133 @@ function renderStore(){
 
   renderSettings();
 
-  const list=
-    state.products.filter(
-      p=>p&&p.active!==false
-    );
+  const list=state.products.filter(
+    p=>p&&p.active!==false
+  );
 
   $("productsGrid").innerHTML=
     list.length
-    ?
-    list.map((p,index)=>{
+    ? list.map((p,index)=>{
 
-      const stock=stockOf(p);
+        const stock=stockOf(p);
 
-      const sold=stock<=0;
+        const sold=stock<=0;
 
-      const stockClass=
-        sold
-        ?"sold"
-        :stock<=3
-        ?"low"
-        :"";
+        const stockClass=
+          sold
+          ? "sold"
+          : stock<=3
+            ? "low"
+            : "";
 
-      const stockText=
-        sold
-        ?"OUT OF STOCK"
-        :stock<=3
-        ?`ONLY ${stock} LEFT`
-        :`${stock} AVAILABLE`;
+        const stockText=
+          sold
+          ? "OUT OF STOCK"
+          : stock<=3
+            ? `ONLY ${stock} LEFT`
+            : `${stock} AVAILABLE`;
 
-      const img=imageURL(p.image);
+        const sizes=normalizeSizes(p);
 
-      const sizes=normalizeSizes(p);
+        return `
 
-      const sizeHTML=
-        SIZES.map(size=>`
-          <span class="size-chip ${
-            sizes[size]>0
-            ?"available"
-            :""
-          }">
-            ${size}
-          </span>
-        `).join("");
+        <article
+          class="product"
+          style="animation-delay:${Math.min(index,8)*.04}s"
+        >
 
-      return `
-      <article
-        class="product"
-        style="animation-delay:${Math.min(index,8)*.045}s">
+          <div
+            class="product-image"
+            role="button"
+            tabindex="0"
+            onclick="openProductDetails('${esc(p.id)}')"
+            onkeydown="if(event.key==='Enter'){openProductDetails('${esc(p.id)}')}"
+          >
 
-        <div
-          class="product-image"
-          role="button"
-          tabindex="0"
-          onclick="openProductDetails('${esc(p.id)}')"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetails('${esc(p.id)}')}">
+            ${
+              imageURL(p.image)
+              ?
+              `<img
+                src="${esc(imageURL(p.image))}"
+                alt="${esc(p.name)}"
+                loading="lazy"
+              >`
+              :
+              `
+              <div style="
+                height:100%;
+                display:grid;
+                place-items:center;
+                color:#555e68;
+                font-size:10px;
+                letter-spacing:1px;
+              ">
+                NO IMAGE
+              </div>
+              `
+            }
 
-          ${
-            img
-            ?
-            `<img
-              src="${esc(img)}"
-              alt="${esc(p.name)}"
-              loading="lazy">`
-            :
-            `
-            <div style="
-              height:100%;
-              display:grid;
-              place-items:center;
-              color:#596270;
-              font-size:11px;
-              letter-spacing:1px">
-              IMAGE NOT SET
+            <span class="image-hint">
+              ⌕
+            </span>
+
+          </div>
+
+          <div class="product-info">
+
+            <h3>${esc(p.name)}</h3>
+
+            <div class="description">
+              ${esc(p.description||"")}
             </div>
-            `
-          }
 
-          <span
-            class="image-hint"
-            aria-hidden="true">
-            ⌕
-          </span>
+            ${priceHTML(p)}
 
-        </div>
+            <div class="size-mini">
 
-        <div class="product-info">
+              ${
+                SIZES.map(size=>`
+                  <span class="${sizes[size]>0?"available":""}">
+                    ${size}${sizes[size]>0?` ${sizes[size]}`:""}
+                  </span>
+                `).join("")
+              }
 
-          <h3>${esc(p.name)}</h3>
+            </div>
 
-          <div class="description">
-            ${esc(p.description||"")}
+            <div class="stock ${stockClass}">
+              ${stockText}
+            </div>
+
+            <button
+              class="btn ${sold?"outline":""}"
+              ${sold?"disabled":""}
+              onclick="openOrder('${esc(p.id)}')"
+            >
+              ${sold?"SOLD OUT":"BUY NOW"}
+            </button>
+
           </div>
 
-          <div class="price">
-            ${money(p.price)}
-          </div>
+        </article>
 
-          <div class="sizes-mini">
-            ${sizeHTML}
-          </div>
+        `;
 
-          <div class="stock ${stockClass}">
-            ${stockText}
-          </div>
-
-          <button
-            class="btn ${sold?"outline":""}"
-            ${sold?"disabled":""}
-            onclick="openOrder('${esc(p.id)}')">
-
-            ${sold?"SOLD OUT":"ORDER NOW"}
-
-          </button>
-
-        </div>
-
-      </article>
-      `;
-
-    }).join("")
+      }).join("")
 
     :
 
-    `
-    <div class="empty">
-      No products available yet.
-    </div>
-    `;
+      `
+      <div class="empty">
+        No products available yet.
+      </div>
+      `;
+
 }
 
 
 /* =========================================================
-   PRODUCT DETAILS
+   PRODUCT DETAIL
    ========================================================= */
 
 function openProductDetails(id){
@@ -2120,169 +2186,243 @@ function openProductDetails(id){
   }
 
   const stock=stockOf(p);
-  const img=imageURL(p.image);
   const sold=stock<=0;
 
   const sizes=normalizeSizes(p);
 
-  const sizeHTML=SIZES.map(size=>{
-
-    const available=sizes[size];
-
-    return `
-      <div class="size-option ${
-        available<=0
-        ?"disabled"
-        :""
-      }">
-
-        <input
-          type="radio"
-          id="detail_${size}"
-          name="detailSize"
-          value="${size}"
-          ${available<=0?"disabled":""}>
-
-        <label
-          for="detail_${size}">
-          ${size}
-        </label>
-
-      </div>
-    `;
-
-  }).join("");
-
   $("productDetailContent").innerHTML=`
 
-    <div class="detail-image">
+    <div class="product-detail">
 
-      <button
-        class="close-detail"
-        type="button"
-        onclick="closeProductDetails()">
-        ×
-      </button>
+      <div class="detail-left">
 
-      ${
-        img
-        ?
-        `<img
-          src="${esc(img)}"
-          alt="${esc(p.name)}">`
-        :
-        `
-        <div style="
-          height:100%;
-          min-height:220px;
-          width:100%;
-          display:grid;
-          place-items:center;
-          color:#596270;
-          font-size:11px">
-          IMAGE NOT SET
-        </div>
-        `
-      }
-
-    </div>
-
-    <div class="detail-content">
-
-      <div class="eyebrow">
-        AZMOUR FOOTBALL ACADEMY · PRODUCT
-      </div>
-
-      <h2>
-        ${esc(p.name)}
-      </h2>
-
-      <div class="detail-price">
-        ${money(p.price)}
-      </div>
-
-      <div class="stock ${
-        sold
-        ?"sold"
-        :stock<=3
-        ?"low"
-        :""
-      }">
+        <button
+          class="detail-close"
+          onclick="closeProductDetails()"
+        >
+          ×
+        </button>
 
         ${
-          sold
-          ?"OUT OF STOCK"
-          :`${stock} PIECE${stock===1?"":"S"} AVAILABLE`
+          imageURL(p.image)
+          ?
+          `<img
+            src="${esc(imageURL(p.image))}"
+            alt="${esc(p.name)}"
+          >`
+          :
+          `
+          <div style="
+            color:#555e68;
+            font-size:10px;
+            letter-spacing:1px;
+          ">
+            NO IMAGE
+          </div>
+          `
         }
 
       </div>
 
-      <div class="detail-description">
-        ${esc(
-          p.description||
-          "No additional description available."
-        )}
-      </div>
 
-      <div class="field">
+      <div class="detail-right">
 
-        <label>
-          SELECT SIZE
-        </label>
+        <div class="eyebrow">
+          AZMOUR FOOTBALL ACADEMY
+        </div>
 
-        <div class="size-selector">
-          ${sizeHTML}
+        <h2>
+          ${esc(p.name)}
+        </h2>
+
+        <div class="detail-price">
+
+          ${
+            hasPromo(p)
+            ?
+            `
+              <span class="old">
+                ${money(p.promo.oldPrice)}
+              </span>
+
+              <span class="new">
+                ${money(p.promo.newPrice)}
+              </span>
+            `
+            :
+            `
+              <span class="normal">
+                ${money(p.price)}
+              </span>
+            `
+          }
+
+        </div>
+
+        <div class="stock ${sold?"sold":stock<=3?"low":""}">
+          ${
+            sold
+            ? "OUT OF STOCK"
+            : `${stock} PIECE${stock===1?"":"S"} AVAILABLE`
+          }
+        </div>
+
+        ${
+          p.description
+          ?
+          `
+          <div class="detail-description">
+            ${esc(p.description)}
+          </div>
+          `
+          :
+          ""
+        }
+
+        ${
+          availableSizes(p).length
+          ?
+          `
+          <div class="choice-section">
+
+            <div class="option-title">
+              SIZE *
+            </div>
+
+            <div class="size-options">
+
+              ${
+                SIZES.map(size=>`
+
+                  <button
+                    type="button"
+                    class="size-option"
+                    data-detail-size="${size}"
+                    onclick="selectDetailSize('${esc(p.id)}','${size}')"
+                    ${sizes[size]<=0?"disabled":""}
+                  >
+                    ${size}
+                  </button>
+
+                `).join("")
+              }
+
+            </div>
+
+          </div>
+          `
+          :
+          ""
+        }
+
+        ${
+          p.numberOptions?.enabled
+          ?
+          `
+          <div class="choice-section">
+
+            <div class="option-title">
+              SHIRT NUMBER *
+            </div>
+
+            <select
+              id="detailNumber"
+              onchange="selectedNumber=this.value"
+            >
+
+              <option value="">
+                CHOOSE NUMBER
+              </option>
+
+              ${
+                DEFAULT_NUMBERS
+                  .filter(n=>numberIsAvailable(p,n))
+                  .map(n=>`
+                    <option value="${n}">
+                      ${n}
+                    </option>
+                  `)
+                  .join("")
+              }
+
+            </select>
+
+          </div>
+          `
+          :
+          ""
+        }
+
+        ${
+          p.playerNameEnabled
+          ?
+          `
+          <div class="choice-section">
+
+            <div class="option-title">
+              NOM DE JOUEUR *
+            </div>
+
+            <input
+              id="detailPlayerName"
+              maxlength="40"
+              placeholder="Enter player name"
+            >
+
+            <div class="form-help">
+              This is only used by the academy to identify the player.
+              It will not be printed on the shirt.
+            </div>
+
+          </div>
+          `
+          :
+          ""
+        }
+
+        <div style="margin-top:17px">
+
+          <button
+            class="btn blue"
+            style="width:100%"
+            ${sold?"disabled":""}
+            onclick="closeProductDetails();openOrder('${esc(p.id)}')"
+          >
+            ${sold?"SOLD OUT":"BUY THIS PRODUCT"}
+          </button>
+
         </div>
 
       </div>
-
-      <button
-        class="btn ${sold?"outline":""}"
-        style="width:100%"
-        ${sold?"disabled":""}
-        onclick="detailOrder('${esc(p.id)}')">
-
-        ${sold?"SOLD OUT":"ORDER THIS PRODUCT"}
-
-      </button>
-
-      <p
-        class="muted"
-        style="font-size:10px;margin-top:15px">
-
-        Select your size before placing your order.
-
-      </p>
 
     </div>
 
   `;
 
+  selectedSize="";
+  selectedNumber="";
+
   $("productDetailOverlay")
     .classList.remove("hidden");
+
 }
 
-function detailOrder(id){
 
-  const selected=
-    document.querySelector(
-      'input[name="detailSize"]:checked'
-    );
+function selectDetailSize(productId,size){
 
-  if(!selected){
+  selectedSize=size;
 
-    notify("Please select a size.");
-    return;
+  document
+    .querySelectorAll("[data-detail-size]")
+    .forEach(btn=>{
+      btn.classList.toggle(
+        "selected",
+        btn.dataset.detailSize===size
+      );
+    });
 
-  }
-
-  closeProductDetails();
-
-  openOrder(
-    id,
-    selected.value
-  );
 }
+
 
 function closeProductDetails(){
 
@@ -2296,15 +2436,15 @@ function closeProductDetails(){
    ORDER
    ========================================================= */
 
-function openOrder(id,preselectedSize=""){
+function openOrder(id){
 
   const p=state.products.find(
     x=>x.id===id
   );
 
   if(
-    !p||
-    p.active===false||
+    !p ||
+    p.active===false ||
     stockOf(p)<=0
   ){
 
@@ -2314,14 +2454,11 @@ function openOrder(id,preselectedSize=""){
   }
 
   selectedProduct=id;
+  selectedSize="";
+  selectedNumber="";
 
   $("orderSummary").textContent=
-    p.name+
-    " — "+
-    money(p.price);
-
-  $("customerSize").value=
-    preselectedSize||"";
+    p.name;
 
   $("customerQuantity").value="1";
 
@@ -2330,12 +2467,154 @@ function openOrder(id,preselectedSize=""){
   $("customerAddress").value="";
   $("customerNotes").value="";
 
+  buildOrderOptions(p);
+
+  updateOrderTotal();
+
   $("orderOverlay")
     .classList.remove("hidden");
+
+}
+
+
+function buildOrderOptions(p){
+
+  let html="";
+
+  const sizes=normalizeSizes(p);
+
+  if(availableSizes(p).length){
+
+    html+=`
+
+      <div class="choice-section">
+
+        <div class="option-title">
+          SIZE *
+        </div>
+
+        <div class="size-options">
+
+          ${
+            SIZES.map(size=>`
+
+              <button
+                type="button"
+                class="size-option"
+                data-order-size="${size}"
+                onclick="chooseOrderSize('${size}')"
+                ${sizes[size]<=0?"disabled":""}
+              >
+                ${size}
+              </button>
+
+            `).join("")
+          }
+
+        </div>
+
+        <div id="sizeHelp" class="form-help">
+          Choose your size before confirming the order.
+        </div>
+
+      </div>
+
+    `;
+
+  }
+
+
+  if(p.numberOptions?.enabled){
+
+    html+=`
+
+      <div class="choice-section">
+
+        <div class="option-title">
+          SHIRT NUMBER *
+        </div>
+
+        <select id="customerNumber" onchange="selectedNumber=this.value">
+
+          <option value="">
+            CHOOSE NUMBER
+          </option>
+
+          ${
+            DEFAULT_NUMBERS
+              .filter(n=>numberIsAvailable(p,n))
+              .map(n=>`
+                <option value="${n}">
+                  ${n}
+                </option>
+              `)
+              .join("")
+          }
+
+        </select>
+
+        <div class="form-help">
+          Choose the number you want on the back of the shirt.
+        </div>
+
+      </div>
+
+    `;
+
+  }
+
+
+  if(p.playerNameEnabled){
+
+    html+=`
+
+      <div class="choice-section">
+
+        <div class="option-title">
+          NOM DE JOUEUR *
+        </div>
+
+        <input
+          id="customerPlayerName"
+          maxlength="40"
+          placeholder="Player name"
+        >
+
+        <div class="form-help">
+          Used by the academy to know which player the shirt belongs to.
+          It is not printed on the shirt.
+        </div>
+
+      </div>
+
+    `;
+
+  }
+
+  $("orderOptions").innerHTML=html;
 
   updateOrderAvailability();
 
 }
+
+
+function chooseOrderSize(size){
+
+  selectedSize=size;
+
+  document
+    .querySelectorAll("[data-order-size]")
+    .forEach(btn=>{
+      btn.classList.toggle(
+        "selected",
+        btn.dataset.orderSize===size
+      );
+    });
+
+  updateOrderAvailability();
+
+}
+
 
 function updateOrderAvailability(){
 
@@ -2345,65 +2624,71 @@ function updateOrderAvailability(){
 
   if(!p)return;
 
-  const size=
-    $("customerSize").value;
+  const hasSizes=availableSizes(p).length>0;
 
-  const available=
-    stockForSize(p,size);
+  let available=stockOf(p);
 
-  $("customerQuantity").max=
-    String(
-      Math.max(
-        1,
-        available
-      )
-    );
+  if(hasSizes){
 
-  if(size){
+    if(selectedSize){
 
-    $("orderSizeStock").textContent=
-      available>0
-      ?`${available} piece${available===1?"":"s"} available in size ${size}`
-      :`Size ${size} is currently unavailable`;
+      available=
+        stockForSize(p,selectedSize);
 
-    $("orderStockInfo").textContent=
-      available>0
-      ?`${available} available in ${size}`
-      :"OUT OF STOCK";
+      $("orderStockInfo").textContent=
+        `${available} available in size ${selectedSize}`;
 
-    $("orderStockInfo")
-      .className=
-        available>0
-        ?"stock"
-        :"stock sold";
+    }else{
 
-    $("confirmOrderBtn").disabled=
-      available<=0;
+      $("orderStockInfo").textContent=
+        "Choose a size";
 
-    const qty=
-      Number(
-        $("customerQuantity").value
-      )||1;
-
-    if(qty>available)
-      $("customerQuantity").value=
-        String(Math.max(1,available));
+    }
 
   }else{
 
-    $("orderSizeStock").textContent=
-      "Select your size.";
-
     $("orderStockInfo").textContent=
-      "Select a size.";
-
-    $("orderStockInfo")
-      .className="stock";
-
-    $("confirmOrderBtn").disabled=true;
+      `${available} piece${available===1?"":"s"} available`;
 
   }
+
+  $("customerQuantity").max=
+    String(Math.max(1,available));
+
+  if(Number($("customerQuantity").value)>available)
+    $("customerQuantity").value=
+      available>0?String(available):"1";
+
+  updateOrderTotal();
+
 }
+
+
+function updateOrderTotal(){
+
+  const p=state.products.find(
+    x=>x.id===selectedProduct
+  );
+
+  if(!p){
+
+    $("orderTotal").textContent=
+      money(0);
+
+    return;
+
+  }
+
+  const qty=Math.max(
+    1,
+    Number($("customerQuantity").value)||1
+  );
+
+  $("orderTotal").textContent=
+    money(currentPrice(p)*qty);
+
+}
+
 
 function closeOrder(){
 
@@ -2411,8 +2696,11 @@ function closeOrder(){
     .classList.add("hidden");
 
   selectedProduct=null;
+  selectedSize="";
+  selectedNumber="";
 
 }
+
 
 async function submitOrder(e){
 
@@ -2424,116 +2712,152 @@ async function submitOrder(e){
 
   if(!p||p.active===false){
 
-    notify(
-      "Product not found or unavailable."
-    );
-
+    notify("Product unavailable.");
     return;
 
   }
 
-  const size=
-    $("customerSize").value;
 
-  if(!SIZES.includes(size)){
+  const hasSizes=
+    availableSizes(p).length>0;
 
-    notify("Please select a size.");
+  if(hasSizes&&!selectedSize){
+
+    notify("Please choose a size.");
     return;
 
   }
 
-  const qty=
-    Number(
-      $("customerQuantity").value
-    );
 
-  const available=
-    stockForSize(p,size);
+  let available=
+    hasSizes
+    ? stockForSize(p,selectedSize)
+    : stockOf(p);
+
+  const qty=Number(
+    $("customerQuantity").value
+  );
+
 
   if(
-    !Number.isInteger(qty)||
-    qty<1||
+    !Number.isInteger(qty) ||
+    qty<1 ||
     qty>available
   ){
 
     notify(
-      `Only ${available} available in size ${size}.`
+      `Only ${available} available.`
     );
 
     return;
 
   }
+
+
+  if(
+    p.numberOptions?.enabled &&
+    !selectedNumber
+  ){
+
+    notify("Please choose a shirt number.");
+    return;
+
+  }
+
+
+  let playerName="";
+
+  if(p.playerNameEnabled){
+
+    playerName=
+      String(
+        $("customerPlayerName")?.value||""
+      ).trim();
+
+    if(!playerName){
+
+      notify("Please enter the player name.");
+      return;
+
+    }
+
+  }
+
 
   const customer={
 
-    name:$("customerName")
-      .value
-      .trim(),
+    name:$("customerName").value.trim(),
 
-    phone:$("customerPhone")
-      .value
-      .trim(),
+    phone:$("customerPhone").value.trim(),
 
-    address:$("customerAddress")
-      .value
-      .trim(),
+    address:$("customerAddress").value.trim(),
 
-    notes:$("customerNotes")
-      .value
-      .trim()
+    notes:$("customerNotes").value.trim()
 
   };
 
+
   if(
-    !customer.name||
-    !customer.phone||
+    !customer.name ||
+    !customer.phone ||
     !customer.address
   ){
 
-    notify(
-      "Complete all required fields."
-    );
-
+    notify("Complete all required fields.");
     return;
 
   }
+
 
   const order={
 
     id:uid(),
 
-    createdAt:
-      new Date().toISOString(),
+    createdAt:new Date().toISOString(),
 
     status:"New",
 
     customer,
 
-    items:[
-      {
-        productId:p.id,
-        name:p.name,
-        price:Number(p.price)||0,
-        quantity:qty,
-        size:size
-      }
-    ],
+    items:[{
 
-    total:
-      (Number(p.price)||0)*qty,
+      productId:p.id,
+
+      name:p.name,
+
+      price:currentPrice(p),
+
+      quantity:qty,
+
+      size:hasSizes?selectedSize:"",
+
+      shirtNumber:
+        p.numberOptions?.enabled
+        ? selectedNumber
+        : "",
+
+      playerName:
+        p.playerNameEnabled
+        ? playerName
+        : ""
+
+    }],
+
+    total:currentPrice(p)*qty,
 
     stockDeducted:true
 
   };
 
-  const sizes=
-    normalizeSizes(p);
 
-  sizes[size]-=qty;
+  if(hasSizes){
 
-  p.sizes=sizes;
+    p.sizes=normalizeSizes(p);
 
-  delete p.stock;
+    p.sizes[selectedSize]-=qty;
+
+  }
+
 
   state.orders.unshift(order);
 
@@ -2543,8 +2867,8 @@ async function submitOrder(e){
 
   notify(
     cloudReady
-    ?"Order submitted."
-    :"Order saved on this device."
+      ? "Order submitted successfully."
+      : "Order saved on this device."
   );
 
   showPage("shop");
@@ -2553,27 +2877,7 @@ async function submitOrder(e){
 
 
 /* =========================================================
-   ADMIN CONNECTION
-   ========================================================= */
-
-function updateNotice(){
-
-  const n=$("connectionNotice");
-
-  if(!n)return;
-
-  n.textContent=
-    cloudReady
-    ?
-    "CLOUD CONNECTED — products, images and orders synchronize through Firebase."
-    :
-    "LOCAL MODE — Firebase is not connected. Data remains on this device.";
-
-}
-
-
-/* =========================================================
-   ADMIN TABS
+   ADMIN
    ========================================================= */
 
 function openTab(tab){
@@ -2582,16 +2886,17 @@ function openTab(tab){
 
   document
     .querySelectorAll("[data-tab]")
-    .forEach(button=>{
-      button.classList.toggle(
+    .forEach(b=>{
+      b.classList.toggle(
         "active",
-        button.dataset.tab===tab
+        b.dataset.tab===tab
       );
     });
 
   renderAdmin();
 
 }
+
 
 function renderAdmin(){
 
@@ -2627,8 +2932,17 @@ function dashboardHTML(){
 
   const total=
     state.orders.reduce(
+      (sum,o)=>sum+(Number(o.total)||0),
+      0
+    );
+
+  const players=
+    state.orders.reduce(
       (sum,o)=>
-        sum+(Number(o.total)||0),
+        sum+
+        (o.items||[]).filter(
+          i=>i.playerName
+        ).length,
       0
     );
 
@@ -2640,36 +2954,38 @@ function dashboardHTML(){
 
       <div class="stat">
         <span>PRODUCTS</span>
-        <strong>
-          ${state.products.length}
-        </strong>
+        <strong>${state.products.length}</strong>
       </div>
 
       <div class="stat">
         <span>ORDERS</span>
-        <strong>
-          ${state.orders.length}
-        </strong>
+        <strong>${state.orders.length}</strong>
       </div>
 
       <div class="stat">
-        <span>ORDER TOTALS</span>
-        <strong style="font-size:19px">
-          ${money(total)}
-        </strong>
+        <span>PLAYER SHIRTS</span>
+        <strong>${players}</strong>
       </div>
 
     </div>
 
-    <div class="heading">
+    <div class="stat">
+      <span>ORDER TOTALS</span>
+      <strong style="font-size:18px">
+        ${money(total)}
+      </strong>
+    </div>
 
-      <h3>
-        Recent orders
-      </h3>
+    <div class="heading" style="margin-top:25px">
+
+      <div>
+        <h3>Recent orders</h3>
+      </div>
 
       <button
         class="btn outline small"
-        onclick="openTab('orders')">
+        onclick="openTab('orders')"
+      >
         VIEW ALL
       </button>
 
@@ -2683,17 +2999,14 @@ function dashboardHTML(){
         .map(orderHTML)
         .join("")
       :
-      `
-      <div class="empty">
-        No orders yet.
-      </div>
-      `
+      `<div class="empty">No orders yet.</div>`
     }
 
-    <p>
+    <p style="margin-top:20px">
       <button
         class="btn"
-        onclick="newProduct()">
+        onclick="newProduct()"
+      >
         + ADD PRODUCT
       </button>
     </p>
@@ -2715,15 +3028,15 @@ function productsHTML(){
 
       <div>
         <h2>Products</h2>
-
         <p class="muted">
-          Manage products, images and size inventory.
+          Manage products, sizes and shirt options.
         </p>
       </div>
 
       <button
         class="btn"
-        onclick="newProduct()">
+        onclick="newProduct()"
+      >
         + ADD PRODUCT
       </button>
 
@@ -2744,21 +3057,17 @@ function productsHTML(){
             `
             <img
               src="${esc(imageURL(p.image))}"
-              alt="">
+              alt=""
+            >
             `
             :
             `
             <div style="
-              width:65px;
-              height:78px;
-              background:#080b10;
-              border-radius:10px;
-              display:grid;
-              place-items:center;
-              color:#596270;
-              font-size:9px">
-              NO IMAGE
-            </div>
+              width:62px;
+              height:72px;
+              background:#080b0f;
+              border-radius:9px;
+            "></div>
             `
           }
 
@@ -2769,29 +3078,19 @@ function productsHTML(){
             </strong>
 
             <div class="muted">
-              ${money(p.price)}
+              ${money(currentPrice(p))}
+              · Total stock: ${stockOf(p)}
             </div>
 
-            <div class="muted"
-                 style="margin-top:5px">
-
-              ${p.active===false
-                ?"Hidden"
-                :"Visible"}
-
-              ·
-
-              ${stockOf(p)}
-              total pieces
-
+            <div class="muted">
+              ${sizeSummary(p)}
             </div>
 
-            <div
-              class="muted"
-              style="font-size:10px;margin-top:5px">
-
-              ${sizeSummary(p)||"No stock assigned"}
-
+            <div class="muted">
+              ${p.active===false?"Hidden":"Visible"}
+              ${hasPromo(p)?" · PROMO":""}
+              ${p.numberOptions?.enabled?" · NUMBER":""}
+              ${p.playerNameEnabled?" · NOM DE JOUEUR":""}
             </div>
 
           </div>
@@ -2800,25 +3099,22 @@ function productsHTML(){
 
             <button
               class="btn outline small"
-              onclick="editProduct('${esc(p.id)}')">
+              onclick="editProduct('${esc(p.id)}')"
+            >
               EDIT
             </button>
 
             <button
               class="btn outline small"
-              onclick="toggleProduct('${esc(p.id)}')">
-
-              ${
-                p.active===false
-                ?"SHOW"
-                :"HIDE"
-              }
-
+              onclick="toggleProduct('${esc(p.id)}')"
+            >
+              ${p.active===false?"SHOW":"HIDE"}
             </button>
 
             <button
-              class="btn danger small"
-              onclick="deleteProduct('${esc(p.id)}')">
+              class="btn red small"
+              onclick="deleteProduct('${esc(p.id)}')"
+            >
               DELETE
             </button>
 
@@ -2827,13 +3123,10 @@ function productsHTML(){
         </div>
 
       `).join("")
-
       :
-
       `
       <div class="empty">
         No products yet.
-        Add your first academy product.
       </div>
       `
     }
@@ -2841,6 +3134,7 @@ function productsHTML(){
   `;
 
 }
+
 
 function newProduct(){
 
@@ -2853,6 +3147,7 @@ function newProduct(){
   },0);
 
 }
+
 
 function editProduct(id){
 
@@ -2885,48 +3180,49 @@ function productEditor(p){
 
   if(!root)return;
 
-  const sizes=
-    normalizeSizes(p||{});
+  const sizes=normalizeSizes(p);
 
-  const legacy=
-    p&&
-    Number(p.legacyStock)>0;
+  const numberOptions=
+    p?.numberOptions||{
+      enabled:false,
+      disabledNumbers:[]
+    };
+
+  const disabledNumbers=
+    (numberOptions.disabledNumbers||[])
+      .map(String);
 
   root.innerHTML=`
 
-    <div class="customize-card">
+    <div class="modal"
+         style="
+           width:100%;
+           max-height:none;
+           margin-bottom:20px;
+         ">
 
       <h3>
-        ${p?"Edit product":"Add product"}
+        ${p?"EDIT PRODUCT":"ADD PRODUCT"}
       </h3>
 
+
       ${
-        legacy
+        p?.legacyStock>0
         ?
         `
-        <div class="legacy-warning">
-
-          Legacy stock detected:
-          <strong>
-            ${p.legacyStock}
-          </strong>
-          pieces.
-
-          This old stock was NOT automatically assigned
-          to a size.
-
-          Enter the correct quantities for
-          S / M / L / XL / XXL manually.
-
+        <div class="notice">
+          This product comes from the old stock system.
+          Old stock (${p.legacyStock}) was NOT automatically assigned
+          to sizes. Enter the correct quantity for each size manually.
         </div>
         `
         :
         ""
       }
 
-      <form
-        id="productForm"
-        onsubmit="saveProduct(event)">
+
+      <form id="productForm"
+            onsubmit="saveProduct(event)">
 
         <div class="field">
 
@@ -2938,9 +3234,11 @@ function productEditor(p){
             name="name"
             required
             maxlength="120"
-            value="${esc(p?.name||"")}">
+            value="${esc(p?.name||"")}"
+          >
 
         </div>
+
 
         <div class="field">
 
@@ -2950,16 +3248,18 @@ function productEditor(p){
 
           <textarea
             name="description"
-            maxlength="2000">${esc(p?.description||"")}</textarea>
+            maxlength="2000"
+          >${esc(p?.description||"")}</textarea>
 
         </div>
+
 
         <div class="row">
 
           <div class="field">
 
             <label>
-              PRICE *
+              NORMAL PRICE *
             </label>
 
             <input
@@ -2968,55 +3268,220 @@ function productEditor(p){
               min="0"
               step="0.001"
               required
-              value="${Number(p?.price||0)}">
+              value="${Number(p?.price||0)}"
+            >
 
           </div>
 
         </div>
 
-        <div class="field">
 
-          <label>
-            INVENTORY BY SIZE
+        <div class="feature-box">
+
+          <div class="feature-box-title">
+            SIZE INVENTORY
+          </div>
+
+          <small>
+            Set the quantity separately for every size.
+          </small>
+
+          <div class="size-admin"
+               style="margin-top:12px">
+
+            ${
+              SIZES.map(size=>`
+
+                <div class="field">
+
+                  <label>
+                    ${size}
+                  </label>
+
+                  <input
+                    name="size_${size}"
+                    type="number"
+                    min="0"
+                    step="1"
+                    value="${sizes[size]}"
+                  >
+
+                </div>
+
+              `).join("")
+            }
+
+          </div>
+
+        </div>
+
+
+        <div class="feature-box">
+
+          <div class="feature-box-title">
+            PROMO
+          </div>
+
+          <label class="check">
+
+            <input
+              id="promoEnabled"
+              type="checkbox"
+              ${hasPromo(p)?"checked":""}
+              onchange="togglePromoFields()"
+            >
+
+            Activate promo for this product
+
           </label>
 
-          <div class="inventory-grid">
 
-            ${SIZES.map(size=>`
+          <div
+            id="promoFields"
+            class="${hasPromo(p)?"":"hidden"}"
+          >
 
-              <div class="inventory-box">
+            <div class="row">
 
-                <span>
-                  SIZE ${size}
-                </span>
+              <div class="field">
+
+                <label>
+                  OLD PRICE
+                </label>
 
                 <input
-                  name="size_${size}"
+                  id="promoOldPrice"
                   type="number"
                   min="0"
-                  step="1"
-                  value="${sizes[size]}">
+                  step="0.001"
+                  value="${Number(p?.promo?.oldPrice||0)}"
+                >
 
               </div>
 
-            `).join("")}
+              <div class="field">
+
+                <label>
+                  NEW PRICE
+                </label>
+
+                <input
+                  id="promoNewPrice"
+                  type="number"
+                  min="0"
+                  step="0.001"
+                  value="${Number(p?.promo?.newPrice||0)}"
+                >
+
+              </div>
+
+            </div>
 
           </div>
 
         </div>
 
+
+        <div class="feature-box">
+
+          <div class="feature-box-title">
+            SHIRT NUMBER
+          </div>
+
+          <label class="check">
+
+            <input
+              id="numberEnabled"
+              type="checkbox"
+              ${numberOptions.enabled?"checked":""}
+              onchange="toggleNumberFields()"
+            >
+
+            Let customer choose a number on the back
+
+          </label>
+
+
+          <div
+            id="numberFields"
+            class="${numberOptions.enabled?"":"hidden"}"
+          >
+
+            <small>
+              Select numbers that are NOT available.
+              All other numbers remain available.
+            </small>
+
+            <div class="number-admin">
+
+              ${
+                DEFAULT_NUMBERS.map(number=>`
+
+                  <label>
+
+                    <input
+                      type="checkbox"
+                      name="disabledNumber"
+                      value="${number}"
+                      ${disabledNumbers.includes(number)?"checked":""}
+                    >
+
+                    <span>
+                      ${number}
+                    </span>
+
+                  </label>
+
+                `).join("")
+              }
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="feature-box">
+
+          <div class="feature-box-title">
+            NOM DE JOUEUR
+          </div>
+
+          <label class="check">
+
+            <input
+              id="playerNameEnabled"
+              type="checkbox"
+              ${p?.playerNameEnabled?"checked":""}
+            >
+
+            Ask the parent for the player's name
+
+          </label>
+
+          <small>
+            The name is stored in the order so the academy knows
+            which player bought the shirt. It is NOT printed on the shirt.
+          </small>
+
+        </div>
+
+
         <div class="field">
 
           <label>
-            UPLOAD PRODUCT IMAGE
+            UPLOAD PRODUCT IMAGE FROM PHONE
           </label>
 
           <input
             id="imageFile"
             type="file"
-            accept="image/*">
+            accept="image/*"
+          >
 
         </div>
+
 
         <div class="field">
 
@@ -3028,20 +3493,24 @@ function productEditor(p){
             name="imageUrl"
             type="url"
             value="${esc(p?.image||"")}"
-            placeholder="https://...">
+            placeholder="https://..."
+          >
 
         </div>
+
 
         <label class="check">
 
           <input
             id="productActive"
             type="checkbox"
-            ${p?.active===false?"":"checked"}>
+            ${p?.active===false?"":"checked"}
+          >
 
           Show product in store
 
         </label>
+
 
         <div class="row"
              style="margin-top:18px">
@@ -3049,13 +3518,15 @@ function productEditor(p){
           <button
             type="button"
             class="btn outline"
-            onclick="renderAdmin()">
+            onclick="renderAdmin()"
+          >
             CANCEL
           </button>
 
           <button
             type="submit"
-            class="btn">
+            class="btn"
+          >
             SAVE PRODUCT
           </button>
 
@@ -3075,6 +3546,28 @@ function productEditor(p){
 }
 
 
+function togglePromoFields(){
+
+  $("promoFields")
+    .classList.toggle(
+      "hidden",
+      !$("promoEnabled").checked
+    );
+
+}
+
+
+function toggleNumberFields(){
+
+  $("numberFields")
+    .classList.toggle(
+      "hidden",
+      !$("numberEnabled").checked
+    );
+
+}
+
+
 /* =========================================================
    IMAGE COMPRESSION
    ========================================================= */
@@ -3087,50 +3580,49 @@ async function uploadImage(file){
   if(!file.type.startsWith("image/"))
     throw Error("Choose an image file.");
 
-  if(file.size>10*1024*1024)
-    throw Error("Image must be smaller than 10 MB.");
+  if(file.size>8*1024*1024)
+    throw Error("Image must be smaller than 8 MB.");
+
 
   const original=
-    await new Promise(
-      (resolve,reject)=>{
+    await new Promise((resolve,reject)=>{
 
-        const reader=
-          new FileReader();
+      const reader=
+        new FileReader();
 
-        reader.onload=()=>
-          resolve(reader.result);
+      reader.onload=()=>
+        resolve(reader.result);
 
-        reader.onerror=()=>
-          reject(
-            Error("Could not read image.")
-          );
+      reader.onerror=()=>
+        reject(
+          Error("Could not read image.")
+        );
 
-        reader.readAsDataURL(file);
+      reader.readAsDataURL(file);
 
-      }
-    );
+    });
+
 
   const img=
-    await new Promise(
-      (resolve,reject)=>{
+    await new Promise((resolve,reject)=>{
 
-        const image=
-          new Image();
+      const image=
+        new Image();
 
-        image.onload=()=>
-          resolve(image);
+      image.onload=()=>
+        resolve(image);
 
-        image.onerror=()=>
-          reject(
-            Error("Could not process image.")
-          );
+      image.onerror=()=>
+        reject(
+          Error("Could not process image.")
+        );
 
-        image.src=original;
+      image.src=original;
 
-      }
-    );
+    });
 
-  const maxSide=1200;
+
+  const maxSide=1100;
 
   const scale=
     Math.min(
@@ -3142,24 +3634,22 @@ async function uploadImage(file){
       )
     );
 
+
   const canvas=
     document.createElement("canvas");
 
   canvas.width=
     Math.max(
       1,
-      Math.round(
-        img.width*scale
-      )
+      Math.round(img.width*scale)
     );
 
   canvas.height=
     Math.max(
       1,
-      Math.round(
-        img.height*scale
-      )
+      Math.round(img.height*scale)
     );
+
 
   const ctx=
     canvas.getContext("2d");
@@ -3172,38 +3662,37 @@ async function uploadImage(file){
     canvas.height
   );
 
+
   const blob=
     await new Promise(resolve=>
       canvas.toBlob(
         resolve,
         "image/jpeg",
-        .78
+        .76
       )
     );
 
+
   if(!blob)
-    throw Error(
-      "Could not compress image."
-    );
+    throw Error("Could not compress image.");
 
-  return await new Promise(
-    (resolve,reject)=>{
 
-      const reader=
-        new FileReader();
+  return await new Promise((resolve,reject)=>{
 
-      reader.onload=()=>
-        resolve(reader.result);
+    const reader=
+      new FileReader();
 
-      reader.onerror=()=>
-        reject(
-          Error("Could not prepare image.")
-        );
+    reader.onload=()=>
+      resolve(reader.result);
 
-      reader.readAsDataURL(blob);
+    reader.onerror=()=>
+      reject(
+        Error("Could not prepare image.")
+      );
 
-    }
-  );
+    reader.readAsDataURL(blob);
+
+  });
 
 }
 
@@ -3218,16 +3707,14 @@ async function saveProduct(e){
 
   const form=e.target;
 
-  const data=
-    new FormData(form);
+  const data=new FormData(form);
 
   const submit=
-    form.querySelector(
-      '[type=submit]'
-    );
+    form.querySelector('[type=submit]');
 
   submit.disabled=true;
   submit.textContent="SAVING...";
+
 
   try{
 
@@ -3236,27 +3723,29 @@ async function saveProduct(e){
         p=>p.id===editingProduct
       );
 
+
     let image=
       String(
         data.get("imageUrl")||""
       ).trim();
 
+
     const file=
       $("imageFile").files[0];
+
 
     if(file){
 
       image=
         await uploadImage(file);
 
-    }else if(
-      old&&!image
-    ){
+    }else if(old&&!image){
 
       image=
         old.image||"";
 
     }
+
 
     const sizes={};
 
@@ -3264,13 +3753,11 @@ async function saveProduct(e){
 
       const value=
         Number(
-          data.get(
-            "size_"+size
-          )
+          data.get("size_"+size)
         );
 
       if(
-        !Number.isInteger(value)||
+        !Number.isInteger(value) ||
         value<0
       ){
 
@@ -3284,34 +3771,126 @@ async function saveProduct(e){
 
     });
 
+
+    const name=
+      String(
+        data.get("name")||""
+      ).trim();
+
+
+    const price=
+      Number(
+        data.get("price")
+      );
+
+
+    if(
+      !name ||
+      !Number.isFinite(price) ||
+      price<0
+    ){
+
+      throw Error(
+        "Check product name and price."
+      );
+
+    }
+
+
+    let promo=null;
+
+
+    if($("promoEnabled").checked){
+
+      const oldPrice=
+        Number(
+          $("promoOldPrice").value
+        );
+
+      const newPrice=
+        Number(
+          $("promoNewPrice").value
+        );
+
+
+      if(
+        !Number.isFinite(oldPrice) ||
+        oldPrice<=0 ||
+        !Number.isFinite(newPrice) ||
+        newPrice<0
+      ){
+
+        throw Error(
+          "Check promo old and new prices."
+        );
+
+      }
+
+
+      if(newPrice>=oldPrice){
+
+        throw Error(
+          "Promo new price must be lower than old price."
+        );
+
+      }
+
+
+      promo={
+        enabled:true,
+        oldPrice,
+        newPrice
+      };
+
+    }
+
+
+    const disabledNumbers=
+      Array.from(
+        document.querySelectorAll(
+          'input[name="disabledNumber"]:checked'
+        )
+      ).map(
+        x=>String(x.value)
+      );
+
+
     const p={
 
       id:
-        editingProduct||
-        uid(),
+        editingProduct||uid(),
 
-      name:
-        String(
-          data.get("name")||""
-        ).trim(),
+      name,
 
       description:
         String(
           data.get("description")||""
         ).trim(),
 
-      price:
-        Number(
-          data.get("price")
-        ),
+      price,
 
       sizes,
 
       image,
 
       active:
-        $("productActive")
-          .checked,
+        $("productActive").checked,
+
+      promo,
+
+      numberOptions:{
+        enabled:
+          $("numberEnabled").checked,
+
+        disabledNumbers:
+          $("numberEnabled").checked
+          ? disabledNumbers
+          : []
+
+      },
+
+      playerNameEnabled:
+        $("playerNameEnabled").checked,
 
       createdAt:
         old?.createdAt||
@@ -3322,73 +3901,28 @@ async function saveProduct(e){
 
     };
 
-    if(
-      !p.name||
-      !Number.isFinite(p.price)||
-      p.price<0
-    ){
-
-      throw Error(
-        "Check product name and price."
-      );
-
-    }
-
-    /*
-      Protect stock already reserved
-      by active orders.
-    */
 
     if(old){
 
-      const reservedBySize={};
+      const reserved=
+        reservedStockBySize(old.id);
 
-      SIZES.forEach(size=>{
-        reservedBySize[size]=0;
-      });
-
-      state.orders.forEach(o=>{
-
-        if(
-          !o.stockDeducted||
-          (o.status||"New")==="Cancelled"
-        ){
-
-          return;
-
-        }
-
-        (o.items||[])
-          .forEach(item=>{
-
-            if(
-              item.productId===old.id&&
-              SIZES.includes(item.size)
-            ){
-
-              reservedBySize[item.size]+=
-                Number(item.quantity)||0;
-
-            }
-
-          });
-
-      });
 
       for(const size of SIZES){
 
         if(
           p.sizes[size]<
-          reservedBySize[size]
+          reserved[size]
         ){
 
           throw Error(
-            `Size ${size} cannot be lower than ${reservedBySize[size]} pieces reserved by active orders.`
+            `Size ${size} cannot be lower than ${reserved[size]} reserved by active orders.`
           );
 
         }
 
       }
+
 
       state.products=
         state.products.map(
@@ -3401,6 +3935,7 @@ async function saveProduct(e){
 
     }
 
+
     editingProduct=null;
 
     await saveState();
@@ -3409,8 +3944,8 @@ async function saveProduct(e){
 
     notify(
       cloudReady
-      ?"Product saved and synchronized."
-      :"Product saved locally."
+      ? "Product saved and synchronized."
+      : "Product saved locally."
     );
 
   }catch(err){
@@ -3421,10 +3956,59 @@ async function saveProduct(e){
     );
 
     submit.disabled=false;
-    submit.textContent=
-      "SAVE PRODUCT";
+    submit.textContent="SAVE PRODUCT";
 
   }
+
+}
+
+
+/* =========================================================
+   RESERVED STOCK
+   ========================================================= */
+
+function reservedStockBySize(productId){
+
+  const result={
+    S:0,
+    M:0,
+    L:0,
+    XL:0,
+    XXL:0
+  };
+
+
+  state.orders.forEach(order=>{
+
+    if(
+      !order.stockDeducted ||
+      order.status==="Cancelled"
+    )
+      return;
+
+
+    (order.items||[])
+      .filter(
+        item=>
+          item.productId===productId
+      )
+      .forEach(item=>{
+
+        if(
+          result.hasOwnProperty(item.size)
+        ){
+
+          result[item.size]+=
+            Number(item.quantity)||0;
+
+        }
+
+      });
+
+  });
+
+
+  return result;
 
 }
 
@@ -3451,6 +4035,7 @@ async function toggleProduct(id){
 
 }
 
+
 async function deleteProduct(id){
 
   const p=
@@ -3463,24 +4048,21 @@ async function deleteProduct(id){
     !confirm(
       "Delete "+p.name+"?"
     )
-  ){
-
+  )
     return;
 
-  }
 
   state.products=
     state.products.filter(
       x=>x.id!==id
     );
 
+
   await saveState();
 
   renderAdmin();
 
-  notify(
-    "Product deleted."
-  );
+  notify("Product deleted.");
 
 }
 
@@ -3497,24 +4079,23 @@ function ordersHTML(){
 
       <div>
 
-        <h2>
-          Orders
-        </h2>
+        <h2>Orders</h2>
 
         <p class="muted">
-          ${state.orders.length}
-          orders
+          ${state.orders.length} orders
         </p>
 
       </div>
 
       <button
         class="btn outline small"
-        onclick="exportOrders()">
+        onclick="exportOrders()"
+      >
         EXPORT CSV
       </button>
 
     </div>
+
 
     <div class="field">
 
@@ -3524,7 +4105,8 @@ function ordersHTML(){
 
       <select
         id="orderFilter"
-        onchange="filterOrders()">
+        onchange="filterOrders()"
+      >
 
         <option value="all">
           All orders
@@ -3538,14 +4120,6 @@ function ordersHTML(){
           Confirmed
         </option>
 
-        <option value="Shipped">
-          Shipped
-        </option>
-
-        <option value="Completed">
-          Completed
-        </option>
-
         <option value="Cancelled">
           Cancelled
         </option>
@@ -3553,6 +4127,7 @@ function ordersHTML(){
       </select>
 
     </div>
+
 
     <div id="ordersList">
 
@@ -3576,48 +4151,47 @@ function ordersHTML(){
 
 }
 
+
 function orderHTML(o){
 
-  const c=
-    o.customer||{};
+  const c=o.customer||{};
 
   const items=
     Array.isArray(o.items)
-    ?o.items
-    :[];
+    ? o.items
+    : [];
 
   const status=
     o.status||"New";
 
   const done=
-    [
-      "Confirmed",
-      "Shipped",
-      "Completed"
-    ].includes(status);
+    ["Confirmed","Shipped","Completed"]
+      .includes(status);
 
   const rejected=
     status==="Cancelled";
 
   const label=
     rejected
-    ?"CANCELLED"
-    :status==="New"
-    ?"WAITING"
-    :status.toUpperCase();
+    ? "CANCELLED"
+    : done
+      ? "CONFIRMED"
+      : "WAITING";
 
   const badgeClass=
     rejected
-    ?"status-reject"
-    :done
-    ?"status-done"
-    :"status-wait";
+    ? "status-reject"
+    : done
+      ? "status-done"
+      : "status-wait";
+
 
   return `
 
     <div
       class="order-card"
-      data-status="${esc(status)}">
+      data-status="${esc(status)}"
+    >
 
       <div class="order-top">
 
@@ -3631,132 +4205,143 @@ function orderHTML(o){
 
       </div>
 
+
       <p
         class="muted"
-        style="font-size:10px;font-weight:700">
-
+        style="
+          font-size:9px;
+          font-weight:700;
+        "
+      >
         ${esc(
           o.createdAt
           ?
-          new Date(
-            o.createdAt
-          ).toLocaleString()
+          new Date(o.createdAt)
+            .toLocaleString()
           :
           ""
         )}
-
       </p>
+
 
       <div class="order-details">
 
-الاسم: ${esc(c.name)}
+Name: ${esc(c.name)}
 
-رقم الهاتف: ${esc(c.phone)}
+Phone: ${esc(c.phone)}
 
-العنوان: ${esc(c.address)}
+Address: ${esc(c.address)}
 
-ملاحظات: ${esc(c.notes||"—")}
+Notes: ${esc(c.notes||"—")}
 
       </div>
+
 
       <div class="order-items">
 
-        ${items.map(i=>`
+        ${
+          items.map(i=>`
 
-          <div>
+            <div style="margin-bottom:7px">
 
-            <strong>
-              ${esc(i.name)}
-              × ${Number(i.quantity)||1}
-            </strong>
+              <strong>
+                ${esc(i.name)}
+                × ${Number(i.quantity)||1}
+              </strong>
 
-            ${
-              i.size
-              ?
-              ` · SIZE ${esc(i.size)}`
-              :
-              ` · LEGACY / NO SIZE`
-            }
+              <div>
 
-            —
-            ${money(
-              (Number(i.price)||0)*
-              (Number(i.quantity)||1)
-            )}
+                ${i.size
+                  ? `SIZE: <strong>${esc(i.size)}</strong>`
+                  : "SIZE: Legacy / not recorded"
+                }
 
-          </div>
+                ${
+                  i.shirtNumber
+                  ?
+                  ` · NUMBER: <strong>${esc(i.shirtNumber)}</strong>`
+                  :
+                  ""
+                }
 
-        `).join("")}
+                ${
+                  i.playerName
+                  ?
+                  ` · NOM DE JOUEUR: <strong>${esc(i.playerName)}</strong>`
+                  :
+                  ""
+                }
+
+              </div>
+
+              <div>
+                ${money(
+                  (Number(i.price)||0)*
+                  (Number(i.quantity)||1)
+                )}
+              </div>
+
+            </div>
+
+          `).join("")
+        }
+
 
         <strong
-          style="display:block;margin-top:8px;font-size:17px">
-
-          TOTAL:
-          ${money(o.total)}
-
+          style="
+            display:block;
+            margin-top:8px;
+            font-size:15px;
+          "
+        >
+          TOTAL: ${money(o.total)}
         </strong>
 
       </div>
+
 
       <div class="order-status-actions">
 
         <button
           type="button"
-          class="status-done ${
-            status==="Confirmed"
-            ||
-            status==="Shipped"
-            ||
-            status==="Completed"
-            ?"current"
-            :""
-          }"
-          onclick="changeStatus('${esc(o.id)}','Confirmed')">
-
+          class="status-done ${done?"current":""}"
+          onclick="changeStatus('${esc(o.id)}','Confirmed')"
+        >
           ✓ CONFIRMED
-
         </button>
 
         <button
           type="button"
-          class="status-wait ${
-            status==="New"
-            ?"current"
-            :""
-          }"
-          onclick="changeStatus('${esc(o.id)}','New')">
-
+          class="status-wait ${status==="New"?"current":""}"
+          onclick="changeStatus('${esc(o.id)}','New')"
+        >
           ◷ WAITING
-
         </button>
 
         <button
           type="button"
-          class="status-reject ${
-            rejected
-            ?"current"
-            :""
-          }"
-          onclick="changeStatus('${esc(o.id)}','Cancelled')">
-
+          class="status-reject ${rejected?"current":""}"
+          onclick="changeStatus('${esc(o.id)}','Cancelled')"
+        >
           ✕ CANCEL
-
         </button>
 
       </div>
+
 
       <div
         style="
           display:flex;
           justify-content:flex-end;
-          margin-top:12px">
+          margin-top:11px;
+        "
+      >
 
         <button
-          class="btn danger small"
-          onclick="deleteOrder('${esc(o.id)}')">
-
+          class="btn red small"
+          onclick="deleteOrder('${esc(o.id)}')"
+        >
           DELETE ORDER
-
         </button>
 
       </div>
@@ -3767,23 +4352,31 @@ function orderHTML(o){
 
 }
 
+
 function filterOrders(){
 
-  const f=
-    $("orderFilter").value;
+  const f=$("orderFilter").value;
 
   document
-    .querySelectorAll(
-      "#ordersList .order-card"
-    )
+    .querySelectorAll("#ordersList .order-card")
     .forEach(card=>{
 
       const status=
         card.dataset.status;
 
-      const matches=
+      let matches=
         f==="all"||
         status===f;
+
+      if(
+        f==="Confirmed" &&
+        ["Confirmed","Shipped","Completed"]
+          .includes(status)
+      ){
+
+        matches=true;
+
+      }
 
       card.classList.toggle(
         "hidden",
@@ -3796,7 +4389,7 @@ function filterOrders(){
 
 
 /* =========================================================
-   CHANGE ORDER STATUS
+   ORDER STATUS
    ========================================================= */
 
 async function changeStatus(id,status){
@@ -3811,54 +4404,36 @@ async function changeStatus(id,status){
   const oldStatus=
     o.status||"New";
 
-  /*
-    CANCEL:
-    Restore ONLY the exact size.
-  */
+
+  /* CANCEL = RESTORE EXACT SIZE */
 
   if(
-    status==="Cancelled"&&
-    oldStatus!=="Cancelled"&&
+    status==="Cancelled" &&
+    oldStatus!=="Cancelled" &&
     o.stockDeducted
   ){
 
-    for(
-      const item of
-      (o.items||[])
-    ){
-
-      if(
-        !SIZES.includes(
-          item.size
-        )
-      ){
-
-        notify(
-          "This legacy order has no recorded size. Stock was not automatically restored."
-        );
-
-        continue;
-
-      }
+    for(const item of o.items||[]){
 
       const p=
         state.products.find(
-          x=>x.id===
-            item.productId
+          x=>x.id===item.productId
         );
 
-      if(p){
+      if(!p)
+        continue;
 
-        const sizes=
-          normalizeSizes(p);
 
-        sizes[item.size]+=
-          Number(
-            item.quantity
-          )||0;
+      if(
+        item.size &&
+        SIZES.includes(item.size)
+      ){
 
         p.sizes=
-          sizes;
+          normalizeSizes(p);
+
+        p.sizes[item.size]+=
+          Number(item.quantity)||0;
 
       }
 
@@ -3868,69 +4443,49 @@ async function changeStatus(id,status){
 
   }
 
-  /*
-    REACTIVATE:
-    Check exact size stock first.
-  */
+
+  /* REACTIVATE = DEDUCT EXACT SIZE */
 
   else if(
-    oldStatus==="Cancelled"&&
-    status!=="Cancelled"&&
+    oldStatus==="Cancelled" &&
+    status!=="Cancelled" &&
     !o.stockDeducted
   ){
 
-    for(
-      const item of
-      (o.items||[])
-    ){
+    for(const item of o.items||[]){
+
+      const p=
+        state.products.find(
+          x=>x.id===item.productId
+        );
+
 
       if(
-        !SIZES.includes(
-          item.size
-        )
+        !p ||
+        !item.size ||
+        !SIZES.includes(item.size)
       ){
 
         notify(
-          `Cannot reactivate legacy item ${item.name}: size was not recorded.`
+          "This legacy order has no recorded size and cannot be reactivated automatically."
         );
-
-        renderAdmin();
 
         return;
 
       }
 
-      const p=
-        state.products.find(
-          x=>x.id===
-            item.productId
-        );
 
-      const available=
-        p
-        ?
+      if(
         stockForSize(
           p,
           item.size
-        )
-        :
-        0;
-
-      const required=
-        Number(
-          item.quantity
-        )||0;
-
-      if(
-        !p||
-        available<required
+        )<
+        (Number(item.quantity)||0)
       ){
 
         notify(
-          `Cannot reactivate: insufficient ${item.size} stock for ${item.name}.`
+          `Cannot reactivate order: insufficient ${item.size} stock for ${item.name}.`
         );
-
-        renderAdmin();
 
         return;
 
@@ -3938,41 +4493,27 @@ async function changeStatus(id,status){
 
     }
 
-    /*
-      Deduct exact sizes.
-    */
 
-    for(
-      const item of
-      (o.items||[])
-    ){
+    for(const item of o.items||[]){
 
       const p=
         state.products.find(
-          x=>x.id===
-            item.productId
+          x=>x.id===item.productId
         );
 
-      if(p){
+      p.sizes=
+        normalizeSizes(p);
 
-        const sizes=
-          normalizeSizes(p);
-
-        sizes[item.size]-=
-          Number(
-            item.quantity
-          )||0;
-
-        p.sizes=
-          sizes;
-
-      }
+      p.sizes[item.size]-=
+        Number(item.quantity)||0;
 
     }
+
 
     o.stockDeducted=true;
 
   }
+
 
   o.status=status;
 
@@ -3980,9 +4521,7 @@ async function changeStatus(id,status){
 
   renderAdmin();
 
-  notify(
-    "Order updated."
-  );
+  notify("Order updated.");
 
 }
 
@@ -4003,55 +4542,33 @@ async function deleteOrder(id){
     !confirm(
       "Delete this order permanently?"
     )
-  ){
-
+  )
     return;
 
-  }
-
-  /*
-    If active and stock was deducted,
-    restore the exact size.
-  */
 
   if(
-    o.stockDeducted&&
+    o.stockDeducted &&
     (o.status||"New")!=="Cancelled"
   ){
 
-    for(
-      const item of
-      (o.items||[])
-    ){
-
-      if(
-        !SIZES.includes(
-          item.size
-        )
-      ){
-
-        continue;
-
-      }
+    for(const item of o.items||[]){
 
       const p=
         state.products.find(
-          x=>x.id===
-            item.productId
+          x=>x.id===item.productId
         );
 
-      if(p){
-
-        const sizes=
-          normalizeSizes(p);
-
-        sizes[item.size]+=
-          Number(
-            item.quantity
-          )||0;
+      if(
+        p &&
+        item.size &&
+        SIZES.includes(item.size)
+      ){
 
         p.sizes=
-          sizes;
+          normalizeSizes(p);
+
+        p.sizes[item.size]+=
+          Number(item.quantity)||0;
 
       }
 
@@ -4059,18 +4576,18 @@ async function deleteOrder(id){
 
   }
 
+
   state.orders=
     state.orders.filter(
       x=>x.id!==id
     );
 
+
   await saveState();
 
   renderAdmin();
 
-  notify(
-    "Order deleted."
-  );
+  notify("Order deleted.");
 
 }
 
@@ -4081,91 +4598,93 @@ async function deleteOrder(id){
 
 function exportOrders(){
 
-  const rows=[
+  const rows=[[
+    "Order ID",
+    "Date",
+    "Status",
+    "Name",
+    "Phone",
+    "Address",
+    "Notes",
+    "Product",
+    "Size",
+    "Shirt Number",
+    "Nom de joueur",
+    "Quantity",
+    "Total"
+  ]];
 
-    [
-      "Order ID",
-      "Date",
-      "Status",
-      "Name",
-      "Phone",
-      "Address",
-      "Notes",
-      "Product",
-      "Size",
-      "Quantity",
-      "Total"
-    ]
-
-  ];
 
   state.orders.forEach(o=>{
 
-    const c=
-      o.customer||{};
+    const c=o.customer||{};
 
-    (o.items||[])
-      .forEach(i=>{
+    (o.items||[]).forEach(i=>{
 
-        rows.push([
+      rows.push([
 
-          o.id,
+        o.id,
 
-          o.createdAt,
+        o.createdAt,
 
-          o.status,
+        o.status,
 
-          c.name,
+        c.name,
 
-          c.phone,
+        c.phone,
 
-          c.address,
+        c.address,
 
-          c.notes,
+        c.notes,
 
-          i.name,
+        i.name,
 
-          i.size||"",
+        i.size||"Legacy / not recorded",
 
-          i.quantity,
+        i.shirtNumber||"",
 
-          o.total
+        i.playerName||"",
 
-        ]);
+        i.quantity,
 
-      });
+        o.total
+
+      ]);
+
+    });
 
   });
 
+
   const csv=
-    rows
-      .map(r=>
-        r.map(v=>
-          '"'+
-          String(v??"")
-            .replace(/"/g,'""')+
-          '"'
-        ).join(",")
-      )
-      .join("\r\n");
+    rows.map(row=>
+      row.map(v=>
+        '"'+
+        String(v??"")
+          .replace(/"/g,'""')+
+        '"'
+      ).join(",")
+    ).join("\r\n");
+
 
   const url=
     URL.createObjectURL(
       new Blob(
         ["\ufeff"+csv],
         {
-          type:
-            "text/csv;charset=utf-8"
+          type:"text/csv;charset=utf-8"
         }
       )
     );
+
 
   const a=
     document.createElement("a");
 
   a.href=url;
+
   a.download=
-    "AZMOUR_FOOTBALL_ACADEMY_orders.csv";
+    "AZMOUR_ACADEMY_ORDERS.csv";
 
   a.click();
 
@@ -4180,83 +4699,20 @@ function exportOrders(){
 
 function customizeHTML(){
 
-  const s=
-    state.settings;
+  const s=state.settings;
 
   return `
 
     <h2>
-      Customize Storefront
+      Customize storefront
     </h2>
 
     <p class="muted">
-      Control the academy identity, hero text and logo.
+      Control the main identity and text of the store.
     </p>
 
-    <div class="customize-card">
 
-      <h3>
-        Academy Logo
-      </h3>
-
-      <div class="logo-preview"
-           id="adminLogoPreview">
-
-        ${
-          imageURL(s.logo)
-          ?
-          `<img src="${esc(imageURL(s.logo))}" alt="">`
-          :
-          `<span class="muted" style="font-size:10px">NO LOGO</span>`
-        }
-
-      </div>
-
-      <div class="field">
-
-        <label>
-          UPLOAD PNG / IMAGE
-        </label>
-
-        <input
-          id="academyLogoFile"
-          type="file"
-          accept="image/png,image/jpeg,image/webp,image/*">
-
-      </div>
-
-      <div class="field">
-
-        <label>
-          OR LOGO IMAGE URL
-        </label>
-
-        <input
-          id="academyLogoUrl"
-          type="url"
-          value="${esc(s.logo||"")}"
-          placeholder="https://...">
-
-      </div>
-
-      <button
-        type="button"
-        class="btn outline small"
-        onclick="clearLogo()">
-
-        REMOVE LOGO
-
-      </button>
-
-    </div>
-
-    <form
-      class="customize-card"
-      onsubmit="saveCustomization(event)">
-
-      <h3>
-        Store Identity
-      </h3>
+    <form onsubmit="saveCustomization(event)">
 
       <div class="field">
 
@@ -4267,9 +4723,11 @@ function customizeHTML(){
         <input
           name="heroTag"
           maxlength="100"
-          value="${esc(s.heroTag)}">
+          value="${esc(s.heroTag)}"
+        >
 
       </div>
+
 
       <div class="field">
 
@@ -4280,9 +4738,11 @@ function customizeHTML(){
         <input
           name="heroTitle"
           maxlength="100"
-          value="${esc(s.heroTitle)}">
+          value="${esc(s.heroTitle)}"
+        >
 
       </div>
+
 
       <div class="field">
 
@@ -4292,22 +4752,11 @@ function customizeHTML(){
 
         <textarea
           name="heroDescription"
-          maxlength="1000">${esc(s.heroDescription)}</textarea>
+          maxlength="1000"
+        >${esc(s.heroDescription)}</textarea>
 
       </div>
 
-      <div class="field">
-
-        <label>
-          HERO SUBLINE
-        </label>
-
-        <input
-          name="heroSubline"
-          maxlength="150"
-          value="${esc(s.heroSubline)}">
-
-      </div>
 
       <div class="field">
 
@@ -4318,9 +4767,11 @@ function customizeHTML(){
         <input
           name="shopTitle"
           maxlength="100"
-          value="${esc(s.shopTitle)}">
+          value="${esc(s.shopTitle)}"
+        >
 
       </div>
+
 
       <div class="field">
 
@@ -4330,9 +4781,11 @@ function customizeHTML(){
 
         <textarea
           name="shopDescription"
-          maxlength="1000">${esc(s.shopDescription)}</textarea>
+          maxlength="1000"
+        >${esc(s.shopDescription)}</textarea>
 
       </div>
+
 
       <div class="field">
 
@@ -4343,28 +4796,87 @@ function customizeHTML(){
         <input
           name="footerText"
           maxlength="250"
-          value="${esc(s.footerText)}">
+          value="${esc(s.footerText)}"
+        >
 
       </div>
 
-      <button
-        class="btn"
-        type="submit">
 
+      <button class="btn">
         SAVE CHANGES
-
       </button>
 
     </form>
+
+
+    <div class="feature-box">
+
+      <div class="feature-box-title">
+        ACADEMY LOGO
+      </div>
+
+      <div class="field">
+
+        <label>
+          UPLOAD LOGO PNG FROM PHONE
+        </label>
+
+        <input
+          id="logoFile"
+          type="file"
+          accept="image/png,image/webp,image/jpeg"
+        >
+
+      </div>
+
+      ${
+        imageURL(s.logo)
+        ?
+        `
+        <img
+          src="${esc(imageURL(s.logo))}"
+          style="
+            width:110px;
+            height:110px;
+            object-fit:contain;
+            background:#080b0f;
+            border-radius:12px;
+            padding:10px;
+          "
+          alt="Logo"
+        >
+        `
+        :
+        `
+        <div class="muted">
+          No logo uploaded yet.
+        </div>
+        `
+      }
+
+      <div style="margin-top:10px">
+
+        <button
+          class="btn outline small"
+          onclick="saveLogo()"
+          type="button"
+        >
+          SAVE LOGO
+        </button>
+
+      </div>
+
+    </div>
+
 
     <p>
 
       <button
         class="btn outline"
-        onclick="showPage('home')">
-
+        onclick="showPage('shop')"
+        type="button"
+      >
         PREVIEW STORE
-
       </button>
 
     </p>
@@ -4373,19 +4885,6 @@ function customizeHTML(){
 
 }
 
-function clearLogo(){
-
-  state.settings.logo="";
-
-  saveState();
-
-  renderAdmin();
-
-  notify(
-    "Logo removed."
-  );
-
-}
 
 async function saveCustomization(e){
 
@@ -4394,59 +4893,68 @@ async function saveCustomization(e){
   const d=
     new FormData(e.target);
 
-  const file=
-    $("academyLogoFile")?
-    $("academyLogoFile").files[0]:
-    null;
 
-  let logo=
-    String(
-      $("academyLogoUrl")?.value||
-      ""
-    ).trim();
+  [
+    "heroTag",
+    "heroTitle",
+    "heroDescription",
+    "shopTitle",
+    "shopDescription",
+    "footerText"
+  ].forEach(k=>{
+
+    state.settings[k]=
+      String(
+        d.get(k)||""
+      ).trim();
+
+  });
+
+
+  await saveState();
+
+  renderAdmin();
+
+  notify("Storefront updated.");
+
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+async function saveLogo(){
+
+  const file=
+    $("logoFile")?.files[0];
+
+  if(!file){
+
+    notify("Choose a logo image first.");
+    return;
+
+  }
+
 
   try{
 
-    if(file){
+    const logo=
+      await uploadImage(file);
 
-      logo=
-        await uploadImage(file);
-
-    }
-
-    [
-      "heroTag",
-      "heroTitle",
-      "heroDescription",
-      "heroSubline",
-      "shopTitle",
-      "shopDescription",
-      "footerText"
-    ].forEach(key=>{
-
-      state.settings[key]=
-        String(
-          d.get(key)||""
-        ).trim();
-
-    });
-
-    state.settings.logo=
-      logo;
+    state.settings.logo=logo;
 
     await saveState();
 
     renderAdmin();
 
-    notify(
-      "Storefront updated."
-    );
+    notify("Logo saved.");
 
   }catch(err){
 
     notify(
       err.message||
-      "Could not save customization."
+      "Could not save logo."
     );
 
   }
@@ -4465,6 +4973,7 @@ function settingsHTML(){
     <h2>
       Settings
     </h2>
+
 
     <div class="field">
 
@@ -4486,18 +4995,11 @@ function settingsHTML(){
             "MAD"
           ]
           .map(x=>`
-
             <option
-              ${
-                state.settings.currency===x
-                ?"selected"
-                :""
-              }>
-
+              ${state.settings.currency===x?"selected":""}
+            >
               ${x}
-
             </option>
-
           `)
           .join("")
         }
@@ -4506,51 +5008,54 @@ function settingsHTML(){
 
     </div>
 
+
     <button
       class="btn"
-      onclick="saveSettings()">
-
+      onclick="saveSettings()"
+    >
       SAVE SETTINGS
-
     </button>
+
 
     <hr>
 
+
     <h3>
-      Backup
+      BACKUP
     </h3>
 
-    <div class="row">
+    <div class="backup-row">
 
       <button
         class="btn outline"
-        onclick="exportBackup()">
-
+        onclick="exportBackup()"
+      >
         EXPORT
-
       </button>
 
       <button
         class="btn outline"
-        onclick="$('backupFile').click()">
-
+        onclick="$('backupFile').click()"
+      >
         IMPORT
-
       </button>
 
     </div>
+
 
     <input
       id="backupFile"
       class="hidden"
       type="file"
       accept=".json,application/json"
-      onchange="importBackup(event)">
+      onchange="importBackup(event)"
+    >
+
 
     <p
       class="muted"
-      style="margin-top:20px;font-size:11px">
-
+      style="margin-top:20px"
+    >
       ${
         cloudReady
         ?
@@ -4558,12 +5063,12 @@ function settingsHTML(){
         :
         "Firebase is not configured; data is limited to this browser."
       }
-
     </p>
 
   `;
 
 }
+
 
 async function saveSettings(){
 
@@ -4574,9 +5079,7 @@ async function saveSettings(){
 
   renderAdmin();
 
-  notify(
-    "Settings saved."
-  );
+  notify("Settings saved.");
 
 }
 
@@ -4598,11 +5101,11 @@ function exportBackup(){
           )
         ],
         {
-          type:
-            "application/json"
+          type:"application/json"
         }
       )
     );
+
 
   const a=
     document.createElement("a");
@@ -4610,13 +5113,14 @@ function exportBackup(){
   a.href=url;
 
   a.download=
-    "AZMOUR_FOOTBALL_ACADEMY_backup.json";
+    "AZMOUR_ACADEMY_BACKUP.json";
 
   a.click();
 
   URL.revokeObjectURL(url);
 
 }
+
 
 async function importBackup(e){
 
@@ -4625,6 +5129,7 @@ async function importBackup(e){
 
   if(!f)return;
 
+
   try{
 
     const d=
@@ -4632,13 +5137,10 @@ async function importBackup(e){
         await f.text()
       );
 
+
     if(
-      !Array.isArray(
-        d.products
-      )||
-      !Array.isArray(
-        d.orders
-      )
+      !Array.isArray(d.products) ||
+      !Array.isArray(d.orders)
     ){
 
       throw Error(
@@ -4647,28 +5149,18 @@ async function importBackup(e){
 
     }
 
+
     if(
       !confirm(
         "Replace current store data with this backup?"
       )
-    ){
-
+    )
       return;
 
-    }
 
-    state={
-      settings:{
-        ...defaults.settings,
-        ...(d.settings||{})
-      },
+    state=
+      normalizeState(d);
 
-      products:d.products,
-
-      orders:d.orders
-    };
-
-    normalizeState();
 
     await saveState();
 
@@ -4695,230 +5187,10 @@ async function importBackup(e){
 
 
 /* =========================================================
-   FIREBASE
-   ========================================================= */
-
-function loadScript(src){
-
-  return new Promise(
-    (resolve,reject)=>{
-
-      const s=
-        document.createElement("script");
-
-      s.src=src;
-
-      s.onload=resolve;
-
-      s.onerror=()=>{
-        reject(
-          Error(
-            "Firebase SDK failed to load."
-          )
-        );
-      };
-
-      document.head.appendChild(s);
-
-    }
-  );
-
-}
-
-async function initFirebase(){
-
-  if(!configured){
-
-    updateNotice();
-    return;
-
-  }
-
-  try{
-
-    await loadScript(
-      SDK+
-      "firebase-app-compat.js"
-    );
-
-    await loadScript(
-      SDK+
-      "firebase-database-compat.js"
-    );
-
-    await loadScript(
-      SDK+
-      "firebase-storage-compat.js"
-    );
-
-    if(!firebase.apps.length){
-
-      firebase.initializeApp(
-        firebaseConfig
-      );
-
-    }
-
-    db=
-      firebase.database();
-
-    storage=
-      firebase.storage();
-
-    const ref=
-      db.ref(
-        "azmourFootballAcademy"
-      );
-
-    const snap=
-      await ref.once("value");
-
-    const cloud=
-      snap.val();
-
-    if(
-      cloud&&
-      typeof cloud==="object"
-    ){
-
-      state={
-        settings:{
-          ...defaults.settings,
-          ...(cloud.settings||{})
-        },
-
-        products:
-          Array.isArray(
-            cloud.products
-          )
-          ?
-          cloud.products
-          :
-          [],
-
-        orders:
-          Array.isArray(
-            cloud.orders
-          )
-          ?
-          cloud.orders
-          :
-          []
-      };
-
-      normalizeState();
-
-    }else{
-
-      normalizeState();
-
-      await ref.set(
-        state
-      );
-
-    }
-
-    cloudReady=true;
-
-    saveLocal();
-
-    renderStore();
-
-    updateNotice();
-
-    ref.on(
-      "value",
-      snap=>{
-
-        const d=
-          snap.val();
-
-        if(
-          !d||
-          typeof d!=="object"
-        ){
-
-          return;
-
-        }
-
-        state={
-          settings:{
-            ...defaults.settings,
-            ...(d.settings||{})
-          },
-
-          products:
-            Array.isArray(
-              d.products
-            )
-            ?
-            d.products
-            :
-            [],
-
-          orders:
-            Array.isArray(
-              d.orders
-            )
-            ?
-            d.orders
-            :
-            []
-        };
-
-        normalizeState();
-
-        saveLocal();
-
-        renderStore();
-
-        if(
-          loggedIn&&
-          !$("adminPage")
-            .classList
-            .contains("hidden")
-        ){
-
-          renderAdmin();
-
-        }
-
-      },
-      err=>{
-
-        console.error(err);
-
-        cloudReady=false;
-
-        updateNotice();
-
-      }
-    );
-
-  }catch(err){
-
-    console.error(
-      "Firebase initialization error:",
-      err
-    );
-
-    cloudReady=false;
-
-    updateNotice();
-
-  }
-
-}
-
-
-/* =========================================================
-   INITIALIZATION
+   START
    ========================================================= */
 
 loadLocal();
-
-normalizeState();
 
 renderStore();
 
@@ -4927,48 +5199,33 @@ updateNotice();
 initFirebase();
 
 
-/* =========================================================
-   OVERLAY EVENTS
-   ========================================================= */
+/* Close overlays */
 
 $("passwordOverlay")
   .addEventListener(
     "click",
     e=>{
-
       if(
         e.target===
         $("passwordOverlay")
-      ){
-
+      )
         closePassword();
-
-      }
-
     }
   );
+
 
 $("orderOverlay")
   .addEventListener(
     "click",
     e=>{
-
       if(
         e.target===
         $("orderOverlay")
-      ){
-
+      )
         closeOrder();
-
-      }
-
     }
   );
 
-
-/* =========================================================
-   ESCAPE
-   ========================================================= */
 
 document.addEventListener(
   "keydown",
