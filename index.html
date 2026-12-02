@@ -1,1285 +1,1501 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#120c08">
-<title>MOAYED BARBER</title>
+<meta name="theme-color" content="#000000">
+<title>AZMOUR FOOTBALL ACADEMY</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+:root{
+  --black:#000000;
+  --black2:#020304;
+  --black3:#05070a;
+  --panel:#07090c;
+  --panel2:#0a0d11;
+  --line:#151b22;
+  --line2:#202933;
+  --white:#f5f7fa;
+  --muted:#7e8792;
+  --muted2:#555e68;
+  --blue:#071c36;
+  --blue2:#0b2c52;
+  --blue3:#123f70;
+  --green:#2fd27b;
+  --yellow:#d8b34b;
+  --red:#b33a45;
+  --danger:#d04c57;
+  --radius:16px;
+  --shadow:0 25px 80px rgba(0,0,0,.65);
+}
 
 *{
   box-sizing:border-box;
-  -webkit-tap-highlight-color:transparent;
+  margin:0;
+  padding:0;
 }
 
-:root{
-  --bg:#0e0906;
-  --bg2:#18100b;
-  --card:rgba(30,19,12,.92);
-  --card2:#24170f;
-  --gold:#c79a68;
-  --gold2:#e0bd91;
-  --cream:#f5eadc;
-  --muted:#9d8671;
-  --line:rgba(199,154,104,.20);
-  --danger:#9d5748;
-  --success:#71816a;
+html{
+  scroll-behavior:smooth;
+  background:#000;
 }
 
 body{
-  margin:0;
+  background:#000;
+  color:var(--white);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   min-height:100vh;
-  background:
-    radial-gradient(circle at 50% -10%,rgba(154,102,55,.28),transparent 40%),
-    radial-gradient(circle at 0 50%,rgba(102,58,29,.13),transparent 35%),
-    linear-gradient(145deg,#0c0805,#17100b 48%,#0b0705);
-  color:var(--cream);
-  font-family:Cairo,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  overflow-x:hidden;
 }
 
-button,input{
-  font-family:inherit;
+button,input,select,textarea{
+  font:inherit;
 }
 
 button{
   cursor:pointer;
 }
 
-button:active{
-  transform:scale(.975);
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+img{
+  max-width:100%;
+  display:block;
 }
 
 .hidden{
   display:none!important;
 }
 
-.app{
-  width:100%;
-  max-width:760px;
-  min-height:100vh;
-  margin:auto;
-  padding:20px 16px 45px;
-}
-
 /* =========================
    GLOBAL
 ========================= */
 
-.page{
-  animation:pageIn .3s ease;
+.container{
+  width:min(1280px,calc(100% - 32px));
+  margin:auto;
 }
 
-@keyframes pageIn{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:none}
+.topline{
+  height:1px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(19,67,112,.8),
+    transparent
+  );
 }
 
-.topbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:4px 0 15px;
+.blue-dot{
+  width:5px;
+  height:5px;
+  background:#173f68;
+  border-radius:50%;
+  box-shadow:0 0 14px rgba(20,74,125,.55);
+  display:inline-block;
 }
 
-.back-btn{
-  border:0;
-  background:transparent;
-  color:var(--gold2);
-  font-size:14px;
-  padding:7px 0;
-}
-
-.brand-mini{
-  font-size:12px;
-  letter-spacing:3px;
-  color:var(--gold);
+.kicker{
+  color:#66717d;
+  font-size:10px;
   font-weight:800;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
 }
 
-.card{
-  background:
-    linear-gradient(145deg,rgba(39,25,16,.96),rgba(20,13,9,.96));
-  border:1px solid var(--line);
-  border-radius:27px;
-  box-shadow:
-    0 25px 70px rgba(0,0,0,.35),
-    inset 0 1px rgba(255,255,255,.025);
-}
-
-.section-card{
-  padding:22px;
-}
-
-.title{
-  font-family:"Playfair Display",serif;
-  font-size:28px;
-  margin:0;
-  color:#f8ead8;
-  letter-spacing:.3px;
-}
-
-.subtitle{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.9;
-  margin:7px 0 0;
-}
-
-.gold{
-  color:var(--gold2);
-}
-
-.label{
-  display:block;
-  color:#b69b82;
-  font-size:11px;
-  font-weight:700;
-  margin:22px 0 9px;
-}
-
-.input{
-  width:100%;
-  border:1px solid rgba(190,145,95,.22);
-  outline:none;
-  border-radius:15px;
-  background:#110b07;
-  color:#fff;
-  padding:14px 15px;
-  font-size:13px;
-  transition:.2s;
-}
-
-.input:focus{
-  border-color:rgba(210,166,113,.7);
-  box-shadow:0 0 0 3px rgba(199,154,104,.06);
-}
-
-.main-btn{
-  width:100%;
-  border:1px solid rgba(225,186,138,.28);
-  border-radius:17px;
-  padding:15px;
-  color:#fff6e9;
-  background:
-    linear-gradient(135deg,#9a6b43,#5d3924);
-  font-weight:800;
-  font-size:14px;
-  box-shadow:0 13px 35px rgba(0,0,0,.24);
-}
-
-.main-btn.dark{
-  background:#19100a;
-  border-color:rgba(199,154,104,.22);
-}
-
-.main-btn + .main-btn{
-  margin-top:10px;
-}
-
-.small-btn{
-  border:1px solid var(--line);
-  background:#1a100a;
-  color:#d8b995;
-  border-radius:12px;
-  padding:9px 12px;
-  font-size:11px;
-}
-
-.icon{
-  font-size:20px;
+.section-title{
+  font-size:clamp(25px,4vw,42px);
+  letter-spacing:-1.5px;
   line-height:1;
+  margin-top:8px;
+}
+
+.section-sub{
+  color:var(--muted);
+  max-width:620px;
+  line-height:1.7;
+  margin-top:13px;
+  font-size:14px;
+}
+
+.empty{
+  padding:60px 20px;
+  text-align:center;
+  color:var(--muted);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:#020304;
 }
 
 /* =========================
-   HOME
+   HEADER
+========================= */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(0,0,0,.92);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.045);
+}
+
+.nav{
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+}
+
+.brand-logo{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+
+.brand-logo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.brand-text{
+  min-width:0;
+}
+
+.brand-name{
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:2px;
+  line-height:1;
+}
+
+.brand-academy{
+  margin-top:5px;
+  color:#66717d;
+  font-size:8px;
+  letter-spacing:2px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.nav-links{
+  display:flex;
+  gap:7px;
+  align-items:center;
+}
+
+.nav-links button{
+  background:transparent;
+  border:0;
+  color:#777f89;
+  font-size:11px;
+  letter-spacing:1.2px;
+  font-weight:700;
+  padding:10px 13px;
+  border-radius:10px;
+}
+
+.nav-links button:hover,
+.nav-links button.active{
+  color:#fff;
+  background:#05080c;
+}
+
+.nav-links button.active{
+  box-shadow:inset 0 -1px #17436e;
+}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.icon-btn{
+  width:39px;
+  height:39px;
+  border-radius:50%;
+  border:1px solid var(--line2);
+  background:#030405;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+}
+
+.icon-btn:hover{
+  border-color:#274866;
+}
+
+/* =========================
+   HERO
 ========================= */
 
 .hero{
-  min-height:calc(100vh - 65px);
+  min-height:620px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 76% 20%,rgba(9,43,77,.18),transparent 30%),
+    radial-gradient(circle at 20% 70%,rgba(5,28,51,.12),transparent 34%),
+    #000;
+}
+
+.hero:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.38;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:55px 55px;
+  mask-image:linear-gradient(to bottom,black,transparent 80%);
+}
+
+.hero:after{
+  content:"";
+  position:absolute;
+  width:700px;
+  height:700px;
+  right:-250px;
+  top:-280px;
+  background:radial-gradient(
+    circle,
+    rgba(8,38,68,.38) 0%,
+    rgba(5,25,45,.12) 35%,
+    transparent 70%
+  );
+  pointer-events:none;
+}
+
+.hero-inner{
+  min-height:620px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:45px;
+  position:relative;
+  z-index:2;
+}
+
+.hero-copy{
+  padding:55px 0;
+}
+
+.hero-kicker{
   display:flex;
-  flex-direction:column;
-  justify-content:center;
+  align-items:center;
+  gap:9px;
+  color:#68717c;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:2.7px;
+  text-transform:uppercase;
+  margin-bottom:25px;
 }
 
-.logo{
-  text-align:center;
-  margin-bottom:36px;
+.hero-title{
+  font-size:clamp(62px,12vw,150px);
+  line-height:.82;
+  letter-spacing:-8px;
+  font-weight:1000;
+  color:#fff;
+  margin-left:-8px;
 }
 
-.logo-emblem{
-  width:92px;
-  height:92px;
-  margin:0 auto 20px;
-  border:1px solid rgba(213,171,119,.58);
-  border-radius:50%;
+.hero-title span{
+  color:#203b56;
+}
+
+.hero-subtitle{
+  margin-top:23px;
+  max-width:610px;
+  color:#a1a8b0;
+  font-size:15px;
+  line-height:1.8;
+}
+
+.hero-description{
+  margin-top:22px;
+  max-width:700px;
+  color:#666f79;
+  line-height:1.9;
+  font-size:12px;
+}
+
+.hero-actions{
+  margin-top:30px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  min-height:45px;
+  padding:0 20px;
+  border-radius:11px;
+  border:1px solid var(--line2);
+  background:#06080b;
+  color:#fff;
+  font-weight:800;
+  font-size:10px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:translateY(-1px);
+  border-color:#294b6b;
+}
+
+.btn-primary{
+  background:#f3f5f7;
+  color:#000;
+  border-color:#f3f5f7;
+}
+
+.btn-primary:hover{
+  background:#fff;
+}
+
+.btn-blue{
+  border-color:#173c61;
+  background:#030a12;
+  color:#d9e7f5;
+}
+
+.btn-danger{
+  border-color:rgba(208,76,87,.35);
+  color:#d97880;
+}
+
+.hero-side{
+  min-height:480px;
   position:relative;
   display:flex;
   align-items:center;
   justify-content:center;
-  background:
-    radial-gradient(circle,rgba(169,110,59,.15),transparent 68%);
-  box-shadow:
-    0 0 0 7px rgba(199,154,104,.025),
-    0 0 45px rgba(183,125,69,.12);
 }
 
-.logo-emblem:before{
-  content:"";
+.hero-visual{
+  width:min(430px,100%);
+  aspect-ratio:1/1;
+  position:relative;
+}
+
+.hero-visual-main{
   position:absolute;
-  inset:7px;
-  border:1px solid rgba(199,154,104,.17);
+  inset:25px;
   border-radius:50%;
-}
-
-.logo-letter{
-  font-family:"Playfair Display",serif;
-  font-size:39px;
-  color:#e1bd8f;
-  font-weight:700;
-}
-
-.logo h1{
-  font-family:"Playfair Display",serif;
-  font-size:32px;
-  letter-spacing:5px;
-  margin:0;
-  color:#f4e4d0;
-}
-
-.logo p{
-  margin:8px 0 0;
-  color:#967b65;
-  font-size:9px;
-  letter-spacing:5px;
-}
-
-.home-menu{
-  display:grid;
-  gap:11px;
-}
-
-.menu-btn{
-  width:100%;
-  min-height:78px;
-  border:1px solid rgba(199,154,104,.19);
-  border-radius:20px;
   background:
-    linear-gradient(145deg,rgba(39,25,16,.95),rgba(18,11,7,.96));
-  color:#fff;
-  display:flex;
-  align-items:center;
-  gap:16px;
-  padding:16px 18px;
-  text-align:right;
-}
-
-.menu-btn .menu-icon{
-  width:48px;
-  height:48px;
-  flex:none;
-  border-radius:15px;
+    radial-gradient(circle at 50% 42%,#071a2d 0%,#020609 45%,#000 75%);
+  border:1px solid #152333;
+  box-shadow:
+    0 0 100px rgba(8,37,66,.18),
+    inset 0 0 70px rgba(4,18,31,.7);
   display:flex;
   align-items:center;
   justify-content:center;
-  color:var(--gold2);
-  background:rgba(199,154,104,.08);
-  border:1px solid rgba(199,154,104,.13);
-  font-size:19px;
 }
 
-.menu-btn .menu-text{
-  flex:1;
+.hero-logo{
+  width:58%;
+  max-width:240px;
+  filter:drop-shadow(0 12px 30px rgba(0,0,0,.8));
 }
 
-.menu-btn .menu-title{
-  display:block;
-  font-weight:800;
-  font-size:14px;
+.hero-ring{
+  position:absolute;
+  inset:0;
+  border:1px solid rgba(24,62,96,.5);
+  border-radius:50%;
+  transform:rotate(17deg);
 }
 
-.menu-btn .menu-sub{
-  display:block;
-  color:#8f7762;
-  font-size:10px;
-  margin-top:3px;
+.hero-ring.r2{
+  inset:7%;
+  transform:rotate(-25deg);
+  border-color:rgba(15,45,72,.55);
 }
 
-.menu-btn .arrow{
-  color:#806550;
-  font-size:18px;
-}
-
-.home-footer{
-  text-align:center;
-  color:#5d4939;
-  font-size:9px;
-  letter-spacing:2px;
-  margin-top:35px;
-}
-
-/* =========================
-   BOOKING
-========================= */
-
-.place-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-
-.choice{
-  border:1px solid rgba(199,154,104,.18);
-  border-radius:16px;
-  background:#130c08;
-  color:#b89d83;
-  padding:14px 10px;
-  font-size:12px;
-  font-weight:800;
-}
-
-.choice.active{
-  background:linear-gradient(145deg,#865a38,#4d2f1e);
-  border-color:rgba(221,179,129,.55);
-  color:#fff;
-  box-shadow:0 8px 25px rgba(0,0,0,.2);
-}
-
-.service-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-}
-
-.service{
-  border:1px solid rgba(199,154,104,.18);
-  background:#130c08;
-  color:#b99f87;
-  border-radius:15px;
-  padding:13px 8px;
-  font-size:11px;
-  font-weight:700;
-}
-
-.service.active{
-  background:linear-gradient(145deg,#7f5433,#4b2e1d);
-  border-color:rgba(218,173,121,.55);
-  color:#fff;
-}
-
-.days{
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  scrollbar-width:none;
-  padding:2px 1px 5px;
-}
-
-.days::-webkit-scrollbar{
-  display:none;
-}
-
-.day{
-  flex:0 0 78px;
-  border:1px solid rgba(199,154,104,.17);
-  background:#130c08;
-  color:#a99078;
-  border-radius:17px;
-  padding:11px 5px;
-  text-align:center;
-}
-
-.day.active{
-  background:linear-gradient(145deg,#8d603d,#4f301e);
-  border-color:rgba(221,179,129,.62);
-  color:#fff;
-  box-shadow:0 8px 25px rgba(0,0,0,.25);
-}
-
-.day.disabled{
-  opacity:.3;
-}
-
-.day-name{
-  font-size:10px;
-  font-weight:700;
-}
-
-.day-number{
-  font-size:22px;
-  font-weight:900;
-  font-family:"Playfair Display",serif;
-  margin:1px 0;
-}
-
-.day-month{
+.hero-tag{
+  position:absolute;
+  right:-2px;
+  top:22%;
+  background:#030405;
+  border:1px solid #18212b;
+  padding:11px 14px;
+  border-radius:10px;
+  color:#75808c;
   font-size:8px;
-  color:#826a56;
-}
-
-.day.active .day-month{
-  color:#ddbd98;
-}
-
-.times{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-}
-
-.time{
-  border:1px solid rgba(199,154,104,.17);
-  background:#130c08;
-  color:#d5bba2;
-  border-radius:14px;
-  padding:13px 5px;
-  font-size:12px;
-  font-weight:800;
-}
-
-.time.active{
-  background:#9a6b43;
-  color:#fff;
-  border-color:#d4a875;
-}
-
-.empty{
-  width:100%;
-  border:1px dashed rgba(199,154,104,.22);
-  border-radius:15px;
-  color:#806b59;
-  text-align:center;
-  padding:17px 10px;
-  font-size:11px;
-  grid-column:1/-1;
-}
-
-.confirm-box{
-  margin-top:20px;
-  padding:13px;
-  border-radius:15px;
-  border:1px solid rgba(199,154,104,.13);
-  background:rgba(15,9,6,.55);
-  color:#806b59;
-  font-size:10px;
-  line-height:1.9;
-}
-
-/* =========================
-   SUCCESS
-========================= */
-
-.success{
-  text-align:center;
-  padding:28px 20px;
-}
-
-.success-icon{
-  width:75px;
-  height:75px;
-  margin:0 auto 18px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#d9b487;
-  border:1px solid rgba(214,170,116,.6);
-  background:rgba(199,154,104,.06);
-  font-size:28px;
-  box-shadow:0 0 35px rgba(199,154,104,.08);
-}
-
-.booking-code{
-  font-family:"Playfair Display",serif;
-  font-size:26px;
-  color:#dfb887;
-  letter-spacing:3px;
-  margin:16px 0;
-}
-
-.success-info{
-  display:grid;
-  gap:8px;
-  text-align:right;
-}
-
-.info-row{
-  background:#120b07;
-  border:1px solid rgba(199,154,104,.12);
-  border-radius:15px;
-  padding:12px 14px;
-}
-
-.info-label{
-  color:#806a57;
-  font-size:9px;
-}
-
-.info-value{
-  color:#f0dfcc;
-  font-size:13px;
-  font-weight:800;
-  margin-top:3px;
-}
-
-.countdown{
-  margin:15px 0;
-  border-radius:18px;
-  border:1px solid rgba(199,154,104,.22);
-  background:linear-gradient(145deg,#2a1a10,#150c07);
-  padding:16px;
-}
-
-.countdown-label{
-  color:#8d745f;
-  font-size:9px;
-}
-
-.countdown-value{
-  color:#ddb17e;
-  font-size:24px;
   font-weight:900;
-  direction:ltr;
-  margin-top:3px;
+  letter-spacing:1.7px;
 }
 
-/* =========================
-   PROMO
-========================= */
-
-.promo-hero{
-  text-align:center;
-  padding:27px 15px;
-  border-radius:24px;
-  background:
-    radial-gradient(circle at 50% 0,rgba(201,151,95,.17),transparent 60%),
-    linear-gradient(145deg,#2a1a10,#130b07);
-  border:1px solid rgba(199,154,104,.22);
-  margin-bottom:13px;
-}
-
-.promo-icon{
-  width:66px;
-  height:66px;
-  margin:0 auto 14px;
-  border-radius:20px;
-  border:1px solid rgba(213,171,119,.4);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#e0b989;
-  font-size:26px;
-  transform:rotate(-5deg);
-}
-
-.promo-title{
-  font-family:"Playfair Display",serif;
-  font-size:30px;
-  color:#f2dfc9;
-}
-
-.promo-text{
-  color:#8f7762;
+.hero-tag strong{
+  color:#dfe7ef;
+  display:block;
   font-size:11px;
   margin-top:4px;
 }
 
-.promo-result{
+.hero-line{
+  position:absolute;
+  left:-8%;
+  bottom:16%;
+  width:55%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#1d4267,transparent);
+  transform:rotate(-19deg);
+}
+
+.hero-badge{
+  position:absolute;
+  bottom:15%;
+  left:0;
+  width:70px;
+  height:70px;
+  border:1px solid #18222c;
+  border-radius:50%;
+  background:#020304;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#6e7883;
+  font-size:8px;
   text-align:center;
-  padding:26px 15px;
-}
-
-.promo-result .percent{
-  font-family:"Playfair Display",serif;
-  color:#e3b77f;
-  font-size:50px;
-  font-weight:700;
-  line-height:1;
-}
-
-.promo-result .win{
-  font-size:16px;
-  font-weight:800;
-  margin-top:10px;
-}
-
-.promo-result .date{
-  color:#947a64;
-  font-size:11px;
-  margin-top:8px;
-}
-
-.promo-code{
-  direction:ltr;
-  text-align:center;
-  letter-spacing:4px;
+  letter-spacing:1px;
   font-weight:900;
-  text-transform:uppercase;
 }
 
 /* =========================
-   MY TURN
+   IDENTITY
 ========================= */
 
-.turn-card{
-  text-align:center;
-  padding:25px 18px;
+.identity{
+  padding:100px 0 105px;
+  border-top:1px solid #080b0f;
+  background:
+    linear-gradient(180deg,#000,#010203 55%,#000);
 }
 
-.turn-logo{
-  width:65px;
-  height:65px;
-  border-radius:20px;
-  margin:0 auto 15px;
-  border:1px solid rgba(199,154,104,.35);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#dbb07e;
-  font-size:25px;
-}
-
-.turn-number{
-  font-family:"Playfair Display",serif;
-  color:#e0b47f;
-  font-size:52px;
-  line-height:1;
-  margin:15px 0 4px;
-}
-
-.turn-label{
-  color:#8c745f;
-  font-size:10px;
-}
-
-.turn-grid{
+.identity-grid{
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-  margin-top:20px;
+  grid-template-columns:.8fr 1.2fr;
+  gap:70px;
+  align-items:start;
 }
 
-.turn-stat{
-  background:#120b07;
-  border:1px solid rgba(199,154,104,.14);
-  border-radius:16px;
-  padding:14px 8px;
+.identity-left{
+  position:sticky;
+  top:110px;
 }
 
-.turn-stat b{
-  display:block;
-  font-size:19px;
-  color:#ead8c3;
-}
-
-.turn-stat span{
-  color:#806b58;
-  font-size:9px;
-}
-
-.turn-warning{
-  margin-top:15px;
-  color:#9b806a;
-  font-size:10px;
-  line-height:1.8;
-}
-
-/* =========================
-   STAFF LOGIN
-========================= */
-
-.login{
-  margin-top:30vh;
-  padding:26px 21px;
-  text-align:center;
-}
-
-.staff-lock{
-  width:62px;
-  height:62px;
-  margin:0 auto 16px;
-  border-radius:20px;
-  border:1px solid rgba(199,154,104,.28);
+.identity-mark{
+  width:70px;
+  height:70px;
+  border:1px solid #172331;
+  border-radius:18px;
+  background:#020405;
   display:flex;
   align-items:center;
   justify-content:center;
-  color:#d6ab78;
-  font-size:24px;
+  overflow:hidden;
+}
+
+.identity-mark img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.identity-left h2{
+  margin-top:22px;
+  font-size:32px;
+  line-height:1;
+  letter-spacing:-1.3px;
+}
+
+.identity-right{
+  color:#858e98;
+  font-size:15px;
+  line-height:2;
+}
+
+.identity-right p+p{
+  margin-top:22px;
+}
+
+.identity-meta{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid #151a20;
+  border-bottom:1px solid #151a20;
+}
+
+.meta{
+  padding:19px 0;
+  border-right:1px solid #151a20;
+}
+
+.meta:last-child{
+  border-right:0;
+}
+
+.meta strong{
+  display:block;
+  color:#e8edf2;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.meta span{
+  display:block;
+  margin-top:5px;
+  color:#59626d;
+  font-size:9px;
+  letter-spacing:1px;
 }
 
 /* =========================
-   STAFF
+   SHOP
 ========================= */
 
-.staff-header{
+.shop{
+  padding:85px 0 110px;
+  background:#000;
+}
+
+.shop-head{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:35px;
+}
+
+.filter-row{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-bottom:28px;
+}
+
+.filter-btn{
+  border:1px solid #141a20;
+  background:#020304;
+  color:#69727d;
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.filter-btn.active{
+  color:#fff;
+  border-color:#284764;
+  background:#03080e;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.product{
+  background:#030405;
+  border:1px solid #11161b;
+  border-radius:15px;
+  overflow:hidden;
+  transition:.25s;
+}
+
+.product:hover{
+  transform:translateY(-3px);
+  border-color:#1b344c;
+  box-shadow:0 20px 55px rgba(0,0,0,.55);
+}
+
+.product-image{
+  aspect-ratio:4/5;
+  position:relative;
+  background:
+    radial-gradient(circle at 50% 45%,#07101a 0%,#020304 58%,#000 100%);
+  overflow:hidden;
+}
+
+.product-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.product-image .no-image{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:12px;
+  color:#3c4650;
+}
+
+.no-image-logo{
+  width:55px;
+  height:55px;
+  opacity:.25;
+}
+
+.product-info{
+  padding:15px;
+}
+
+.product-name{
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.5px;
+}
+
+.product-meta{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:10px;
-  padding:8px 0 17px;
+  margin-top:8px;
 }
 
-.staff-brand{
+.price{
+  color:#dfe5eb;
+  font-size:11px;
+  font-weight:900;
+}
+
+.stock-status{
+  color:#5d6771;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.stock-status.available{
+  color:#6fa080;
+}
+
+.sizes-mini{
   display:flex;
-  align-items:center;
-  gap:10px;
+  gap:4px;
+  flex-wrap:wrap;
+  margin-top:13px;
 }
 
-.staff-brand-icon{
-  width:43px;
-  height:43px;
-  border-radius:14px;
-  border:1px solid rgba(199,154,104,.32);
+.size-mini{
+  min-width:25px;
+  height:23px;
+  border:1px solid #171e26;
+  border-radius:6px;
   display:flex;
   align-items:center;
   justify-content:center;
-  color:#d5aa78;
-  font-family:"Playfair Display",serif;
-  font-size:20px;
-}
-
-.staff-brand-text b{
-  display:block;
-  font-size:13px;
-}
-
-.staff-brand-text span{
-  color:#765f4d;
+  color:#65707b;
   font-size:8px;
-  letter-spacing:2px;
+  font-weight:900;
 }
 
-.staff-card{
-  padding:18px;
+.size-mini.available{
+  color:#d9e3ec;
+  border-color:#203a54;
+  background:#030910;
+}
+
+.product-actions{
+  margin-top:14px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+}
+
+.product-actions .btn{
+  min-height:38px;
+  padding:0 8px;
+  font-size:8px;
+}
+
+/* =========================
+   SIZE SELECTOR
+========================= */
+
+.modal-wrap{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(0,0,0,.84);
+  backdrop-filter:blur(12px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+
+.modal-wrap.open{
+  display:flex;
+}
+
+.modal{
+  width:min(650px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:#020304;
+  border:1px solid #17212b;
+  border-radius:18px;
+  box-shadow:var(--shadow);
+}
+
+.modal-head{
+  padding:18px 20px;
+  border-bottom:1px solid #11161c;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:center;
+}
+
+.modal-title{
+  font-size:15px;
+  font-weight:900;
+}
+
+.modal-close{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  border:1px solid #182029;
+  background:#050607;
+  color:#fff;
+}
+
+.modal-body{
+  padding:20px;
+}
+
+.order-product{
+  display:flex;
+  gap:15px;
+  padding:13px;
+  background:#05070a;
+  border:1px solid #11171e;
+  border-radius:12px;
+}
+
+.order-product-image{
+  width:72px;
+  height:90px;
+  border-radius:8px;
+  overflow:hidden;
+  background:#000;
+  flex:none;
+}
+
+.order-product-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.order-product-info{
+  padding-top:5px;
+}
+
+.order-product-name{
+  font-size:13px;
+  font-weight:900;
+}
+
+.order-product-price{
+  margin-top:7px;
+  color:#9aa4ae;
+  font-size:11px;
+}
+
+.form{
+  margin-top:20px;
+}
+
+.field{
+  margin-bottom:14px;
+}
+
+.field label{
+  display:block;
+  color:#69737e;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1.4px;
+  margin-bottom:7px;
+  text-transform:uppercase;
+}
+
+.field input,
+.field select,
+.field textarea{
+  width:100%;
+  min-height:44px;
+  border:1px solid #161e26;
+  background:#05070a;
+  color:#fff;
+  border-radius:10px;
+  outline:none;
+  padding:0 12px;
+}
+
+.field textarea{
+  min-height:95px;
+  padding:12px;
+  resize:vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+  border-color:#234767;
+}
+
+.size-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:7px;
+}
+
+.size-option{
+  position:relative;
+}
+
+.size-option input{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+}
+
+.size-option label{
+  min-height:52px;
+  margin:0;
+  border:1px solid #151d25;
+  border-radius:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color:#67717c;
+  background:#030506;
+  transition:.2s;
+}
+
+.size-option label strong{
+  color:#e6ebef;
+  font-size:12px;
+}
+
+.size-option label span{
+  color:#4e5862;
+  font-size:7px;
+  margin-top:4px;
+  letter-spacing:.7px;
+}
+
+.size-option input:checked+label{
+  border-color:#315a80;
+  background:#04101b;
+  box-shadow:inset 0 0 25px rgba(8,40,68,.22);
+}
+
+.size-option input:checked+label strong{
+  color:#fff;
+}
+
+.size-option.disabled label{
+  opacity:.3;
+  cursor:not-allowed;
+  text-decoration:line-through;
+}
+
+.availability{
+  margin-top:9px;
+  color:#5f6a75;
+  font-size:9px;
+}
+
+.order-total{
+  margin:20px 0;
+  padding:16px 0;
+  border-top:1px solid #13191f;
+  border-bottom:1px solid #13191f;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.order-total span{
+  color:#69737e;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.order-total strong{
+  font-size:16px;
+}
+
+.form-actions{
+  display:flex;
+  gap:8px;
+}
+
+.form-actions .btn{
+  flex:1;
+}
+
+/* =========================
+   ADMIN
+========================= */
+
+.admin{
+  display:none;
+  padding:45px 0 100px;
+  min-height:100vh;
+  background:#000;
+}
+
+.admin.active{
+  display:block;
+}
+
+.admin-login{
+  width:min(400px,100%);
+  margin:100px auto;
+  padding:30px;
+  background:#020304;
+  border:1px solid #151c24;
+  border-radius:18px;
+}
+
+.admin-login h2{
+  font-size:20px;
+  letter-spacing:-.5px;
+}
+
+.admin-login p{
+  margin-top:8px;
+  color:#66717b;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.admin-panel{
+  display:none;
+}
+
+.admin-panel.active{
+  display:block;
+}
+
+.admin-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.admin-title h1{
+  font-size:30px;
+  letter-spacing:-1.2px;
+}
+
+.admin-title p{
+  margin-top:6px;
+  color:#616b76;
+  font-size:10px;
+}
+
+.admin-tabs{
+  display:flex;
+  gap:6px;
+  overflow:auto;
+  padding-bottom:8px;
+  margin-bottom:25px;
+}
+
+.admin-tab{
+  flex:none;
+  padding:10px 14px;
+  background:#030405;
+  border:1px solid #141b22;
+  color:#66717c;
+  border-radius:9px;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.admin-tab.active{
+  color:#fff;
+  border-color:#294967;
+  background:#040b12;
+}
+
+.admin-view{
+  display:none;
+}
+
+.admin-view.active{
+  display:block;
 }
 
 .stats{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:7px;
-  margin-bottom:13px;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-bottom:20px;
 }
 
 .stat{
-  background:#120b07;
-  border:1px solid rgba(199,154,104,.13);
-  border-radius:16px;
-  padding:12px 4px;
-  text-align:center;
-}
-
-.stat b{
-  display:block;
-  color:#d9ad79;
-  font-size:21px;
-}
-
-.stat span{
-  color:#755e4c;
-  font-size:8px;
-}
-
-.staff-actions{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  margin-bottom:14px;
-}
-
-.staff-action{
-  border:1px solid rgba(199,154,104,.15);
-  background:#160e09;
-  color:#c8a98a;
-  border-radius:14px;
-  padding:12px 7px;
-  font-size:10px;
-  font-weight:800;
-}
-
-.search{
-  margin-bottom:14px;
-}
-
-.booking-item{
-  border:1px solid rgba(199,154,104,.15);
-  background:
-    linear-gradient(145deg,#21150e,#130b07);
-  border-radius:20px;
-  padding:15px;
-  margin-bottom:9px;
-  transition:.2s;
-}
-
-.booking-item.active-turn{
-  border-color:rgba(207,163,109,.58);
-  box-shadow:0 0 0 1px rgba(199,154,104,.06);
-}
-
-.booking-main{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.booking-avatar{
-  width:43px;
-  height:43px;
-  flex:none;
-  border-radius:14px;
-  background:linear-gradient(145deg,#8b5c39,#4d2f1e);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#fff;
-  font-weight:900;
-}
-
-.booking-client{
-  flex:1;
-  min-width:0;
-}
-
-.booking-client b{
-  display:block;
-  font-size:13px;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-
-.booking-client span{
-  display:block;
-  color:#806956;
-  font-size:9px;
-  margin-top:3px;
-}
-
-.booking-clock{
-  text-align:left;
-}
-
-.booking-clock b{
-  display:block;
-  color:#d9ad79;
-  font-size:14px;
-}
-
-.booking-clock span{
-  display:block;
-  color:#735b48;
-  font-size:8px;
-}
-
-.booking-bottom{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  margin-top:12px;
-  padding-top:11px;
-  border-top:1px solid rgba(199,154,104,.09);
-}
-
-.booking-service{
-  color:#b69a80;
-  font-size:9px;
-  line-height:1.7;
-}
-
-.status{
-  padding:5px 8px;
-  border-radius:9px;
-  font-size:8px;
-  font-weight:800;
-  white-space:nowrap;
-}
-
-.status.waiting{
-  background:rgba(199,154,104,.08);
-  color:#bd9970;
-}
-
-.status.ready{
-  background:rgba(111,126,100,.15);
-  color:#a9bb9c;
-}
-
-.status.done{
-  background:rgba(100,100,100,.12);
-  color:#777;
-}
-
-.done-btn{
-  width:100%;
-  margin-top:11px;
-  border:1px solid #444;
-  background:#333;
-  color:#777;
+  border:1px solid #131a21;
+  background:#020304;
   border-radius:13px;
-  padding:11px;
+  padding:18px;
+}
+
+.stat-label{
+  color:#59636e;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.stat-value{
+  margin-top:10px;
+  font-size:25px;
+  font-weight:1000;
+}
+
+.admin-card{
+  border:1px solid #131a21;
+  background:#020304;
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:15px;
+}
+
+.admin-card-head{
+  padding:16px 18px;
+  border-bottom:1px solid #11171d;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:center;
+}
+
+.admin-card-head h3{
+  font-size:11px;
+  letter-spacing:.8px;
+}
+
+.admin-card-body{
+  padding:18px;
+}
+
+.admin-products{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.admin-product{
+  border:1px solid #141b22;
+  background:#030405;
+  border-radius:11px;
+  overflow:hidden;
+}
+
+.admin-product-image{
+  aspect-ratio:1/1;
+  background:#000;
+  overflow:hidden;
+}
+
+.admin-product-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.admin-product-body{
+  padding:12px;
+}
+
+.admin-product-name{
   font-size:10px;
   font-weight:900;
-  cursor:not-allowed;
 }
 
-.done-btn.ready{
-  background:linear-gradient(145deg,#6f8065,#465344);
-  border-color:#8b9c80;
-  color:#fff;
-  cursor:pointer;
+.admin-product-price{
+  color:#717b86;
+  font-size:9px;
+  margin-top:5px;
 }
 
-.done-btn.finished{
-  background:#292929;
-  border-color:#383838;
-  color:#777;
-  cursor:default;
-}
-
-/* =========================
-   STAFF DETAIL MODAL
-========================= */
-
-.modal{
-  position:fixed;
-  inset:0;
-  z-index:50;
-  background:rgba(3,2,1,.82);
+.admin-size-list{
   display:flex;
-  align-items:flex-end;
-  justify-content:center;
-  padding:13px;
-  backdrop-filter:blur(10px);
+  flex-wrap:wrap;
+  gap:4px;
+  margin-top:10px;
 }
 
-.modal-box{
-  width:100%;
-  max-width:700px;
-  max-height:92vh;
-  overflow:auto;
-  border-radius:29px 29px 20px 20px;
-  background:
-    linear-gradient(150deg,#2a1a10,#120b07 75%);
-  border:1px solid rgba(199,154,104,.28);
-  padding:22px;
-  box-shadow:0 -25px 90px rgba(0,0,0,.5);
-}
-
-.modal-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:19px;
-}
-
-.modal-profile{
-  display:flex;
-  align-items:center;
-  gap:13px;
-}
-
-.modal-avatar{
-  width:58px;
-  height:58px;
-  border-radius:18px;
-  background:linear-gradient(145deg,#986541,#4f301e);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#fff;
-  font-size:21px;
+.admin-size{
+  border:1px solid #151e27;
+  border-radius:5px;
+  padding:4px 6px;
+  color:#727c87;
+  font-size:7px;
   font-weight:900;
 }
 
-.modal-name{
-  font-family:"Playfair Display",serif;
-  font-size:22px;
-  color:#f3dfca;
-}
-
-.modal-code{
-  color:#806754;
-  font-size:9px;
-  margin-top:2px;
-  direction:ltr;
-}
-
-.close{
-  width:39px;
-  height:39px;
-  border-radius:50%;
-  border:1px solid rgba(199,154,104,.18);
-  background:#160e09;
-  color:#c9a884;
-  font-size:20px;
-}
-
-.detail-grid{
+.admin-actions{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:9px;
+  gap:5px;
+  margin-top:11px;
 }
 
-.detail-box{
-  background:#100a06;
-  border:1px solid rgba(199,154,104,.12);
-  border-radius:16px;
-  padding:13px;
+.admin-actions .btn{
+  min-height:33px;
+  padding:0 6px;
+  font-size:7px;
 }
 
-.detail-box.full{
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.full{
   grid-column:1/-1;
 }
 
-.detail-box .label2{
-  color:#765e4c;
-  font-size:8px;
-  margin-bottom:4px;
-}
-
-.detail-box .value2{
-  color:#ead9c6;
-  font-size:13px;
-  font-weight:800;
-  line-height:1.6;
-  word-break:break-word;
-}
-
-.detail-box.highlight .value2{
-  color:#dbad78;
-  font-size:17px;
-}
-
-.modal-status{
-  margin-top:14px;
-  padding:14px;
-  border-radius:16px;
-  background:#160e09;
-  border:1px solid rgba(199,154,104,.12);
-  text-align:center;
-}
-
-.modal-status-title{
-  color:#79614f;
-  font-size:9px;
-}
-
-.modal-status-value{
-  color:#ddb17e;
-  font-size:18px;
-  font-weight:900;
-  margin-top:3px;
-}
-
-.modal-action{
-  margin-top:14px;
-}
-
-.modal-done{
-  width:100%;
-  border:1px solid #444;
-  background:#333;
-  color:#777;
-  border-radius:15px;
-  padding:14px;
-  font-weight:900;
-  cursor:not-allowed;
-}
-
-.modal-done.ready{
-  background:linear-gradient(145deg,#718268,#485446);
-  border-color:#92a187;
-  color:#fff;
-  cursor:pointer;
-}
-
-.modal-done.finished{
-  background:#282828;
-  color:#777;
-}
-
-/* =========================
-   SETTINGS
-========================= */
-
-.settings-group{
-  margin-top:18px;
-}
-
-.group-title{
-  color:#d4aa78;
-  font-size:12px;
-  font-weight:900;
-  margin-bottom:9px;
-}
-
-.session{
-  background:#120b07;
-  border:1px solid rgba(199,154,104,.13);
-  border-radius:18px;
-  padding:14px;
-  margin-bottom:9px;
-}
-
-.session-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:11px;
-}
-
-.session-head b{
-  font-size:12px;
-}
-
-.switch{
-  position:relative;
-  width:46px;
-  height:25px;
-}
-
-.switch input{
-  display:none;
-}
-
-.slider{
-  position:absolute;
-  inset:0;
-  border-radius:30px;
-  background:#2b2119;
-  border:1px solid #493727;
-}
-
-.slider:before{
-  content:"";
-  position:absolute;
-  width:17px;
-  height:17px;
-  top:3px;
-  right:3px;
-  border-radius:50%;
-  background:#84684f;
-  transition:.2s;
-}
-
-.switch input:checked+.slider{
-  background:#66472e;
-}
-
-.switch input:checked+.slider:before{
-  transform:translateX(-21px);
-  background:#d4aa78;
-}
-
-.time-inputs{
+.size-inventory{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(5,1fr);
   gap:8px;
 }
 
-.time-input{
+.inventory-item{
+  background:#030506;
+  border:1px solid #151d25;
+  border-radius:9px;
+  padding:10px;
+}
+
+.inventory-item span{
+  display:block;
+  color:#737d87;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1px;
+  margin-bottom:6px;
+}
+
+.inventory-item input{
   width:100%;
-  border:1px solid rgba(199,154,104,.17);
-  border-radius:13px;
-  background:#1a100a;
+  min-height:38px;
+  background:#000;
+  border:1px solid #18212a;
+  border-radius:7px;
   color:#fff;
-  padding:11px;
-  text-align:center;
-  direction:ltr;
+  padding:0 9px;
   outline:none;
 }
 
-.holiday{
-  display:flex;
-  justify-content:space-between;
+.inventory-item input:focus{
+  border-color:#284b6c;
+}
+
+.upload-box{
+  border:1px dashed #1a2632;
+  border-radius:10px;
+  padding:15px;
+  background:#020405;
+}
+
+.upload-box input{
+  width:100%;
+  color:#78828c;
+  font-size:9px;
+}
+
+.preview{
+  margin-top:12px;
+  width:120px;
+  aspect-ratio:1/1;
+  border-radius:10px;
+  overflow:hidden;
+  background:#000;
+  border:1px solid #151d25;
+}
+
+.preview img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.notice{
+  padding:12px 14px;
+  border:1px solid #1c2a38;
+  background:#03080d;
+  color:#74818e;
+  border-radius:9px;
+  font-size:9px;
+  line-height:1.6;
+  margin-bottom:15px;
+}
+
+.notice strong{
+  color:#d6e0e8;
+}
+
+.notice.warning{
+  border-color:#3a321a;
+  background:#090802;
+}
+
+.order-table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.order-table th,
+.order-table td{
+  padding:12px 10px;
+  border-bottom:1px solid #11171d;
+  text-align:left;
+  font-size:9px;
+  vertical-align:middle;
+}
+
+.order-table th{
+  color:#59636d;
+  font-size:7px;
+  letter-spacing:1px;
+}
+
+.order-table td{
+  color:#aab2ba;
+}
+
+.order-table tr:last-child td{
+  border-bottom:0;
+}
+
+.order-size{
+  display:inline-flex;
+  min-width:32px;
+  height:24px;
+  padding:0 7px;
+  border:1px solid #23425d;
+  background:#030a12;
+  border-radius:6px;
   align-items:center;
-  background:#120b07;
-  border:1px solid rgba(199,154,104,.13);
-  border-radius:15px;
-  padding:12px;
-  margin-bottom:7px;
-}
-
-.holiday-name b{
-  display:block;
-  font-size:10px;
-}
-
-.holiday-name span{
-  display:block;
-  color:#735c49;
+  justify-content:center;
+  color:#dbe6f0;
   font-size:8px;
-  margin-top:2px;
+  font-weight:900;
+}
+
+.status{
+  display:inline-flex;
+  padding:5px 8px;
+  border-radius:999px;
+  font-size:7px;
+  font-weight:900;
+  letter-spacing:.7px;
+  border:1px solid #182029;
+}
+
+.status.pending{
+  color:#c6ad67;
+  border-color:#3a321b;
+}
+
+.status.completed{
+  color:#66a883;
+  border-color:#183a29;
+}
+
+.status.cancelled{
+  color:#b96b73;
+  border-color:#3a2024;
+}
+
+.order-buttons{
+  display:flex;
+  gap:4px;
+}
+
+.order-buttons button{
+  width:29px;
+  height:29px;
+  border:1px solid #171e25;
+  background:#030405;
+  color:#7b858e;
+  border-radius:7px;
 }
 
 /* =========================
-   PROMO STAFF
+   CUSTOMIZE
 ========================= */
 
-.promo-staff{
-  background:#120b07;
-  border:1px solid rgba(199,154,104,.13);
-  border-radius:19px;
-  padding:15px;
-  margin-bottom:9px;
+.customize-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
 }
 
-.promo-staff-head{
+.custom-section{
+  border:1px solid #141b22;
+  background:#020304;
+  border-radius:14px;
+  padding:20px;
+}
+
+.custom-section h3{
+  font-size:11px;
+  margin-bottom:17px;
+}
+
+.custom-section p{
+  color:#5f6974;
+  font-size:9px;
+  line-height:1.6;
+  margin-bottom:15px;
+}
+
+.logo-setting{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:16px;
+}
+
+.logo-setting-preview{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  border:1px solid #1a2530;
+  background:#000;
+  overflow:hidden;
+  flex:none;
+}
+
+.logo-setting-preview img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.color-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.color-box{
+  border:1px solid #141b22;
+  border-radius:9px;
+  padding:10px;
+}
+
+.color-box label{
+  display:block;
+  color:#65707b;
+  font-size:7px;
+  font-weight:900;
+  letter-spacing:1px;
+  margin-bottom:7px;
+}
+
+.color-box input{
+  width:100%;
+  height:35px;
+  padding:2px;
+  border:1px solid #151d25;
+  border-radius:7px;
+  background:#000;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  border-top:1px solid #0c1116;
+  background:#000;
+  padding:40px 0 45px;
+}
+
+.footer-main{
   display:flex;
   justify-content:space-between;
-  align-items:center;
-  margin-bottom:12px;
+  gap:25px;
+  align-items:flex-end;
 }
 
-.promo-staff-head b{
-  color:#e0b27e;
-  font-size:12px;
-}
-
-.promo-status{
-  font-size:8px;
-  color:#7d6652;
-}
-
-.promo-fields{
-  display:grid;
-  grid-template-columns:1fr .65fr;
-  gap:8px;
-}
-
-.promo-code-input{
-  direction:ltr;
-  text-align:center;
-  text-transform:uppercase;
+.footer-brand{
+  font-size:15px;
+  font-weight:1000;
   letter-spacing:2px;
-  font-weight:800;
 }
 
-.promo-percent{
-  direction:ltr;
-  text-align:center;
+.footer-brand small{
+  display:block;
+  color:#505a64;
+  font-size:7px;
+  letter-spacing:1.5px;
+  margin-top:7px;
 }
 
-.promo-used{
-  margin-top:9px;
-  font-size:9px;
-  color:#8d755f;
-}
-
-.promo-used b{
-  color:#b99772;
-}
-
-.save-btn{
-  width:100%;
-  margin-top:17px;
-  border:0;
-  border-radius:15px;
-  padding:14px;
-  background:linear-gradient(145deg,#9a6b43,#573521);
-  color:#fff;
-  font-weight:900;
+.footer-right{
+  text-align:right;
+  color:#444d56;
+  font-size:7px;
+  line-height:1.8;
+  letter-spacing:.7px;
 }
 
 /* =========================
@@ -1288,42 +1504,236 @@ button:active{
 
 .toast{
   position:fixed;
-  z-index:100;
+  z-index:200;
   left:50%;
-  bottom:24px;
-  transform:translate(-50%,25px);
+  bottom:25px;
+  transform:translate(-50%,120px);
   opacity:0;
-  pointer-events:none;
-  background:#2b1b10;
-  border:1px solid rgba(199,154,104,.3);
-  color:#f0dfcc;
-  padding:11px 17px;
-  border-radius:14px;
-  font-size:10px;
-  white-space:nowrap;
+  background:#05070a;
+  border:1px solid #1a2734;
+  color:#e9edf1;
+  border-radius:10px;
+  padding:12px 16px;
+  font-size:9px;
+  font-weight:800;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
   transition:.25s;
+  max-width:90vw;
+  text-align:center;
 }
 
 .toast.show{
-  opacity:1;
   transform:translate(-50%,0);
+  opacity:1;
 }
 
-@media(max-width:380px){
-  .times{
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+  .products{
     grid-template-columns:repeat(2,1fr);
   }
 
-  .detail-grid{
+  .hero-inner{
+    grid-template-columns:1fr;
+    min-height:auto;
+  }
+
+  .hero-copy{
+    padding:65px 0 10px;
+  }
+
+  .hero-side{
+    min-height:430px;
+  }
+
+  .identity-grid{
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .identity-left{
+    position:static;
+  }
+
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .admin-products{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:650px){
+  .container{
+    width:min(100% - 22px,1280px);
+  }
+
+  .nav{
+    height:64px;
+  }
+
+  .brand-academy{
+    display:none;
+  }
+
+  .nav-links button{
+    padding:8px 8px;
+    font-size:8px;
+  }
+
+  .header-actions{
+    display:none;
+  }
+
+  .hero{
+    min-height:auto;
+  }
+
+  .hero-inner{
+    min-height:auto;
+  }
+
+  .hero-copy{
+    padding:55px 0 0;
+  }
+
+  .hero-title{
+    font-size:76px;
+    letter-spacing:-5px;
+  }
+
+  .hero-description{
+    font-size:11px;
+  }
+
+  .hero-side{
+    min-height:380px;
+  }
+
+  .hero-visual{
+    width:320px;
+  }
+
+  .hero-tag{
+    right:-3px;
+  }
+
+  .identity{
+    padding:70px 0 75px;
+  }
+
+  .identity-right{
+    font-size:13px;
+  }
+
+  .identity-meta{
     grid-template-columns:1fr;
   }
 
-  .detail-box.full{
+  .meta{
+    border-right:0;
+    border-bottom:1px solid #151a20;
+  }
+
+  .meta:last-child{
+    border-bottom:0;
+  }
+
+  .shop{
+    padding:65px 0 80px;
+  }
+
+  .shop-head{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .products{
+    grid-template-columns:repeat(2,1fr);
+    gap:9px;
+  }
+
+  .product-info{
+    padding:11px;
+  }
+
+  .product-name{
+    font-size:10px;
+  }
+
+  .product-actions{
+    grid-template-columns:1fr;
+  }
+
+  .product-actions .btn:last-child{
+    display:none;
+  }
+
+  .size-grid{
+    gap:5px;
+  }
+
+  .size-option label{
+    min-height:49px;
+  }
+
+  .size-option label strong{
+    font-size:11px;
+  }
+
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .full{
     grid-column:auto;
   }
 
-  .logo h1{
-    font-size:27px;
+  .size-inventory{
+    grid-template-columns:repeat(5,1fr);
+    gap:5px;
+  }
+
+  .inventory-item{
+    padding:7px;
+  }
+
+  .inventory-item input{
+    padding:0 5px;
+  }
+
+  .admin-products{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .admin-top{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .order-table-wrap{
+    overflow:auto;
+  }
+
+  .order-table{
+    min-width:720px;
+  }
+
+  .customize-grid{
+    grid-template-columns:1fr;
+  }
+
+  .footer-main{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .footer-right{
+    text-align:left;
   }
 }
 </style>
@@ -1331,2893 +1741,3135 @@ button:active{
 
 <body>
 
-<div class="app">
+<!-- =========================
+     HEADER
+========================= -->
+<header id="siteHeader">
+  <div class="container nav">
 
-<!-- ================= HOME ================= -->
-
-<section id="homePage" class="page">
-  <div class="hero">
-
-    <div class="logo">
-      <div class="logo-emblem">
-        <div class="logo-letter">M</div>
+    <a href="#home" class="brand" onclick="showStore()">
+      <div class="brand-logo">
+        <img id="headerLogo" alt="Azmour Football Academy">
       </div>
 
-      <h1>MOAYED</h1>
-      <p>BARBER • GROOMING • EXPERIENCE</p>
+      <div class="brand-text">
+        <div class="brand-name" id="headerBrandName">AZMOUR</div>
+        <div class="brand-academy">FOOTBALL ACADEMY</div>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <button class="active" data-page="home" onclick="goPage('home')">HOME</button>
+      <button data-page="shop" onclick="goPage('shop')">SHOP</button>
+      <button data-page="admin" onclick="openAdmin()">ADMIN</button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" onclick="goPage('shop')" aria-label="Shop">⌕</button>
     </div>
 
-    <div class="home-menu">
+  </div>
+</header>
 
-      <button class="menu-btn" onclick="openBooking()">
-        <div class="menu-icon">✦</div>
+<!-- =========================
+     STORE
+========================= -->
+<main id="store">
 
-        <div class="menu-text">
-          <span class="menu-title">Rendezvous</span>
-          <span class="menu-sub">Réservez votre séance</span>
-        </div>
+<section class="hero" id="home">
+  <div class="container hero-inner">
 
-        <div class="arrow">‹</div>
-      </button>
+    <div class="hero-copy">
 
-      <button class="menu-btn" onclick="openPromo()">
-        <div class="menu-icon">%</div>
+      <div class="hero-kicker">
+        <span class="blue-dot"></span>
+        AZMOUR FOOTBALL ACADEMY
+        <span class="blue-dot"></span>
+      </div>
 
-        <div class="menu-text">
-          <span class="menu-title">PROMO</span>
-          <span class="menu-sub">Profitez de votre réduction</span>
-        </div>
+      <h1 class="hero-title" id="heroTitle">
+        AZMOUR<span>.</span>
+      </h1>
 
-        <div class="arrow">‹</div>
-      </button>
+      <div class="hero-subtitle" id="heroSubtitle">
+        Built around football. Worn with pride.
+      </div>
 
-      <button class="menu-btn" onclick="openMyTurn()">
-        <div class="menu-icon">⌛</div>
+      <div class="hero-description" id="heroDescription">
+        The official football identity of Azmour Football Academy.
+        A collection created for players, families and supporters who
+        carry the academy beyond the pitch.
+      </div>
 
-        <div class="menu-text">
-          <span class="menu-title">MY TURN</span>
-          <span class="menu-sub">Suivez votre tour en direct</span>
-        </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="goPage('shop')">
+          SHOP COLLECTION
+        </button>
 
-        <div class="arrow">‹</div>
-      </button>
-
-      <button class="menu-btn" onclick="openStaff()">
-        <div class="menu-icon">♜</div>
-
-        <div class="menu-text">
-          <span class="menu-title">STAF</span>
-          <span class="menu-sub">Espace professionnel</span>
-        </div>
-
-        <div class="arrow">‹</div>
-      </button>
+        <button class="btn btn-blue" onclick="document.getElementById('identity').scrollIntoView({behavior:'smooth'})">
+          THE ACADEMY
+        </button>
+      </div>
 
     </div>
 
-    <div class="home-footer">
-      MOAYED BARBER EXPERIENCE
+    <div class="hero-side">
+      <div class="hero-visual">
+
+        <div class="hero-ring"></div>
+        <div class="hero-ring r2"></div>
+
+        <div class="hero-visual-main">
+          <img id="heroLogo" class="hero-logo" alt="Azmour Football Academy Logo">
+        </div>
+
+        <div class="hero-tag">
+          OFFICIAL
+          <strong>ACADEMY STORE</strong>
+        </div>
+
+        <div class="hero-badge">
+          AZMOUR<br>FOOTBALL<br>ACADEMY
+        </div>
+
+        <div class="hero-line"></div>
+
+      </div>
     </div>
 
   </div>
 </section>
 
-<!-- ================= BOOKING ================= -->
+<!-- =========================
+     IDENTITY
+========================= -->
+<section class="identity" id="identity">
+  <div class="container identity-grid">
 
-<section id="bookingPage" class="page hidden">
+    <div class="identity-left">
 
-  <div class="topbar">
-    <button class="back-btn" onclick="goHome()">‹ Accueil</button>
-    <div class="brand-mini">MOAYED</div>
-  </div>
-
-  <div class="card section-card">
-
-    <h2 class="title">Rendezvous</h2>
-    <p class="subtitle">Choisissez votre séance avec MOAYED.</p>
-
-    <span class="label">EMPLACEMENT</span>
-
-    <div class="place-grid">
-      <button id="salonBtn" class="choice active" onclick="setPlace('salon')">
-        AU SALON
-      </button>
-
-      <button id="homeBtn" class="choice" onclick="setPlace('home')">
-        À DOMICILE
-      </button>
-    </div>
-
-    <span class="label">NOM COMPLET *</span>
-
-    <input
-      id="clientName"
-      class="input"
-      type="text"
-      placeholder="Votre nom"
-      autocomplete="name"
-    >
-
-    <span class="label">
-      TÉLÉPHONE <span id="phoneLabel">OPTIONNEL</span>
-    </span>
-
-    <input
-      id="clientPhone"
-      class="input"
-      type="tel"
-      inputmode="tel"
-      placeholder="Votre numéro"
-      autocomplete="tel"
-    >
-
-    <div id="addressBox" class="hidden">
-      <span class="label">ADRESSE *</span>
-
-      <input
-        id="clientAddress"
-        class="input"
-        type="text"
-        placeholder="Votre adresse"
-      >
-    </div>
-
-    <span class="label">SERVICES</span>
-
-    <div class="service-grid">
-
-      <button class="service" data-service="حلاقة شعر" onclick="toggleService(this)">
-        حلاقة شعر
-      </button>
-
-      <button class="service" data-service="حلاقة لحية" onclick="toggleService(this)">
-        حلاقة لحية
-      </button>
-
-      <button class="service" data-service="سشوار" onclick="toggleService(this)">
-        سشوار
-      </button>
-
-      <button class="service" data-service="تسريحة فقط" onclick="toggleService(this)">
-        تسريحة فقط
-      </button>
-
-      <button class="service" data-service="اخرى" onclick="toggleService(this)">
-        اخرى
-      </button>
-
-    </div>
-
-    <span class="label">JOUR</span>
-
-    <div id="days" class="days"></div>
-
-    <span class="label">HEURE</span>
-
-    <div id="times" class="times"></div>
-
-    <div class="confirm-box">
-      Les créneaux affichés sont uniquement les créneaux disponibles.
-    </div>
-
-    <button class="main-btn" style="margin-top:15px" onclick="confirmBooking()">
-      Confirmer le rendez-vous
-    </button>
-
-  </div>
-</section>
-
-<!-- ================= SUCCESS ================= -->
-
-<section id="successPage" class="page hidden">
-
-  <div class="topbar">
-    <button class="back-btn" onclick="goHome()">‹ Accueil</button>
-    <div class="brand-mini">MOAYED</div>
-  </div>
-
-  <div class="card success">
-
-    <div class="success-icon">✓</div>
-
-    <h2 class="title" style="font-size:25px">
-      Rendez-vous confirmé
-    </h2>
-
-    <p class="subtitle">
-      Votre réservation est enregistrée.
-    </p>
-
-    <div id="successCode" class="booking-code"></div>
-
-    <div id="successInfo" class="success-info"></div>
-
-    <div class="countdown">
-      <div class="countdown-label">
-        TEMPS RESTANT AVANT VOTRE TOUR
+      <div class="identity-mark">
+        <img id="identityLogo" alt="Academy Logo">
       </div>
 
-      <div id="successCountdown" class="countdown-value">
-        --:--:--
-      </div>
-    </div>
+      <h2 id="identityTitle">
+        MORE THAN<br>AN ACADEMY.
+      </h2>
 
-    <button class="main-btn" onclick="goHome()">
-      Retour à l'accueil
-    </button>
-
-  </div>
-</section>
-
-<!-- ================= PROMO ================= -->
-
-<section id="promoPage" class="page hidden">
-
-  <div class="topbar">
-    <button class="back-btn" onclick="goHome()">‹ Accueil</button>
-    <div class="brand-mini">MOAYED</div>
-  </div>
-
-  <div class="card section-card">
-
-    <div class="promo-hero">
-
-      <div class="promo-icon">%</div>
-
-      <div class="promo-title">PROMO</div>
-
-      <div class="promo-text">
-        Entrez votre code personnel
+      <div class="kicker" style="margin-top:16px;">
+        FOOTBALL · DISCIPLINE · IDENTITY
       </div>
 
     </div>
 
-    <span class="label">CODE PROMO</span>
+    <div class="identity-right">
 
-    <input
-      id="promoInput"
-      class="input promo-code"
-      type="text"
-      maxlength="30"
-      placeholder="PROMO CODE"
-      autocomplete="off"
-    >
+      <p id="identityText1">
+        Azmour Football Academy is built around the idea that football is
+        more than a game. It is a daily discipline, a shared identity and
+        a place where players learn to compete, improve and represent
+        something bigger than themselves.
+      </p>
 
-    <button class="main-btn" style="margin-top:14px" onclick="usePromo()">
-      Vérifier mon code
-    </button>
+      <p id="identityText2">
+        The official collection brings that identity outside the pitch.
+        Every piece is made to belong to the academy environment — from
+        training days and match days to everyday life. The objective is
+        simple: clean football design, strong academy character and
+        clothing that players can actually wear with confidence.
+      </p>
 
-    <div id="promoResult"></div>
+      <p id="identityText3">
+        This store is the academy's dedicated space for official apparel
+        and limited releases. Availability is managed by size so that
+        every product shown in the collection reflects the real stock
+        available at the academy.
+      </p>
 
-  </div>
-</section>
-
-<!-- ================= MY TURN ================= -->
-
-<section id="myTurnPage" class="page hidden">
-
-  <div class="topbar">
-    <button class="back-btn" onclick="goHome()">‹ Accueil</button>
-    <div class="brand-mini">MOAYED</div>
-  </div>
-
-  <div class="card turn-card">
-
-    <div class="turn-logo">⌛</div>
-
-    <h2 class="title" style="font-size:25px">
-      MY TURN
-    </h2>
-
-    <p class="subtitle">
-      Entrez le code reçu après votre réservation.
-    </p>
-
-    <input
-      id="turnInput"
-      class="input promo-code"
-      type="text"
-      maxlength="30"
-      placeholder="VOTRE CODE"
-      autocomplete="off"
-      style="margin-top:18px"
-    >
-
-    <button class="main-btn" style="margin-top:13px" onclick="findMyTurn()">
-      Voir mon tour
-    </button>
-
-    <div id="turnResult"></div>
-
-  </div>
-</section>
-
-<!-- ================= STAFF LOGIN ================= -->
-
-<section id="staffLoginPage" class="page hidden">
-
-  <div class="topbar">
-    <button class="back-btn" onclick="goHome()">‹ Accueil</button>
-    <div class="brand-mini">STAFF</div>
-  </div>
-
-  <div class="card login">
-
-    <div class="staff-lock">♜</div>
-
-    <h2 class="title" style="font-size:24px">
-      Espace STAF
-    </h2>
-
-    <p class="subtitle">
-      Accès professionnel
-    </p>
-
-    <input
-      id="staffPassword"
-      class="input"
-      type="password"
-      placeholder="Mot de passe"
-      style="margin-top:20px;text-align:center;direction:ltr"
-    >
-
-    <button class="main-btn" style="margin-top:12px" onclick="staffLogin()">
-      Entrer
-    </button>
-
-  </div>
-</section>
-
-<!-- ================= STAFF ================= -->
-
-<section id="staffPage" class="page hidden">
-
-  <div class="staff-header">
-
-    <div class="staff-brand">
-
-      <div class="staff-brand-icon">M</div>
-
-      <div class="staff-brand-text">
-        <b>MOAYED BARBER</b>
-        <span>STAFF MANAGEMENT</span>
-      </div>
-
-    </div>
-
-    <button class="small-btn" onclick="staffLogout()">
-      Déconnexion
-    </button>
-
-  </div>
-
-  <div class="card staff-card">
-
-    <div class="stats">
-
-      <div class="stat">
-        <b id="todayCount">0</b>
-        <span>AUJOURD'HUI</span>
-      </div>
-
-      <div class="stat">
-        <b id="waitingCount">0</b>
-        <span>EN ATTENTE</span>
-      </div>
-
-      <div class="stat">
-        <b id="totalCount">0</b>
-        <span>TOTAL</span>
-      </div>
-
-    </div>
-
-    <div class="staff-actions">
-
-      <button class="staff-action" onclick="openSchedule()">
-        ⏱ HORAIRES
-      </button>
-
-      <button class="staff-action" onclick="openPromoSettings()">
-        % PROMOS
-      </button>
-
-    </div>
-
-    <input
-      id="staffSearch"
-      class="input search"
-      type="text"
-      placeholder="Rechercher un client, code..."
-      oninput="renderStaffBookings()"
-    >
-
-    <div id="staffBookings"></div>
-
-  </div>
-</section>
-
-<!-- ================= STAFF SCHEDULE ================= -->
-
-<section id="schedulePage" class="page hidden">
-
-  <div class="topbar">
-    <button class="back-btn" onclick="backToStaff()">‹ STAF</button>
-    <div class="brand-mini">HORAIRES</div>
-  </div>
-
-  <div class="card section-card">
-
-    <h2 class="title" style="font-size:25px">
-      Horaires
-    </h2>
-
-    <p class="subtitle">
-      Le client verra uniquement les créneaux disponibles.
-    </p>
-
-    <div class="settings-group">
-
-      <div class="group-title">
-        SESSION DU MATIN
-      </div>
-
-      <div class="session">
-
-        <div class="session-head">
-          <b>Matin</b>
-
-          <label class="switch">
-            <input id="morningEnabled" type="checkbox">
-            <span class="slider"></span>
-          </label>
+      <div class="identity-meta">
+        <div class="meta">
+          <strong>OFFICIAL</strong>
+          <span>ACADEMY COLLECTION</span>
         </div>
 
-        <div class="time-inputs">
-          <input id="morningStart" class="time-input" type="time">
-          <input id="morningEnd" class="time-input" type="time">
+        <div class="meta">
+          <strong>FOOTBALL</strong>
+          <span>THE CORE IDENTITY</span>
+        </div>
+
+        <div class="meta">
+          <strong>AZMOUR</strong>
+          <span>ONE ACADEMY · ONE IDENTITY</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     SHOP
+========================= -->
+<section class="shop" id="shop">
+  <div class="container">
+
+    <div class="shop-head">
+      <div>
+        <div class="kicker">OFFICIAL COLLECTION</div>
+        <h2 class="section-title">ACADEMY SHOP</h2>
+        <p class="section-sub">
+          Official Azmour Football Academy apparel. Select your product
+          and choose the exact size before placing your order.
+        </p>
+      </div>
+    </div>
+
+    <div class="filter-row" id="categoryFilters"></div>
+
+    <div class="products" id="productsGrid"></div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- =========================
+     ADMIN
+========================= -->
+<section class="admin" id="admin">
+
+  <div class="container">
+
+    <div id="adminLogin" class="admin-login">
+
+      <div class="kicker">PRIVATE AREA</div>
+
+      <h2 style="margin-top:10px;">ACADEMY ADMIN</h2>
+
+      <p>
+        Manage products, sizes, stock, orders, logo, identity,
+        storefront text and academy settings.
+      </p>
+
+      <div class="field" style="margin-top:22px;">
+        <label>ACCESS PASSWORD</label>
+        <input
+          id="adminPassword"
+          type="password"
+          placeholder="Enter password"
+          autocomplete="off"
+          onkeydown="if(event.key==='Enter')adminLogin()"
+        >
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;" onclick="adminLogin()">
+        ENTER ADMIN
+      </button>
+
+    </div>
+
+    <div id="adminPanel" class="admin-panel">
+
+      <div class="admin-top">
+
+        <div class="admin-title">
+          <div class="kicker">AZMOUR FOOTBALL ACADEMY</div>
+          <h1>ADMIN</h1>
+          <p>Store management and academy identity.</p>
+        </div>
+
+        <div style="display:flex;gap:7px;">
+          <button class="btn" onclick="showStore()">VIEW STORE</button>
+          <button class="btn btn-danger" onclick="adminLogout()">LOG OUT</button>
         </div>
 
       </div>
 
-    </div>
+      <div class="admin-tabs">
 
-    <div class="settings-group">
+        <button class="admin-tab active" data-tab="dashboard" onclick="adminTab('dashboard')">
+          DASHBOARD
+        </button>
 
-      <div class="group-title">
-        SESSION DU SOIR
-      </div>
+        <button class="admin-tab" data-tab="products" onclick="adminTab('products')">
+          PRODUCTS
+        </button>
 
-      <div class="session">
+        <button class="admin-tab" data-tab="orders" onclick="adminTab('orders')">
+          ORDERS
+        </button>
 
-        <div class="session-head">
-          <b>Soir</b>
+        <button class="admin-tab" data-tab="customize" onclick="adminTab('customize')">
+          CUSTOMIZE
+        </button>
 
-          <label class="switch">
-            <input id="eveningEnabled" type="checkbox">
-            <span class="slider"></span>
-          </label>
-        </div>
-
-        <div class="time-inputs">
-          <input id="eveningStart" class="time-input" type="time">
-          <input id="eveningEnd" class="time-input" type="time">
-        </div>
+        <button class="admin-tab" data-tab="settings" onclick="adminTab('settings')">
+          SETTINGS
+        </button>
 
       </div>
 
-    </div>
+      <!-- DASHBOARD -->
+      <div class="admin-view active" id="view-dashboard">
 
-    <div class="settings-group">
-
-      <div class="group-title">
-        JOURS DE REPOS
-      </div>
-
-      <div id="holidayList"></div>
-
-    </div>
-
-    <button class="save-btn" onclick="saveSchedule()">
-      Enregistrer les horaires
-    </button>
-
-  </div>
-</section>
-
-<!-- ================= STAFF PROMOS ================= -->
-
-<section id="promoSettingsPage" class="page hidden">
-
-  <div class="topbar">
-    <button class="back-btn" onclick="backToStaff()">‹ STAF</button>
-    <div class="brand-mini">PROMOS</div>
-  </div>
-
-  <div class="card section-card">
-
-    <h2 class="title" style="font-size:25px">
-      PROMO
-    </h2>
-
-    <p class="subtitle">
-      Jusqu'à 3 codes actifs. Chaque code ne peut être utilisé qu'une seule fois.
-    </p>
-
-    <div id="promoSettingsList"></div>
-
-    <button class="save-btn" onclick="savePromoSettings()">
-      Enregistrer les PROMOS
-    </button>
-
-  </div>
-</section>
-
-</div>
-
-<!-- ================= BOOKING DETAIL MODAL ================= -->
-
-<div id="bookingModal" class="modal hidden" onclick="outsideModal(event)">
-
-  <div class="modal-box">
-
-    <div class="modal-top">
-
-      <div class="modal-profile">
-
-        <div id="modalAvatar" class="modal-avatar">
-          M
-        </div>
-
-        <div>
-          <div id="modalName" class="modal-name">
-            Client
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">PRODUCTS</div>
+            <div class="stat-value" id="statProducts">0</div>
           </div>
 
-          <div id="modalCode" class="modal-code">
-            MOY-0000
+          <div class="stat">
+            <div class="stat-label">TOTAL STOCK</div>
+            <div class="stat-value" id="statStock">0</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-label">ORDERS</div>
+            <div class="stat-value" id="statOrders">0</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-label">ACTIVE ORDERS</div>
+            <div class="stat-value" id="statActiveOrders">0</div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h3>STORE STATUS</h3>
+          </div>
+
+          <div class="admin-card-body">
+
+            <div class="notice">
+              <strong>AZMOUR FOOTBALL ACADEMY STORE</strong><br>
+              All product inventory is separated by size:
+              S, M, L, XL and XXL.
+              Customer orders deduct only the selected size.
+            </div>
+
+            <div class="notice warning">
+              <strong>IMPORTANT:</strong>
+              Legacy products from an older version that only had a
+              single stock number are not automatically distributed
+              between sizes. Assign their sizes manually in Products.
+            </div>
+
           </div>
         </div>
 
       </div>
 
-      <button class="close" onclick="closeModal()">
-        ×
-      </button>
+      <!-- PRODUCTS -->
+      <div class="admin-view" id="view-products">
 
-    </div>
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h3>PRODUCTS</h3>
 
-    <div id="modalDetails" class="detail-grid"></div>
+            <button class="btn btn-primary" onclick="newProduct()">
+              + NEW PRODUCT
+            </button>
+          </div>
 
-    <div class="modal-status">
+          <div class="admin-card-body">
+            <div class="admin-products" id="adminProducts"></div>
+          </div>
+        </div>
 
-      <div class="modal-status-title">
-        ÉTAT DU RENDEZ-VOUS
+        <div class="admin-card hidden" id="productEditorCard">
+
+          <div class="admin-card-head">
+            <h3 id="productEditorTitle">NEW PRODUCT</h3>
+
+            <button class="modal-close" onclick="closeProductEditor()">×</button>
+          </div>
+
+          <div class="admin-card-body">
+
+            <div id="legacyStockNotice" class="notice warning hidden"></div>
+
+            <div class="form-grid">
+
+              <div class="field">
+                <label>PRODUCT NAME</label>
+                <input id="productName" type="text" placeholder="Example: Academy Training Shirt">
+              </div>
+
+              <div class="field">
+                <label>PRICE</label>
+                <input id="productPrice" type="number" min="0" step="0.01" placeholder="45">
+              </div>
+
+              <div class="field">
+                <label>CATEGORY</label>
+                <input id="productCategory" type="text" placeholder="Training">
+              </div>
+
+              <div class="field">
+                <label>ACTIVE</label>
+                <select id="productActive">
+                  <option value="true">YES</option>
+                  <option value="false">NO</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label>DESCRIPTION</label>
+                <textarea id="productDescription" placeholder="Product description..."></textarea>
+              </div>
+
+              <div class="field full">
+                <label>IMAGE</label>
+
+                <div class="upload-box">
+                  <input
+                    id="productImageFile"
+                    type="file"
+                    accept="image/*"
+                    onchange="previewProductImage(event)"
+                  >
+
+                  <div class="preview" id="productPreview">
+                    <img id="productPreviewImg" alt="">
+                  </div>
+                </div>
+              </div>
+
+              <div class="field full">
+
+                <label>SIZE INVENTORY</label>
+
+                <div class="size-inventory">
+
+                  <div class="inventory-item">
+                    <span>S</span>
+                    <input id="stock_S" type="number" min="0" step="1" value="0">
+                  </div>
+
+                  <div class="inventory-item">
+                    <span>M</span>
+                    <input id="stock_M" type="number" min="0" step="1" value="0">
+                  </div>
+
+                  <div class="inventory-item">
+                    <span>L</span>
+                    <input id="stock_L" type="number" min="0" step="1" value="0">
+                  </div>
+
+                  <div class="inventory-item">
+                    <span>XL</span>
+                    <input id="stock_XL" type="number" min="0" step="1" value="0">
+                  </div>
+
+                  <div class="inventory-item">
+                    <span>XXL</span>
+                    <input id="stock_XXL" type="number" min="0" step="1" value="0">
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="form-actions" style="margin-top:20px;">
+              <button class="btn btn-primary" onclick="saveProduct()">SAVE PRODUCT</button>
+              <button class="btn" onclick="closeProductEditor()">CANCEL</button>
+            </div>
+
+          </div>
+        </div>
+
       </div>
 
-      <div id="modalStatus" class="modal-status-value">
-        En attente
+      <!-- ORDERS -->
+      <div class="admin-view" id="view-orders">
+
+        <div class="admin-card">
+          <div class="admin-card-head">
+
+            <div>
+              <h3>ORDERS</h3>
+            </div>
+
+            <button class="btn" onclick="exportCSV()">
+              EXPORT CSV
+            </button>
+
+          </div>
+
+          <div class="admin-card-body">
+
+            <div class="order-table-wrap">
+              <table class="order-table">
+
+                <thead>
+                  <tr>
+                    <th>DATE</th>
+                    <th>CUSTOMER</th>
+                    <th>PRODUCT</th>
+                    <th>SIZE</th>
+                    <th>QTY</th>
+                    <th>TOTAL</th>
+                    <th>STATUS</th>
+                    <th>ACTIONS</th>
+                  </tr>
+                </thead>
+
+                <tbody id="ordersTableBody"></tbody>
+
+              </table>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CUSTOMIZE -->
+      <div class="admin-view" id="view-customize">
+
+        <div class="customize-grid">
+
+          <div class="custom-section">
+
+            <h3>ACADEMY IDENTITY</h3>
+
+            <p>
+              Everything here changes the storefront identity.
+              No empty image placeholders are used: upload the real
+              academy logo and storefront imagery from this panel.
+            </p>
+
+            <div class="logo-setting">
+
+              <div class="logo-setting-preview">
+                <img id="adminLogoPreview" alt="Logo preview">
+              </div>
+
+              <div style="flex:1;">
+                <div class="upload-box">
+                  <input
+                    id="logoFile"
+                    type="file"
+                    accept="image/*"
+                    onchange="previewLogo(event)"
+                  >
+                </div>
+
+                <button
+                  class="btn"
+                  style="margin-top:8px;"
+                  onclick="removeCustomLogo()"
+                >
+                  USE ACADEMY DEFAULT
+                </button>
+              </div>
+
+            </div>
+
+            <div class="field">
+              <label>MAIN TITLE</label>
+              <input id="customHeroTitle" type="text">
+            </div>
+
+            <div class="field">
+              <label>SUBTITLE</label>
+              <input id="customHeroSubtitle" type="text">
+            </div>
+
+            <div class="field">
+              <label>HERO DESCRIPTION</label>
+              <textarea id="customHeroDescription"></textarea>
+            </div>
+
+          </div>
+
+          <div class="custom-section">
+
+            <h3>ACADEMY STORY</h3>
+
+            <div class="field">
+              <label>IDENTITY TITLE</label>
+              <input id="customIdentityTitle" type="text">
+            </div>
+
+            <div class="field">
+              <label>IDENTITY PARAGRAPH 01</label>
+              <textarea id="customIdentityText1"></textarea>
+            </div>
+
+            <div class="field">
+              <label>IDENTITY PARAGRAPH 02</label>
+              <textarea id="customIdentityText2"></textarea>
+            </div>
+
+            <div class="field">
+              <label>IDENTITY PARAGRAPH 03</label>
+              <textarea id="customIdentityText3"></textarea>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;" onclick="saveCustomization()">
+              SAVE STOREFRONT IDENTITY
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="admin-view" id="view-settings">
+
+        <div class="admin-card">
+
+          <div class="admin-card-head">
+            <h3>STORE SETTINGS</h3>
+          </div>
+
+          <div class="admin-card-body">
+
+            <div class="form-grid">
+
+              <div class="field">
+                <label>CURRENCY</label>
+                <select id="currency">
+                  <option value="TND">TND</option>
+                  <option value="EUR">EUR</option>
+                  <option value="USD">USD</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>DELIVERY FEE</label>
+                <input id="deliveryFee" type="number" min="0" step="0.01">
+              </div>
+
+              <div class="field full">
+                <label>FOOTER LEGAL TEXT</label>
+                <textarea id="footerText"></textarea>
+              </div>
+
+            </div>
+
+            <button class="btn btn-primary" onclick="saveSettings()">
+              SAVE SETTINGS
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="admin-card">
+
+          <div class="admin-card-head">
+            <h3>DATA</h3>
+          </div>
+
+          <div class="admin-card-body">
+
+            <div class="form-actions">
+              <button class="btn" onclick="exportJSON()">EXPORT BACKUP</button>
+
+              <label class="btn" style="display:flex;align-items:center;justify-content:center;">
+                IMPORT BACKUP
+                <input
+                  id="importJSONFile"
+                  type="file"
+                  accept=".json,application/json"
+                  onchange="importJSON(event)"
+                  style="display:none"
+                >
+              </label>
+            </div>
+
+          </div>
+        </div>
+
       </div>
 
     </div>
+  </div>
+</section>
 
-    <div class="modal-action">
+<!-- =========================
+     FOOTER
+========================= -->
+<footer>
+  <div class="container footer-main">
 
-      <button
-        id="modalDoneBtn"
-        class="modal-done"
-        disabled
-        onclick="finishFromModal()"
-      >
-        تم
-      </button>
+    <div>
+      <div class="footer-brand">AZMOUR</div>
+
+      <small id="footerBrandSub">
+        FOOTBALL ACADEMY · OFFICIAL COLLECTION
+      </small>
+    </div>
+
+    <div class="footer-right" id="footerText">
+      © 2026 AZMOUR FOOTBALL ACADEMY. ALL RIGHTS RESERVED.<br>
+      OFFICIAL ACADEMY APPAREL · INDEPENDENT STORE.
+    </div>
+
+  </div>
+</footer>
+
+<!-- =========================
+     PRODUCT DETAILS
+========================= -->
+<div class="modal-wrap" id="detailsModal">
+
+  <div class="modal">
+
+    <div class="modal-head">
+      <div class="modal-title" id="detailsTitle">PRODUCT</div>
+      <button class="modal-close" onclick="closeModal('detailsModal')">×</button>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="order-product">
+
+        <div class="order-product-image">
+          <img id="detailsImage" alt="">
+        </div>
+
+        <div class="order-product-info">
+
+          <div class="order-product-name" id="detailsName"></div>
+
+          <div class="order-product-price" id="detailsPrice"></div>
+
+          <div class="product-description" id="detailsDescription"
+               style="margin-top:12px;color:#69737d;font-size:10px;line-height:1.7;">
+          </div>
+
+        </div>
+
+      </div>
+
+      <div style="margin-top:18px;">
+        <div class="kicker">AVAILABLE SIZES</div>
+        <div class="sizes-mini" id="detailsSizes" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="form-actions" style="margin-top:20px;">
+        <button class="btn btn-primary" id="detailsOrderButton">
+          ORDER THIS PRODUCT
+        </button>
+      </div>
 
     </div>
 
   </div>
-
 </div>
 
-<div id="toast" class="toast"></div>
+<!-- =========================
+     ORDER MODAL
+========================= -->
+<div class="modal-wrap" id="orderModal">
+
+  <div class="modal">
+
+    <div class="modal-head">
+      <div class="modal-title">PLACE ORDER</div>
+      <button class="modal-close" onclick="closeModal('orderModal')">×</button>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="order-product">
+
+        <div class="order-product-image">
+          <img id="orderImage" alt="">
+        </div>
+
+        <div class="order-product-info">
+
+          <div class="order-product-name" id="orderProductName"></div>
+
+          <div class="order-product-price" id="orderProductPrice"></div>
+
+        </div>
+
+      </div>
+
+      <form class="form" id="orderForm" onsubmit="submitOrder(event)">
+
+        <div class="field">
+          <label>SIZE *</label>
+
+          <div class="size-grid">
+
+            <div class="size-option">
+              <input id="sizeSelectS" name="customerSize" type="radio" value="S">
+              <label for="sizeSelectS">
+                <strong>S</strong>
+                <span id="sizeStockS">0 AVAILABLE</span>
+              </label>
+            </div>
+
+            <div class="size-option">
+              <input id="sizeSelectM" name="customerSize" type="radio" value="M">
+              <label for="sizeSelectM">
+                <strong>M</strong>
+                <span id="sizeStockM">0 AVAILABLE</span>
+              </label>
+            </div>
+
+            <div class="size-option">
+              <input id="sizeSelectL" name="customerSize" type="radio" value="L">
+              <label for="sizeSelectL">
+                <strong>L</strong>
+                <span id="sizeStockL">0 AVAILABLE</span>
+              </label>
+            </div>
+
+            <div class="size-option">
+              <input id="sizeSelectXL" name="customerSize" type="radio" value="XL">
+              <label for="sizeSelectXL">
+                <strong>XL</strong>
+                <span id="sizeStockXL">0 AVAILABLE</span>
+              </label>
+            </div>
+
+            <div class="size-option">
+              <input id="sizeSelectXXL" name="customerSize" type="radio" value="XXL">
+              <label for="sizeSelectXXL">
+                <strong>XXL</strong>
+                <span id="sizeStockXXL">0 AVAILABLE</span>
+              </label>
+            </div>
+
+          </div>
+
+          <div class="availability" id="availabilityText">
+            Choose your size.
+          </div>
+
+        </div>
+
+        <div class="field">
+          <label>QUANTITY *</label>
+          <input
+            id="orderQuantity"
+            type="number"
+            min="1"
+            value="1"
+            inputmode="numeric"
+            onchange="updateOrderAvailability()"
+            oninput="updateOrderAvailability()"
+          >
+        </div>
+
+        <div class="field">
+          <label>FULL NAME *</label>
+          <input id="customerName" required type="text" placeholder="Your full name">
+        </div>
+
+        <div class="field">
+          <label>PHONE *</label>
+          <input id="customerPhone" required type="tel" placeholder="Phone number">
+        </div>
+
+        <div class="field">
+          <label>ADDRESS *</label>
+          <textarea id="customerAddress" required placeholder="Delivery address"></textarea>
+        </div>
+
+        <div class="field">
+          <label>NOTES</label>
+          <textarea id="customerNotes" placeholder="Optional notes"></textarea>
+        </div>
+
+        <div class="order-total">
+          <span>TOTAL</span>
+          <strong id="orderTotal">0 TND</strong>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn" onclick="closeModal('orderModal')">
+            CANCEL
+          </button>
+
+          <button type="submit" class="btn btn-primary" id="submitOrderBtn">
+            CONFIRM ORDER
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
-/* =========================================================
-   MOAYED BARBER
-   Static version using localStorage.
-========================================================= */
+/* ==========================================================
+   AZMOUR FOOTBALL ACADEMY STORE
+   Firebase + localStorage fallback
+   ========================================================== */
 
-const STORAGE_KEY = "MOAYED_BARBER_BOOKINGS_V3";
-const SETTINGS_KEY = "MOAYED_BARBER_SETTINGS_V3";
-const PROMO_KEY = "MOAYED_BARBER_PROMOS_V3";
+/* ---------------------------
+   CONFIG
+--------------------------- */
 
-const CONFIG = {
-  staffPassword:"MOYAED 123",
-  duration:45,
-  buffer:13
+const ADMIN_PASSWORD = "AZMOUR 2026";
+
+const SIZES = ["S","M","L","XL","XXL"];
+
+const STORAGE_KEY = "AZMOUR_FOOTBALL_ACADEMY_STORE_V1";
+
+/*
+  Firebase can be enabled by replacing the values below with
+  the academy Firebase configuration.
+*/
+const FIREBASE_CONFIG = {
+  apiKey:"",
+  authDomain:"",
+  databaseURL:"",
+  projectId:"",
+  storageBucket:"",
+  messagingSenderId:"",
+  appId:""
 };
 
-let currentPlace = "salon";
-let selectedDate = "";
-let selectedTime = "";
-let selectedBookingId = "";
-let countdownTimer = null;
+let firebaseReady = false;
+let db = null;
+let storage = null;
 
-const DAYS = [
-  "الأحد",
-  "الإثنين",
-  "الثلاثاء",
-  "الأربعاء",
-  "الخميس",
-  "الجمعة",
-  "السبت"
-];
+let state = {
+  settings:{
+    currency:"TND",
+    deliveryFee:7,
+    footerText:"© 2026 AZMOUR FOOTBALL ACADEMY. ALL RIGHTS RESERVED.\nOFFICIAL ACADEMY APPAREL · INDEPENDENT STORE."
+  },
 
-const MONTHS = [
-  "جانفي","فيفري","مارس","أفريل","ماي","جوان",
-  "جويلية","أوت","سبتمبر","أكتوبر","نوفمبر","ديسمبر"
-];
+  customization:{
+    logo:"",
+    heroTitle:"AZMOUR.",
+    heroSubtitle:"Built around football. Worn with pride.",
+    heroDescription:"The official football identity of Azmour Football Academy. A collection created for players, families and supporters who carry the academy beyond the pitch.",
+    identityTitle:"MORE THAN\nAN ACADEMY.",
+    identityText1:"Azmour Football Academy is built around the idea that football is more than a game. It is a daily discipline, a shared identity and a place where players learn to compete, improve and represent something bigger than themselves.",
+    identityText2:"The official collection brings that identity outside the pitch. Every piece is made to belong to the academy environment — from training days and match days to everyday life. The objective is simple: clean football design, strong academy character and clothing that players can actually wear with confidence.",
+    identityText3:"This store is the academy's dedicated space for official apparel and limited releases. Availability is managed by size so that every product shown in the collection reflects the real stock available at the academy."
+  },
 
-/* =========================================================
-   SOUND
-========================================================= */
+  products:[],
+  orders:[]
+};
 
-function sound(type="click"){
-  try{
-    const AudioContext =
-      window.AudioContext ||
-      window.webkitAudioContext;
+let editingProductId = null;
+let currentOrderProductId = null;
+let currentDetailsProductId = null;
+let uploadedProductImage = "";
+let uploadedLogo = "";
 
-    if(!AudioContext) return;
+/* ==========================================================
+   DEFAULT ACADEMY LOGO
+   A clean built-in football crest so the interface never
+   displays an empty image area.
+========================================================== */
 
-    if(!window.audioContext){
-      window.audioContext = new AudioContext();
-    }
+const DEFAULT_LOGO = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs>
+ <linearGradient id="b" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#0d3e70"/>
+   <stop offset=".55" stop-color="#06254a"/>
+   <stop offset="1" stop-color="#02070d"/>
+ </linearGradient>
+</defs>
+<circle cx="300" cy="300" r="286" fill="#fff"/>
+<circle cx="300" cy="300" r="270" fill="#050608"/>
+<circle cx="300" cy="300" r="248" fill="url(#b)"/>
+<circle cx="300" cy="300" r="215" fill="#020305" stroke="#fff" stroke-width="7"/>
+<path d="M300 105l38 28 45-5 28 39-17 44-44 19-50-26-50 26-44-19-17-44 28-39 45 5z"
+ fill="#fff"/>
+<path d="M300 169l35 20 11 39-26 32h-40l-26-32 11-39z" fill="#050608"/>
+<path d="M300 145v24M229 191l25 28M371 191l-25 28M249 260l-18 42M351 260l18 42"
+ stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+<text x="300" y="395" fill="#fff" font-size="43" font-family="Arial" font-weight="900"
+ text-anchor="middle" letter-spacing="6">AZMOUR</text>
+<text x="300" y="435" fill="#b8c6d5" font-size="20" font-family="Arial" font-weight="700"
+ text-anchor="middle" letter-spacing="5">FOOTBALL ACADEMY</text>
+<path d="M115 465h370" stroke="#fff" stroke-width="5"/>
+<text x="300" y="500" fill="#fff" font-size="17" font-family="Arial" font-weight="800"
+ text-anchor="middle" letter-spacing="7">EST. 2024</text>
+</svg>
+`)}`;
 
-    const ctx = window.audioContext;
+/* ==========================================================
+   INIT
+========================================================== */
 
-    if(ctx.state === "suspended"){
-      ctx.resume();
-    }
+document.addEventListener("DOMContentLoaded", async()=>{
 
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+  loadLocalState();
 
-    osc.type = "sine";
+  await initFirebase();
 
-    if(type==="success"){
-      osc.frequency.setValueAtTime(520,ctx.currentTime);
-      osc.frequency.linearRampToValueAtTime(
-        780,
-        ctx.currentTime+.1
-      );
-    }else if(type==="error"){
-      osc.frequency.setValueAtTime(180,ctx.currentTime);
-      osc.frequency.linearRampToValueAtTime(
-        120,
-        ctx.currentTime+.1
-      );
-    }else{
-      osc.frequency.setValueAtTime(430,ctx.currentTime);
-      osc.frequency.linearRampToValueAtTime(
-        560,
-        ctx.currentTime+.06
-      );
-    }
+  normalizeState();
 
-    gain.gain.setValueAtTime(
-      .0001,
-      ctx.currentTime
-    );
+  renderStore();
+  renderAdmin();
 
-    gain.gain.exponentialRampToValueAtTime(
-      .035,
-      ctx.currentTime+.01
-    );
+  applyCustomization();
+  applySettings();
 
-    gain.gain.exponentialRampToValueAtTime(
-      .0001,
-      ctx.currentTime+.09
-    );
+  document.getElementById("store").style.display = "block";
+  document.getElementById("admin").classList.remove("active");
 
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start();
-    osc.stop(ctx.currentTime+.1);
-
-  }catch(e){}
-}
-
-document.addEventListener("click",e=>{
-  if(
-    e.target.closest(
-      "button,.day,.time,.service,.booking-item,.switch"
-    )
-  ){
-    sound();
-  }
 });
 
-/* =========================================================
-   STORAGE
-========================================================= */
+/* ==========================================================
+   STATE
+========================================================== */
 
-function getBookings(){
-  try{
-    return JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || "[]"
+function normalizeSizes(product){
+
+  const result = {};
+
+  SIZES.forEach(size=>{
+    result[size] = Math.max(
+      0,
+      Math.floor(Number(
+        product &&
+        product.sizes &&
+        product.sizes[size] != null
+        ? product.sizes[size]
+        : 0
+      ) || 0)
     );
-  }catch(e){
-    return [];
-  }
-}
-
-function saveBookings(data){
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(data)
-  );
-}
-
-function defaultSettings(){
-  return {
-    morning:{
-      enabled:true,
-      start:"09:00",
-      end:"12:00"
-    },
-
-    evening:{
-      enabled:true,
-      start:"13:00",
-      end:"23:00"
-    },
-
-    holidays:{}
-  };
-}
-
-function getSettings(){
-  try{
-    const saved =
-      JSON.parse(
-        localStorage.getItem(SETTINGS_KEY)
-      );
-
-    const base = defaultSettings();
-
-    return {
-      morning:{
-        ...base.morning,
-        ...(saved?.morning || {})
-      },
-
-      evening:{
-        ...base.evening,
-        ...(saved?.evening || {})
-      },
-
-      holidays:{
-        ...(saved?.holidays || {})
-      }
-    };
-
-  }catch(e){
-    return defaultSettings();
-  }
-}
-
-function saveSettings(data){
-  localStorage.setItem(
-    SETTINGS_KEY,
-    JSON.stringify(data)
-  );
-}
-
-function defaultPromos(){
-  return [
-    {
-      code:"",
-      percent:"",
-      used:false,
-      usedBy:"",
-      usedDate:""
-    },
-
-    {
-      code:"",
-      percent:"",
-      used:false,
-      usedBy:"",
-      usedDate:""
-    },
-
-    {
-      code:"",
-      percent:"",
-      used:false,
-      usedBy:"",
-      usedDate:""
-    }
-  ];
-}
-
-function getPromos(){
-  try{
-    const saved =
-      JSON.parse(
-        localStorage.getItem(PROMO_KEY)
-      );
-
-    if(!Array.isArray(saved)){
-      return defaultPromos();
-    }
-
-    const base = defaultPromos();
-
-    return base.map((x,i)=>({
-      ...x,
-      ...(saved[i] || {})
-    }));
-
-  }catch(e){
-    return defaultPromos();
-  }
-}
-
-function savePromos(data){
-  localStorage.setItem(
-    PROMO_KEY,
-    JSON.stringify(data)
-  );
-}
-
-/* =========================================================
-   UTILITIES
-========================================================= */
-
-function pad(n){
-  return String(n).padStart(2,"0");
-}
-
-function dateKey(date){
-  return (
-    date.getFullYear() +
-    "-" +
-    pad(date.getMonth()+1) +
-    "-" +
-    pad(date.getDate())
-  );
-}
-
-function todayKey(){
-  return dateKey(new Date());
-}
-
-function formatDate(key){
-  const d = new Date(
-    key+"T12:00:00"
-  );
-
-  return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
-}
-
-function minutes(t){
-  const [h,m] = t.split(":").map(Number);
-  return h*60+m;
-}
-
-function timeFromMinutes(v){
-  return (
-    pad(Math.floor(v/60)) +
-    ":" +
-    pad(v%60)
-  );
-}
-
-function escapeHTML(value){
-  return String(value || "")
-    .replaceAll("&","&amp;")
-    .replaceAll("<","&lt;")
-    .replaceAll(">","&gt;")
-    .replaceAll('"',"&quot;")
-    .replaceAll("'","&#039;");
-}
-
-function initials(name){
-  const p = String(name || "M")
-    .trim()
-    .split(/\s+/);
-
-  return (
-    (p[0]?.[0] || "M") +
-    (p[1]?.[0] || "")
-  ).toUpperCase();
-}
-
-function showToast(text){
-  const t =
-    document.getElementById("toast");
-
-  t.textContent = text;
-  t.classList.add("show");
-
-  clearTimeout(window.toastTimer);
-
-  window.toastTimer =
-    setTimeout(()=>{
-      t.classList.remove("show");
-    },2300);
-}
-
-function showPage(id){
-  [
-    "homePage",
-    "bookingPage",
-    "successPage",
-    "promoPage",
-    "myTurnPage",
-    "staffLoginPage",
-    "staffPage",
-    "schedulePage",
-    "promoSettingsPage"
-  ].forEach(x=>{
-    document.getElementById(x)
-      .classList.add("hidden");
   });
-
-  document.getElementById(id)
-    .classList.remove("hidden");
-
-  window.scrollTo(0,0);
-}
-
-/* =========================================================
-   HOME
-========================================================= */
-
-function goHome(){
-  if(countdownTimer){
-    clearInterval(countdownTimer);
-  }
-
-  showPage("homePage");
-}
-
-/* =========================================================
-   BOOKING
-========================================================= */
-
-function openBooking(){
-  showPage("bookingPage");
-
-  currentPlace="salon";
-  selectedDate="";
-  selectedTime="";
-
-  document.getElementById("clientName").value="";
-  document.getElementById("clientPhone").value="";
-  document.getElementById("clientAddress").value="";
-
-  document
-    .querySelectorAll(".service")
-    .forEach(x=>x.classList.remove("active"));
-
-  updatePlaceUI();
-
-  renderDays();
-
-  const days = getNext14Days();
-
-  if(days.length){
-    selectDate(days[0]);
-  }
-}
-
-function setPlace(place){
-  currentPlace=place;
-  updatePlaceUI();
-}
-
-function updatePlaceUI(){
-  document
-    .getElementById("salonBtn")
-    .classList.toggle(
-      "active",
-      currentPlace==="salon"
-    );
-
-  document
-    .getElementById("homeBtn")
-    .classList.toggle(
-      "active",
-      currentPlace==="home"
-    );
-
-  document
-    .getElementById("addressBox")
-    .classList.toggle(
-      "hidden",
-      currentPlace!=="home"
-    );
-
-  document.getElementById("phoneLabel")
-    .textContent =
-    currentPlace==="home"
-      ? "OBLIGATOIRE"
-      : "OPTIONNEL";
-}
-
-function toggleService(el){
-  el.classList.toggle("active");
-}
-
-function getNext14Days(){
-  const result=[];
-  const now=new Date();
-
-  for(let i=0;i<14;i++){
-    result.push(
-      dateKey(
-        new Date(
-          now.getFullYear(),
-          now.getMonth(),
-          now.getDate()+i
-        )
-      )
-    );
-  }
 
   return result;
 }
 
-function renderDays(){
-  const box =
-    document.getElementById("days");
+function normalizeProduct(product){
 
-  box.innerHTML="";
+  product = product || {};
 
-  const settings=getSettings();
-
-  getNext14Days().forEach(key=>{
-
-    const d =
-      new Date(key+"T12:00:00");
-
-    const btn =
-      document.createElement("button");
-
-    btn.className="day";
-
-    if(key===selectedDate){
-      btn.classList.add("active");
-    }
-
-    if(settings.holidays[key]){
-      btn.classList.add("disabled");
-    }
-
-    btn.innerHTML=`
-      <div class="day-name">
-        ${DAYS[d.getDay()]}
-      </div>
-
-      <div class="day-number">
-        ${d.getDate()}
-      </div>
-
-      <div class="day-month">
-        ${MONTHS[d.getMonth()]}
-      </div>
-    `;
-
-    if(!settings.holidays[key]){
-      btn.onclick=()=>{
-        selectDate(key);
-      };
-    }
-
-    box.appendChild(btn);
-  });
-}
-
-function selectDate(key){
-  selectedDate=key;
-  selectedTime="";
-
-  renderDays();
-  renderTimes();
-}
-
-function generateSessionSlots(start,end){
-  const arr=[];
-  const s=minutes(start);
-  const e=minutes(end);
-
-  const step =
-    CONFIG.duration +
-    CONFIG.buffer;
-
-  for(
-    let t=s;
-    t+CONFIG.duration<=e;
-    t+=step
-  ){
-    arr.push(timeFromMinutes(t));
+  if(!product.id){
+    product.id = uid();
   }
 
-  return arr;
-}
+  if(!product.sizes || typeof product.sizes !== "object"){
 
-function isBlocked(date,time){
-  const bookings=getBookings();
-
-  const target=minutes(time);
-
-  return bookings.some(b=>{
-
-    if(
-      b.date!==date ||
-      b.status==="completed"
-    ){
-      return false;
-    }
-
-    const existing=minutes(b.time);
-
-    return Math.abs(
-      target-existing
-    ) < (
-      CONFIG.duration+
-      CONFIG.buffer
+    const oldStock = Math.max(
+      0,
+      Math.floor(Number(product.stock) || 0)
     );
-  });
-}
 
-function availableTimes(date){
-  const settings=getSettings();
+    product.legacyStock = oldStock;
 
-  if(settings.holidays[date]){
-    return [];
-  }
-
-  let result=[];
-
-  if(settings.morning.enabled){
-    result.push(
-      ...generateSessionSlots(
-        settings.morning.start,
-        settings.morning.end
-      )
-    );
-  }
-
-  if(settings.evening.enabled){
-    result.push(
-      ...generateSessionSlots(
-        settings.evening.start,
-        settings.evening.end
-      )
-    );
-  }
-
-  result=[
-    ...new Set(result)
-  ].sort();
-
-  const now=new Date();
-
-  return result.filter(t=>{
-
-    if(isBlocked(date,t)){
-      return false;
-    }
-
-    if(date===todayKey()){
-
-      const current =
-        now.getHours()*60+
-        now.getMinutes();
-
-      if(minutes(t)<=current){
-        return false;
-      }
-    }
-
-    return true;
-  });
-}
-
-function renderTimes(){
-  const box =
-    document.getElementById("times");
-
-  box.innerHTML="";
-
-  if(!selectedDate){
-    box.innerHTML=
-      `<div class="empty">اختر اليوم أولاً</div>`;
-    return;
-  }
-
-  const settings=getSettings();
-
-  if(settings.holidays[selectedDate]){
-    box.innerHTML=
-      `<div class="empty">
-        لا توجد مواعيد متاحة لهذا اليوم
-      </div>`;
-    return;
-  }
-
-  const times =
-    availableTimes(selectedDate);
-
-  if(!times.length){
-    box.innerHTML=
-      `<div class="empty">
-        لا توجد أوقات متاحة لهذا اليوم
-      </div>`;
-    return;
-  }
-
-  times.forEach(t=>{
-
-    const btn=
-      document.createElement("button");
-
-    btn.className="time";
-
-    if(t===selectedTime){
-      btn.classList.add("active");
-    }
-
-    btn.textContent=t;
-
-    btn.onclick=()=>{
-      selectedTime=t;
-      renderTimes();
+    product.sizes = {
+      S:0,
+      M:0,
+      L:0,
+      XL:0,
+      XXL:0
     };
+  }
 
-    box.appendChild(btn);
-  });
+  product.sizes = normalizeSizes(product);
+
+  product.name = String(product.name || "Untitled Product");
+  product.description = String(product.description || "");
+  product.category = String(product.category || "Academy");
+  product.price = Number(product.price) || 0;
+  product.active = product.active !== false;
+
+  return product;
 }
 
-/* =========================================================
-   BOOKING CONFIRMATION
-========================================================= */
+function normalizeState(){
 
-function selectedServices(){
-  return [
-    ...document
-      .querySelectorAll(".service.active")
-  ].map(x=>x.dataset.service);
+  if(!state || typeof state !== "object"){
+    state = {};
+  }
+
+  state.settings = Object.assign({
+    currency:"TND",
+    deliveryFee:7,
+    footerText:"© 2026 AZMOUR FOOTBALL ACADEMY. ALL RIGHTS RESERVED.\nOFFICIAL ACADEMY APPAREL · INDEPENDENT STORE."
+  },state.settings || {});
+
+  state.customization = Object.assign({
+    logo:"",
+    heroTitle:"AZMOUR.",
+    heroSubtitle:"Built around football. Worn with pride.",
+    heroDescription:"The official football identity of Azmour Football Academy. A collection created for players, families and supporters who carry the academy beyond the pitch.",
+    identityTitle:"MORE THAN\nAN ACADEMY.",
+    identityText1:"Azmour Football Academy is built around the idea that football is more than a game. It is a daily discipline, a shared identity and a place where players learn to compete, improve and represent something bigger than themselves.",
+    identityText2:"The official collection brings that identity outside the pitch. Every piece is made to belong to the academy environment — from training days and match days to everyday life. The objective is simple: clean football design, strong academy character and clothing that players can actually wear with confidence.",
+    identityText3:"This store is the academy's dedicated space for official apparel and limited releases. Availability is managed by size so that every product shown in the collection reflects the real stock available at the academy."
+  },state.customization || {});
+
+  state.products = Array.isArray(state.products)
+    ? state.products.map(normalizeProduct)
+    : [];
+
+  state.orders = Array.isArray(state.orders)
+    ? state.orders
+    : [];
 }
 
-function generateCode(prefix="MOY"){
-  return (
-    prefix+
-    "-" +
-    Math.random()
-      .toString(36)
-      .substring(2,7)
-      .toUpperCase()
-  );
-}
+function loadLocalState(){
 
-function confirmBooking(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
 
-  const name =
-    document.getElementById("clientName")
-      .value.trim();
+    if(raw){
+      const parsed = JSON.parse(raw);
 
-  const phone =
-    document.getElementById("clientPhone")
-      .value.trim();
-
-  const address =
-    document.getElementById("clientAddress")
-      .value.trim();
-
-  if(!name){
-    showToast("الاسم إجباري");
-    sound("error");
-    return;
-  }
-
-  if(
-    currentPlace==="home" &&
-    !phone
-  ){
-    showToast("رقم الهاتف إجباري للمنزل");
-    sound("error");
-    return;
-  }
-
-  if(
-    currentPlace==="home" &&
-    !address
-  ){
-    showToast("العنوان إجباري");
-    sound("error");
-    return;
-  }
-
-  if(!selectedDate){
-    showToast("اختر اليوم");
-    sound("error");
-    return;
-  }
-
-  if(!selectedTime){
-    showToast("اختر الوقت");
-    sound("error");
-    return;
-  }
-
-  if(isBlocked(
-    selectedDate,
-    selectedTime
-  )){
-    showToast("هذا الوقت لم يعد متاحاً");
-    renderTimes();
-    sound("error");
-    return;
-  }
-
-  const booking={
-    id:Date.now()+"_"+Math.random(),
-    code:generateCode("MOY"),
-    name,
-    phone,
-    address,
-    place:currentPlace,
-    date:selectedDate,
-    time:selectedTime,
-    services:selectedServices(),
-    status:"waiting",
-    createdAt:Date.now()
-  };
-
-  const bookings=getBookings();
-
-  bookings.push(booking);
-
-  saveBookings(bookings);
-
-  sound("success");
-
-  showSuccess(booking);
-}
-
-function showSuccess(booking){
-
-  document.getElementById(
-    "successCode"
-  ).textContent=booking.code;
-
-  const services =
-    booking.services.length
-      ? booking.services.join(" • ")
-      : "—";
-
-  document.getElementById(
-    "successInfo"
-  ).innerHTML=`
-
-    <div class="info-row">
-      <div class="info-label">CLIENT</div>
-      <div class="info-value">
-        ${escapeHTML(booking.name)}
-      </div>
-    </div>
-
-    <div class="info-row">
-      <div class="info-label">JOUR</div>
-      <div class="info-value">
-        ${formatDate(booking.date)}
-      </div>
-    </div>
-
-    <div class="info-row">
-      <div class="info-label">HEURE</div>
-      <div class="info-value">
-        ${booking.time}
-      </div>
-    </div>
-
-    <div class="info-row">
-      <div class="info-label">LIEU</div>
-      <div class="info-value">
-        ${
-          booking.place==="salon"
-            ? "Au salon"
-            : "À domicile"
-        }
-      </div>
-    </div>
-
-    <div class="info-row">
-      <div class="info-label">SERVICES</div>
-      <div class="info-value">
-        ${escapeHTML(services)}
-      </div>
-    </div>
-
-    <div class="info-row">
-      <div class="info-label">CODE MY TURN</div>
-      <div class="info-value" style="direction:ltr">
-        ${booking.code}
-      </div>
-    </div>
-
-  `;
-
-  showPage("successPage");
-
-  startSuccessCountdown(booking);
-}
-
-function startSuccessCountdown(booking){
-
-  if(countdownTimer){
-    clearInterval(countdownTimer);
-  }
-
-  function update(){
-
-    const target =
-      new Date(
-        `${booking.date}T${booking.time}:00`
-      ).getTime();
-
-    let diff=
-      target-Date.now();
-
-    if(diff<=0){
-
-      document.getElementById(
-        "successCountdown"
-      ).textContent=
-        "Votre tour est maintenant";
-
-      clearInterval(countdownTimer);
-
-      return;
+      if(parsed && typeof parsed === "object"){
+        state = parsed;
+      }
     }
 
-    const d=
-      Math.floor(diff/86400000);
+  }catch(e){
+    console.warn("Local state error",e);
+  }
 
-    diff%=86400000;
+  normalizeState();
+}
 
-    const h=
-      Math.floor(diff/3600000);
+function saveLocal(){
 
-    diff%=3600000;
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+  }catch(e){
+    console.warn("localStorage save failed",e);
+  }
+}
 
-    const m=
-      Math.floor(diff/60000);
+async function saveState(){
 
-    const s=
-      Math.floor(
-        (diff%60000)/1000
+  normalizeState();
+  saveLocal();
+
+  if(firebaseReady && db){
+
+    try{
+      await db.ref("azmourStore").set(state);
+    }catch(e){
+      console.warn("Firebase save failed:",e);
+      toast("Saved locally. Firebase sync unavailable.");
+    }
+  }
+}
+
+async function initFirebase(){
+
+  if(
+    !FIREBASE_CONFIG.apiKey ||
+    !FIREBASE_CONFIG.databaseURL
+  ){
+    return;
+  }
+
+  try{
+
+    if(!window.firebase){
+
+      await loadScript(
+        "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"
       );
 
-    document.getElementById(
-      "successCountdown"
-    ).textContent=
-      `${d ? d+"j " : ""}${pad(h)}:${pad(m)}:${pad(s)}`;
-  }
-
-  update();
-
-  countdownTimer=
-    setInterval(update,1000);
-}
-
-/* =========================================================
-   PROMO CLIENT
-========================================================= */
-
-function openPromo(){
-  showPage("promoPage");
-
-  document.getElementById(
-    "promoInput"
-  ).value="";
-
-  document.getElementById(
-    "promoResult"
-  ).innerHTML="";
-}
-
-function usePromo(){
-
-  const code=
-    document.getElementById(
-      "promoInput"
-    ).value
-      .trim()
-      .toUpperCase();
-
-  if(!code){
-    showToast("أدخل كود PROMO");
-    sound("error");
-    return;
-  }
-
-  const promos=getPromos();
-
-  const index=
-    promos.findIndex(
-      p =>
-        p.code &&
-        p.code.toUpperCase()===code
-    );
-
-  if(index===-1){
-    showToast("كود PROMO غير صحيح");
-    sound("error");
-    return;
-  }
-
-  const promo=promos[index];
-
-  if(promo.used){
-    showToast("هذا الكود تم استعماله");
-    sound("error");
-    return;
-  }
-
-  const today=new Date();
-
-  const dateText=
-    `${today.getDate()} ${MONTHS[today.getMonth()]} ${today.getFullYear()}`;
-
-  promo.used=true;
-  promo.usedDate=dateKey(today);
-
-  promo.usedBy=
-    "استعمل من العميل";
-
-  savePromos(promos);
-
-  sound("success");
-
-  document.getElementById(
-    "promoResult"
-  ).innerHTML=`
-
-    <div class="promo-result">
-
-      <div class="success-icon">
-        ✓
-      </div>
-
-      <div class="win">
-        مبروك! ربحت PROMO بقيمة
-      </div>
-
-      <div class="percent">
-        ${escapeHTML(promo.percent)}%
-      </div>
-
-      <div class="date">
-        ${dateText}
-      </div>
-
-      <div class="confirm-box">
-        تم تسجيل استعمال هذا الكود.
-      </div>
-
-    </div>
-
-  `;
-
-  document.getElementById(
-    "promoInput"
-  ).value="";
-}
-
-/* =========================================================
-   MY TURN
-========================================================= */
-
-function openMyTurn(){
-
-  showPage("myTurnPage");
-
-  document.getElementById(
-    "turnInput"
-  ).value="";
-
-  document.getElementById(
-    "turnResult"
-  ).innerHTML="";
-}
-
-function findMyTurn(){
-
-  const code=
-    document.getElementById(
-      "turnInput"
-    ).value
-      .trim()
-      .toUpperCase();
-
-  if(!code){
-    showToast("أدخل كودك");
-    sound("error");
-    return;
-  }
-
-  const bookings=
-    getBookings();
-
-  const booking=
-    bookings.find(
-      b =>
-        b.code.toUpperCase()===code
-    );
-
-  if(!booking){
-    showToast("الكود غير موجود");
-    sound("error");
-    return;
-  }
-
-  renderMyTurn(booking);
-}
-
-function getPeopleBefore(booking){
-
-  const bookings=
-    getBookings();
-
-  const target=
-    new Date(
-      `${booking.date}T${booking.time}:00`
-    ).getTime();
-
-  return bookings.filter(b=>{
-
-    if(
-      b.id===booking.id ||
-      b.date!==booking.date ||
-      b.status==="completed"
-    ){
-      return false;
-    }
-
-    const t=
-      new Date(
-        `${b.date}T${b.time}:00`
-      ).getTime();
-
-    return t<target;
-
-  }).length;
-}
-
-function renderMyTurn(booking){
-
-  const before=
-    getPeopleBefore(booking);
-
-  const target=
-    new Date(
-      `${booking.date}T${booking.time}:00`
-    ).getTime();
-
-  let diff=
-    target-Date.now();
-
-  let countdown="";
-
-  if(booking.status==="completed"){
-    countdown="تم الانتهاء";
-  }else if(diff<=0){
-    countdown="دورك الآن";
-  }else{
-
-    const d=
-      Math.floor(diff/86400000);
-
-    diff%=86400000;
-
-    const h=
-      Math.floor(diff/3600000);
-
-    diff%=3600000;
-
-    const m=
-      Math.floor(diff/60000);
-
-    const s=
-      Math.floor(
-        (diff%60000)/1000
+      await loadScript(
+        "https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"
       );
 
-    countdown=
-      `${d ? d+"j " : ""}${pad(h)}:${pad(m)}:${pad(s)}`;
-  }
-
-  document.getElementById(
-    "turnResult"
-  ).innerHTML=`
-
-    <div class="turn-card" style="padding:20px 5px 5px">
-
-      <div class="turn-number">
-        ${before}
-      </div>
-
-      <div class="turn-label">
-        PERSONNES AVANT VOUS
-      </div>
-
-      <div class="turn-grid">
-
-        <div class="turn-stat">
-          <b>${booking.time}</b>
-          <span>HEURE</span>
-        </div>
-
-        <div class="turn-stat">
-          <b>${formatDate(booking.date)}</b>
-          <span>JOUR</span>
-        </div>
-
-      </div>
-
-      <div class="countdown">
-
-        <div class="countdown-label">
-          TEMPS RESTANT
-        </div>
-
-        <div class="countdown-value">
-          ${countdown}
-        </div>
-
-      </div>
-
-      <div class="turn-warning">
-        ${
-          booking.status==="completed"
-            ? "تم إنهاء هذا rendez-vous."
-            : before===0
-              ? "أنت التالي. يرجى الاستعداد."
-              : `يوجد ${before} شخص قبلك في الدور.`
-        }
-      </div>
-
-      ${
-        booking.status!=="completed"
-        ? `
-          <button
-            class="main-btn dark"
-            style="margin-top:15px"
-            onclick="deleteMyBooking('${booking.id}')"
-          >
-            حذف موعدي
-          </button>
-        `
-        : ""
-      }
-
-    </div>
-
-  `;
-
-  window.currentTurnBooking=booking;
-
-  if(
-    booking.status!=="completed"
-  ){
-    clearInterval(
-      window.turnInterval
-    );
-
-    window.turnInterval=
-      setInterval(()=>{
-
-        const fresh=
-          getBookings().find(
-            b=>b.id===booking.id
-          );
-
-        if(fresh){
-          renderMyTurn(fresh);
-        }
-
-      },1000);
-  }
-}
-
-function deleteMyBooking(id){
-
-  const booking=
-    getBookings().find(
-      b=>b.id===id
-    );
-
-  if(!booking) return;
-
-  if(booking.status==="completed"){
-    showToast("لا يمكن حذف موعد منتهي");
-    return;
-  }
-
-  const ok=
-    confirm(
-      "هل تريد حذف موعدك؟"
-    );
-
-  if(!ok) return;
-
-  const updated=
-    getBookings().filter(
-      b=>b.id!==id
-    );
-
-  saveBookings(updated);
-
-  sound("success");
-
-  document.getElementById(
-    "turnResult"
-  ).innerHTML="";
-
-  showToast("تم حذف موعدك");
-
-  setTimeout(()=>{
-    openMyTurn();
-  },500);
-}
-
-/* =========================================================
-   STAFF LOGIN
-========================================================= */
-
-function openStaff(){
-  showPage("staffLoginPage");
-
-  document.getElementById(
-    "staffPassword"
-  ).value="";
-}
-
-function staffLogin(){
-
-  const password=
-    document.getElementById(
-      "staffPassword"
-    ).value;
-
-  if(
-    password===CONFIG.staffPassword
-  ){
-    sessionStorage.setItem(
-      "MOAYED_STAFF",
-      "1"
-    );
-
-    sound("success");
-
-    showStaff();
-
-  }else{
-
-    showToast("Mot de passe incorrect");
-
-    sound("error");
-  }
-}
-
-function showStaff(){
-
-  if(
-    sessionStorage.getItem(
-      "MOAYED_STAFF"
-    )!=="1"
-  ){
-    openStaff();
-    return;
-  }
-
-  showPage("staffPage");
-
-  renderStaffBookings();
-}
-
-function staffLogout(){
-
-  sessionStorage.removeItem(
-    "MOAYED_STAFF"
-  );
-
-  goHome();
-}
-
-/* =========================================================
-   STAFF BOOKINGS
-========================================================= */
-
-function bookingTimeStamp(b){
-  return new Date(
-    `${b.date}T${b.time}:00`
-  ).getTime();
-}
-
-function remainingText(b){
-
-  if(b.status==="completed"){
-    return "Terminé";
-  }
-
-  let diff=
-    bookingTimeStamp(b)-Date.now();
-
-  if(diff<=0){
-    return "DURÉE DU TOUR";
-  }
-
-  const d=
-    Math.floor(diff/86400000);
-
-  diff%=86400000;
-
-  const h=
-    Math.floor(diff/3600000);
-
-  diff%=3600000;
-
-  const m=
-    Math.floor(diff/60000);
-
-  return d
-    ? `${d}j ${h}h ${m}min`
-    : `${h}h ${m}min`;
-}
-
-function canFinish(b){
-
-  if(b.status==="completed"){
-    return false;
-  }
-
-  return Date.now()>=bookingTimeStamp(b);
-}
-
-function renderStaffBookings(){
-
-  const list=
-    document.getElementById(
-      "staffBookings"
-    );
-
-  const search=
-    (
-      document.getElementById(
-        "staffSearch"
-      )?.value || ""
-    )
-      .trim()
-      .toLowerCase();
-
-  let bookings=
-    getBookings();
-
-  const today=
-    todayKey();
-
-  document.getElementById(
-    "todayCount"
-  ).textContent=
-    bookings.filter(
-      b=>b.date===today
-    ).length;
-
-  document.getElementById(
-    "waitingCount"
-  ).textContent=
-    bookings.filter(
-      b=>b.status!=="completed"
-    ).length;
-
-  document.getElementById(
-    "totalCount"
-  ).textContent=
-    bookings.length;
-
-  bookings.sort(
-    (a,b)=>
-      bookingTimeStamp(a)-
-      bookingTimeStamp(b)
-  );
-
-  if(search){
-
-    bookings=
-      bookings.filter(b=>{
-
-        const text=[
-          b.name,
-          b.phone,
-          b.address,
-          b.code,
-          b.place,
-          ...(b.services || [])
-        ]
-          .join(" ")
-          .toLowerCase();
-
-        return text.includes(search);
-      });
-  }
-
-  if(!bookings.length){
-
-    list.innerHTML=`
-      <div class="empty">
-        لا توجد طلبات
-      </div>
-    `;
-
-    return;
-  }
-
-  list.innerHTML="";
-
-  bookings.forEach(b=>{
-
-    const ready=
-      canFinish(b);
-
-    const isToday=
-      b.date===today;
-
-    const item=
-      document.createElement("div");
-
-    item.className=
-      "booking-item"+
-      (
-        ready &&
-        b.status!=="completed"
-          ? " active-turn"
-          : ""
+      await loadScript(
+        "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"
       );
-
-    const serviceText=
-      b.services?.length
-        ? b.services.join(" • ")
-        : "—";
-
-    let statusText=
-      "EN ATTENTE";
-
-    let statusClass=
-      "waiting";
-
-    if(b.status==="completed"){
-      statusText="TERMINÉ";
-      statusClass="done";
-    }else if(ready){
-      statusText="À VOUS";
-      statusClass="ready";
     }
 
-    item.innerHTML=`
-
-      <div class="booking-main">
-
-        <div class="booking-avatar">
-          ${escapeHTML(initials(b.name))}
-        </div>
-
-        <div class="booking-client">
-          <b>${escapeHTML(b.name)}</b>
-
-          <span>
-            ${isToday ? "Aujourd'hui" : formatDate(b.date)}
-            • ${b.place==="salon" ? "Salon" : "Domicile"}
-          </span>
-        </div>
-
-        <div class="booking-clock">
-
-          <b>${b.time}</b>
-
-          <span>
-            ${remainingText(b)}
-          </span>
-
-        </div>
-
-      </div>
-
-      <div class="booking-bottom">
-
-        <div class="booking-service">
-          ${escapeHTML(serviceText)}
-        </div>
-
-        <div class="status ${statusClass}">
-          ${statusText}
-        </div>
-
-      </div>
-
-      ${
-        b.status==="completed"
-          ? `
-            <button
-              class="done-btn finished"
-              disabled
-            >
-              تم الانتهاء
-            </button>
-          `
-          : `
-            <button
-              class="done-btn ${ready ? "ready" : ""}"
-              ${ready ? "" : "disabled"}
-              onclick="finishBooking(event,'${b.id}')"
-            >
-              تم
-            </button>
-          `
-      }
-
-    `;
-
-    item.addEventListener(
-      "click",
-      e=>{
-        if(
-          e.target.closest(".done-btn")
-        ){
-          return;
-        }
-
-        openBookingDetails(b.id);
-      }
-    );
-
-    list.appendChild(item);
-  });
-}
-
-/* =========================================================
-   STAFF DETAIL MODAL
-========================================================= */
-
-function openBookingDetails(id){
-
-  const b=
-    getBookings().find(
-      x=>x.id===id
-    );
-
-  if(!b) return;
-
-  selectedBookingId=id;
-
-  document.getElementById(
-    "modalAvatar"
-  ).textContent=
-    initials(b.name);
-
-  document.getElementById(
-    "modalName"
-  ).textContent=
-    b.name;
-
-  document.getElementById(
-    "modalCode"
-  ).textContent=
-    b.code;
-
-  const services=
-    b.services?.length
-      ? b.services.join(" • ")
-      : "—";
-
-  document.getElementById(
-    "modalDetails"
-  ).innerHTML=`
-
-    <div class="detail-box highlight">
-      <div class="label2">HEURE</div>
-      <div class="value2">${b.time}</div>
-    </div>
-
-    <div class="detail-box highlight">
-      <div class="label2">DATE</div>
-      <div class="value2">
-        ${formatDate(b.date)}
-      </div>
-    </div>
-
-    <div class="detail-box full">
-      <div class="label2">SERVICES</div>
-      <div class="value2">
-        ${escapeHTML(services)}
-      </div>
-    </div>
-
-    <div class="detail-box">
-      <div class="label2">TÉLÉPHONE</div>
-      <div class="value2">
-        ${escapeHTML(b.phone || "—")}
-      </div>
-    </div>
-
-    <div class="detail-box">
-      <div class="label2">LIEU</div>
-      <div class="value2">
-        ${
-          b.place==="salon"
-            ? "Au salon"
-            : "À domicile"
-        }
-      </div>
-    </div>
-
-    ${
-      b.address
-      ? `
-        <div class="detail-box full">
-          <div class="label2">ADRESSE</div>
-          <div class="value2">
-            ${escapeHTML(b.address)}
-          </div>
-        </div>
-      `
-      : ""
+    if(!firebase.apps.length){
+      firebase.initializeApp(FIREBASE_CONFIG);
     }
 
-    <div class="detail-box full">
-      <div class="label2">CODE MY TURN</div>
-      <div class="value2" style="direction:ltr">
-        ${escapeHTML(b.code)}
-      </div>
-    </div>
+    db = firebase.database();
 
-  `;
+    try{
+      storage = firebase.storage();
+    }catch(e){}
 
-  updateModalStatus(b);
+    firebaseReady = true;
 
-  document.getElementById(
-    "bookingModal"
-  ).classList.remove("hidden");
-}
+    const snapshot = await db.ref("azmourStore").once("value");
 
-function updateModalStatus(b){
+    const remote = snapshot.val();
 
-  const status=
-    document.getElementById(
-      "modalStatus"
-    );
+    if(remote){
 
-  const btn=
-    document.getElementById(
-      "modalDoneBtn"
-    );
+      state = remote;
 
-  if(b.status==="completed"){
+      normalizeState();
 
-    status.textContent=
-      "تم إنهاء الحلاقة";
+      saveLocal();
+    }
 
-    status.style.color="#777";
+    db.ref("azmourStore").on("value",snap=>{
+      const remoteState = snap.val();
 
-    btn.textContent=
-      "تم الانتهاء";
+      if(remoteState){
 
-    btn.disabled=true;
+        state = remoteState;
 
-    btn.className=
-      "modal-done finished";
+        normalizeState();
 
-    return;
-  }
+        renderStore();
+        renderAdmin();
+        applyCustomization();
+        applySettings();
 
-  if(canFinish(b)){
-
-    status.textContent=
-      "دور العميل الآن";
-
-    status.style.color="#aebf9f";
-
-    btn.textContent=
-      "تم";
-
-    btn.disabled=false;
-
-    btn.className=
-      "modal-done ready";
-
-  }else{
-
-    status.textContent=
-      "في الانتظار • "+remainingText(b);
-
-    status.style.color="#ddb17e";
-
-    btn.textContent=
-      "تم";
-
-    btn.disabled=true;
-
-    btn.className=
-      "modal-done";
-  }
-}
-
-function closeModal(){
-  document.getElementById(
-    "bookingModal"
-  ).classList.add("hidden");
-
-  selectedBookingId="";
-}
-
-function outsideModal(e){
-
-  if(e.target.id==="bookingModal"){
-    closeModal();
-  }
-}
-
-function finishBooking(event,id){
-
-  event.stopPropagation();
-
-  const bookings=
-    getBookings();
-
-  const b=
-    bookings.find(
-      x=>x.id===id
-    );
-
-  if(!b) return;
-
-  if(!canFinish(b)){
-    showToast("لا يمكن إنهاء الحلاقة قبل دور العميل");
-    sound("error");
-    return;
-  }
-
-  b.status="completed";
-  b.completedAt=Date.now();
-
-  saveBookings(bookings);
-
-  sound("success");
-
-  showToast("تم إنهاء الحلاقة");
-
-  renderStaffBookings();
-}
-
-function finishFromModal(){
-
-  if(!selectedBookingId){
-    return;
-  }
-
-  const bookings=
-    getBookings();
-
-  const b=
-    bookings.find(
-      x=>x.id===selectedBookingId
-    );
-
-  if(!b) return;
-
-  if(!canFinish(b)){
-    showToast("زر تم متاح فقط عند وصول الدور");
-    sound("error");
-    return;
-  }
-
-  b.status="completed";
-  b.completedAt=Date.now();
-
-  saveBookings(bookings);
-
-  sound("success");
-
-  closeModal();
-
-  renderStaffBookings();
-
-  showToast("تم إنهاء الحلاقة");
-}
-
-/* =========================================================
-   STAFF SCHEDULE
-========================================================= */
-
-function openSchedule(){
-
-  showPage("schedulePage");
-
-  const s=getSettings();
-
-  document.getElementById(
-    "morningEnabled"
-  ).checked=
-    s.morning.enabled;
-
-  document.getElementById(
-    "morningStart"
-  ).value=
-    s.morning.start;
-
-  document.getElementById(
-    "morningEnd"
-  ).value=
-    s.morning.end;
-
-  document.getElementById(
-    "eveningEnabled"
-  ).checked=
-    s.evening.enabled;
-
-  document.getElementById(
-    "eveningStart"
-  ).value=
-    s.evening.start;
-
-  document.getElementById(
-    "eveningEnd"
-  ).value=
-    s.evening.end;
-
-  renderHolidayList();
-}
-
-function backToStaff(){
-  showStaff();
-}
-
-function renderHolidayList(){
-
-  const box=
-    document.getElementById(
-      "holidayList"
-    );
-
-  const s=getSettings();
-
-  box.innerHTML="";
-
-  getNext14Days().forEach(key=>{
-
-    const d=
-      new Date(key+"T12:00:00");
-
-    const row=
-      document.createElement("div");
-
-    row.className="holiday";
-
-    row.innerHTML=`
-
-      <div class="holiday-name">
-
-        <b>${DAYS[d.getDay()]}</b>
-
-        <span>
-          ${d.getDate()}
-          ${MONTHS[d.getMonth()]}
-        </span>
-
-      </div>
-
-      <label class="switch">
-
-        <input
-          class="holidayCheck"
-          data-date="${key}"
-          type="checkbox"
-          ${s.holidays[key] ? "checked" : ""}
-        >
-
-        <span class="slider"></span>
-
-      </label>
-
-    `;
-
-    box.appendChild(row);
-  });
-}
-
-function saveSchedule(){
-
-  const s=getSettings();
-
-  s.morning.enabled=
-    document.getElementById(
-      "morningEnabled"
-    ).checked;
-
-  s.morning.start=
-    document.getElementById(
-      "morningStart"
-    ).value;
-
-  s.morning.end=
-    document.getElementById(
-      "morningEnd"
-    ).value;
-
-  s.evening.enabled=
-    document.getElementById(
-      "eveningEnabled"
-    ).checked;
-
-  s.evening.start=
-    document.getElementById(
-      "eveningStart"
-    ).value;
-
-  s.evening.end=
-    document.getElementById(
-      "eveningEnd"
-    ).value;
-
-  s.holidays={};
-
-  document
-    .querySelectorAll(
-      ".holidayCheck"
-    )
-    .forEach(x=>{
-      if(x.checked){
-        s.holidays[
-          x.dataset.date
-        ]=true;
+        saveLocal();
       }
     });
 
-  if(
-    !s.morning.enabled &&
-    !s.evening.enabled
-  ){
-    showToast(
-      "فعّل فترة واحدة على الأقل"
-    );
+  }catch(e){
+    console.warn("Firebase initialization failed:",e);
+    firebaseReady = false;
+  }
+}
 
-    sound("error");
+function loadScript(src){
+
+  return new Promise((resolve,reject)=>{
+
+    const s = document.createElement("script");
+
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = reject;
+
+    document.head.appendChild(s);
+  });
+}
+
+/* ==========================================================
+   HELPERS
+========================================================== */
+
+function uid(){
+
+  return Date.now().toString(36)
+    + Math.random().toString(36).slice(2,8);
+}
+
+function escapeHTML(value){
+
+  return String(value ?? "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+}
+
+function stockOf(product){
+
+  const sizes = normalizeSizes(product);
+
+  return SIZES.reduce((sum,size)=>{
+    return sum + sizes[size];
+  },0);
+}
+
+function stockForSize(product,size){
+
+  if(!product || !SIZES.includes(size)){
+    return 0;
+  }
+
+  return normalizeSizes(product)[size];
+}
+
+function money(value){
+
+  const currency = state.settings.currency || "TND";
+
+  const number = Number(value || 0);
+
+  return `${number.toFixed(2)} ${currency}`;
+}
+
+function toast(message){
+
+  const el = document.getElementById("toast");
+
+  el.textContent = message;
+
+  el.classList.add("show");
+
+  clearTimeout(window.__toastTimer);
+
+  window.__toastTimer = setTimeout(()=>{
+    el.classList.remove("show");
+  },2800);
+}
+
+function productById(id){
+
+  return state.products.find(p=>p.id===id);
+}
+
+function activeOrders(){
+
+  return state.orders.filter(o=>
+    o.status !== "cancelled" &&
+    o.status !== "deleted"
+  );
+}
+
+function reservedForSize(productId,size){
+
+  let total = 0;
+
+  activeOrders().forEach(order=>{
+
+    (order.items || []).forEach(item=>{
+
+      if(
+        item.productId === productId &&
+        item.size === size
+      ){
+        total += Number(item.quantity || 0);
+      }
+
+    });
+  });
+
+  return total;
+}
+
+function imageForProduct(product){
+
+  return product && product.image
+    ? product.image
+    : DEFAULT_LOGO;
+}
+
+/* ==========================================================
+   STORE
+========================================================== */
+
+function renderStore(){
+
+  renderCategoryFilters();
+  renderProducts();
+  applyCustomization();
+  applySettings();
+}
+
+function renderCategoryFilters(){
+
+  const el = document.getElementById("categoryFilters");
+
+  if(!el) return;
+
+  const categories = [
+    "ALL",
+    ...new Set(
+      state.products
+        .filter(p=>p.active)
+        .map(p=>p.category)
+        .filter(Boolean)
+    )
+  ];
+
+  el.innerHTML = categories.map((cat,index)=>`
+    <button
+      class="filter-btn ${index===0 ? "active":""}"
+      data-category="${escapeHTML(cat)}"
+      onclick="filterProducts('${escapeJS(cat)}',this)"
+    >
+      ${escapeHTML(cat)}
+    </button>
+  `).join("");
+}
+
+function escapeJS(value){
+
+  return String(value)
+    .replace(/\\/g,"\\\\")
+    .replace(/'/g,"\\'")
+    .replace(/\n/g,"\\n")
+    .replace(/\r/g,"");
+}
+
+function filterProducts(category,button){
+
+  document.querySelectorAll(".filter-btn")
+    .forEach(b=>b.classList.remove("active"));
+
+  button.classList.add("active");
+
+  renderProducts(category);
+}
+
+function renderProducts(category="ALL"){
+
+  const grid = document.getElementById("productsGrid");
+
+  if(!grid) return;
+
+  const products = state.products.filter(p=>{
+
+    if(!p.active) return false;
+
+    if(category==="ALL") return true;
+
+    return p.category === category;
+  });
+
+  if(!products.length){
+
+    grid.innerHTML = `
+      <div class="empty" style="grid-column:1/-1;">
+        No products available yet.
+      </div>
+    `;
 
     return;
   }
 
-  if(s.morning.enabled){
+  grid.innerHTML = products.map(product=>{
 
-    if(
-      !s.morning.start ||
-      !s.morning.end ||
-      minutes(s.morning.start)
-      >=
-      minutes(s.morning.end)
-    ){
+    const stock = stockOf(product);
 
-      showToast(
-        "تحقق من أوقات الصباح"
-      );
+    return `
+      <article class="product">
 
-      sound("error");
+        <div class="product-image">
 
-      return;
-    }
-  }
+          <img
+            src="${escapeHTML(imageForProduct(product))}"
+            alt="${escapeHTML(product.name)}"
+          >
 
-  if(s.evening.enabled){
+        </div>
 
-    if(
-      !s.evening.start ||
-      !s.evening.end ||
-      minutes(s.evening.start)
-      >=
-      minutes(s.evening.end)
-    ){
+        <div class="product-info">
 
-      showToast(
-        "تحقق من أوقات المساء"
-      );
-
-      sound("error");
-
-      return;
-    }
-  }
-
-  saveSettings(s);
-
-  sound("success");
-
-  showToast(
-    "تم حفظ أوقات العمل"
-  );
-
-  setTimeout(
-    showStaff,
-    500
-  );
-}
-
-/* =========================================================
-   STAFF PROMOS
-========================================================= */
-
-function openPromoSettings(){
-
-  showPage(
-    "promoSettingsPage"
-  );
-
-  renderPromoSettings();
-}
-
-function renderPromoSettings(){
-
-  const box=
-    document.getElementById(
-      "promoSettingsList"
-    );
-
-  const promos=
-    getPromos();
-
-  box.innerHTML="";
-
-  promos.forEach((p,i)=>{
-
-    const div=
-      document.createElement("div");
-
-    div.className=
-      "promo-staff";
-
-    div.innerHTML=`
-
-      <div class="promo-staff-head">
-
-        <b>PROMO ${i+1}</b>
-
-        <span class="promo-status">
-          ${
-            p.used
-              ? "UTILISÉ"
-              : "DISPONIBLE"
-          }
-        </span>
-
-      </div>
-
-      <div class="promo-fields">
-
-        <input
-          id="promoCode${i}"
-          class="input promo-code-input"
-          maxlength="20"
-          value="${escapeHTML(p.code)}"
-          placeholder="CODE"
-          ${p.used ? "disabled" : ""}
-        >
-
-        <input
-          id="promoPercent${i}"
-          class="input promo-percent"
-          type="number"
-          min="1"
-          max="100"
-          value="${escapeHTML(p.percent)}"
-          placeholder="%"
-          ${p.used ? "disabled" : ""}
-        >
-
-      </div>
-
-      ${
-        p.used
-        ? `
-          <div class="promo-used">
-            Utilisé le
-            <b>${p.usedDate || "—"}</b>
+          <div class="product-name">
+            ${escapeHTML(product.name)}
           </div>
-        `
-        : ""
-      }
 
+          <div class="product-meta">
+
+            <div class="price">
+              ${money(product.price)}
+            </div>
+
+            <div class="stock-status ${stock>0 ? "available":""}">
+              ${stock>0 ? `${stock} AVAILABLE` : "SOLD OUT"}
+            </div>
+
+          </div>
+
+          <div class="sizes-mini">
+
+            ${SIZES.map(size=>{
+
+              const amount = stockForSize(product,size);
+
+              return `
+                <div class="size-mini ${amount>0 ? "available":""}">
+                  ${size}
+                </div>
+              `;
+
+            }).join("")}
+
+          </div>
+
+          <div class="product-actions">
+
+            <button
+              class="btn btn-blue"
+              onclick="openDetails('${escapeJS(product.id)}')"
+            >
+              DETAILS
+            </button>
+
+            <button
+              class="btn btn-primary"
+              ${stock<=0 ? "disabled":""}
+              onclick="openOrder('${escapeJS(product.id)}')"
+            >
+              ${stock>0 ? "ORDER" : "SOLD OUT"}
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
     `;
 
-    box.appendChild(div);
+  }).join("");
+}
+
+/* ==========================================================
+   PRODUCT DETAILS
+========================================================== */
+
+function openDetails(productId){
+
+  const product = productById(productId);
+
+  if(!product) return;
+
+  currentDetailsProductId = productId;
+
+  document.getElementById("detailsTitle").textContent = product.name;
+  document.getElementById("detailsName").textContent = product.name;
+  document.getElementById("detailsPrice").textContent = money(product.price);
+
+  document.getElementById("detailsImage").src =
+    imageForProduct(product);
+
+  document.getElementById("detailsDescription").textContent =
+    product.description || "Official Azmour Football Academy product.";
+
+  document.getElementById("detailsSizes").innerHTML =
+    SIZES.map(size=>{
+
+      const amount = stockForSize(product,size);
+
+      return `
+        <div class="size-mini ${amount>0 ? "available":""}">
+          ${size}${amount>0 ? ` · ${amount}`:""}
+        </div>
+      `;
+
+    }).join("");
+
+  document.getElementById("detailsOrderButton").onclick = ()=>{
+
+    closeModal("detailsModal");
+
+    if(stockOf(product)>0){
+      openOrder(productId);
+    }
+  };
+
+  document.getElementById("detailsModal")
+    .classList.add("open");
+}
+
+function closeModal(id){
+
+  document.getElementById(id)
+    ?.classList.remove("open");
+}
+
+/* ==========================================================
+   ORDER
+========================================================== */
+
+function openOrder(productId){
+
+  const product = productById(productId);
+
+  if(!product){
+    toast("Product not found.");
+    return;
+  }
+
+  if(stockOf(product)<=0){
+    toast("This product is sold out.");
+    return;
+  }
+
+  currentOrderProductId = productId;
+
+  document.getElementById("orderProductName").textContent =
+    product.name;
+
+  document.getElementById("orderProductPrice").textContent =
+    money(product.price);
+
+  document.getElementById("orderImage").src =
+    imageForProduct(product);
+
+  document.getElementById("orderForm").reset();
+
+  document.getElementById("orderQuantity").value = 1;
+
+  updateSizeOptions(product);
+
+  updateOrderAvailability();
+
+  document.getElementById("orderModal")
+    .classList.add("open");
+}
+
+function updateSizeOptions(product){
+
+  SIZES.forEach(size=>{
+
+    const input =
+      document.getElementById(`sizeSelect${size}`);
+
+    const text =
+      document.getElementById(`sizeStock${size}`);
+
+    const wrapper =
+      input.closest(".size-option");
+
+    const stock =
+      stockForSize(product,size);
+
+    input.disabled = stock <= 0;
+
+    input.checked = false;
+
+    text.textContent =
+      stock > 0
+        ? `${stock} AVAILABLE`
+        : "SOLD OUT";
+
+    wrapper.classList.toggle(
+      "disabled",
+      stock <= 0
+    );
+
   });
 }
 
-function savePromoSettings(){
+function selectedSize(){
 
-  const old=
-    getPromos();
+  const checked =
+    document.querySelector(
+      'input[name="customerSize"]:checked'
+    );
 
-  const updated=[];
+  return checked ? checked.value : "";
+}
 
-  for(let i=0;i<3;i++){
+function updateOrderAvailability(){
 
-    const oldPromo=
-      old[i] || defaultPromos()[i];
+  const product =
+    productById(currentOrderProductId);
 
-    if(oldPromo.used){
+  if(!product) return;
 
-      updated.push(oldPromo);
+  const size = selectedSize();
 
-      continue;
+  const quantityInput =
+    document.getElementById("orderQuantity");
+
+  const availability =
+    document.getElementById("availabilityText");
+
+  const submit =
+    document.getElementById("submitOrderBtn");
+
+  let available = 0;
+
+  if(size){
+    available = stockForSize(product,size);
+
+    quantityInput.max = available;
+
+    if(Number(quantityInput.value) < 1){
+      quantityInput.value = 1;
     }
 
-    let code=
-      document.getElementById(
-        `promoCode${i}`
-      ).value
-        .trim()
-        .toUpperCase();
+    if(Number(quantityInput.value) > available){
+      quantityInput.value = available || 1;
+    }
 
-    let percent=
-      document.getElementById(
-        `promoPercent${i}`
-      ).value
-        .trim();
+    availability.textContent =
+      `${available} ${size} piece${available===1 ? "":"s"} available.`;
+  }else{
 
-    if(code && !percent){
+    quantityInput.removeAttribute("max");
 
-      showToast(
-        `أدخل نسبة PROMO ${i+1}`
+    availability.textContent =
+      "Choose your size.";
+  }
+
+  const quantity =
+    Math.max(1,Number(quantityInput.value)||1);
+
+  const total =
+    Number(product.price||0) * quantity;
+
+  document.getElementById("orderTotal").textContent =
+    money(total);
+
+  submit.disabled =
+    !size ||
+    available <= 0 ||
+    quantity > available;
+}
+
+SIZES.forEach(size=>{
+
+  document.addEventListener("change",event=>{
+
+    if(event.target.id === `sizeSelect${size}`){
+      updateOrderAvailability();
+    }
+
+  });
+
+});
+
+async function submitOrder(event){
+
+  event.preventDefault();
+
+  const product =
+    productById(currentOrderProductId);
+
+  if(!product){
+    toast("Product not found.");
+    return;
+  }
+
+  const size = selectedSize();
+
+  const quantity =
+    Math.max(
+      1,
+      Math.floor(
+        Number(document.getElementById("orderQuantity").value)||0
+      )
+    );
+
+  const name =
+    document.getElementById("customerName").value.trim();
+
+  const phone =
+    document.getElementById("customerPhone").value.trim();
+
+  const address =
+    document.getElementById("customerAddress").value.trim();
+
+  const notes =
+    document.getElementById("customerNotes").value.trim();
+
+  if(!size){
+    toast("Please choose a size.");
+    return;
+  }
+
+  const currentStock =
+    stockForSize(product,size);
+
+  if(quantity > currentStock){
+    toast(`Only ${currentStock} ${size} available.`);
+    return;
+  }
+
+  if(!name || !phone || !address){
+    toast("Please complete all required fields.");
+    return;
+  }
+
+  /*
+    Re-check exact size stock before writing.
+  */
+  const freshStock =
+    stockForSize(product,size);
+
+  if(quantity > freshStock){
+    toast("The selected size is no longer available.");
+    return;
+  }
+
+  product.sizes[size] =
+    Math.max(
+      0,
+      Number(product.sizes[size]||0) - quantity
+    );
+
+  const order = {
+
+    id:uid(),
+
+    createdAt:new Date().toISOString(),
+
+    customer:{
+      name,
+      phone,
+      address,
+      notes
+    },
+
+    items:[
+      {
+        productId:product.id,
+        name:product.name,
+        price:Number(product.price||0),
+        quantity,
+        size
+      }
+    ],
+
+    total:Number(product.price||0) * quantity,
+
+    deliveryFee:Number(state.settings.deliveryFee||0),
+
+    status:"pending",
+
+    stockDeducted:true
+
+  };
+
+  state.orders.unshift(order);
+
+  await saveState();
+
+  closeModal("orderModal");
+
+  renderStore();
+  renderAdmin();
+
+  toast("Order received successfully.");
+
+  document.getElementById("orderForm").reset();
+}
+
+/* ==========================================================
+   ADMIN LOGIN
+========================================================== */
+
+function openAdmin(){
+
+  document.getElementById("store").style.display = "none";
+
+  document.getElementById("admin").classList.add("active");
+
+  document.getElementById("siteHeader")
+    .scrollIntoView({behavior:"smooth",block:"start"});
+
+  if(sessionStorage.getItem("azmourAdmin") === "1"){
+    showAdminPanel();
+  }else{
+    showAdminLogin();
+  }
+}
+
+function showStore(){
+
+  document.getElementById("admin").classList.remove("active");
+  document.getElementById("store").style.display = "block";
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+
+function adminLogin(){
+
+  const password =
+    document.getElementById("adminPassword").value;
+
+  if(password === ADMIN_PASSWORD){
+
+    sessionStorage.setItem("azmourAdmin","1");
+
+    showAdminPanel();
+
+    toast("Welcome to AZMOUR ADMIN.");
+
+  }else{
+
+    toast("Incorrect password.");
+
+  }
+}
+
+function adminLogout(){
+
+  sessionStorage.removeItem("azmourAdmin");
+
+  showAdminLogin();
+
+  document.getElementById("adminPassword").value = "";
+}
+
+function showAdminLogin(){
+
+  document.getElementById("adminLogin").style.display = "block";
+  document.getElementById("adminPanel").classList.remove("active");
+}
+
+function showAdminPanel(){
+
+  document.getElementById("adminLogin").style.display = "none";
+  document.getElementById("adminPanel").classList.add("active");
+
+  renderAdmin();
+}
+
+function adminTab(tab){
+
+  document.querySelectorAll(".admin-tab")
+    .forEach(btn=>{
+      btn.classList.toggle(
+        "active",
+        btn.dataset.tab === tab
+      );
+    });
+
+  document.querySelectorAll(".admin-view")
+    .forEach(view=>{
+      view.classList.toggle(
+        "active",
+        view.id === `view-${tab}`
+      );
+    });
+
+  if(tab==="dashboard"){
+    renderDashboard();
+  }
+
+  if(tab==="products"){
+    renderAdminProducts();
+  }
+
+  if(tab==="orders"){
+    renderOrders();
+  }
+
+  if(tab==="customize"){
+    loadCustomizationForm();
+  }
+
+  if(tab==="settings"){
+    loadSettingsForm();
+  }
+}
+
+function renderAdmin(){
+
+  renderDashboard();
+  renderAdminProducts();
+  renderOrders();
+  loadCustomizationForm();
+  loadSettingsForm();
+}
+
+function renderDashboard(){
+
+  document.getElementById("statProducts").textContent =
+    state.products.length;
+
+  document.getElementById("statStock").textContent =
+    state.products.reduce(
+      (sum,p)=>sum+stockOf(p),
+      0
+    );
+
+  document.getElementById("statOrders").textContent =
+    state.orders.length;
+
+  document.getElementById("statActiveOrders").textContent =
+    activeOrders().length;
+}
+
+/* ==========================================================
+   ADMIN PRODUCTS
+========================================================== */
+
+function renderAdminProducts(){
+
+  const grid =
+    document.getElementById("adminProducts");
+
+  if(!grid) return;
+
+  if(!state.products.length){
+
+    grid.innerHTML = `
+      <div class="empty" style="grid-column:1/-1;">
+        No products yet. Create the first academy product.
+      </div>
+    `;
+
+    return;
+  }
+
+  grid.innerHTML =
+    state.products.map(product=>{
+
+      return `
+        <div class="admin-product">
+
+          <div class="admin-product-image">
+            <img
+              src="${escapeHTML(imageForProduct(product))}"
+              alt=""
+            >
+          </div>
+
+          <div class="admin-product-body">
+
+            <div class="admin-product-name">
+              ${escapeHTML(product.name)}
+            </div>
+
+            <div class="admin-product-price">
+              ${money(product.price)}
+            </div>
+
+            <div class="admin-size-list">
+
+              ${SIZES.map(size=>`
+                <div class="admin-size">
+                  ${size}: ${stockForSize(product,size)}
+                </div>
+              `).join("")}
+
+            </div>
+
+            <div class="admin-actions">
+
+              <button
+                class="btn btn-blue"
+                onclick="editProduct('${escapeJS(product.id)}')"
+              >
+                EDIT
+              </button>
+
+              <button
+                class="btn btn-danger"
+                onclick="deleteProduct('${escapeJS(product.id)}')"
+              >
+                DELETE
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+      `;
+
+    }).join("");
+}
+
+function newProduct(){
+
+  editingProductId = null;
+  uploadedProductImage = "";
+
+  document.getElementById("productEditorTitle")
+    .textContent = "NEW PRODUCT";
+
+  document.getElementById("productName").value = "";
+  document.getElementById("productPrice").value = "";
+  document.getElementById("productCategory").value = "Academy";
+  document.getElementById("productActive").value = "true";
+  document.getElementById("productDescription").value = "";
+
+  SIZES.forEach(size=>{
+    document.getElementById(`stock_${size}`).value = 0;
+  });
+
+  document.getElementById("productPreviewImg").src =
+    DEFAULT_LOGO;
+
+  document.getElementById("legacyStockNotice")
+    .classList.add("hidden");
+
+  document.getElementById("productEditorCard")
+    .classList.remove("hidden");
+
+  document.getElementById("productEditorCard")
+    .scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+}
+
+function editProduct(id){
+
+  const product = productById(id);
+
+  if(!product) return;
+
+  editingProductId = id;
+
+  uploadedProductImage = product.image || "";
+
+  document.getElementById("productEditorTitle")
+    .textContent = "EDIT PRODUCT";
+
+  document.getElementById("productName").value =
+    product.name;
+
+  document.getElementById("productPrice").value =
+    product.price;
+
+  document.getElementById("productCategory").value =
+    product.category;
+
+  document.getElementById("productActive").value =
+    String(product.active);
+
+  document.getElementById("productDescription").value =
+    product.description || "";
+
+  SIZES.forEach(size=>{
+    document.getElementById(`stock_${size}`).value =
+      stockForSize(product,size);
+  });
+
+  document.getElementById("productPreviewImg").src =
+    imageForProduct(product);
+
+  const legacyNotice =
+    document.getElementById("legacyStockNotice");
+
+  if(
+    product.legacyStock != null &&
+    !product.legacyStockMigrated
+  ){
+
+    legacyNotice.innerHTML = `
+      <strong>LEGACY STOCK DETECTED:</strong>
+      ${Number(product.legacyStock)} old piece(s) existed before
+      size-based inventory was introduced.
+      They were NOT automatically assigned to a size.
+      Set the real S / M / L / XL / XXL quantities manually.
+    `;
+
+    legacyNotice.classList.remove("hidden");
+
+  }else{
+
+    legacyNotice.classList.add("hidden");
+
+  }
+
+  document.getElementById("productEditorCard")
+    .classList.remove("hidden");
+
+  document.getElementById("productEditorCard")
+    .scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+}
+
+function closeProductEditor(){
+
+  document.getElementById("productEditorCard")
+    .classList.add("hidden");
+
+  editingProductId = null;
+}
+
+function previewProductImage(event){
+
+  const file =
+    event.target.files &&
+    event.target.files[0];
+
+  if(!file) return;
+
+  compressImage(file,1200,.82)
+    .then(data=>{
+
+      uploadedProductImage = data;
+
+      document.getElementById("productPreviewImg")
+        .src = data;
+
+    })
+    .catch(()=>{
+      toast("Image processing failed.");
+    });
+}
+
+function compressImage(file,maxSize,quality){
+
+  return new Promise((resolve,reject)=>{
+
+    const reader = new FileReader();
+
+    reader.onload = event=>{
+
+      const img = new Image();
+
+      img.onload = ()=>{
+
+        let width = img.width;
+        let height = img.height;
+
+        if(width > maxSize || height > maxSize){
+
+          if(width > height){
+
+            height *= maxSize / width;
+            width = maxSize;
+
+          }else{
+
+            width *= maxSize / height;
+            height = maxSize;
+
+          }
+        }
+
+        const canvas =
+          document.createElement("canvas");
+
+        canvas.width = Math.round(width);
+        canvas.height = Math.round(height);
+
+        const ctx =
+          canvas.getContext("2d");
+
+        ctx.drawImage(
+          img,
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        );
+
+        resolve(
+          canvas.toDataURL("image/jpeg",quality)
+        );
+
+      };
+
+      img.onerror = reject;
+
+      img.src = event.target.result;
+
+    };
+
+    reader.onerror = reject;
+
+    reader.readAsDataURL(file);
+  });
+}
+
+async function saveProduct(){
+
+  const name =
+    document.getElementById("productName").value.trim();
+
+  const price =
+    Number(document.getElementById("productPrice").value);
+
+  const category =
+    document.getElementById("productCategory").value.trim()
+    || "Academy";
+
+  const active =
+    document.getElementById("productActive").value === "true";
+
+  const description =
+    document.getElementById("productDescription").value.trim();
+
+  if(!name){
+    toast("Product name is required.");
+    return;
+  }
+
+  if(!Number.isFinite(price) || price < 0){
+    toast("Enter a valid price.");
+    return;
+  }
+
+  const sizes = {};
+
+  SIZES.forEach(size=>{
+
+    const value =
+      Math.floor(
+        Number(
+          document.getElementById(`stock_${size}`).value
+        ) || 0
       );
 
-      sound("error");
+    sizes[size] =
+      Math.max(0,value);
 
+  });
+
+  /*
+    Prevent admin from reducing a size below the quantity
+    already reserved by active orders.
+  */
+  for(const size of SIZES){
+
+    if(editingProductId){
+
+      const reserved =
+        reservedForSize(
+          editingProductId,
+          size
+        );
+
+      if(sizes[size] < reserved){
+
+        toast(
+          `${size} cannot be lower than ${reserved} reserved pieces.`
+        );
+
+        return;
+      }
+    }
+  }
+
+  let product;
+
+  if(editingProductId){
+
+    product =
+      productById(editingProductId);
+
+    if(!product){
+      toast("Product no longer exists.");
       return;
     }
 
-    if(percent){
+  }else{
 
-      const n=
-        Number(percent);
+    product = {
+      id:uid(),
+      createdAt:new Date().toISOString()
+    };
 
-      if(
-        n<1 ||
-        n>100
-      ){
+    state.products.push(product);
+  }
 
-        showToast(
-          "النسبة يجب أن تكون بين 1 و100"
+  product.name = name;
+  product.price = price;
+  product.category = category;
+  product.description = description;
+  product.active = active;
+  product.sizes = sizes;
+
+  if(uploadedProductImage){
+    product.image = uploadedProductImage;
+  }
+
+  product.legacyStockMigrated = true;
+
+  delete product.legacyStock;
+
+  delete product.stock;
+
+  await saveState();
+
+  closeProductEditor();
+
+  renderStore();
+  renderAdmin();
+
+  toast("Product saved successfully.");
+}
+
+async function deleteProduct(id){
+
+  const product =
+    productById(id);
+
+  if(!product) return;
+
+  const reserved =
+    activeOrders().some(order=>
+      (order.items||[]).some(item=>
+        item.productId === id
+      )
+    );
+
+  if(reserved){
+
+    toast("Cannot delete a product used by an active order.");
+
+    return;
+  }
+
+  if(!confirm(`Delete "${product.name}"?`)){
+    return;
+  }
+
+  state.products =
+    state.products.filter(p=>p.id!==id);
+
+  await saveState();
+
+  renderStore();
+  renderAdmin();
+
+  toast("Product deleted.");
+}
+
+/* ==========================================================
+   ADMIN ORDERS
+========================================================== */
+
+function renderOrders(){
+
+  const body =
+    document.getElementById("ordersTableBody");
+
+  if(!body) return;
+
+  if(!state.orders.length){
+
+    body.innerHTML = `
+      <tr>
+        <td colspan="8">
+          <div class="empty">
+            No orders yet.
+          </div>
+        </td>
+      </tr>
+    `;
+
+    return;
+  }
+
+  body.innerHTML =
+    state.orders.map(order=>{
+
+      const item =
+        order.items && order.items[0]
+          ? order.items[0]
+          : null;
+
+      const customer =
+        order.customer || {};
+
+      const status =
+        order.status || "pending";
+
+      const date =
+        order.createdAt
+          ? new Date(order.createdAt).toLocaleString()
+          : "-";
+
+      const size =
+        item && item.size
+          ? item.size
+          : "LEGACY";
+
+      return `
+        <tr>
+
+          <td>${escapeHTML(date)}</td>
+
+          <td>
+            <strong style="color:#dce2e8;">
+              ${escapeHTML(customer.name || "-")}
+            </strong>
+            <br>
+            <span style="font-size:7px;color:#59636d;">
+              ${escapeHTML(customer.phone || "")}
+            </span>
+          </td>
+
+          <td>
+            ${escapeHTML(item ? item.name : "-")}
+          </td>
+
+          <td>
+            <span class="order-size">
+              ${escapeHTML(size)}
+            </span>
+          </td>
+
+          <td>
+            ${item ? Number(item.quantity||0) : 0}
+          </td>
+
+          <td>
+            ${money(order.total)}
+          </td>
+
+          <td>
+            <span class="status ${escapeHTML(status)}">
+              ${escapeHTML(status.toUpperCase())}
+            </span>
+          </td>
+
+          <td>
+
+            <div class="order-buttons">
+
+              ${
+                status !== "cancelled"
+                ? `
+                  <button
+                    title="Cancel"
+                    onclick="changeOrderStatus('${escapeJS(order.id)}','cancelled')"
+                  >×</button>
+                `
+                : `
+                  <button
+                    title="Reactivate"
+                    onclick="changeOrderStatus('${escapeJS(order.id)}','pending')"
+                  >↻</button>
+                `
+              }
+
+              <button
+                title="Delete"
+                onclick="deleteOrder('${escapeJS(order.id)}')"
+              >⌫</button>
+
+            </div>
+
+          </td>
+
+        </tr>
+      `;
+
+    }).join("");
+}
+
+async function changeOrderStatus(orderId,newStatus){
+
+  const order =
+    state.orders.find(o=>o.id===orderId);
+
+  if(!order) return;
+
+  if(order.status === newStatus){
+    return;
+  }
+
+  /*
+    CANCEL:
+    restore ONLY the exact size that was purchased.
+  */
+  if(newStatus === "cancelled"){
+
+    if(order.stockDeducted){
+
+      for(const item of (order.items||[])){
+
+        if(!item.size || !SIZES.includes(item.size)){
+
+          toast(
+            "Legacy order without a recorded size. Stock was not automatically restored."
+          );
+
+          continue;
+        }
+
+        const product =
+          productById(item.productId);
+
+        if(product){
+
+          product.sizes =
+            normalizeSizes(product);
+
+          product.sizes[item.size] =
+            Number(product.sizes[item.size]||0)
+            + Number(item.quantity||0);
+        }
+      }
+
+      order.stockDeducted = false;
+    }
+
+    order.status = "cancelled";
+
+    await saveState();
+
+    renderStore();
+    renderAdmin();
+
+    toast("Order cancelled and exact size stock restored.");
+
+    return;
+  }
+
+  /*
+    REACTIVATE:
+    require an exact size on every item.
+    Check all stock first, then deduct.
+  */
+  if(
+    newStatus !== "cancelled" &&
+    order.status === "cancelled"
+  ){
+
+    for(const item of (order.items||[])){
+
+      if(!item.size || !SIZES.includes(item.size)){
+
+        toast(
+          "This legacy order has no recorded size and cannot be reactivated automatically."
         );
 
-        sound("error");
+        return;
+      }
+
+      const product =
+        productById(item.productId);
+
+      if(!product){
+
+        toast(
+          `Product missing: ${item.name}`
+        );
+
+        return;
+      }
+
+      const available =
+        stockForSize(
+          product,
+          item.size
+        );
+
+      if(available < Number(item.quantity||0)){
+
+        toast(
+          `Not enough ${item.size} stock for ${item.name}.`
+        );
 
         return;
       }
     }
 
-    updated.push({
-      code,
-      percent,
-      used:false,
-      usedBy:"",
-      usedDate:""
-    });
-  }
+    /*
+      All checks passed.
+    */
+    for(const item of (order.items||[])){
 
-  const codes=
-    updated
-      .filter(x=>x.code)
-      .map(x=>x.code);
+      const product =
+        productById(item.productId);
 
-  if(
-    new Set(codes).size!==codes.length
-  ){
+      product.sizes =
+        normalizeSizes(product);
 
-    showToast(
-      "لا يمكن تكرار نفس الكود"
-    );
+      product.sizes[item.size] =
+        Math.max(
+          0,
+          Number(product.sizes[item.size]||0)
+          - Number(item.quantity||0)
+        );
+    }
 
-    sound("error");
+    order.stockDeducted = true;
+    order.status = newStatus;
+
+    await saveState();
+
+    renderStore();
+    renderAdmin();
+
+    toast("Order reactivated and exact size stock deducted.");
 
     return;
   }
 
-  savePromos(updated);
+  order.status = newStatus;
 
-  sound("success");
+  await saveState();
 
-  showToast(
-    "تم حفظ PROMOS"
-  );
+  renderAdmin();
 
-  setTimeout(
-    showStaff,
-    500
-  );
+  toast("Order status updated.");
 }
 
-/* =========================================================
-   STAFF PASSWORD ENTER
-========================================================= */
+async function deleteOrder(orderId){
 
-document
-  .getElementById(
-    "staffPassword"
-  )
-  .addEventListener(
-    "keydown",
-    e=>{
-      if(e.key==="Enter"){
-        staffLogin();
+  const index =
+    state.orders.findIndex(o=>o.id===orderId);
+
+  if(index === -1) return;
+
+  const order =
+    state.orders[index];
+
+  if(!confirm("Delete this order?")){
+    return;
+  }
+
+  /*
+    If an active order still has stock deducted,
+    restore the exact size before deletion.
+  */
+  if(
+    order.stockDeducted &&
+    order.status !== "cancelled"
+  ){
+
+    for(const item of (order.items||[])){
+
+      if(!item.size || !SIZES.includes(item.size)){
+
+        toast(
+          "Legacy order without a size: unknown stock was not restored."
+        );
+
+        continue;
+      }
+
+      const product =
+        productById(item.productId);
+
+      if(product){
+
+        product.sizes =
+          normalizeSizes(product);
+
+        product.sizes[item.size] =
+          Number(product.sizes[item.size]||0)
+          + Number(item.quantity||0);
       }
     }
-  );
-
-/* =========================================================
-   LIVE UPDATES
-========================================================= */
-
-setInterval(()=>{
-
-  if(
-    !document
-      .getElementById("staffPage")
-      .classList
-      .contains("hidden")
-  ){
-    renderStaffBookings();
   }
 
-  if(
-    !document
-      .getElementById("bookingPage")
-      .classList
-      .contains("hidden")
-  ){
-    renderTimes();
-  }
+  state.orders.splice(index,1);
 
-},1000);
+  await saveState();
 
-/* =========================================================
-   INITIAL DATA
-========================================================= */
+  renderStore();
+  renderAdmin();
 
-if(
-  !localStorage.getItem(
-    SETTINGS_KEY
-  )
-){
-  saveSettings(
-    defaultSettings()
+  toast("Order deleted.");
+}
+
+/* ==========================================================
+   CSV
+========================================================== */
+
+function exportCSV(){
+
+  const rows = [
+    [
+      "Date",
+      "Customer",
+      "Phone",
+      "Address",
+      "Product",
+      "Size",
+      "Quantity",
+      "Price",
+      "Total",
+      "Status"
+    ]
+  ];
+
+  state.orders.forEach(order=>{
+
+    const customer =
+      order.customer || {};
+
+    (order.items||[]).forEach(item=>{
+
+      rows.push([
+        order.createdAt || "",
+        customer.name || "",
+        customer.phone || "",
+        customer.address || "",
+        item.name || "",
+        item.size || "LEGACY",
+        item.quantity || 0,
+        item.price || 0,
+        order.total || 0,
+        order.status || ""
+      ]);
+    });
+  });
+
+  const csv =
+    rows.map(row=>
+      row.map(value=>
+        `"${String(value)
+          .replace(/"/g,'""')}"`
+      ).join(",")
+    ).join("\n");
+
+  downloadBlob(
+    csv,
+    "azmour-orders.csv",
+    "text/csv;charset=utf-8;"
   );
 }
 
-if(
-  !localStorage.getItem(
-    PROMO_KEY
-  )
-){
-  savePromos(
-    defaultPromos()
-  );
+function downloadBlob(content,filename,type){
+
+  const blob =
+    new Blob([content],{type});
+
+  const url =
+    URL.createObjectURL(blob);
+
+  const a =
+    document.createElement("a");
+
+  a.href = url;
+  a.download = filename;
+
+  document.body.appendChild(a);
+
+  a.click();
+
+  a.remove();
+
+  URL.revokeObjectURL(url);
 }
 
-showPage("homePage");
+/* ==========================================================
+   CUSTOMIZATION
+========================================================== */
+
+function loadCustomizationForm(){
+
+  const c =
+    state.customization;
+
+  document.getElementById("customHeroTitle").value =
+    c.heroTitle || "";
+
+  document.getElementById("customHeroSubtitle").value =
+    c.heroSubtitle || "";
+
+  document.getElementById("customHeroDescription").value =
+    c.heroDescription || "";
+
+  document.getElementById("customIdentityTitle").value =
+    c.identityTitle || "";
+
+  document.getElementById("customIdentityText1").value =
+    c.identityText1 || "";
+
+  document.getElementById("customIdentityText2").value =
+    c.identityText2 || "";
+
+  document.getElementById("customIdentityText3").value =
+    c.identityText3 || "";
+
+  document.getElementById("adminLogoPreview").src =
+    c.logo || DEFAULT_LOGO;
+}
+
+function previewLogo(event){
+
+  const file =
+    event.target.files &&
+    event.target.files[0];
+
+  if(!file) return;
+
+  compressImage(file,1000,.9)
+    .then(data=>{
+
+      uploadedLogo = data;
+
+      document.getElementById("adminLogoPreview")
+        .src = data;
+
+    });
+}
+
+function removeCustomLogo(){
+
+  uploadedLogo = "";
+
+  state.customization.logo = "";
+
+  document.getElementById("adminLogoPreview")
+    .src = DEFAULT_LOGO;
+}
+
+async function saveCustomization(){
+
+  const c =
+    state.customization;
+
+  c.heroTitle =
+    document.getElementById("customHeroTitle")
+      .value.trim()
+    || "AZMOUR.";
+
+  c.heroSubtitle =
+    document.getElementById("customHeroSubtitle")
+      .value.trim()
+    || "Built around football. Worn with pride.";
+
+  c.heroDescription =
+    document.getElementById("customHeroDescription")
+      .value.trim();
+
+  c.identityTitle =
+    document.getElementById("customIdentityTitle")
+      .value.trim();
+
+  c.identityText1 =
+    document.getElementById("customIdentityText1")
+      .value.trim();
+
+  c.identityText2 =
+    document.getElementById("customIdentityText2")
+      .value.trim();
+
+  c.identityText3 =
+    document.getElementById("customIdentityText3")
+      .value.trim();
+
+  if(uploadedLogo){
+    c.logo = uploadedLogo;
+  }
+
+  await saveState();
+
+  applyCustomization();
+
+  toast("Academy identity saved.");
+}
+
+function applyCustomization(){
+
+  const c =
+    state.customization;
+
+  const logo =
+    c.logo || DEFAULT_LOGO;
+
+  document.getElementById("headerLogo").src =
+    logo;
+
+  document.getElementById("heroLogo").src =
+    logo;
+
+  document.getElementById("identityLogo").src =
+    logo;
+
+  document.getElementById("heroTitle").textContent =
+    c.heroTitle || "AZMOUR.";
+
+  document.getElementById("heroSubtitle").textContent =
+    c.heroSubtitle ||
+    "Built around football. Worn with pride.";
+
+  document.getElementById("heroDescription").textContent =
+    c.heroDescription || "";
+
+  document.getElementById("identityTitle").textContent =
+    c.identityTitle || "MORE THAN\nAN ACADEMY.";
+
+  document.getElementById("identityText1").textContent =
+    c.identityText1 || "";
+
+  document.getElementById("identityText2").textContent =
+    c.identityText2 || "";
+
+  document.getElementById("identityText3").textContent =
+    c.identityText3 || "";
+}
+
+/* ==========================================================
+   SETTINGS
+========================================================== */
+
+function loadSettingsForm(){
+
+  const s =
+    state.settings;
+
+  document.getElementById("currency").value =
+    s.currency || "TND";
+
+  document.getElementById("deliveryFee").value =
+    Number(s.deliveryFee||0);
+
+  document.getElementById("footerText").value =
+    s.footerText || "";
+}
+
+async function saveSettings(){
+
+  state.settings.currency =
+    document.getElementById("currency").value;
+
+  state.settings.deliveryFee =
+    Number(
+      document.getElementById("deliveryFee").value
+    ) || 0;
+
+  state.settings.footerText =
+    document.getElementById("footerText").value.trim();
+
+  await saveState();
+
+  applySettings();
+
+  toast("Settings saved.");
+}
+
+function applySettings(){
+
+  const text =
+    state.settings.footerText ||
+    "";
+
+  document.getElementById("footerText")
+    .innerHTML =
+      escapeHTML(text)
+        .replace(/\n/g,"<br>");
+
+  document.getElementById("footerBrandSub")
+    .textContent =
+      "FOOTBALL ACADEMY · OFFICIAL COLLECTION";
+}
+
+/* ==========================================================
+   BACKUP
+========================================================== */
+
+function exportJSON(){
+
+  const backup = {
+    exportedAt:new Date().toISOString(),
+    version:1,
+    state
+  };
+
+  downloadBlob(
+    JSON.stringify(backup,null,2),
+    "azmour-store-backup.json",
+    "application/json"
+  );
+
+  toast("Backup exported.");
+}
+
+function importJSON(event){
+
+  const file =
+    event.target.files &&
+    event.target.files[0];
+
+  if(!file) return;
+
+  const reader =
+    new FileReader();
+
+  reader.onload = async e=>{
+
+    try{
+
+      const parsed =
+        JSON.parse(e.target.result);
+
+      const imported =
+        parsed.state || parsed;
+
+      if(
+        !imported ||
+        typeof imported !== "object"
+      ){
+        throw new Error("Invalid backup.");
+      }
+
+      if(!confirm(
+        "Import this backup and replace current store data?"
+      )){
+        return;
+      }
+
+      state = imported;
+
+      normalizeState();
+
+      await saveState();
+
+      renderStore();
+      renderAdmin();
+      applyCustomization();
+      applySettings();
+
+      toast("Backup imported successfully.");
+
+    }catch(err){
+
+      toast("Invalid backup file.");
+
+    }
+  };
+
+  reader.readAsText(file);
+
+  event.target.value = "";
+}
+
+/* ==========================================================
+   NAVIGATION
+========================================================== */
+
+function goPage(page){
+
+  if(page==="admin"){
+
+    openAdmin();
+
+    return;
+  }
+
+  document.getElementById("store").style.display =
+    "block";
+
+  document.getElementById("admin")
+    .classList.remove("active");
+
+  document.querySelectorAll(".nav-links button")
+    .forEach(button=>{
+      button.classList.toggle(
+        "active",
+        button.dataset.page === page
+      );
+    });
+
+  const target =
+    document.getElementById(page);
+
+  if(target){
+
+    target.scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+  }
+}
+
+document.querySelectorAll(".modal-wrap")
+  .forEach(modal=>{
+
+    modal.addEventListener("click",event=>{
+
+      if(event.target === modal){
+        modal.classList.remove("open");
+      }
+
+    });
+
+  });
+
+/* ==========================================================
+   INITIAL DEFAULT PRODUCT EXAMPLE
+   No products are automatically created so admin controls
+   the real academy collection.
+========================================================== */
+
 </script>
 
 </body>
