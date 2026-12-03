@@ -3,1054 +3,791 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#030406">
+<meta name="theme-color" content="#05080d">
 <title>AZMOUR FOOTBALL ACADEMY</title>
 
 <style>
 :root{
-  --bg:#030406;
-  --panel:#0d1015;
-  --panel2:#11151b;
-  --line:#202832;
-  --muted:#8b929d;
+  --bg:#05080d;
+  --panel:#0c1118;
+  --panel2:#101722;
+  --line:#202a36;
+  --muted:#8d98a8;
   --white:#f7f9fc;
-  --blue:#168bff;
-  --blue2:#75c7ff;
-  --blueSoft:rgba(22,139,255,.11);
-  --green:#28d17c;
+  --blue:#1677ff;
+  --blue2:#4ba3ff;
+  --green:#24c779;
+  --orange:#ff9d3d;
+  --red:#e84b57;
   --yellow:#f3c84b;
-  --danger:#d94b57;
-  --dangerSoft:rgba(217,75,87,.12);
 }
-
 *{box-sizing:border-box}
-
-html{
-  scroll-behavior:smooth;
-  -webkit-tap-highlight-color:transparent;
-}
-
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
 body{
   margin:0;
   background:
-    radial-gradient(circle at 50% -10%,rgba(22,139,255,.055),transparent 35%),
+    radial-gradient(circle at 50% -10%,rgba(22,119,255,.09),transparent 35%),
     var(--bg);
   color:var(--white);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Arial,Helvetica,sans-serif;
-  letter-spacing:.1px;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,Helvetica,sans-serif;
 }
-
 button,input,textarea,select{font:inherit}
-
-button{
-  cursor:pointer;
-  transition:
-    transform .18s ease,
-    background .2s ease,
-    border-color .2s ease,
-    opacity .2s ease,
-    box-shadow .2s ease;
-}
-
-button:active{transform:scale(.97)}
+button{cursor:pointer;transition:.18s ease}
+button:active{transform:scale(.98)}
 button:disabled{opacity:.45;cursor:not-allowed}
-
 .hidden{display:none!important}
+img{max-width:100%}
 
 header{
-  height:68px;
+  height:70px;
   padding:0 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid rgba(255,255,255,.07);
+  border-bottom:1px solid var(--line);
   position:sticky;
   top:0;
-  background:rgba(3,4,6,.91);
-  backdrop-filter:blur(24px);
-  -webkit-backdrop-filter:blur(24px);
-  z-index:10;
+  background:rgba(5,8,13,.92);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  z-index:50;
 }
-
-.logo-wrap{
+.brand{
   display:flex;
   align-items:center;
-  gap:11px;
+  gap:10px;
+  min-width:0;
 }
-
 .brand-logo{
-  width:34px;
-  height:34px;
+  width:42px;
+  height:42px;
   object-fit:contain;
-  display:block;
+  display:none;
 }
-
-.logo{
+.brand-logo.show{display:block}
+.logo-text{
+  font-size:15px;
   font-weight:950;
-  font-size:18px;
-  letter-spacing:2.1px;
-  white-space:nowrap;
-}
-
-.logo span{
-  color:var(--blue);
-  font-size:10px;
   letter-spacing:1.5px;
-  margin-left:4px;
-  opacity:.85;
+  line-height:1.05;
 }
-
-.actions{
-  display:flex;
-  gap:8px;
+.logo-text span{
+  display:block;
+  color:var(--blue2);
+  font-size:9px;
+  letter-spacing:2.5px;
+  margin-top:4px;
 }
+.actions{display:flex;gap:7px}
 
 .btn{
-  border:1px solid rgba(255,255,255,.82);
-  background:var(--white);
-  color:#050608;
+  border:1px solid var(--blue);
+  background:var(--blue);
+  color:#fff;
   padding:12px 17px;
   font-weight:850;
-  border-radius:13px;
-  box-shadow:0 4px 18px rgba(0,0,0,.2);
+  border-radius:12px;
+  box-shadow:0 5px 25px rgba(22,119,255,.12);
 }
-
-.btn:hover{
-  box-shadow:0 5px 25px rgba(22,139,255,.14);
-  border-color:var(--blue2);
-}
-
+.btn:hover{background:#2b87ff}
 .outline{
-  background:rgba(255,255,255,.035);
-  color:var(--white);
-  border-color:#29313b;
+  background:#ffffff04;
+  color:#fff;
+  border-color:#34404f;
   box-shadow:none;
 }
-
 .outline:hover{
-  background:var(--blueSoft);
-  border-color:rgba(22,139,255,.55);
+  border-color:#4d617b;
+  background:#ffffff08;
 }
-
-.blue{
-  background:var(--blue);
-  border-color:var(--blue);
-  color:#fff;
-}
-
 .danger{
-  background:var(--dangerSoft);
-  color:#ff8c96;
-  border-color:rgba(217,75,87,.4);
+  background:#2a1014;
+  color:#ff7b84;
+  border-color:#63262d;
+  box-shadow:none;
 }
-
-.small{
-  padding:9px 12px;
-  font-size:11px;
-  border-radius:10px;
+.green{
+  background:#123d2b;
+  color:#65e4a0;
+  border-color:#216c48;
 }
+.orange{
+  background:#3c2612;
+  color:#ffb65f;
+  border-color:#71461d;
+}
+.small{padding:9px 12px;font-size:11px;border-radius:10px}
 
 .hero{
-  min-height:calc(100vh - 68px);
-  min-height:calc(100svh - 68px);
+  min-height:calc(100vh - 70px);
+  min-height:calc(100svh - 70px);
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
-  padding:45px 20px;
-  background:
-    radial-gradient(circle at 50% 25%,rgba(22,139,255,.10),transparent 31%),
-    radial-gradient(circle at 50% 50%,rgba(255,255,255,.018),transparent 46%),
-    #030406;
+  padding:55px 20px;
   position:relative;
   overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 32%,rgba(20,103,220,.16),transparent 28%),
+    linear-gradient(180deg,#07101c 0%,#05080d 75%);
 }
-
 .hero:before{
   content:"";
   position:absolute;
-  width:420px;
-  height:420px;
-  border:1px solid rgba(22,139,255,.13);
+  width:430px;
+  height:430px;
+  border:1px solid rgba(75,163,255,.11);
   border-radius:50%;
-  top:7%;
   left:50%;
-  transform:translateX(-50%);
-  box-shadow:
-    0 0 100px rgba(22,139,255,.055),
-    inset 0 0 90px rgba(22,139,255,.025);
-  pointer-events:none;
+  top:50%;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 100px rgba(22,119,255,.06),inset 0 0 100px rgba(22,119,255,.025);
 }
-
-.hero:after{
-  content:"";
-  position:absolute;
-  width:240px;
-  height:1px;
-  background:linear-gradient(90deg,transparent,rgba(117,199,255,.55),transparent);
-  top:28%;
-  left:50%;
-  transform:translateX(-50%) rotate(-22deg);
-  opacity:.45;
-  pointer-events:none;
-}
-
 .hero-content{
-  max-width:780px;
+  width:min(850px,100%);
   position:relative;
-  z-index:1;
-  animation:rise .8s ease both;
+  z-index:2;
 }
-
 .hero-logo{
-  width:min(145px,34vw);
-  height:min(145px,34vw);
+  width:min(145px,38vw);
+  height:min(145px,38vw);
   object-fit:contain;
-  display:block;
   margin:0 auto 25px;
-  filter:drop-shadow(0 12px 30px rgba(0,0,0,.6));
+  filter:drop-shadow(0 15px 40px rgba(0,0,0,.55));
 }
-
 .eyebrow{
-  color:#aeb7c4;
+  color:#aab7c8;
   letter-spacing:3px;
   font-size:10px;
   font-weight:900;
 }
-
 .hero h1{
-  font-size:clamp(43px,11vw,100px);
-  letter-spacing:-3px;
-  line-height:.92;
-  margin:19px 0 18px;
+  margin:20px 0 12px;
+  font-size:clamp(38px,9vw,82px);
+  line-height:.95;
+  letter-spacing:-2px;
   font-weight:950;
-  text-shadow:0 8px 35px #000;
 }
-
-.hero h1 span{
-  color:var(--blue);
-}
-
+.hero h1 span{color:var(--blue2)}
 .hero p{
-  color:#b8bec7;
-  line-height:1.85;
-  font-size:clamp(14px,2vw,17px);
-  max-width:600px;
-  margin:16px auto 0;
+  color:#aeb8c7;
+  max-width:650px;
+  margin:18px auto;
+  line-height:1.8;
+  font-size:15px;
 }
-
-.brand-signature{
-  margin-top:17px;
-  font-size:9px;
-  letter-spacing:3px;
-  color:#69717c;
-  font-weight:800;
-}
-
 .hero-buttons{
   display:flex;
   justify-content:center;
   gap:10px;
   flex-wrap:wrap;
-  margin-top:29px;
+  margin-top:27px;
 }
 
 .section{
-  max-width:1400px;
+  max-width:1450px;
   margin:auto;
-  padding:42px 5% 70px;
+  padding:45px 5% 75px;
   min-height:70vh;
 }
-
 .heading{
   display:flex;
-  align-items:flex-end;
+  align-items:center;
   justify-content:space-between;
   gap:15px;
   flex-wrap:wrap;
-  margin-bottom:25px;
+  margin-bottom:24px;
 }
-
 .heading h2{
-  margin:8px 0 0;
+  margin:7px 0 0;
   font-size:clamp(25px,4vw,35px);
   font-weight:950;
-  letter-spacing:-.7px;
+  letter-spacing:-.8px;
 }
-
 .muted{color:var(--muted)}
 
 .products{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:18px;
+  gap:17px;
 }
-
 .product{
-  background:linear-gradient(145deg,#11151a,#080a0d);
-  border:1px solid #202832;
-  min-width:0;
-  border-radius:18px;
+  background:linear-gradient(145deg,#111821,#090d12);
+  border:1px solid #202a36;
+  border-radius:17px;
   overflow:hidden;
-  transition:
-    transform .25s ease,
-    border-color .25s ease,
-    box-shadow .25s ease;
-  animation:rise .45s ease both;
+  transition:.25s ease;
 }
-
 .product:hover{
   transform:translateY(-4px);
-  border-color:rgba(22,139,255,.38);
-  box-shadow:0 18px 45px rgba(0,0,0,.42);
+  border-color:rgba(22,119,255,.55);
+  box-shadow:0 18px 50px rgba(0,0,0,.35);
 }
-
 .product-image{
-  aspect-ratio:4/4.7;
+  aspect-ratio:1/1.08;
   background:
-    radial-gradient(circle at center,rgba(255,255,255,.055),transparent 57%),
-    #090b0e;
+    radial-gradient(circle at center,#18212c,#090d12);
+  padding:12px;
   position:relative;
-  overflow:hidden;
   cursor:pointer;
-  padding:10px;
 }
-
 .product-image img{
   width:100%;
   height:100%;
   object-fit:contain;
-  display:block;
-  transition:transform .5s ease;
 }
-
-.product:hover .product-image img{
-  transform:scale(1.035);
-}
-
-.image-hint{
-  position:absolute;
-  right:10px;
-  bottom:10px;
-  width:34px;
-  height:34px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:#030406d9;
-  border:1px solid rgba(255,255,255,.18);
-  backdrop-filter:blur(10px);
-  font-size:17px;
-}
-
-.product-info{
-  padding:15px;
-}
-
+.product-info{padding:14px}
 .product-info h3{
   margin:0 0 7px;
   font-size:15px;
   font-weight:900;
 }
-
 .description{
+  color:#8995a5;
   font-size:11px;
-  line-height:1.7;
-  color:#aeb4bd;
-  white-space:pre-wrap;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
+  line-height:1.65;
+  min-height:36px;
 }
-
 .price{
-  font-weight:950;
   font-size:18px;
-  margin:13px 0;
+  font-weight:950;
+  margin:12px 0;
 }
-
-.price.promo{
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-}
-
-.old-price{
-  color:#d65a63;
+.promo-old{
+  color:#ed5d67;
   text-decoration:line-through;
-  font-size:13px;
+  font-size:14px;
+  margin-right:7px;
   font-weight:800;
 }
-
-.new-price{
-  color:var(--green);
-  font-size:20px;
+.promo-new{
+  color:#32d783;
+  font-size:19px;
   font-weight:950;
 }
-
 .stock{
-  font-size:10px;
   color:var(--green);
-  margin-bottom:13px;
-  display:flex;
-  align-items:center;
-  gap:6px;
-  font-weight:800;
+  font-size:10px;
+  font-weight:850;
+  margin:10px 0 12px;
 }
-
-.stock:before{
-  content:"";
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:currentColor;
-  display:inline-block;
-  flex-shrink:0;
-}
-
-.stock.low{color:#f0bd63}
-.stock.sold{color:#ed727b}
-
-.product .btn{
-  width:100%;
-  border-radius:11px;
-}
-
+.stock.low{color:var(--orange)}
+.stock.sold{color:#ff6d77}
 .sizes-mini{
-  display:flex;
-  flex-wrap:wrap;
-  gap:5px;
-  margin:0 0 12px;
-}
-
-.size-mini{
+  color:#8895a6;
   font-size:9px;
-  font-weight:900;
-  padding:5px 7px;
-  border:1px solid #27303a;
-  border-radius:7px;
-  color:#aeb7c2;
+  margin-bottom:11px;
+  letter-spacing:.6px;
 }
+.product-info .btn{width:100%}
 
 .empty{
-  border:1px dashed #2a323b;
+  border:1px dashed #303b49;
   border-radius:16px;
-  padding:35px;
+  padding:40px 20px;
   text-align:center;
-  color:#777;
+  color:#758091;
   grid-column:1/-1;
 }
 
 footer{
-  padding:29px 20px;
+  border-top:1px solid var(--line);
+  padding:30px 20px;
   text-align:center;
-  color:#59616b;
-  border-top:1px solid rgba(255,255,255,.06);
-  font-size:9px;
-  letter-spacing:1.5px;
-  font-weight:800;
+  color:#657181;
+  font-size:10px;
+  letter-spacing:1px;
 }
 
 .overlay{
   position:fixed;
   inset:0;
   background:rgba(0,0,0,.78);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  z-index:20;
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
+  z-index:100;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:18px;
-  animation:fade .2s ease;
+  padding:17px;
 }
-
 .modal{
-  width:min(450px,100%);
-  max-height:90vh;
-  max-height:90svh;
+  width:min(470px,100%);
+  max-height:92vh;
+  max-height:92svh;
   overflow:auto;
-  background:linear-gradient(150deg,#12161b,#090b0e);
-  border:1px solid #29313b;
-  border-radius:22px;
-  padding:24px;
-  box-shadow:0 25px 100px #0009;
-  animation:rise .25s ease;
+  background:linear-gradient(145deg,#111821,#090d12);
+  border:1px solid #293544;
+  border-radius:21px;
+  padding:22px;
+  box-shadow:0 30px 100px rgba(0,0,0,.7);
 }
-
-.modal h2{
-  margin-top:0;
-  letter-spacing:-.5px;
-}
-
+.modal h2{margin:0 0 8px}
 .modal.product-modal{
-  width:min(1040px,100%);
-  max-height:94vh;
-  max-height:94svh;
+  width:min(1050px,100%);
   padding:0;
   overflow:auto;
 }
-
 #productDetailContent{
   display:grid;
-  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
-  min-height:520px;
+  grid-template-columns:1.05fr .95fr;
 }
-
 .detail-image{
-  min-height:520px;
-  background:
-    radial-gradient(circle at center,rgba(255,255,255,.05),transparent 55%),
-    #080a0d;
-  position:relative;
+  min-height:560px;
+  padding:25px;
+  background:radial-gradient(circle,#18212c,#090d12);
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:20px;
-  overflow:hidden;
+  position:relative;
 }
-
 .detail-image img{
   width:100%;
   height:100%;
-  max-height:75vh;
+  max-height:78vh;
   object-fit:contain;
-  display:block;
 }
-
-.close-detail{
-  position:absolute;
-  z-index:2;
-  top:12px;
-  right:12px;
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  border:1px solid rgba(255,255,255,.2);
-  background:#030406d9;
-  color:white;
-  font-size:23px;
-  display:grid;
-  place-items:center;
-}
-
 .detail-content{
-  padding:clamp(22px,4vw,42px);
+  padding:40px;
   align-self:center;
 }
-
 .detail-content h2{
-  font-size:clamp(25px,3vw,36px);
+  font-size:34px;
   font-weight:950;
-  line-height:1.15;
-  margin:14px 0;
+  margin:15px 0;
 }
-
-.detail-description{
-  white-space:pre-wrap;
-  line-height:1.9;
-  color:#b9c0c9;
-  font-size:14px;
-  margin:20px 0;
-}
-
 .detail-price{
+  font-size:28px;
+  font-weight:950;
   margin:18px 0;
 }
-
-.detail-price .old-price{
-  display:block;
-  margin-bottom:2px;
+.detail-description{
+  color:#aab4c1;
+  line-height:1.8;
+  white-space:pre-wrap;
+  font-size:13px;
 }
-
-.detail-price .new-price{
-  display:block;
-  font-size:29px;
-}
-
-.detail-price.normal{
-  font-size:29px;
-  font-weight:950;
+.close-detail{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:39px;
+  height:39px;
+  border-radius:50%;
+  border:1px solid #394656;
+  background:#080c12dd;
+  color:white;
+  font-size:22px;
+  z-index:3;
 }
 
 .field{
   display:flex;
   flex-direction:column;
-  gap:7px;
+  gap:6px;
   margin:14px 0;
 }
-
 .field label{
+  color:#aab4c1;
   font-size:10px;
-  color:#a9b0ba;
   font-weight:900;
-  letter-spacing:1px;
+  letter-spacing:.7px;
 }
-
 .field input,
 .field textarea,
 .field select{
   width:100%;
-  padding:13px;
-  background:#06080a;
+  padding:12px;
+  border:1px solid #2c3846;
+  background:#070b10;
   color:white;
-  border:1px solid #28313b;
   border-radius:11px;
   outline:none;
-  transition:border-color .2s,box-shadow .2s;
 }
-
 .field input:focus,
 .field textarea:focus,
 .field select:focus{
-  border-color:rgba(22,139,255,.72);
-  box-shadow:0 0 0 3px rgba(22,139,255,.07);
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(22,119,255,.08);
 }
-
-.field textarea{
-  min-height:85px;
-  resize:vertical;
-}
-
-.field input[type=file]{
-  padding:9px;
-}
-
-.row{
-  display:flex;
-  gap:9px;
-}
-
-.row>*{
-  flex:1;
-  min-width:0;
-}
+.field textarea{min-height:90px;resize:vertical}
+.field input[type=file]{padding:9px}
+.row{display:flex;gap:9px}
+.row>*{flex:1;min-width:0}
 
 .size-grid{
   display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-columns:repeat(5,1fr);
   gap:7px;
 }
-
 .size-box{
-  min-width:0;
-}
-
-.size-box label{
-  display:block;
+  background:#090d12;
+  border:1px solid #2b3745;
+  border-radius:10px;
+  padding:9px 5px;
   text-align:center;
+}
+.size-box span{
+  display:block;
   font-size:10px;
-  font-weight:900;
-  color:#9da6b1;
+  font-weight:950;
   margin-bottom:5px;
 }
-
 .size-box input{
   text-align:center;
-  padding:11px 5px;
+  padding:8px 3px;
 }
 
-.choice-grid{
+.number-grid{
   display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:7px;
-  margin-top:7px;
+  grid-template-columns:repeat(6,1fr);
+  gap:6px;
+  max-height:160px;
+  overflow:auto;
+  padding:2px;
 }
-
 .number-option{
-  position:relative;
-}
-
-.number-option input{
-  position:absolute;
-  opacity:0;
-  pointer-events:none;
-}
-
-.number-option span{
-  min-height:42px;
-  display:grid;
-  place-items:center;
-  border:1px solid #29313b;
-  border-radius:10px;
-  background:#07090b;
-  color:#aeb6c0;
-  font-size:13px;
+  border:1px solid #2b3745;
+  background:#080c11;
+  color:#dbe4ef;
+  padding:9px 3px;
+  border-radius:8px;
   font-weight:900;
+  font-size:11px;
   cursor:pointer;
-  transition:.18s;
 }
-
-.number-option input:checked + span{
-  background:var(--blueSoft);
+.number-option.active{
+  background:var(--blue);
   border-color:var(--blue);
-  color:#fff;
-  box-shadow:0 0 0 1px rgba(22,139,255,.2);
 }
-
-.number-option.disabled span{
+.number-option.disabled{
   opacity:.25;
   text-decoration:line-through;
   cursor:not-allowed;
 }
 
-.order-note{
-  padding:10px 12px;
-  border:1px solid #252e38;
-  background:rgba(255,255,255,.025);
-  border-radius:10px;
-  color:#8f98a3;
-  font-size:10px;
-  line-height:1.7;
-}
-
-.order-player{
-  border-left:2px solid rgba(22,139,255,.55);
-  padding-left:11px;
-  margin:15px 0;
-}
-
 .admin-layout{
   display:grid;
-  grid-template-columns:185px minmax(0,1fr);
-  gap:25px;
+  grid-template-columns:190px minmax(0,1fr);
+  gap:24px;
 }
-
 .admin-nav{
   display:flex;
   flex-direction:column;
-  gap:8px;
+  gap:7px;
 }
-
 .admin-nav button{
   text-align:left;
   border-radius:11px;
 }
-
 .admin-nav button.active{
-  border-color:rgba(22,139,255,.62);
-  color:var(--blue2);
-  background:var(--blueSoft);
+  border-color:var(--blue);
+  color:#66b4ff;
+  background:rgba(22,119,255,.08);
 }
-
-.admin-content{
-  min-width:0;
-}
-
+.admin-content{min-width:0}
 .notice{
-  padding:14px;
-  background:#0d1116;
-  border:1px solid #242d37;
+  border:1px solid #273342;
+  background:#0d131b;
   border-radius:13px;
-  color:#969faa;
+  padding:13px;
+  color:#8f9baa;
   font-size:10px;
   line-height:1.7;
   margin-bottom:20px;
 }
-
 .stats{
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(4,1fr);
   gap:10px;
-  margin:20px 0;
+  margin:18px 0 24px;
 }
-
 .stat{
-  background:linear-gradient(145deg,#11151a,#0a0c0f);
-  border:1px solid #222b34;
-  border-radius:15px;
+  background:linear-gradient(145deg,#111821,#090d12);
+  border:1px solid #24303e;
+  border-radius:14px;
   padding:16px;
 }
-
 .stat span{
   display:block;
-  color:#7e8792;
+  color:#778393;
   font-size:9px;
-  letter-spacing:1px;
+  font-weight:900;
   margin-bottom:8px;
-  font-weight:800;
 }
-
-.stat strong{
-  font-size:24px;
-  overflow-wrap:anywhere;
-}
+.stat strong{font-size:24px}
 
 .admin-product,
-.order-card{
-  background:linear-gradient(145deg,#101419,#090b0e);
-  border:1px solid #252e38;
+.order-card,
+.player-admin-card{
+  background:linear-gradient(145deg,#111821,#090d12);
+  border:1px solid #273342;
   border-radius:15px;
-  padding:16px;
-  margin-bottom:12px;
+  padding:14px;
+  margin-bottom:10px;
 }
-
 .admin-product{
   display:flex;
   align-items:center;
   gap:12px;
   flex-wrap:wrap;
 }
-
 .admin-product img{
-  width:65px;
-  height:78px;
+  width:58px;
+  height:68px;
   object-fit:contain;
-  background:#07090b;
   border-radius:9px;
+  background:#080c11;
 }
-
 .admin-product-info{
   flex:1;
-  min-width:100px;
+  min-width:120px;
 }
-
 .admin-product-info strong{
   display:block;
-  margin-bottom:6px;
-  font-weight:900;
+  margin-bottom:5px;
+  font-size:13px;
 }
-
+.admin-product-info small{
+  color:#7f8b9a;
+}
 .admin-product-actions{
   display:flex;
   gap:6px;
   flex-wrap:wrap;
 }
 
-.inventory-line{
-  display:flex;
-  flex-wrap:wrap;
-  gap:5px;
-  margin-top:8px;
-}
-
-.inventory-pill{
-  font-size:9px;
-  border:1px solid #27303a;
-  padding:4px 6px;
-  border-radius:6px;
-  color:#9ea7b2;
-}
-
-.inventory-pill strong{
-  display:inline;
-  margin:0;
-  color:#fff;
-}
-
-.feature-list{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:8px;
-  margin:12px 0;
-}
-
-.feature{
-  border:1px solid #252e38;
-  background:#080a0d;
-  border-radius:10px;
-  padding:10px;
-  font-size:10px;
-  color:#aeb5bf;
-}
-
-.feature strong{
-  color:#fff;
-  display:block;
-  margin-bottom:4px;
-}
-
-.promo-preview{
-  border:1px solid #28313b;
-  background:#080a0d;
-  border-radius:12px;
-  padding:13px;
-  margin:10px 0;
-}
-
-.promo-preview .old{
-  color:#d65a63;
-  text-decoration:line-through;
-  font-size:12px;
-}
-
-.promo-preview .new{
-  color:var(--green);
-  font-size:19px;
-  font-weight:950;
-}
-
 .order-top{
   display:flex;
   justify-content:space-between;
+  gap:10px;
   align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
 }
-
-.order-top strong{
-  font-size:16px;
-  font-weight:950;
-}
-
+.order-top strong{font-size:13px}
 .order-details{
-  white-space:pre-wrap;
-  color:#d9dee5;
-  font-size:13px;
-  line-height:1.9;
-  margin:14px 0;
-  font-weight:600;
-  overflow-wrap:anywhere;
-}
-
-.badge{
-  font-size:10px;
-  font-weight:900;
-  padding:7px 10px;
-  background:#20262d;
-  border-radius:8px;
-}
-
-.badge.status-done{
-  background:#157347;
-  color:#fff;
-  border:1px solid #28a66b;
-}
-
-.badge.status-wait{
-  background:#f3c84b;
-  color:#171717;
-  border:1px solid #f8d66e;
-}
-
-.badge.status-reject{
-  background:#9f2731;
-  color:#fff;
-  border:1px solid #d84b57;
-}
-
-.order-items{
-  border-top:1px solid #29313a;
-  padding-top:12px;
+  color:#aeb8c4;
   font-size:12px;
-  line-height:1.9;
-  color:#dfe3e8;
-  overflow-wrap:anywhere;
+  line-height:1.8;
+  white-space:pre-wrap;
+  margin:12px 0;
 }
-
-.order-items strong{
-  font-size:13px;
-  font-weight:950;
-  color:#fff;
+.order-items{
+  border-top:1px solid #283341;
+  padding-top:11px;
+  color:#dce3eb;
+  font-size:12px;
+  line-height:1.8;
 }
-
 .order-status-actions{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:8px;
-  margin-top:15px;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  margin-top:13px;
 }
-
 .order-status-actions button{
-  font-size:11px;
-  font-weight:950;
-  padding:12px 8px;
-  border-radius:10px;
+  padding:10px 4px;
+  border-radius:9px;
   border:1px solid transparent;
+  font-size:10px;
+  font-weight:950;
+}
+.status-done{background:#123c2a;color:#62dfa0;border-color:#216c48!important}
+.status-wait{background:#3c3012;color:#f5d06d;border-color:#66521f!important}
+.status-reject{background:#3a151a;color:#ff7880;border-color:#6c252d!important}
+.current{outline:1px solid white;outline-offset:1px}
+
+.badge{
+  font-size:9px;
+  font-weight:950;
+  padding:6px 8px;
+  border-radius:7px;
+}
+.badge-green{background:#123c2a;color:#65dfa0}
+.badge-orange{background:#3c2612;color:#ffb05a}
+.badge-red{background:#3a151a;color:#ff7a82}
+.badge-blue{background:#112b4a;color:#67b6ff}
+
+.player-admin-card{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.player-admin-photo{
+  width:65px;
+  height:75px;
+  border-radius:11px;
+  object-fit:cover;
+  background:#111821;
+}
+.player-admin-info{
+  flex:1;
+  min-width:120px;
+}
+.player-admin-info strong{
+  display:block;
+  font-size:14px;
+  margin-bottom:5px;
+}
+.player-admin-info small{
+  color:#818d9d;
+}
+.attendance-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  display:inline-block;
+  margin-right:5px;
+}
+.dot-green{background:var(--green)}
+.dot-orange{background:var(--orange)}
+.dot-red{background:var(--red)}
+
+.players-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+}
+.player-card{
+  background:linear-gradient(145deg,#111821,#090d12);
+  border:1px solid #253140;
+  border-radius:16px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.2s ease;
+}
+.player-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(22,119,255,.55);
+  box-shadow:0 18px 50px #0005;
+}
+.player-photo{
+  width:100%;
+  aspect-ratio:1/1.08;
+  object-fit:cover;
+  background:#111821;
+}
+.player-info{padding:13px}
+.player-name{
+  font-weight:950;
+  font-size:15px;
+}
+.player-age{
+  color:#8b97a7;
+  font-size:10px;
+  margin-top:5px;
+}
+.attendance{
+  margin-top:10px;
+  font-size:9px;
+  font-weight:900;
+  display:flex;
+  align-items:center;
+  gap:6px;
 }
 
-.order-status-actions .status-done{
-  background:#157347;
-  color:#fff;
-  border-color:#28a66b;
+.analysis-detail{
+  display:grid;
+  grid-template-columns:330px minmax(0,1fr);
+  gap:24px;
+}
+.profile-card,
+.radar-card{
+  background:linear-gradient(145deg,#111821,#090d12);
+  border:1px solid #273342;
+  border-radius:18px;
+  padding:20px;
+}
+.profile-photo{
+  width:100%;
+  aspect-ratio:1/1;
+  border-radius:14px;
+  object-fit:cover;
+  background:#101720;
+}
+.profile-name{
+  font-size:25px;
+  font-weight:950;
+  margin:16px 0 4px;
+}
+.profile-category{
+  color:#7e8b9c;
+  font-size:11px;
+}
+.profile-status{
+  margin-top:12px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:10px;
+  font-weight:950;
+}
+.profile-data{
+  margin-top:20px;
+  display:grid;
+  gap:10px;
+}
+.data-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding-bottom:8px;
+  border-bottom:1px solid #202b38;
+  font-size:11px;
+}
+.data-row span:first-child{color:#778494}
+.data-row span:last-child{
+  color:#e5ebf2;
+  text-align:right;
+  font-weight:800;
+}
+.radar-card h3{
+  margin-top:0;
+  font-size:17px;
+}
+.radar-wrap{
+  width:100%;
+  max-width:620px;
+  margin:10px auto;
+  aspect-ratio:1/1;
+}
+canvas{width:100%;height:100%;display:block}
+.notes{
+  margin-top:15px;
+  padding:15px;
+  border:1px solid #263342;
+  border-radius:12px;
+  color:#aeb8c4;
+  font-size:12px;
+  line-height:1.8;
+  white-space:pre-wrap;
 }
 
-.order-status-actions .status-wait{
-  background:#f3c84b;
-  color:#171717;
-  border-color:#f8d66e;
+.player-form-preview{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  background:#090d12;
+  border:1px solid #253140;
+  border-radius:13px;
+  padding:12px;
+  margin-bottom:15px;
 }
-
-.order-status-actions .status-reject{
-  background:#8f2630;
-  color:#fff;
-  border-color:#d84b57;
-}
-
-.order-status-actions button.current{
-  outline:2px solid #fff;
-  outline-offset:2px;
+.player-form-preview img{
+  width:70px;
+  height:80px;
+  object-fit:cover;
+  border-radius:9px;
 }
 
 .check{
   display:flex;
   align-items:center;
-  gap:9px;
+  gap:8px;
   font-size:11px;
-  color:#b2bac4;
+  color:#aab4c1;
 }
-
-.check input{
-  width:auto;
-}
-
-.switch-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  padding:13px 0;
-  border-bottom:1px solid #202832;
-}
-
-.switch-title{
-  font-size:12px;
-  font-weight:900;
-  color:#e9edf2;
-}
-
-.switch-desc{
-  font-size:9px;
-  color:#7e8792;
-  line-height:1.6;
-  margin-top:3px;
-}
-
-.toggle{
-  appearance:none;
-  width:45px!important;
-  height:25px;
-  background:#262d35;
-  border:1px solid #3a424c!important;
-  border-radius:99px!important;
-  padding:0!important;
-  position:relative;
-  cursor:pointer;
-  flex:none;
-}
-
-.toggle:after{
-  content:"";
-  width:19px;
-  height:19px;
-  border-radius:50%;
-  background:#aeb5bd;
-  position:absolute;
-  left:2px;
-  top:2px;
-  transition:.2s;
-}
-
-.toggle:checked{
-  background:rgba(22,139,255,.35);
-  border-color:var(--blue)!important;
-}
-
-.toggle:checked:after{
-  left:22px;
-  background:#fff;
-}
+.check input{width:auto}
 
 #toast{
   position:fixed;
@@ -1058,225 +795,71 @@ footer{
   left:50%;
   transform:translateX(-50%);
   background:#f5f7fa;
-  color:#111318;
-  padding:13px 18px;
-  z-index:40;
+  color:#10151b;
+  padding:12px 17px;
+  z-index:200;
   max-width:90%;
-  font-size:12px;
-  border-radius:13px;
-  box-shadow:0 8px 35px #0008;
+  font-size:11px;
+  font-weight:800;
+  border-radius:12px;
+  box-shadow:0 10px 40px #0009;
   text-align:center;
-  font-weight:700;
-}
-
-@keyframes rise{
-  from{opacity:0;transform:translateY(12px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-@keyframes fade{
-  from{opacity:0}
-  to{opacity:1}
 }
 
 @media(max-width:1000px){
   .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .players-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .analysis-detail{grid-template-columns:280px minmax(0,1fr)}
+}
+@media(max-width:800px){
   .admin-layout{grid-template-columns:1fr}
   .admin-nav{
     display:grid;
-    grid-template-columns:repeat(5,minmax(0,1fr));
+    grid-template-columns:repeat(3,1fr);
   }
-  .admin-nav button{
-    text-align:center;
-    font-size:10px;
-    padding:10px 4px;
-  }
-  #productDetailContent{
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  }
-  .detail-image{min-height:440px}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-nav button{text-align:center}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .analysis-detail{grid-template-columns:1fr}
+  .profile-card{display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px}
+  .profile-photo{height:180px}
+  .profile-name{margin-top:0}
 }
-
 @media(max-width:650px){
-  header{
-    height:60px;
-    padding:0 4%;
-  }
-
-  .brand-logo{
-    width:30px;
-    height:30px;
-  }
-
-  .logo{
-    font-size:15px;
-  }
-
-  .actions{
-    gap:5px;
-  }
-
-  .actions .btn{
-    padding:9px 9px;
-    font-size:9px;
-  }
-
-  .hero{
-    min-height:88vh;
-    min-height:88svh;
-    padding:35px 17px;
-  }
-
-  .hero:before{
-    width:300px;
-    height:300px;
-  }
-
-  .hero-logo{
-    width:120px;
-    height:120px;
-  }
-
-  .hero h1{
-    letter-spacing:-2px;
-  }
-
-  .hero p{
-    font-size:14px;
-  }
-
-  .section{
-    padding:30px 4% 50px;
-  }
-
-  .products{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:9px;
-  }
-
-  .product{
-    border-radius:14px;
-  }
-
-  .product-image{
-    padding:6px;
-  }
-
-  .product-info{
-    padding:10px;
-  }
-
-  .product-info h3{
-    font-size:13px;
-  }
-
-  .product-info button{
-    font-size:10px;
-    padding:11px 4px;
-  }
-
-  .price{
-    font-size:15px;
-  }
-
-  .new-price{
-    font-size:17px;
-  }
-
-  .stock{
-    font-size:9px;
-  }
-
-  .size-mini{
-    font-size:8px;
-    padding:4px 5px;
-  }
-
-  .stats{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .stat:last-child{
-    grid-column:1/-1;
-  }
-
-  .admin-product-actions{
-    width:100%;
-  }
-
-  .admin-nav{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-  }
-
-  #productDetailContent{
-    grid-template-columns:1fr;
-    min-height:0;
-  }
-
-  .detail-image{
-    min-height:0;
-    height:min(48vh,420px);
-    padding:14px;
-  }
-
-  .detail-image img{
-    height:100%;
-    max-height:46vh;
-  }
-
-  .detail-content{
-    padding:20px;
-  }
-
-  .detail-content h2{
-    font-size:25px;
-  }
-
-  .modal.product-modal{
-    max-height:92vh;
-    max-height:92svh;
-  }
-
-  .order-details{
-    font-size:12px;
-  }
-
-  .order-status-actions{
-    gap:6px;
-  }
-
-  .order-status-actions button{
-    font-size:10px;
-    padding:12px 4px;
-  }
-
-  .size-grid{
-    gap:5px;
-  }
-
-  .choice-grid{
-    grid-template-columns:repeat(5,minmax(0,1fr));
-  }
-
-  .number-option span{
-    min-height:38px;
-    font-size:11px;
-  }
-
-  .feature-list{
-    grid-template-columns:1fr;
-  }
+  header{height:61px;padding:0 4%}
+  .brand-logo{width:34px;height:34px}
+  .logo-text{font-size:12px}
+  .actions .btn{padding:8px 9px;font-size:9px}
+  .hero{min-height:86vh;min-height:86svh;padding:40px 17px}
+  .hero-logo{width:115px;height:115px}
+  .hero h1{font-size:43px;letter-spacing:-1.5px}
+  .section{padding:30px 4% 55px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .product{border-radius:13px}
+  .product-image{padding:7px}
+  .product-info{padding:10px}
+  .product-info h3{font-size:12px}
+  .description{font-size:9px}
+  .price{font-size:15px}
+  .product-info .btn{font-size:10px;padding:10px 5px}
+  .players-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .player-card{border-radius:13px}
+  .player-info{padding:10px}
+  .player-name{font-size:12px}
+  .profile-card{display:block}
+  .profile-photo{height:auto}
+  #productDetailContent{grid-template-columns:1fr}
+  .detail-image{min-height:330px;height:47vh}
+  .detail-content{padding:22px}
+  .detail-content h2{font-size:26px}
+  .modal{padding:18px}
+  .number-grid{grid-template-columns:repeat(5,1fr)}
+  .size-grid{gap:5px}
+  .size-box{padding:7px 3px}
+  .size-box span{font-size:9px}
+  .order-status-actions button{font-size:9px}
 }
-
 @media(prefers-reduced-motion:reduce){
-  *,
-  *::before,
-  *::after{
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-    scroll-behavior:auto!important;
-  }
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
@@ -1284,16 +867,18 @@ footer{
 <body>
 
 <header>
-  <div class="logo-wrap">
-    <img id="headerLogo" class="brand-logo" src="" alt="AZMOUR FOOTBALL ACADEMY">
-    <div class="logo">
-      AZMOUR <span>FOOTBALL ACADEMY</span>
+  <div class="brand">
+    <img id="headerLogo" class="brand-logo" alt="AZMOUR FOOTBALL ACADEMY">
+    <div class="logo-text">
+      AZMOUR FOOTBALL ACADEMY
+      <span>OFFICIAL STORE & ANALYSIS</span>
     </div>
   </div>
 
   <div class="actions">
     <button class="btn outline small" onclick="showPage('home')">HOME</button>
-    <button class="btn small" onclick="openParameters()">ADMIN</button>
+    <button class="btn outline small" onclick="showPage('analysis')">ANALYSIS</button>
+    <button class="btn small" onclick="openAdmin()">ADMIN</button>
   </div>
 </header>
 
@@ -1301,363 +886,183 @@ footer{
 
 <section id="homePage" class="hero">
   <div class="hero-content">
-
-    <img id="heroLogo"
-         class="hero-logo hidden"
-         src=""
-         alt="AZMOUR FOOTBALL ACADEMY">
-
-    <div class="eyebrow" id="heroTag">
-      AZMOUR FOOTBALL ACADEMY
-    </div>
-
-    <h1 id="heroTitle">
-      AZMOUR <span>FOOTBALL</span>
-    </h1>
-
+    <img id="heroLogo" class="hero-logo hidden" alt="AZMOUR FOOTBALL ACADEMY">
+    <div class="eyebrow" id="heroTag">AZMOUR FOOTBALL ACADEMY</div>
+    <h1 id="heroTitle">AZMOUR <span>FOOTBALL ACADEMY</span></h1>
     <p id="heroDescription">
-      Official academy collection. Wear your colours, represent your team and support the players of Azmour.
+      Official academy store and player performance analysis.
     </p>
 
-    <div class="brand-signature" id="heroSignature">
-      OFFICIAL ACADEMY STORE · LIMITED RELEASES
-    </div>
-
     <div class="hero-buttons">
-      <button class="btn" onclick="showPage('shop')">
-        VIEW COLLECTION
-      </button>
-
-      <button class="btn outline" onclick="openParameters()">
-        ADMIN
-      </button>
+      <button class="btn" onclick="showPage('shop')">OFFICIAL STORE</button>
+      <button class="btn outline" onclick="showPage('analysis')">PLAYER ANALYSIS</button>
     </div>
-
   </div>
 </section>
 
-
 <section id="shopPage" class="section hidden">
-
   <div class="heading">
     <div>
       <div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div>
-      <h2 id="shopTitle">OFFICIAL COLLECTION</h2>
+      <h2 id="shopTitle">OFFICIAL STORE</h2>
     </div>
-
-    <button class="btn outline small" onclick="showPage('home')">
-      BACK HOME
-    </button>
+    <button class="btn outline small" onclick="showPage('home')">BACK HOME</button>
   </div>
 
   <p id="shopDescription" class="muted"></p>
-
   <div id="productsGrid" class="products"></div>
-
 </section>
 
+<section id="analysisPage" class="section hidden">
+  <div class="heading">
+    <div>
+      <div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div>
+      <h2>PLAYER ANALYSIS</h2>
+    </div>
+    <button class="btn outline small" onclick="showPage('home')">BACK HOME</button>
+  </div>
+
+  <p class="muted">
+    Follow player profiles, attendance and performance statistics.
+  </p>
+
+  <div id="playersGrid" class="players-grid"></div>
+</section>
 
 <section id="adminPage" class="section hidden">
-
   <div class="heading">
     <div>
       <div class="eyebrow">PRIVATE AREA</div>
-      <h2>CONTROL PANEL</h2>
+      <h2>ADMIN PANEL</h2>
     </div>
-
-    <button class="btn outline small" onclick="logout()">
-      LOG OUT
-    </button>
+    <button class="btn outline small" onclick="logout()">LOG OUT</button>
   </div>
 
   <div id="connectionNotice" class="notice"></div>
 
   <div class="admin-layout">
-
     <nav class="admin-nav">
-
-      <button class="btn outline active"
-              data-tab="dashboard"
-              onclick="openTab('dashboard')">
-        Dashboard
-      </button>
-
-      <button class="btn outline"
-              data-tab="products"
-              onclick="openTab('products')">
-        Products
-      </button>
-
-      <button class="btn outline"
-              data-tab="orders"
-              onclick="openTab('orders')">
-        Orders
-      </button>
-
-      <button class="btn outline"
-              data-tab="customize"
-              onclick="openTab('customize')">
-        Customize
-      </button>
-
-      <button class="btn outline"
-              data-tab="settings"
-              onclick="openTab('settings')">
-        Settings
-      </button>
-
+      <button class="btn outline active" data-tab="dashboard" onclick="openTab('dashboard')">Dashboard</button>
+      <button class="btn outline" data-tab="products" onclick="openTab('products')">Products</button>
+      <button class="btn outline" data-tab="orders" onclick="openTab('orders')">Orders</button>
+      <button class="btn outline" data-tab="analysis" onclick="openTab('analysis')">Analysis</button>
+      <button class="btn outline" data-tab="customize" onclick="openTab('customize')">Customize</button>
+      <button class="btn outline" data-tab="settings" onclick="openTab('settings')">Settings</button>
     </nav>
 
     <div id="adminContent" class="admin-content"></div>
-
   </div>
-
 </section>
 
 </main>
 
 <footer id="footerText">
-  © 2026 AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE · ALL RIGHTS RESERVED.
+  AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE
 </footer>
 
-
-<!-- ADMIN PASSWORD -->
-
+<!-- PASSWORD -->
 <div id="passwordOverlay" class="overlay hidden">
-
   <form class="modal" onsubmit="login(event)">
-
     <h2>ADMIN ACCESS</h2>
-
-    <p class="muted">
-      Enter the academy administration password.
-    </p>
+    <p class="muted">Enter your academy administrator password.</p>
 
     <div class="field">
       <label>PASSWORD</label>
-
-      <input
-        id="passwordInput"
-        type="password"
-        required
-        autocomplete="current-password">
+      <input id="passwordInput" type="password" required autocomplete="current-password">
     </div>
 
     <div class="row">
-
-      <button
-        class="btn outline"
-        type="button"
-        onclick="closePassword()">
-        CANCEL
-      </button>
-
-      <button
-        class="btn"
-        type="submit">
-        ENTER
-      </button>
-
+      <button class="btn outline" type="button" onclick="closePassword()">CANCEL</button>
+      <button class="btn" type="submit">ENTER</button>
     </div>
-
   </form>
-
 </div>
-
 
 <!-- ORDER -->
-
 <div id="orderOverlay" class="overlay hidden">
+  <form class="modal" onsubmit="submitOrder(event)">
+    <h2>PLACE YOUR ORDER</h2>
+    <p id="orderSummary" class="muted"></p>
 
-<form class="modal" onsubmit="submitOrder(event)">
-
-  <h2>PLACE YOUR ORDER</h2>
-
-  <p id="orderSummary" class="muted"></p>
-
-  <div id="orderPromoSummary"></div>
-
-
-  <div class="field">
-    <label>FULL NAME *</label>
-
-    <input
-      id="customerName"
-      maxlength="100"
-      required
-      autocomplete="name">
-  </div>
-
-
-  <div class="field">
-    <label>PHONE NUMBER *</label>
-
-    <input
-      id="customerPhone"
-      type="tel"
-      maxlength="30"
-      required
-      autocomplete="tel">
-  </div>
-
-
-  <div class="field">
-    <label>DELIVERY ADDRESS *</label>
-
-    <textarea
-      id="customerAddress"
-      maxlength="500"
-      required
-      autocomplete="street-address"></textarea>
-  </div>
-
-
-  <div id="sizeField" class="field hidden">
-
-    <label>SIZE *</label>
-
-    <select id="customerSize"
-            onchange="updateOrderAvailability()">
-
-      <option value="">
-        SELECT SIZE
-      </option>
-
-      <option value="S">S</option>
-      <option value="M">M</option>
-      <option value="L">L</option>
-      <option value="XL">XL</option>
-      <option value="XXL">XXL</option>
-
-    </select>
-
-  </div>
-
-
-  <div id="numberField" class="field hidden">
-
-    <label>PLAYER NUMBER *</label>
-
-    <div id="numberChoices" class="choice-grid"></div>
-
-    <div class="order-note" style="margin-top:8px">
-      Choose the number you want printed on the back of the T-shirt.
+    <div id="sizeField" class="field hidden">
+      <label>SIZE *</label>
+      <select id="customerSize" onchange="updateOrderAvailability()"></select>
     </div>
 
-  </div>
-
-
-  <div id="playerNameField" class="field hidden">
-
-    <label>NOM DE JOUEUR *</label>
-
-    <input
-      id="customerPlayerName"
-      maxlength="40"
-      placeholder="Player name">
-
-    <div class="order-note">
-      This name is used by the academy to identify which player ordered a shirt.
-      It is not printed on the shirt.
+    <div id="numberField" class="field hidden">
+      <label>PLAYER NUMBER *</label>
+      <div id="numberSelector" class="number-grid"></div>
+      <input id="customerNumber" type="hidden">
     </div>
 
-  </div>
+    <div class="field">
+      <label>FULL NAME *</label>
+      <input id="customerName" maxlength="100" required autocomplete="name">
+    </div>
 
+    <div class="field">
+      <label>PHONE NUMBER *</label>
+      <input id="customerPhone" type="tel" maxlength="30" required autocomplete="tel">
+    </div>
 
-  <div class="field">
+    <div class="field">
+      <label>DELIVERY ADDRESS *</label>
+      <textarea id="customerAddress" maxlength="500" required autocomplete="street-address"></textarea>
+    </div>
 
-    <label>QUANTITY *</label>
+    <div class="field">
+      <label>QUANTITY *</label>
+      <input id="customerQuantity" type="number" min="1" step="1" value="1" required>
+    </div>
 
-    <input
-      id="customerQuantity"
-      type="number"
-      min="1"
-      step="1"
-      value="1"
-      required
-      onchange="updateOrderAvailability()"
-      oninput="updateOrderAvailability()">
+    <div id="orderStockInfo" class="stock"></div>
 
-  </div>
+    <div class="field">
+      <label>PLAYER NAME (OPTIONAL)</label>
+      <input id="customerPlayerName" maxlength="80" placeholder="Nom du joueur">
+    </div>
 
+    <div class="field">
+      <label>NOTES (OPTIONAL)</label>
+      <textarea id="customerNotes" maxlength="500"></textarea>
+    </div>
 
-  <div id="orderStockInfo" class="stock"></div>
-
-
-  <div class="field">
-
-    <label>NOTES OPTIONAL</label>
-
-    <textarea
-      id="customerNotes"
-      maxlength="500"></textarea>
-
-  </div>
-
-
-  <div class="row">
-
-    <button
-      class="btn outline"
-      type="button"
-      onclick="closeOrder()">
-      CANCEL
-    </button>
-
-    <button
-      id="confirmOrderButton"
-      class="btn"
-      type="submit">
-      CONFIRM ORDER
-    </button>
-
-  </div>
-
-</form>
-
+    <div class="row">
+      <button class="btn outline" type="button" onclick="closeOrder()">CANCEL</button>
+      <button class="btn" type="submit">CONFIRM ORDER</button>
+    </div>
+  </form>
 </div>
 
-
-<!-- PRODUCT DETAIL -->
-
-<div id="productDetailOverlay"
-     class="overlay hidden"
+<!-- PRODUCT DETAILS -->
+<div id="productDetailOverlay" class="overlay hidden"
      onclick="if(event.target===this)closeProductDetails()">
-
   <div class="modal product-modal">
-
     <div id="productDetailContent"></div>
-
   </div>
-
 </div>
 
+<!-- PLAYER DETAILS -->
+<div id="playerDetailOverlay" class="overlay hidden"
+     onclick="if(event.target===this)closePlayerDetails()">
+  <div class="modal product-modal">
+    <div id="playerDetailContent"></div>
+  </div>
+</div>
 
-<div id="toast"
-     class="hidden"
-     role="status"
-     aria-live="polite"></div>
-
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
 
 <script>
 
 /* =========================================================
-   AZMOUR FOOTBALL ACADEMY STORE
-   ========================================================= */
+   AZMOUR FOOTBALL ACADEMY
+   Firebase + LocalStorage
+   Admin password: AZMOUR 2026
+========================================================= */
 
 const STAFF_PASSWORD = "AZMOUR 2026";
 
 const SIZES = ["S","M","L","XL","XXL"];
-
-const PLAYER_NUMBERS = Array.from(
-  {length:99},
-  (_,i)=>String(i+1)
-);
-
-
-/* =========================================================
-   FIREBASE
-   ========================================================= */
 
 const firebaseConfig = {
   apiKey: "AIzaSyBg7mf9-RghLNKwspal_2d9jKHG4VMHy-w",
@@ -1670,7 +1075,7 @@ const firebaseConfig = {
   measurementId: "G-QSB0BL3ECE"
 };
 
-const SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
+const SDK="https://www.gstatic.com/firebasejs/10.14.1/";
 
 const configured =
   firebaseConfig.apiKey.startsWith("AIza") &&
@@ -1678,2159 +1083,1089 @@ const configured =
   !firebaseConfig.databaseURL.startsWith("PASTE_") &&
   !firebaseConfig.storageBucket.startsWith("PASTE_");
 
-
-/* =========================================================
-   DEFAULT SETTINGS
-   ========================================================= */
-
-const defaults = {
-
+const defaults={
   settings:{
     heroTag:"AZMOUR FOOTBALL ACADEMY",
-    heroTitle:"AZMOUR FOOTBALL",
-    heroDescription:
-      "Official academy collection. Wear your colours, represent your team and support the players of Azmour.",
-    heroSignature:
-      "OFFICIAL ACADEMY STORE · LIMITED RELEASES",
-    shopTitle:"OFFICIAL COLLECTION",
-    shopDescription:
-      "Official products of Azmour Football Academy.",
-    footerText:
-      "© 2026 AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE · ALL RIGHTS RESERVED.",
+    heroTitle:"AZMOUR FOOTBALL ACADEMY",
+    heroDescription:"Official academy store and player performance analysis.",
+    shopTitle:"OFFICIAL STORE",
+    shopDescription:"Official products of Azmour Football Academy.",
+    footerText:"AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE",
     currency:"TND",
-    logo:""
+    academyLogo:""
   },
-
   products:[],
-  orders:[]
+  orders:[],
+  players:[]
 };
 
+let state=JSON.parse(JSON.stringify(defaults));
+let db=null;
+let storage=null;
+let cloudReady=false;
+let loggedIn=false;
+let activeTab="dashboard";
+let editingProduct=null;
+let editingPlayer=null;
+let selectedProduct=null;
+let toastTimer=null;
 
-let state = JSON.parse(JSON.stringify(defaults));
+const $=id=>document.getElementById(id);
 
-let db = null;
-let storage = null;
-let cloudReady = false;
-
-let loggedIn = false;
-let activeTab = "dashboard";
-
-let selectedProduct = null;
-let editingProduct = null;
-
-let toastTimer = null;
-
-
-/* =========================================================
-   HELPERS
-   ========================================================= */
-
-const $ = id => document.getElementById(id);
-
-const uid = () =>
-  Date.now().toString(36) +
-  Math.random().toString(36).slice(2,10);
-
-
-function esc(v){
-
-  return String(v ?? "").replace(
-    /[&<>"']/g,
-    c => ({
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#39;"
-    }[c])
-  );
-
+function uid(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 }
 
+function esc(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
 
 function imageURL(v){
-
-  if(!v) return "";
-
-  if(String(v).startsWith("data:image/"))
-    return String(v);
+  if(!v)return "";
+  if(String(v).startsWith("data:image/"))return String(v);
 
   try{
-
-    const u = new URL(v,location.href);
-
-    if(
-      ["https:","http:"].includes(u.protocol)
-    )
-      return u.href;
-
+    const u=new URL(v,location.href);
+    if(["https:","http:"].includes(u.protocol))return u.href;
   }catch(e){}
 
   return "";
-
 }
-
 
 function money(v){
-
-  return (
-    Number(v)||0
-  ).toLocaleString(undefined,{
+  return (Number(v)||0).toLocaleString(undefined,{
     maximumFractionDigits:3
-  }) + " " +
-  (state.settings.currency || "TND");
-
+  })+" "+(state.settings.currency||"TND");
 }
 
+function normalizeSizes(p){
+  const out={};
 
-/* =========================================================
-   SIZE INVENTORY
-   ========================================================= */
-
-function normalizeSizes(product){
-
-  const result = {};
-
-  SIZES.forEach(size=>{
-    result[size] = Math.max(
+  SIZES.forEach(s=>{
+    out[s]=Math.max(
       0,
-      Math.floor(
-        Number(
-          product &&
-          product.sizes &&
-          product.sizes[size]
-        ) || 0
-      )
+      Math.floor(Number(p?.sizes?.[s])||0)
     );
   });
 
-  return result;
+  return out;
 }
 
-
-function stockOf(product){
-
-  return Object.values(
-    normalizeSizes(product)
-  ).reduce(
-    (sum,n)=>sum+n,
-    0
-  );
-
+function stockOf(p){
+  return Object.values(normalizeSizes(p))
+    .reduce((a,b)=>a+b,0);
 }
 
-
-function stockForSize(product,size){
-
-  if(!SIZES.includes(size))
-    return 0;
-
-  return normalizeSizes(product)[size] || 0;
-
+function stockForSize(p,size){
+  return normalizeSizes(p)[size]||0;
 }
 
-
-function sizeSummary(product){
-
-  const sizes = normalizeSizes(product);
+function sizeSummary(p){
+  const s=normalizeSizes(p);
 
   return SIZES
-    .filter(size=>sizes[size]>0)
-    .map(size=>`${size} ${sizes[size]}`)
+    .filter(x=>s[x]>0)
+    .map(x=>`${x}: ${s[x]}`)
     .join(" · ");
-
 }
 
+function normalizeProduct(p){
+  const copy={...p};
 
-function normalizeProduct(product){
-
-  const p = {
-    ...product
-  };
-
-  /*
-    Legacy products had one "stock" field.
-    We do NOT automatically distribute it among sizes.
-  */
-
-  if(
-    !p.sizes ||
-    typeof p.sizes !== "object"
-  ){
-
-    const oldStock =
-      Math.max(
-        0,
-        Math.floor(
-          Number(p.stock)||0
-        )
-      );
-
-    p.sizes = {};
-
-    SIZES.forEach(size=>{
-      p.sizes[size] = 0;
-    });
-
-    if(oldStock>0)
-      p.legacyStock = oldStock;
-
+  if(!copy.sizes || typeof copy.sizes!=="object"){
+    copy.legacyStock=Math.max(
+      0,
+      Math.floor(Number(copy.stock)||0)
+    );
+    copy.sizes=normalizeSizes({});
   }else{
-
-    p.sizes = normalizeSizes(p);
-
+    copy.sizes=normalizeSizes(copy);
   }
 
-  return p;
-
+  return copy;
 }
 
-
-function normalizeState(data){
-
+function normalizeState(d){
   return {
-
     settings:{
       ...defaults.settings,
-      ...(data?.settings || {})
+      ...(d?.settings||{})
     },
-
-    products:
-      Array.isArray(data?.products)
-        ? data.products.map(normalizeProduct)
-        : [],
-
-    orders:
-      Array.isArray(data?.orders)
-        ? data.orders
-        : []
-
+    products:Array.isArray(d?.products)
+      ? d.products.map(normalizeProduct)
+      : [],
+    orders:Array.isArray(d?.orders)
+      ? d.orders
+      : [],
+    players:Array.isArray(d?.players)
+      ? d.players
+      : []
   };
-
 }
-
-
-/* =========================================================
-   AUDIO
-   ========================================================= */
-
-let audioContext = null;
-
-function playClick(){
-
-  try{
-
-    const AudioCtx =
-      window.AudioContext ||
-      window.webkitAudioContext;
-
-    if(!AudioCtx)
-      return;
-
-    if(!audioContext)
-      audioContext = new AudioCtx();
-
-    if(audioContext.state==="suspended")
-      audioContext.resume();
-
-    const oscillator =
-      audioContext.createOscillator();
-
-    const gain =
-      audioContext.createGain();
-
-    oscillator.type = "sine";
-
-    oscillator.frequency.setValueAtTime(
-      520,
-      audioContext.currentTime
-    );
-
-    oscillator.frequency.exponentialRampToValueAtTime(
-      390,
-      audioContext.currentTime+.045
-    );
-
-    gain.gain.setValueAtTime(
-      .0001,
-      audioContext.currentTime
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-      .025,
-      audioContext.currentTime+.006
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-      .0001,
-      audioContext.currentTime+.055
-    );
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    oscillator.start();
-
-    oscillator.stop(
-      audioContext.currentTime+.06
-    );
-
-  }catch(e){}
-
-}
-
-
-document.addEventListener(
-  "click",
-  e=>{
-    if(e.target.closest("button"))
-      playClick();
-  }
-);
-
-
-/* =========================================================
-   TOAST
-   ========================================================= */
 
 function notify(message){
-
-  $("toast").textContent = message;
-
+  $("toast").textContent=message;
   $("toast").classList.remove("hidden");
 
   clearTimeout(toastTimer);
 
-  toastTimer =
-    setTimeout(
-      ()=>$("toast").classList.add("hidden"),
-      3200
-    );
-
+  toastTimer=setTimeout(()=>{
+    $("toast").classList.add("hidden");
+  },3000);
 }
-
-
-/* =========================================================
-   LOCAL STORAGE
-   ========================================================= */
 
 function saveLocal(){
-
   try{
-
     localStorage.setItem(
-      "azmour_football_academy_store",
+      "azmour_academy_store",
       JSON.stringify(state)
     );
-
   }catch(e){
-
-    notify(
-      "Storage is full. Use smaller product images."
-    );
-
+    notify("Storage is full. Use smaller images.");
   }
-
 }
-
 
 function loadLocal(){
-
   try{
+    const d=JSON.parse(
+      localStorage.getItem("azmour_academy_store")||"null"
+    );
 
-    const d =
-      JSON.parse(
-        localStorage.getItem(
-          "azmour_football_academy_store"
-        ) || "null"
-      );
-
-    if(d)
-      state = normalizeState(d);
+    if(d)state=normalizeState(d);
 
   }catch(e){}
-
 }
 
-
-/* =========================================================
-   SAVE STATE
-   ========================================================= */
-
 async function saveState(){
-
-  state = normalizeState(state);
-
+  state=normalizeState(state);
   saveLocal();
-
   renderStore();
+  renderPlayers();
 
   if(cloudReady){
-
     try{
-
-      await db.ref("vyro01").set(state);
-
+      await db.ref("azmourAcademy").set(state);
     }catch(e){
-
       console.error(e);
-
-      notify(
-        "Cloud save failed. Check Firebase permissions."
-      );
-
+      notify("Cloud save failed.");
     }
-
   }
 
   updateNotice();
-
 }
-
-
-/* =========================================================
-   SETTINGS / BRAND
-   ========================================================= */
 
 function renderSettings(){
+  const s=state.settings;
 
-  const s = state.settings;
+  $("heroTag").textContent=s.heroTag;
+  $("heroTitle").innerHTML=esc(s.heroTitle)
+    .replace(/AZMOUR/g,'AZMOUR')
+    .replace(/FOOTBALL ACADEMY/,'<span>FOOTBALL ACADEMY</span>');
 
-  $("heroTag").textContent =
-    s.heroTag;
+  $("heroDescription").textContent=s.heroDescription;
+  $("shopTitle").textContent=s.shopTitle;
+  $("shopDescription").textContent=s.shopDescription;
+  $("footerText").textContent=s.footerText;
 
-  $("heroTitle").innerHTML =
-    esc(s.heroTitle)
-      .replace(
-        /\b(FOOTBALL|ACADEMY|AZMOUR)\b/gi,
-        match =>
-          match.toUpperCase()==="FOOTBALL"
-            ? `<span>${esc(match)}</span>`
-            : esc(match)
-      );
+  document.title=
+    (s.heroTitle||"AZMOUR FOOTBALL ACADEMY")+" | Official Academy";
 
-  $("heroDescription").textContent =
-    s.heroDescription;
-
-  $("heroSignature").textContent =
-    s.heroSignature ||
-    defaults.settings.heroSignature;
-
-  $("shopTitle").textContent =
-    s.shopTitle;
-
-  $("shopDescription").textContent =
-    s.shopDescription;
-
-  $("footerText").textContent =
-    s.footerText;
-
-  document.title =
-    (s.heroTitle || "AZMOUR FOOTBALL ACADEMY") +
-    " | Official Store";
-
-
-  const logo =
-    imageURL(s.logo);
+  const headerLogo=$("headerLogo");
+  const heroLogo=$("heroLogo");
+  const logo=imageURL(s.academyLogo);
 
   if(logo){
+    headerLogo.src=logo;
+    headerLogo.classList.add("show");
 
-    $("headerLogo").src = logo;
-    $("headerLogo").classList.remove("hidden");
-
-    $("heroLogo").src = logo;
-    $("heroLogo").classList.remove("hidden");
-
+    heroLogo.src=logo;
+    heroLogo.classList.remove("hidden");
   }else{
-
-    $("headerLogo").classList.add("hidden");
-    $("heroLogo").classList.add("hidden");
-
+    headerLogo.classList.remove("show");
+    heroLogo.classList.add("hidden");
   }
-
 }
 
-
-/* =========================================================
-   PAGE NAVIGATION
-   ========================================================= */
-
 function showPage(page){
+  $("homePage").classList.toggle("hidden",page!=="home");
+  $("shopPage").classList.toggle("hidden",page!=="shop");
+  $("analysisPage").classList.toggle("hidden",page!=="analysis");
+  $("adminPage").classList.toggle("hidden",page!=="admin");
 
-  $("homePage")
-    .classList.toggle(
-      "hidden",
-      page!=="home"
-    );
-
-  $("shopPage")
-    .classList.toggle(
-      "hidden",
-      page!=="shop"
-    );
-
-  $("adminPage")
-    .classList.toggle(
-      "hidden",
-      page!=="admin"
-    );
-
-
-  if(page==="shop")
-    renderStore();
-
-  if(page==="admin" && loggedIn)
-    renderAdmin();
-
+  if(page==="shop")renderStore();
+  if(page==="analysis")renderPlayers();
+  if(page==="admin" && loggedIn)renderAdmin();
 
   window.scrollTo({
     top:0,
     behavior:"smooth"
   });
-
 }
 
-
-/* =========================================================
-   ADMIN LOGIN
-   ========================================================= */
-
-function openParameters(){
-
+function openAdmin(){
   if(loggedIn){
-
     showPage("admin");
-
     return;
-
   }
 
-  $("passwordInput").value = "";
-
-  $("passwordOverlay")
-    .classList.remove("hidden");
-
+  $("passwordInput").value="";
+  $("passwordOverlay").classList.remove("hidden");
+  setTimeout(()=>$("passwordInput").focus(),100);
 }
-
 
 function closePassword(){
-
-  $("passwordOverlay")
-    .classList.add("hidden");
-
+  $("passwordOverlay").classList.add("hidden");
 }
-
 
 function login(e){
-
   e.preventDefault();
 
-  if(
-    $("passwordInput").value !==
-    STAFF_PASSWORD
-  ){
-
+  if($("passwordInput").value!==STAFF_PASSWORD){
     notify("Incorrect password.");
-
     return;
-
   }
 
-  loggedIn = true;
-
+  loggedIn=true;
   closePassword();
-
   showPage("admin");
-
-  notify("Welcome to the academy control panel.");
-
+  notify("Welcome to AZMOUR admin.");
 }
-
 
 function logout(){
-
-  loggedIn = false;
-
-  editingProduct = null;
-
+  loggedIn=false;
+  editingProduct=null;
+  editingPlayer=null;
   showPage("home");
-
 }
-
 
 /* =========================================================
    STORE
-   ========================================================= */
+========================================================= */
 
 function renderStore(){
-
   renderSettings();
 
-  const list =
-    state.products.filter(
-      p => p && p.active!==false
-    );
+  const list=state.products.filter(
+    p=>p && p.active!==false
+  );
 
-  $("productsGrid").innerHTML =
-    list.length
+  $("productsGrid").innerHTML=list.length
+    ? list.map((p,index)=>{
 
-      ? list.map(
-          (p,index)=>productCardHTML(
-            p,index
-          )
-        ).join("")
+      const totalStock=stockOf(p);
+      const sold=totalStock<=0;
 
-      :
+      const stockClass=
+        sold ? "sold" :
+        totalStock<=3 ? "low" : "";
 
-        `<div class="empty">
-          No products available yet.
-        </div>`;
+      const stockText=
+        sold
+        ? "OUT OF STOCK"
+        : totalStock<=3
+          ? `ONLY ${totalStock} LEFT`
+          : `${totalStock} AVAILABLE`;
 
+      const img=imageURL(p.image);
+
+      const promo=
+        p.promo===true
+        ? `<div>
+            <span class="promo-old">${money(p.oldPrice)}</span>
+            <span class="promo-new">${money(p.price)}</span>
+           </div>`
+        : `<div class="price">${money(p.price)}</div>`;
+
+      return `
+      <article class="product">
+
+        <div class="product-image"
+             onclick="openProductDetails('${esc(p.id)}')">
+
+          ${
+            img
+            ? `<img src="${esc(img)}"
+                    alt="${esc(p.name)}"
+                    loading="lazy">`
+            : `<div style="
+                width:100%;
+                height:100%;
+                display:grid;
+                place-items:center;
+                color:#697585;
+                font-size:10px;
+                letter-spacing:1px;">
+                PRODUCT IMAGE
+              </div>`
+          }
+
+        </div>
+
+        <div class="product-info">
+
+          <h3>${esc(p.name)}</h3>
+
+          <div class="description">
+            ${esc(p.description||"")}
+          </div>
+
+          ${promo}
+
+          <div class="stock ${stockClass}">
+            ${stockText}
+          </div>
+
+          ${
+            sizeSummary(p)
+            ? `<div class="sizes-mini">
+                 SIZES · ${esc(sizeSummary(p))}
+               </div>`
+            : ""
+          }
+
+          <button
+            class="btn ${sold?"outline":""}"
+            ${sold?"disabled":""}
+            onclick="openOrder('${esc(p.id)}')">
+
+            ${sold?"SOLD OUT":"ORDER NOW"}
+
+          </button>
+
+        </div>
+
+      </article>
+      `;
+    }).join("")
+    :
+    `<div class="empty">
+      No products available yet.
+    </div>`;
 }
-
-
-function productCardHTML(p,index){
-
-  const stock = stockOf(p);
-
-  const sold =
-    stock<=0;
-
-  const stockClass =
-    sold
-      ? "sold"
-      : stock<=3
-        ? "low"
-        : "";
-
-  const stockText =
-    sold
-      ? "OUT OF STOCK"
-      : stock<=3
-        ? `ONLY ${stock} LEFT`
-        : `${stock} AVAILABLE`;
-
-  const img =
-    imageURL(p.image);
-
-  const sizes =
-    normalizeSizes(p);
-
-  const availableSizes =
-    SIZES.filter(
-      s=>sizes[s]>0
-    );
-
-
-  return `
-  <article
-    class="product"
-    style="animation-delay:${Math.min(index,8)*.045}s">
-
-    <div
-      class="product-image"
-      role="button"
-      tabindex="0"
-      onclick="openProductDetails('${esc(p.id)}')"
-      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetails('${esc(p.id)}')}">
-
-      ${
-        img
-          ?
-            `<img
-              src="${esc(img)}"
-              alt="${esc(p.name)}"
-              loading="lazy">`
-
-          :
-
-            `<div style="
-              height:100%;
-              display:grid;
-              place-items:center;
-              color:#59616b;
-              font-size:10px;
-              letter-spacing:1px;
-              font-weight:800">
-              PRODUCT IMAGE
-            </div>`
-      }
-
-      <span class="image-hint">
-        ⌕
-      </span>
-
-    </div>
-
-
-    <div class="product-info">
-
-      <h3>
-        ${esc(p.name)}
-      </h3>
-
-      <div class="description">
-        ${esc(p.description || "")}
-      </div>
-
-
-      ${
-        p.promo
-          ?
-            `
-            <div class="price promo">
-
-              <span class="old-price">
-                ${money(p.oldPrice)}
-              </span>
-
-              <span class="new-price">
-                ${money(p.price)}
-              </span>
-
-            </div>
-            `
-
-          :
-
-            `
-            <div class="price">
-              ${money(p.price)}
-            </div>
-            `
-      }
-
-
-      ${
-        availableSizes.length
-          ?
-            `
-            <div class="sizes-mini">
-              ${
-                availableSizes
-                  .map(
-                    s =>
-                      `<span class="size-mini">
-                        ${s}
-                      </span>`
-                  )
-                  .join("")
-              }
-            </div>
-            `
-          :
-            ""
-      }
-
-
-      <div class="stock ${stockClass}">
-        ${stockText}
-      </div>
-
-
-      <button
-        class="btn ${sold?"outline":""}"
-        ${sold?"disabled":""}
-        onclick="openOrder('${esc(p.id)}')">
-
-        ${
-          sold
-            ? "SOLD OUT"
-            : "ORDER NOW"
-        }
-
-      </button>
-
-    </div>
-
-  </article>
-  `;
-
-}
-
-
-/* =========================================================
-   PRODUCT DETAILS
-   ========================================================= */
 
 function openProductDetails(id){
-
-  const p =
-    state.products.find(
-      x =>
-        x.id===id &&
-        x.active!==false
-    );
+  const p=state.products.find(
+    x=>x.id===id && x.active!==false
+  );
 
   if(!p){
-
     notify("Product unavailable.");
-
     return;
-
   }
 
-  const stock =
-    stockOf(p);
+  const totalStock=stockOf(p);
+  const img=imageURL(p.image);
 
-  const sold =
-    stock<=0;
+  let priceHTML=
+    p.promo===true
+    ? `<div>
+        <span class="promo-old">${money(p.oldPrice)}</span>
+        <span class="promo-new">${money(p.price)}</span>
+       </div>`
+    : `<div class="detail-price">${money(p.price)}</div>`;
 
-  const img =
-    imageURL(p.image);
+  let sizesHTML="";
 
-  const sizes =
-    normalizeSizes(p);
+  if(p.enableSizes){
+    sizesHTML=`
+      <div style="margin:22px 0">
+        <div class="eyebrow" style="margin-bottom:9px">
+          AVAILABLE SIZES
+        </div>
 
-  const availableSizes =
-    SIZES.filter(
-      s=>sizes[s]>0
-    );
+        <div style="
+          display:flex;
+          gap:7px;
+          flex-wrap:wrap">
 
+          ${SIZES.map(s=>`
+            <span style="
+              border:1px solid #293544;
+              background:#090d12;
+              padding:8px 12px;
+              border-radius:9px;
+              font-size:10px;
+              font-weight:900">
+              ${s} · ${stockForSize(p,s)}
+            </span>
+          `).join("")}
 
-  $("productDetailContent").innerHTML = `
+        </div>
+      </div>
+    `;
+  }
+
+  $("productDetailContent").innerHTML=`
 
     <div class="detail-image">
 
       <button
         class="close-detail"
-        type="button"
         onclick="closeProductDetails()">
         ×
       </button>
 
-
       ${
         img
-          ?
-
-            `<img
-              src="${esc(img)}"
-              alt="${esc(p.name)}">`
-
-          :
-
-            `<div style="
-              height:100%;
-              min-height:220px;
-              display:grid;
-              place-items:center;
-              color:#59616b;
-              font-size:10px;
-              font-weight:800;
-              letter-spacing:1px">
-              PRODUCT IMAGE
-            </div>`
+        ? `<img src="${esc(img)}"
+                alt="${esc(p.name)}">`
+        : `<div style="
+            color:#687587;
+            font-size:10px;">
+            PRODUCT IMAGE
+          </div>`
       }
 
     </div>
-
 
     <div class="detail-content">
 
       <div class="eyebrow">
-        AZMOUR FOOTBALL ACADEMY · PRODUCT
+        AZMOUR FOOTBALL ACADEMY
       </div>
 
+      <h2>${esc(p.name)}</h2>
 
-      <h2>
-        ${esc(p.name)}
-      </h2>
+      ${priceHTML}
 
-
-      ${
-        p.promo
-
-          ?
-
-            `
-            <div class="detail-price">
-
-              <span class="old-price">
-                ${money(p.oldPrice)}
-              </span>
-
-              <span class="new-price">
-                ${money(p.price)}
-              </span>
-
-            </div>
-            `
-
-          :
-
-            `
-            <div class="detail-price normal">
-              ${money(p.price)}
-            </div>
-            `
-      }
-
-
-      <div class="stock ${sold?"sold":stock<=3?"low":""}">
+      <div class="stock ${
+        totalStock<=0
+        ?"sold"
+        :totalStock<=3
+          ?"low"
+          :""
+      }">
         ${
-          sold
-            ? "OUT OF STOCK"
-            : `${stock} PIECE${stock===1?"":"S"} AVAILABLE`
+          totalStock<=0
+          ?"OUT OF STOCK"
+          :`${totalStock} AVAILABLE`
         }
       </div>
-
-
-      ${
-        availableSizes.length
-
-          ?
-
-            `
-            <div style="margin:15px 0">
-
-              <div
-                class="eyebrow"
-                style="letter-spacing:1px">
-                AVAILABLE SIZES
-              </div>
-
-              <div class="sizes-mini" style="margin-top:8px">
-
-                ${
-                  availableSizes
-                    .map(
-                      s =>
-                        `<span class="size-mini">
-                          ${s} · ${sizes[s]}
-                        </span>`
-                    )
-                    .join("")
-                }
-
-              </div>
-
-            </div>
-            `
-
-          :
-
-            ""
-      }
-
 
       <div class="detail-description">
         ${esc(
           p.description ||
-          "No additional description available."
+          "Official Azmour Football Academy product."
         )}
       </div>
 
+      ${sizesHTML}
+
+      ${
+        p.enableNumber
+        ? `<div style="
+             margin:18px 0;
+             color:#8793a3;
+             font-size:10px;">
+             PLAYER NUMBER AVAILABLE
+           </div>`
+        : ""
+      }
+
+      ${
+        p.enablePlayerName
+        ? `<div style="
+             margin:18px 0;
+             color:#8793a3;
+             font-size:10px;">
+             NOM DE JOUEUR AVAILABLE
+           </div>`
+        : ""
+      }
 
       <button
-        class="btn ${sold?"outline":""}"
+        class="btn ${totalStock<=0?"outline":""}"
         style="width:100%"
-        ${sold?"disabled":""}
-        onclick="closeProductDetails();openOrder('${esc(p.id)}')">
-
-        ${
-          sold
-            ? "SOLD OUT"
-            : "ORDER THIS PRODUCT"
-        }
-
+        ${totalStock<=0?"disabled":""}
+        onclick="
+          closeProductDetails();
+          openOrder('${esc(p.id)}')
+        ">
+        ${totalStock<=0?"SOLD OUT":"ORDER THIS PRODUCT"}
       </button>
-
-
-      <p class="muted"
-         style="font-size:9px;margin-top:15px;line-height:1.7">
-
-        Product availability is updated automatically
-        according to the academy inventory.
-
-      </p>
 
     </div>
   `;
 
-
-  $("productDetailOverlay")
-    .classList.remove("hidden");
-
+  $("productDetailOverlay").classList.remove("hidden");
 }
-
 
 function closeProductDetails(){
-
-  $("productDetailOverlay")
-    .classList.add("hidden");
-
+  $("productDetailOverlay").classList.add("hidden");
 }
-
 
 /* =========================================================
    ORDER
-   ========================================================= */
+========================================================= */
 
 function openOrder(id){
+  const p=state.products.find(x=>x.id===id);
 
-  const p =
-    state.products.find(
-      x=>x.id===id
-    );
-
-  if(
-    !p ||
-    p.active===false ||
-    stockOf(p)<=0
-  ){
-
+  if(!p || p.active===false || stockOf(p)<=0){
     notify("Product unavailable.");
-
     return;
-
   }
 
+  selectedProduct=id;
 
-  selectedProduct = id;
+  $("orderSummary").textContent=
+    p.name+" — "+
+    (
+      p.promo
+      ? money(p.price)
+      : money(p.price)
+    );
 
+  ["customerName",
+   "customerPhone",
+   "customerAddress",
+   "customerNotes",
+   "customerPlayerName"].forEach(id=>{
+    $(id).value="";
+  });
 
-  $("orderSummary").textContent =
-    p.name;
+  $("customerQuantity").value="1";
+  $("customerNumber").value="";
 
-
-  $("customerQuantity").value =
-    "1";
-
-
-  $("customerQuantity").max =
-    String(stockOf(p));
-
-
-  $("customerSize").value =
-    "";
-
-
-  $("customerPlayerName").value =
-    "";
-
-
-  $("customerNotes").value =
-    "";
-
-
-  $("orderStockInfo").textContent =
-    `${stockOf(p)} piece${stockOf(p)===1?"":"s"} currently available`;
-
-
-  [
-    "customerName",
-    "customerPhone",
-    "customerAddress"
-  ].forEach(
-    id => $(id).value=""
-  );
-
-
-  setupOrderOptions(p);
-
-
+  setupSizeSelector(p);
+  setupNumberSelector(p);
   updateOrderAvailability();
 
-
-  $("orderOverlay")
-    .classList.remove("hidden");
-
+  $("orderOverlay").classList.remove("hidden");
 }
 
+function setupSizeSelector(p){
+  const field=$("sizeField");
+  const select=$("customerSize");
 
-function setupOrderOptions(p){
+  if(!p.enableSizes){
+    field.classList.add("hidden");
+    select.innerHTML="";
+    return;
+  }
 
-  const sizes =
-    normalizeSizes(p);
+  field.classList.remove("hidden");
 
-
-  /*
-    SIZE
-  */
-
-  if(p.enableSize){
-
-    $("sizeField")
-      .classList.remove("hidden");
-
-    const select =
-      $("customerSize");
-
-    select.innerHTML = `
-      <option value="">
-        SELECT SIZE
+  select.innerHTML=
+    `<option value="">SELECT SIZE</option>`+
+    SIZES.map(s=>`
+      <option
+        value="${s}"
+        ${stockForSize(p,s)<=0?"disabled":""}>
+        ${s} — ${stockForSize(p,s)} available
       </option>
-
-      ${
-        SIZES.map(
-          size => `
-            <option
-              value="${size}"
-              ${sizes[size]<=0?"disabled":""}>
-              ${size}
-              ${sizes[size]>0
-                ? ` — ${sizes[size]} available`
-                : " — unavailable"}
-            </option>
-          `
-        ).join("")
-      }
-    `;
-
-  }else{
-
-    $("sizeField")
-      .classList.add("hidden");
-
-    $("customerSize").value="";
-
-  }
-
-
-  /*
-    PLAYER NUMBER
-  */
-
-  if(p.enableNumber){
-
-    $("numberField")
-      .classList.remove("hidden");
-
-    renderNumberChoices(p);
-
-  }else{
-
-    $("numberField")
-      .classList.add("hidden");
-
-    $("numberChoices").innerHTML="";
-
-  }
-
-
-  /*
-    PLAYER NAME
-  */
-
-  if(p.enablePlayerName){
-
-    $("playerNameField")
-      .classList.remove("hidden");
-
-  }else{
-
-    $("playerNameField")
-      .classList.add("hidden");
-
-  }
-
+    `).join("");
 }
 
+function setupNumberSelector(p){
+  const field=$("numberField");
+  const grid=$("numberSelector");
 
-function renderNumberChoices(p){
+  if(!p.enableNumber){
+    field.classList.add("hidden");
+    grid.innerHTML="";
+    return;
+  }
 
-  const unavailable =
-    Array.isArray(p.unavailableNumbers)
-      ? p.unavailableNumbers.map(
-          String
-        )
-      : [];
+  field.classList.remove("hidden");
 
+  const disabledNumbers=
+    Array.isArray(p.disabledNumbers)
+    ? p.disabledNumbers
+    : [];
 
-  $("numberChoices").innerHTML =
-    PLAYER_NUMBERS
-      .map(number=>{
+  grid.innerHTML=
+    Array.from({length:99},(_,i)=>i+1)
+    .map(n=>{
 
-        const disabled =
-          unavailable.includes(number);
+      const disabled=
+        disabledNumbers.includes(n);
 
-        return `
-
-          <label
-            class="number-option ${disabled?"disabled":""}">
-
-            <input
-              type="radio"
-              name="playerNumber"
-              value="${number}"
-              ${disabled?"disabled":""}>
-
-            <span>
-              ${number}
-            </span>
-
-          </label>
-        `;
-
-      })
-      .join("");
-
+      return `
+        <button
+          type="button"
+          class="number-option ${disabled?"disabled":""}"
+          ${disabled?"disabled":""}
+          onclick="choosePlayerNumber(${n})">
+          ${n}
+        </button>
+      `;
+    })
+    .join("");
 }
 
+function choosePlayerNumber(n){
+  $("customerNumber").value=String(n);
 
-function getSelectedNumber(){
-
-  const selected =
-    document.querySelector(
-      'input[name="playerNumber"]:checked'
-    );
-
-  return selected
-    ? selected.value
-    : "";
-
+  document
+    .querySelectorAll(".number-option")
+    .forEach(btn=>{
+      btn.classList.toggle(
+        "active",
+        Number(btn.textContent.trim())===n
+      );
+    });
 }
-
 
 function updateOrderAvailability(){
+  const p=state.products.find(
+    x=>x.id===selectedProduct
+  );
 
-  const p =
-    state.products.find(
-      x=>x.id===selectedProduct
-    );
+  if(!p)return;
 
-  if(!p)
-    return;
+  let available=stockOf(p);
 
+  if(p.enableSizes){
+    const size=$("customerSize").value;
 
-  let available =
-    stockOf(p);
+    if(!size){
+      $("orderStockInfo").textContent=
+        "Choose a size first.";
+      $("customerQuantity").max="0";
+      return;
+    }
 
-
-  if(p.enableSize){
-
-    const size =
-      $("customerSize").value;
-
-    if(size)
-      available =
-        stockForSize(p,size);
-    else
-      available=0;
-
+    available=stockForSize(p,size);
   }
 
+  $("customerQuantity").max=String(available);
 
-  $("customerQuantity").max =
-    String(
-      Math.max(
-        1,
-        available
-      )
-    );
-
-
-  let qty =
-    Number(
-      $("customerQuantity").value
-    ) || 1;
-
-
-  if(
-    available>0 &&
-    qty>available
-  ){
-
-    qty=available;
-
-    $("customerQuantity").value =
-      String(qty);
-
-  }
-
-
-  if(available<=0){
-
-    $("orderStockInfo").textContent =
-      p.enableSize
-        ? "Choose an available size."
-        : "OUT OF STOCK";
-
-    $("orderStockInfo").className =
-      "stock sold";
-
-  }else{
-
-    $("orderStockInfo").textContent =
-      `${available} piece${available===1?"":"s"} available for this selection`;
-
-    $("orderStockInfo").className =
-      "stock";
-
-  }
-
-
-  $("confirmOrderButton").disabled =
-    available<=0;
-
+  $("orderStockInfo").textContent=
+    available>0
+    ? `${available} available`
+    : "This option is out of stock.";
 }
-
-
-function closeOrder(){
-
-  $("orderOverlay")
-    .classList.add("hidden");
-
-  selectedProduct = null;
-
-}
-
 
 async function submitOrder(e){
-
   e.preventDefault();
 
+  const p=state.products.find(
+    x=>x.id===selectedProduct
+  );
 
-  const p =
-    state.products.find(
-      x=>x.id===selectedProduct
-    );
-
-
-  if(
-    !p ||
-    p.active===false
-  ){
-
-    notify(
-      "Product not found or unavailable."
-    );
-
+  if(!p || p.active===false){
+    notify("Product unavailable.");
     return;
-
   }
 
+  const size=
+    p.enableSizes
+    ? $("customerSize").value
+    : "";
 
-  let selectedSize = "";
-
-  if(p.enableSize){
-
-    selectedSize =
-      $("customerSize").value;
-
-    if(!SIZES.includes(selectedSize)){
-
-      notify("Please choose a size.");
-
-      return;
-
-    }
-
+  if(p.enableSizes && !size){
+    notify("Choose a size.");
+    return;
   }
 
+  const number=
+    p.enableNumber
+    ? Number($("customerNumber").value)
+    : null;
 
-  let selectedNumber = "";
-
-  if(p.enableNumber){
-
-    selectedNumber =
-      getSelectedNumber();
-
-    if(!selectedNumber){
-
-      notify(
-        "Please choose a player number."
-      );
-
-      return;
-
-    }
-
-
-    const unavailable =
-      Array.isArray(p.unavailableNumbers)
-        ? p.unavailableNumbers.map(String)
-        : [];
-
-
-    if(
-      unavailable.includes(
-        String(selectedNumber)
-      )
-    ){
-
-      notify(
-        "This player number is unavailable."
-      );
-
-      return;
-
-    }
-
+  if(p.enableNumber && (!number || number<1)){
+    notify("Choose the player number.");
+    return;
   }
 
+  const disabledNumbers=
+    Array.isArray(p.disabledNumbers)
+    ? p.disabledNumbers
+    : [];
 
-  let playerName = "";
-
-  if(p.enablePlayerName){
-
-    playerName =
-      $("customerPlayerName")
-        .value
-        .trim();
-
-    if(!playerName){
-
-      notify(
-        "Please enter the player name."
-      );
-
-      return;
-
-    }
-
+  if(p.enableNumber && disabledNumbers.includes(number)){
+    notify("This number is not available.");
+    return;
   }
 
+  const available=
+    p.enableSizes
+    ? stockForSize(p,size)
+    : stockOf(p);
 
-  const qty =
-    Number(
-      $("customerQuantity").value
-    );
-
-
-  const available =
-    p.enableSize
-      ? stockForSize(p,selectedSize)
-      : stockOf(p);
-
+  const qty=Number($("customerQuantity").value);
 
   if(
     !Number.isInteger(qty) ||
     qty<1 ||
     qty>available
   ){
-
-    notify(
-      `Only ${available} piece${available===1?"":"s"} available for this selection.`
-    );
-
-    updateOrderAvailability();
-
+    notify(`Only ${available} available.`);
     return;
-
   }
 
-
-  const customer = {
-
-    name:
-      $("customerName")
-        .value
-        .trim(),
-
-    phone:
-      $("customerPhone")
-        .value
-        .trim(),
-
-    address:
-      $("customerAddress")
-        .value
-        .trim(),
-
-    notes:
-      $("customerNotes")
-        .value
-        .trim(),
-
-    playerName:
-      playerName
-
+  const customer={
+    name:$("customerName").value.trim(),
+    phone:$("customerPhone").value.trim(),
+    address:$("customerAddress").value.trim(),
+    playerName:$("customerPlayerName").value.trim(),
+    notes:$("customerNotes").value.trim()
   };
-
 
   if(
     !customer.name ||
     !customer.phone ||
     !customer.address
   ){
-
-    notify(
-      "Complete all required fields."
-    );
-
+    notify("Complete all required fields.");
     return;
-
   }
 
-
-  const finalPrice =
-    Number(p.price)||0;
-
-
-  const orderItem = {
-
-    productId:
-      p.id,
-
-    name:
-      p.name,
-
-    price:
-      finalPrice,
-
-    oldPrice:
-      p.promo
-        ? Number(p.oldPrice)||0
-        : null,
-
-    promo:
-      !!p.promo,
-
-    quantity:
-      qty,
-
-    size:
-      selectedSize,
-
-    number:
-      selectedNumber,
-
-    playerName:
-      playerName
-
+  const item={
+    productId:p.id,
+    name:p.name,
+    price:Number(p.price)||0,
+    quantity:qty,
+    size:size||null,
+    playerNumber:number||null,
+    playerName:customer.playerName||null
   };
 
+  if(p.enableSizes){
+    p.sizes[size]=stockForSize(p,size)-qty;
+  }
 
-  const order = {
-
-    id:
-      uid(),
-
-    createdAt:
-      new Date().toISOString(),
-
-    status:
-      "New",
-
+  const order={
+    id:uid(),
+    createdAt:new Date().toISOString(),
+    status:"New",
     customer,
-
-    items:[
-      orderItem
-    ],
-
-    total:
-      finalPrice*qty,
-
-    stockDeducted:
-      true
-
+    items:[item],
+    total:(Number(p.price)||0)*qty,
+    stockDeducted:true
   };
-
-
-  /*
-    DEDUCT EXACT SIZE ONLY
-  */
-
-  if(p.enableSize){
-
-    const sizes =
-      normalizeSizes(p);
-
-    sizes[selectedSize] -= qty;
-
-    p.sizes =
-      sizes;
-
-  }else{
-
-    /*
-      Products without size selection
-      use the total stock represented by
-      the size inventory.
-    */
-
-    const sizes =
-      normalizeSizes(p);
-
-    let remaining = qty;
-
-    for(const size of SIZES){
-
-      if(remaining<=0)
-        break;
-
-      const take =
-        Math.min(
-          sizes[size],
-          remaining
-        );
-
-      sizes[size] -= take;
-      remaining -= take;
-
-    }
-
-    if(remaining>0){
-
-      notify(
-        "Inventory changed. Please try again."
-      );
-
-      return;
-
-    }
-
-    p.sizes =
-      sizes;
-
-  }
-
 
   state.orders.unshift(order);
 
-
   closeOrder();
-
 
   await saveState();
 
-
   notify(
     cloudReady
-      ? "Order submitted successfully."
-      : "Order saved on this device only."
+    ?"Order submitted successfully."
+    :"Order saved on this device."
   );
 
-
   showPage("shop");
-
 }
 
+function closeOrder(){
+  $("orderOverlay").classList.add("hidden");
+  selectedProduct=null;
+}
 
 /* =========================================================
-   NOTICE
-   ========================================================= */
+   ADMIN
+========================================================= */
 
 function updateNotice(){
+  const n=$("connectionNotice");
 
-  const n =
-    $("connectionNotice");
+  if(!n)return;
 
-  if(!n)
-    return;
-
-
-  n.textContent =
+  n.textContent=
     cloudReady
-
-      ?
-
-        "CLOUD CONNECTED — products, inventory and orders synchronize through Firebase."
-
-      :
-
-        "LOCAL MODE — configure Firebase to share products, inventory and orders across devices.";
-
+    ?"CLOUD CONNECTED — products, orders, players and academy settings synchronize through Firebase."
+    :"LOCAL MODE — Firebase is not connected. Data is stored only on this device.";
 }
 
-
-/* =========================================================
-   ADMIN TABS
-   ========================================================= */
-
 function openTab(tab){
-
-  activeTab = tab;
+  activeTab=tab;
 
   document
     .querySelectorAll("[data-tab]")
-    .forEach(
-      b =>
-        b.classList.toggle(
-          "active",
-          b.dataset.tab===tab
-        )
-    );
+    .forEach(b=>{
+      b.classList.toggle(
+        "active",
+        b.dataset.tab===tab
+      );
+    });
 
   renderAdmin();
-
 }
 
-
 function renderAdmin(){
-
-  if(!loggedIn)
-    return;
-
+  if(!loggedIn)return;
 
   updateNotice();
 
-  const c =
-    $("adminContent");
-
+  const c=$("adminContent");
 
   if(activeTab==="dashboard")
-    c.innerHTML =
-      dashboardHTML();
-
+    c.innerHTML=dashboardHTML();
 
   if(activeTab==="products")
-    c.innerHTML =
-      productsHTML();
-
+    c.innerHTML=productsHTML();
 
   if(activeTab==="orders")
-    c.innerHTML =
-      ordersHTML();
+    c.innerHTML=ordersHTML();
 
+  if(activeTab==="analysis")
+    c.innerHTML=playersAdminHTML();
 
   if(activeTab==="customize")
-    c.innerHTML =
-      customizeHTML();
-
+    c.innerHTML=customizeHTML();
 
   if(activeTab==="settings")
-    c.innerHTML =
-      settingsHTML();
-
+    c.innerHTML=settingsHTML();
 }
 
-
-/* =========================================================
-   DASHBOARD
-   ========================================================= */
-
 function dashboardHTML(){
-
-  const total =
-    state.orders.reduce(
-      (s,o)=>
-        s+(Number(o.total)||0),
-      0
-    );
-
-
-  const activeOrders =
-    state.orders.filter(
-      o=>
-        (o.status||"New")
-        !=="Cancelled"
-    ).length;
-
-
-  const totalStock =
-    state.products.reduce(
-      (s,p)=>
-        s+stockOf(p),
-      0
-    );
-
+  const revenue=
+    state.orders
+      .filter(o=>(o.status||"New")!=="Cancelled")
+      .reduce((s,o)=>s+(Number(o.total)||0),0);
 
   return `
-
     <h2>Dashboard</h2>
-
 
     <div class="stats">
 
       <div class="stat">
         <span>PRODUCTS</span>
-        <strong>
-          ${state.products.length}
-        </strong>
+        <strong>${state.products.length}</strong>
       </div>
-
 
       <div class="stat">
         <span>ORDERS</span>
-        <strong>
-          ${state.orders.length}
-        </strong>
+        <strong>${state.orders.length}</strong>
       </div>
 
-
       <div class="stat">
-        <span>ACTIVE ORDERS</span>
-        <strong>
-          ${activeOrders}
-        </strong>
+        <span>PLAYERS</span>
+        <strong>${state.players.length}</strong>
       </div>
 
-
       <div class="stat">
-        <span>TOTAL STOCK</span>
-        <strong>
-          ${totalStock}
+        <span>ORDER TOTALS</span>
+        <strong style="font-size:17px">
+          ${money(revenue)}
         </strong>
       </div>
 
     </div>
-
 
     <div class="heading">
-
-      <div>
-        <h3>Recent orders</h3>
-      </div>
-
-      <button
-        class="btn outline small"
-        onclick="openTab('orders')">
+      <h3>Recent orders</h3>
+      <button class="btn outline small"
+              onclick="openTab('orders')">
         VIEW ALL
       </button>
-
     </div>
-
 
     ${
       state.orders.length
-        ?
-
-          state.orders
-            .slice(0,5)
-            .map(orderHTML)
-            .join("")
-
-        :
-
-          `
-          <div class="empty">
-            No orders yet.
-          </div>
-          `
+      ? state.orders.slice(0,5).map(orderHTML).join("")
+      : `<div class="empty">No orders yet.</div>`
     }
 
-
-    <p>
-      <button
-        class="btn"
-        onclick="newProduct()">
+    <div style="margin-top:20px">
+      <button class="btn"
+              onclick="newProduct()">
         + ADD PRODUCT
       </button>
-    </p>
 
+      <button class="btn outline"
+              onclick="newPlayer()">
+        + ADD PLAYER
+      </button>
+    </div>
   `;
-
 }
-
 
 /* =========================================================
    PRODUCTS ADMIN
-   ========================================================= */
+========================================================= */
 
 function productsHTML(){
-
   return `
-
     <div class="heading">
-
       <h2>Products</h2>
 
-      <button
-        class="btn"
-        onclick="newProduct()">
+      <button class="btn"
+              onclick="newProduct()">
         + ADD PRODUCT
       </button>
-
     </div>
-
 
     <div id="productEditor"></div>
 
-
     ${
       state.products.length
+      ? state.products.map(p=>`
 
-        ?
+        <div class="admin-product">
 
-          state.products
-            .map(
-              p => adminProductHTML(p)
-            )
-            .join("")
+          ${
+            imageURL(p.image)
+            ? `<img src="${esc(imageURL(p.image))}" alt="">`
+            : `<div style="
+                width:58px;
+                height:68px;
+                background:#080c11;
+                border-radius:9px;
+                display:grid;
+                place-items:center;
+                color:#687587;
+                font-size:8px;">
+                IMAGE
+              </div>`
+          }
 
-        :
+          <div class="admin-product-info">
 
-          `
-          <div class="empty">
-            No products yet.
-            Add your first academy product.
+            <strong>${esc(p.name)}</strong>
+
+            <small>
+              ${
+                p.promo
+                ? `Old ${money(p.oldPrice)} · New ${money(p.price)}`
+                : money(p.price)
+              }
+            </small>
+
+            <br>
+
+            <small>
+              ${
+                p.enableSizes
+                ? "Sizes: "+esc(sizeSummary(p))
+                : "Sizes disabled"
+              }
+            </small>
+
+            <br>
+
+            <small>
+              ${
+                p.enableNumber
+                ? "Number ✓"
+                : ""
+              }
+
+              ${
+                p.enablePlayerName
+                ? " · Nom de joueur ✓"
+                : ""
+              }
+
+              ${
+                p.active===false
+                ? " · Hidden"
+                : " · Visible"
+              }
+            </small>
+
           </div>
-          `
+
+          <div class="admin-product-actions">
+
+            <button class="btn outline small"
+                    onclick="editProduct('${esc(p.id)}')">
+              EDIT
+            </button>
+
+            <button class="btn outline small"
+                    onclick="toggleProduct('${esc(p.id)}')">
+              ${p.active===false?"SHOW":"HIDE"}
+            </button>
+
+            <button class="btn danger small"
+                    onclick="deleteProduct('${esc(p.id)}')">
+              DELETE
+            </button>
+
+          </div>
+
+        </div>
+
+      `).join("")
+      : `<div class="empty">
+          No products yet.
+        </div>`
     }
-
   `;
-
 }
-
-
-function adminProductHTML(p){
-
-  const sizes =
-    normalizeSizes(p);
-
-  const img =
-    imageURL(p.image);
-
-
-  return `
-
-    <div class="admin-product">
-
-      ${
-        img
-
-          ?
-
-            `<img
-              src="${esc(img)}"
-              alt="">`
-
-          :
-
-            `
-            <div style="
-              width:65px;
-              height:78px;
-              background:#07090b;
-              border-radius:9px;
-              display:grid;
-              place-items:center;
-              color:#59616b;
-              font-size:8px">
-              IMAGE
-            </div>
-            `
-      }
-
-
-      <div class="admin-product-info">
-
-        <strong>
-          ${esc(p.name)}
-        </strong>
-
-
-        <div class="muted">
-
-          ${
-            p.promo
-              ?
-                `<span style="color:#d65a63;text-decoration:line-through">
-                  ${money(p.oldPrice)}
-                </span>
-                →
-                <span style="color:var(--green);font-weight:900">
-                  ${money(p.price)}
-                </span>`
-
-              :
-
-                money(p.price)
-          }
-
-          ·
-
-          ${
-            p.active===false
-              ? "Hidden"
-              : "Visible"
-          }
-
-        </div>
-
-
-        <div class="inventory-line">
-
-          ${
-            SIZES.map(
-              s =>
-                `
-                <span class="inventory-pill">
-                  ${s}
-                  <strong>
-                    ${sizes[s]}
-                  </strong>
-                </span>
-                `
-            ).join("")
-          }
-
-        </div>
-
-
-        <div class="muted"
-             style="margin-top:8px;font-size:9px">
-
-          ${
-            p.enableSize
-              ? "Size selection ON"
-              : "Size selection OFF"
-          }
-
-          ·
-
-          ${
-            p.enableNumber
-              ? "Number ON"
-              : "Number OFF"
-          }
-
-          ·
-
-          ${
-            p.enablePlayerName
-              ? "Nom de joueur ON"
-              : "Nom OFF"
-          }
-
-        </div>
-
-      </div>
-
-
-      <div class="admin-product-actions">
-
-        <button
-          class="btn outline small"
-          onclick="editProduct('${esc(p.id)}')">
-          EDIT
-        </button>
-
-
-        <button
-          class="btn outline small"
-          onclick="toggleProduct('${esc(p.id)}')">
-
-          ${
-            p.active===false
-              ? "SHOW"
-              : "HIDE"
-          }
-
-        </button>
-
-
-        <button
-          class="btn danger small"
-          onclick="deleteProduct('${esc(p.id)}')">
-          DELETE
-        </button>
-
-      </div>
-
-    </div>
-
-  `;
-
-}
-
-
-/* =========================================================
-   PRODUCT EDITOR
-   ========================================================= */
 
 function newProduct(){
-
-  editingProduct = null;
-
-  openTab("products");
-
-  setTimeout(
-    ()=>productEditor(null),
-    0
-  );
-
-}
-
-
-function editProduct(id){
-
-  editingProduct = id;
-
+  editingProduct=null;
   openTab("products");
 
   setTimeout(()=>{
-
-    const p =
-      state.products.find(
-        x=>x.id===id
-      );
-
-    if(p)
-      productEditor(p);
-
-  },0);
-
+    productEditor(null);
+  },30);
 }
 
+function editProduct(id){
+  editingProduct=id;
+  openTab("products");
+
+  setTimeout(()=>{
+    const p=state.products.find(x=>x.id===id);
+    if(p)productEditor(p);
+  },30);
+}
 
 function productEditor(p){
+  const root=$("productEditor");
 
-  const root =
-    $("productEditor");
+  if(!root)return;
 
-  if(!root)
-    return;
+  const sizes=normalizeSizes(p||{});
 
+  root.innerHTML=`
 
-  const sizes =
-    normalizeSizes(p);
-
-
-  const unavailableNumbers =
-    Array.isArray(p?.unavailableNumbers)
-      ? p.unavailableNumbers
-      : [];
-
-
-  root.innerHTML = `
-
-    <div
-      class="modal"
-      style="
-        width:100%;
-        max-height:none;
-        margin-bottom:22px">
+    <div class="modal"
+         style="
+         width:100%;
+         max-height:none;
+         margin-bottom:20px;">
 
       <h3>
-        ${p?"Edit product":"Add product"}
+        ${p?"EDIT PRODUCT":"ADD PRODUCT"}
       </h3>
 
+      ${
+        p?.legacyStock
+        ? `<div class="notice">
+            This product came from the old inventory system.
+            Previous stock: ${p.legacyStock}.
+            Assign the quantities manually to S / M / L / XL / XXL.
+           </div>`
+        : ""
+      }
 
-      <form
-        id="productForm"
-        onsubmit="saveProduct(event)">
-
+      <form id="productForm"
+            onsubmit="saveProduct(event)">
 
         <div class="field">
-
-          <label>
-            PRODUCT NAME *
-          </label>
-
+          <label>PRODUCT NAME *</label>
           <input
             name="name"
             required
             maxlength="120"
             value="${esc(p?.name||"")}">
-
         </div>
 
-
         <div class="field">
-
-          <label>
-            DESCRIPTION
-          </label>
-
+          <label>DESCRIPTION</label>
           <textarea
             name="description"
             maxlength="2000">${esc(p?.description||"")}</textarea>
-
         </div>
-
 
         <div class="row">
 
           <div class="field">
-
-            <label>
-              CURRENT PRICE *
-            </label>
-
+            <label>PRICE *</label>
             <input
               name="price"
               type="number"
@@ -3838,309 +2173,186 @@ function productEditor(p){
               step="0.001"
               required
               value="${Number(p?.price||0)}">
-
           </div>
 
-
           <div class="field">
-
-            <label>
-              CURRENCY
-            </label>
-
+            <label>CURRENCY</label>
             <input
               value="${esc(state.settings.currency)}"
               disabled>
-
           </div>
 
         </div>
 
+        <div class="field">
 
-        <!-- PROMO -->
+          <label>
+            SIZES INVENTORY
+          </label>
 
-        <div class="switch-row">
-
-          <div>
-
-            <div class="switch-title">
-              PROMO
-            </div>
-
-            <div class="switch-desc">
-              Show old price in red and crossed out,
-              and new price in green.
-            </div>
-
-          </div>
-
-          <input
-            id="enablePromo"
-            class="toggle"
-            type="checkbox"
-            ${p?.promo?"checked":""}
-            onchange="togglePromoEditor()">
+          <label class="check">
+            <input
+              id="enableSizes"
+              type="checkbox"
+              ${p?.enableSizes===false?"":"checked"}>
+            Enable size selection for customers
+          </label>
 
         </div>
 
+        <div class="size-grid">
 
-        <div
-          id="promoEditor"
-          class="${p?.promo?"":"hidden"}">
+          ${SIZES.map(s=>`
+
+            <div class="size-box">
+
+              <span>${s}</span>
+
+              <input
+                class="size-input"
+                data-size="${s}"
+                type="number"
+                min="0"
+                step="1"
+                value="${sizes[s]}">
+
+            </div>
+
+          `).join("")}
+
+        </div>
+
+        <div class="field">
+
+          <label>PROMO</label>
+
+          <label class="check">
+            <input
+              id="enablePromo"
+              type="checkbox"
+              ${p?.promo?"checked":""}
+              onchange="togglePromoFields()">
+            Enable promo price
+          </label>
+
+        </div>
+
+        <div id="promoFields"
+             class="${p?.promo?"":"hidden"}">
 
           <div class="field">
-
-            <label>
-              OLD PRICE
-            </label>
-
+            <label>OLD PRICE</label>
             <input
-              id="oldPriceInput"
-              name="oldPrice"
+              id="oldPrice"
               type="number"
               min="0"
               step="0.001"
               value="${Number(p?.oldPrice||0)}">
-
           </div>
 
-
-          <div class="promo-preview">
-
-            <div class="old">
-              ${
-                p?.promo
-                  ? money(p.oldPrice)
-                  : "OLD PRICE"
-              }
-            </div>
-
-            <div class="new">
-              ${
-                p
-                  ? money(p.price)
-                  : "NEW PRICE"
-              }
-            </div>
-
+          <div class="notice">
+            Customers will see the old price in red and crossed out,
+            with the new price in green underneath.
           </div>
 
         </div>
-
-
-        <!-- SIZE -->
-
-        <div class="switch-row">
-
-          <div>
-
-            <div class="switch-title">
-              SIZE SELECTION
-            </div>
-
-            <div class="switch-desc">
-              Customer must choose S, M, L, XL or XXL before ordering.
-            </div>
-
-          </div>
-
-          <input
-            id="enableSize"
-            class="toggle"
-            type="checkbox"
-            ${p?.enableSize?"checked":""}>
-
-        </div>
-
 
         <div class="field">
 
-          <label>
-            INVENTORY BY SIZE
+          <label>PLAYER NUMBER</label>
+
+          <label class="check">
+            <input
+              id="enableNumber"
+              type="checkbox"
+              ${p?.enableNumber?"checked":""}
+              onchange="toggleNumberFields()">
+            Enable player number selection
           </label>
 
-          <div class="size-grid">
-
-            ${
-              SIZES.map(
-                size => `
-
-                <div class="size-box">
-
-                  <label>
-                    ${size}
-                  </label>
-
-                  <input
-                    name="size_${size}"
-                    type="number"
-                    min="0"
-                    step="1"
-                    value="${sizes[size]}">
-
-                </div>
-
-                `
-              ).join("")
-            }
-
-          </div>
-
         </div>
 
-
-        ${
-          p?.legacyStock
-
-            ?
-
-              `
-              <div class="notice">
-
-                Legacy stock detected:
-                <strong>
-                  ${p.legacyStock}
-                </strong>
-
-                pieces.
-
-                This old stock was NOT automatically
-                assigned to a size.
-
-                Enter the exact quantities above.
-
-              </div>
-              `
-
-            :
-
-              ""
-        }
-
-
-        <!-- PLAYER NUMBER -->
-
-        <div class="switch-row">
-
-          <div>
-
-            <div class="switch-title">
-              PLAYER NUMBER
-            </div>
-
-            <div class="switch-desc">
-              Customer chooses the shirt number.
-              You can disable specific numbers.
-            </div>
-
-          </div>
-
-          <input
-            id="enableNumber"
-            class="toggle"
-            type="checkbox"
-            ${p?.enableNumber?"checked":""}>
-
-        </div>
-
-
-        <div
-          id="numberAdminArea"
-          class="${p?.enableNumber?"":"hidden"}">
+        <div id="numberAdminFields"
+             class="${p?.enableNumber?"":"hidden"}">
 
           <div class="field">
+            <label>UNAVAILABLE NUMBERS</label>
 
-            <label>
-              UNAVAILABLE NUMBERS
-            </label>
+            <div class="number-grid"
+                 id="adminNumberGrid">
+              ${Array.from({length:99},(_,i)=>i+1).map(n=>{
+
+                const disabled=
+                  Array.isArray(p?.disabledNumbers)
+                  && p.disabledNumbers.includes(n);
+
+                return `
+                  <button
+                    type="button"
+                    class="number-option ${disabled?"active":""}"
+                    onclick="toggleDisabledNumber(this,${n})">
+                    ${n}
+                  </button>
+                `;
+              }).join("")}
+            </div>
 
             <input
-              id="unavailableNumbers"
-              type="text"
-              maxlength="500"
-              value="${esc(unavailableNumbers.join(", "))}"
-              placeholder="Example: 1, 7, 10, 23">
-
-            <div class="order-note">
-              Enter numbers separated by commas.
-              These numbers will not be selectable by customers.
-            </div>
-
+              id="disabledNumbersInput"
+              type="hidden"
+              value="${esc(
+                Array.isArray(p?.disabledNumbers)
+                ? p.disabledNumbers.join(",")
+                : ""
+              )}">
           </div>
 
         </div>
-
-
-        <!-- NOM DE JOUEUR -->
-
-        <div class="switch-row">
-
-          <div>
-
-            <div class="switch-title">
-              NOM DE JOUEUR
-            </div>
-
-            <div class="switch-desc">
-              Lets the parent enter the player's name.
-              It is saved only for academy identification and is NOT printed on the shirt.
-            </div>
-
-          </div>
-
-          <input
-            id="enablePlayerName"
-            class="toggle"
-            type="checkbox"
-            ${p?.enablePlayerName?"checked":""}>
-
-        </div>
-
-
-        <!-- IMAGE -->
 
         <div class="field">
 
-          <label>
-            PRODUCT IMAGE FROM PHONE
+          <label>NOM DE JOUEUR</label>
+
+          <label class="check">
+            <input
+              id="enablePlayerName"
+              type="checkbox"
+              ${p?.enablePlayerName?"checked":""}>
+            Ask the buyer for the player name
           </label>
 
+          <div class="notice">
+            The player name is stored in the order so the academy
+            can know which player purchased a shirt.
+            It is not automatically printed on the shirt.
+          </div>
+
+        </div>
+
+        <div class="field">
+          <label>UPLOAD PRODUCT IMAGE</label>
           <input
             id="imageFile"
             type="file"
             accept="image/*">
-
         </div>
 
-
         <div class="field">
-
-          <label>
-            OR IMAGE URL
-          </label>
-
+          <label>OR IMAGE URL</label>
           <input
             name="imageUrl"
             type="url"
             value="${esc(p?.image||"")}"
             placeholder="https://...">
-
         </div>
 
-
-        <!-- ACTIVE -->
-
         <label class="check">
-
           <input
             id="productActive"
             type="checkbox"
             ${p?.active===false?"":"checked"}>
-
           Show product in store
-
         </label>
-
 
         <div class="row"
              style="margin-top:18px">
@@ -4152,7 +2364,6 @@ function productEditor(p){
             CANCEL
           </button>
 
-
           <button
             type="submit"
             class="btn">
@@ -4161,181 +2372,122 @@ function productEditor(p){
 
         </div>
 
-
       </form>
-
     </div>
-
   `;
-
-
-  togglePromoEditor();
-
-
-  const enableNumber =
-    $("enableNumber");
-
-  if(enableNumber){
-
-    enableNumber.addEventListener(
-      "change",
-      toggleNumberAdmin
-    );
-
-  }
-
 
   root.scrollIntoView({
     behavior:"smooth",
     block:"start"
   });
-
 }
 
-
-function togglePromoEditor(){
-
-  const enabled =
-    $("enablePromo") &&
-    $("enablePromo").checked;
-
-  if($("promoEditor"))
-    $("promoEditor")
-      .classList.toggle(
-        "hidden",
-        !enabled
-      );
-
-}
-
-
-function toggleNumberAdmin(){
-
-  const enabled =
-    $("enableNumber") &&
-    $("enableNumber").checked;
-
-  $("numberAdminArea")
-    ?.classList.toggle(
+function togglePromoFields(){
+  $("promoFields")
+    .classList.toggle(
       "hidden",
-      !enabled
+      !$("enablePromo").checked
     );
-
 }
 
+function toggleNumberFields(){
+  $("numberAdminFields")
+    .classList.toggle(
+      "hidden",
+      !$("enableNumber").checked
+    );
+}
 
-/* =========================================================
-   IMAGE UPLOAD
-   ========================================================= */
+function toggleDisabledNumber(btn,n){
+  btn.classList.toggle("active");
+
+  const input=$("disabledNumbersInput");
+
+  let numbers=
+    input.value
+      ? input.value
+          .split(",")
+          .map(Number)
+          .filter(Boolean)
+      : [];
+
+  if(numbers.includes(n)){
+    numbers=numbers.filter(x=>x!==n);
+  }else{
+    numbers.push(n);
+  }
+
+  numbers.sort((a,b)=>a-b);
+
+  input.value=numbers.join(",");
+}
 
 async function uploadImage(file){
-
-  if(!file)
-    return null;
-
+  if(!file)return null;
 
   if(!file.type.startsWith("image/"))
     throw Error("Choose an image file.");
 
+  if(file.size>8*1024*1024)
+    throw Error("Image must be smaller than 8 MB.");
 
-  if(file.size > 8*1024*1024)
-    throw Error(
-      "Image must be smaller than 8 MB."
-    );
+  const original=
+    await new Promise((resolve,reject)=>{
+      const reader=new FileReader();
 
+      reader.onload=()=>{
+        resolve(reader.result);
+      };
 
-  const original =
-    await new Promise(
-      (resolve,reject)=>{
+      reader.onerror=()=>{
+        reject(Error("Could not read image."));
+      };
 
-        const reader =
-          new FileReader();
+      reader.readAsDataURL(file);
+    });
 
-        reader.onload =
-          ()=>resolve(
-            reader.result
-          );
+  const img=
+    await new Promise((resolve,reject)=>{
+      const image=new Image();
 
-        reader.onerror =
-          ()=>reject(
-            Error(
-              "Could not read image."
-            )
-          );
+      image.onload=()=>{
+        resolve(image);
+      };
 
-        reader.readAsDataURL(file);
+      image.onerror=()=>{
+        reject(Error("Could not process image."));
+      };
 
-      }
-    );
+      image.src=original;
+    });
 
+  const maxSide=1100;
 
-  const img =
-    await new Promise(
-      (resolve,reject)=>{
-
-        const image =
-          new Image();
-
-        image.onload =
-          ()=>resolve(image);
-
-        image.onerror =
-          ()=>reject(
-            Error(
-              "Could not process image."
-            )
-          );
-
-        image.src =
-          original;
-
-      }
-    );
-
-
-  const maxSide =
-    1200;
-
-  const scale =
+  const scale=
     Math.min(
       1,
-      maxSide /
+      maxSide/
       Math.max(
         img.width,
         img.height
       )
     );
 
+  const canvas=document.createElement("canvas");
 
-  const canvas =
-    document.createElement(
-      "canvas"
-    );
-
-
-  canvas.width =
+  canvas.width=
     Math.max(
       1,
-      Math.round(
-        img.width*scale
-      )
+      Math.round(img.width*scale)
     );
 
-
-  canvas.height =
+  canvas.height=
     Math.max(
       1,
-      Math.round(
-        img.height*scale
-      )
+      Math.round(img.height*scale)
     );
 
-
-  const ctx =
-    canvas.getContext(
-      "2d"
-    );
-
+  const ctx=canvas.getContext("2d");
 
   ctx.drawImage(
     img,
@@ -4345,500 +2497,274 @@ async function uploadImage(file){
     canvas.height
   );
 
-
-  const blob =
-    await new Promise(
-      resolve =>
-        canvas.toBlob(
-          resolve,
-          "image/jpeg",
-          .78
-        )
+  const blob=
+    await new Promise(resolve=>
+      canvas.toBlob(
+        resolve,
+        "image/jpeg",
+        .76
+      )
     );
-
 
   if(!blob)
-    throw Error(
-      "Could not compress image."
-    );
+    throw Error("Could not compress image.");
 
+  return await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
 
-  return await new Promise(
-    (resolve,reject)=>{
+    reader.onload=()=>{
+      resolve(reader.result);
+    };
 
-      const reader =
-        new FileReader();
+    reader.onerror=()=>{
+      reject(Error("Could not prepare image."));
+    };
 
-      reader.onload =
-        ()=>resolve(
-          reader.result
-        );
-
-      reader.onerror =
-        ()=>reject(
-          Error(
-            "Could not prepare image."
-          )
-        );
-
-      reader.readAsDataURL(
-        blob
-      );
-
-    }
-  );
-
+    reader.readAsDataURL(blob);
+  });
 }
 
-
-/* =========================================================
-   SAVE PRODUCT
-   ========================================================= */
-
 async function saveProduct(e){
-
   e.preventDefault();
 
+  const form=e.target;
+  const data=new FormData(form);
+  const submit=
+    form.querySelector('[type="submit"]');
 
-  const form =
-    e.target;
-
-  const data =
-    new FormData(form);
-
-  const submit =
-    form.querySelector(
-      '[type=submit]'
-    );
-
-
-  submit.disabled =
-    true;
-
-  submit.textContent =
-    "SAVING...";
-
+  submit.disabled=true;
+  submit.textContent="SAVING...";
 
   try{
 
-    const old =
+    const old=
       state.products.find(
         p=>p.id===editingProduct
       );
 
-
-    let image =
+    let image=
       String(
         data.get("imageUrl")||""
       ).trim();
 
+    const file=
+      $("imageFile").files[0];
 
-    const file =
-      $("imageFile")
-        .files[0];
+    if(file){
+      image=await uploadImage(file);
+    }else if(old && !image){
+      image=old.image||"";
+    }
 
+    const sizes={};
 
-    if(file)
-      image =
-        await uploadImage(
-          file
-        );
+    document
+      .querySelectorAll(".size-input")
+      .forEach(input=>{
+        sizes[input.dataset.size]=
+          Math.max(
+            0,
+            Math.floor(
+              Number(input.value)||0
+            )
+          );
+      });
 
-    else if(
-      old &&
-      !image
-    )
-      image =
-        old.image || "";
+    const enableSizes=
+      $("enableSizes").checked;
 
+    const enablePromo=
+      $("enablePromo").checked;
 
-    const sizes = {};
+    const price=
+      Number(data.get("price"));
 
-
-    SIZES.forEach(size=>{
-
-      const value =
-        Number(
-          data.get(
-            "size_"+size
-          )
-        );
-
-      sizes[size] =
-        Math.max(
-          0,
-          Math.floor(
-            Number.isFinite(value)
-              ? value
-              : 0
-          )
-        );
-
-    });
-
-
-    const promo =
-      $("enablePromo")
-        .checked;
-
-
-    const price =
+    const oldPrice=
       Number(
-        data.get("price")
+        $("oldPrice")?.value||0
       );
-
-
-    const oldPrice =
-      Number(
-        data.get("oldPrice")
-      );
-
 
     if(
+      !String(data.get("name")||"").trim() ||
       !Number.isFinite(price) ||
       price<0
-    )
-      throw Error(
-        "Check the product price."
-      );
+    ){
+      throw Error("Check product name and price.");
+    }
 
+    if(enablePromo && oldPrice<=price){
+      throw Error("Promo old price must be higher than the new price.");
+    }
 
-    if(
-      promo &&
-      (
-        !Number.isFinite(oldPrice) ||
-        oldPrice<=price
-      )
-    )
-      throw Error(
-        "Promo old price must be higher than the new price."
-      );
+    const disabledNumbers=
+      $("disabledNumbersInput")?.value
+      ? $("disabledNumbersInput").value
+          .split(",")
+          .map(Number)
+          .filter(Boolean)
+      : [];
 
+    const p={
+      id:editingProduct||uid(),
 
-    const unavailableRaw =
-      $("unavailableNumbers")
-        ? $("unavailableNumbers").value
-        : "";
+      name:String(
+        data.get("name")||""
+      ).trim(),
 
+      description:String(
+        data.get("description")||""
+      ).trim(),
 
-    const unavailableNumbers =
-      [
-        ...new Set(
-          unavailableRaw
-            .split(",")
-            .map(
-              x=>
-                String(x).trim()
-            )
-            .filter(
-              x=>
-                PLAYER_NUMBERS.includes(x)
-            )
-        )
-      ];
-
-
-    const p = {
-
-      id:
-        editingProduct ||
-        uid(),
-
-      name:
-        String(
-          data.get("name")||""
-        ).trim(),
-
-      description:
-        String(
-          data.get("description")||""
-        ).trim(),
-
-      price:
-
-        price,
-
-      promo:
-
-        promo,
+      price,
 
       oldPrice:
+        enablePromo
+        ? oldPrice
+        : null,
 
-        promo
-          ? oldPrice
-          : null,
+      promo:enablePromo,
 
-      sizes:
+      sizes,
 
-        sizes,
-
-      enableSize:
-
-        $("enableSize")
-          .checked,
+      enableSizes,
 
       enableNumber:
+        $("enableNumber").checked,
 
-        $("enableNumber")
-          .checked,
-
-      unavailableNumbers:
-
-        $("enableNumber")
-          .checked
-            ? unavailableNumbers
-            : [],
+      disabledNumbers,
 
       enablePlayerName:
+        $("enablePlayerName").checked,
 
-        $("enablePlayerName")
-          .checked,
-
-      image:
-
-        image,
+      image,
 
       active:
-
-        $("productActive")
-          .checked,
+        $("productActive").checked,
 
       createdAt:
-
         old?.createdAt ||
         new Date().toISOString(),
 
       updatedAt:
-
         new Date().toISOString()
-
     };
-
-
-    if(!p.name)
-      throw Error(
-        "Product name is required."
-      );
-
-
-    /*
-      CHECK ACTIVE ORDERS.
-      Inventory cannot be lowered beneath
-      already reserved stock for the exact size.
-    */
-
-    const reserved =
-      {};
-
-    SIZES.forEach(
-      s => reserved[s]=0
-    );
-
-
-    state.orders.forEach(o=>{
-
-      if(
-        !o.stockDeducted ||
-        (o.status||"New")==="Cancelled"
-      )
-        return;
-
-
-      (o.items||[])
-        .forEach(item=>{
-
-          if(
-            item.productId!==p.id
-          )
-            return;
-
-
-          const qty =
-            Number(
-              item.quantity
-            ) || 0;
-
-
-          if(
-            item.size &&
-            SIZES.includes(
-              item.size
-            )
-          ){
-
-            reserved[
-              item.size
-            ] += qty;
-
-          }
-
-        });
-
-    });
-
-
-    for(const size of SIZES){
-
-      if(
-        sizes[size] <
-        reserved[size]
-      ){
-
-        throw Error(
-          `${size} stock cannot be lower than ${reserved[size]} pieces already reserved by active orders.`
-        );
-
-      }
-
-    }
-
 
     if(old){
 
-      if(
-        old.legacyStock &&
-        !p.legacyStock
-      ){
+      const activeReserved=
+        state.orders.reduce((sum,o)=>{
 
-        p.legacyStock =
-          0;
+          if(
+            !o.stockDeducted ||
+            (o.status||"New")==="Cancelled"
+          ){
+            return sum;
+          }
 
+          return sum+
+            (o.items||[])
+            .reduce((n,i)=>{
+
+              if(i.productId!==old.id)
+                return n;
+
+              if(!i.size)
+                return n;
+
+              return n+
+                (Number(i.quantity)||0);
+
+            },0);
+
+        },0);
+
+      if(stockOf(p)<activeReserved){
+        throw Error(
+          `Total stock cannot be lower than ${activeReserved} pieces reserved by active orders.`
+        );
       }
 
-
-      state.products =
+      state.products=
         state.products.map(
-          x =>
-            x.id===old.id
-              ? p
-              : x
+          x=>x.id===old.id?p:x
         );
 
     }else{
-
       state.products.unshift(p);
-
     }
 
-
-    editingProduct = null;
-
+    editingProduct=null;
 
     await saveState();
 
-
     renderAdmin();
-
 
     notify(
       cloudReady
-        ? "Product saved and synchronized."
-        : "Product saved locally."
+      ?"Product saved and synchronized."
+      :"Product saved locally."
     );
-
 
   }catch(err){
 
     notify(
-      err.message ||
+      err.message||
       "Could not save product."
     );
 
-    submit.disabled =
-      false;
-
-    submit.textContent =
-      "SAVE PRODUCT";
-
+    submit.disabled=false;
+    submit.textContent="SAVE PRODUCT";
   }
-
 }
-
-
-/* =========================================================
-   TOGGLE PRODUCT
-   ========================================================= */
 
 async function toggleProduct(id){
+  const p=state.products.find(x=>x.id===id);
 
-  const p =
-    state.products.find(
-      x=>x.id===id
-    );
+  if(!p)return;
 
-  if(!p)
-    return;
-
-
-  p.active =
-    p.active===false;
-
+  p.active=p.active===false;
 
   await saveState();
-
   renderAdmin();
-
 }
 
-
-/* =========================================================
-   DELETE PRODUCT
-   ========================================================= */
-
 async function deleteProduct(id){
-
-  const p =
-    state.products.find(
-      x=>x.id===id
-    );
-
+  const p=state.products.find(x=>x.id===id);
 
   if(
     !p ||
     !confirm(
       "Delete "+p.name+"?"
     )
-  )
+  ){
     return;
+  }
 
-
-  state.products =
+  state.products=
     state.products.filter(
       x=>x.id!==id
     );
 
-
   await saveState();
-
   renderAdmin();
 
-  notify(
-    "Product deleted."
-  );
-
+  notify("Product deleted.");
 }
 
-
 /* =========================================================
-   ORDERS
-   ========================================================= */
+   ORDERS ADMIN
+========================================================= */
 
 function ordersHTML(){
-
   return `
-
     <div class="heading">
 
       <div>
-
         <h2>Orders</h2>
-
         <p class="muted">
           ${state.orders.length} orders
         </p>
-
       </div>
-
 
       <button
         class="btn outline small"
@@ -4848,12 +2774,8 @@ function ordersHTML(){
 
     </div>
 
-
     <div class="field">
-
-      <label>
-        FILTER
-      </label>
+      <label>FILTER</label>
 
       <select
         id="orderFilter"
@@ -4863,326 +2785,205 @@ function ordersHTML(){
           All orders
         </option>
 
-        ${
-          ["New","Confirmed","Shipped","Completed","Cancelled"]
-            .map(
-              s => `
-                <option value="${s}">
-                  ${
-                    {
-                      New:"انتظار",
-                      Confirmed:"تم",
-                      Shipped:"تم",
-                      Completed:"تم",
-                      Cancelled:"رفض"
-                    }[s]
-                  }
-                </option>
-              `
-            )
-            .join("")
-        }
+        <option value="New">
+          انتظار
+        </option>
+
+        <option value="Confirmed">
+          تم
+        </option>
+
+        <option value="Cancelled">
+          رفض
+        </option>
 
       </select>
-
     </div>
-
 
     <div id="ordersList">
 
       ${
         state.orders.length
-
-          ?
-
-            state.orders
-              .map(
-                orderHTML
-              )
-              .join("")
-
-          :
-
-            `
-            <div class="empty">
-              No orders yet.
-            </div>
-            `
+        ? state.orders
+            .map(orderHTML)
+            .join("")
+        : `<div class="empty">
+            No orders yet.
+           </div>`
       }
 
     </div>
-
   `;
-
 }
 
-
 function orderHTML(o){
-
-  const c =
-    o.customer || {};
-
-  const items =
+  const c=o.customer||{};
+  const items=
     Array.isArray(o.items)
-      ? o.items
-      : [];
+    ? o.items
+    : [];
 
+  const status=
+    o.status||"New";
 
-  const status =
-    o.status || "New";
+  const done=
+    ["Confirmed","Shipped","Completed"]
+      .includes(status);
 
-
-  const done =
-    [
-      "Confirmed",
-      "Shipped",
-      "Completed"
-    ].includes(status);
-
-
-  const rejected =
+  const rejected=
     status==="Cancelled";
 
-
-  const label =
+  const label=
     rejected
-      ? "رفض"
-      : done
-        ? "تم"
-        : "انتظار";
+    ? "رفض"
+    : done
+      ? "تم"
+      : "انتظار";
 
-
-  const badgeClass =
+  const badgeClass=
     rejected
-      ? "status-reject"
-      : done
-        ? "status-done"
-        : "status-wait";
-
+    ? "badge-red"
+    : done
+      ? "badge-green"
+      : "badge-orange";
 
   return `
-
-    <div
-      class="order-card"
-      data-status="${esc(status)}">
-
+    <div class="order-card"
+         data-status="${esc(status)}">
 
       <div class="order-top">
 
         <strong>
-          طلب رقم #${esc(o.id)}
+          ORDER #${esc(o.id)}
         </strong>
 
-        <span
-          class="badge ${badgeClass}">
+        <span class="badge ${badgeClass}">
           ${label}
         </span>
 
       </div>
 
-
-      <p
-        class="muted"
-        style="
-          font-size:9px;
-          font-weight:700">
-
+      <p class="muted"
+         style="font-size:9px">
         ${esc(
           o.createdAt
-            ? new Date(
-                o.createdAt
-              ).toLocaleString()
-            : ""
+          ? new Date(
+              o.createdAt
+            ).toLocaleString()
+          : ""
         )}
-
       </p>
 
-
       <div class="order-details">
-
 الاسم: ${esc(c.name)}
-
 رقم الهاتف: ${esc(c.phone)}
-
 العنوان: ${esc(c.address)}
-
-ملاحظات: ${esc(c.notes || "—")}
-
-${c.playerName ? `NOM DE JOUEUR: ${esc(c.playerName)}` : ""}
-
+اسم اللاعب: ${esc(c.playerName||"—")}
+ملاحظات: ${esc(c.notes||"—")}
       </div>
-
 
       <div class="order-items">
 
         ${
-          items.map(
-            i => `
+          items.map(i=>`
 
-              <div
-                style="
-                  margin-bottom:8px">
+            <div style="margin-bottom:6px">
 
-                <strong>
-                  ${esc(i.name)}
-                  ×
-                  ${Number(i.quantity)||1}
-                </strong>
+              <strong>
+                ${esc(i.name)}
+              </strong>
 
-                ${
-                  i.size
-                    ? `
-                      <span
-                        style="
-                          color:var(--blue2);
-                          font-weight:900">
-                        · SIZE ${esc(i.size)}
-                      </span>
-                      `
-                    :
-                      ""
-                }
+              × ${Number(i.quantity)||1}
 
-                ${
-                  i.number
-                    ? `
-                      <span
-                        style="
-                          color:#fff;
-                          font-weight:900">
-                        · NUMBER ${esc(i.number)}
-                      </span>
-                      `
-                    :
-                      ""
-                }
+              ${
+                i.size
+                ? ` · SIZE ${esc(i.size)}`
+                : ""
+              }
 
-                <br>
+              ${
+                i.playerNumber
+                ? ` · NUMBER ${esc(i.playerNumber)}`
+                : ""
+              }
 
-                ${
-                  i.playerName
-                    ? `
-                      <span
-                        style="
-                          color:#9fa8b3">
-                        NOM DE JOUEUR:
-                        <strong>
-                          ${esc(i.playerName)}
-                        </strong>
-                      </span>
-                      `
-                    :
-                      ""
-                }
+              ${
+                i.playerName
+                ? ` · PLAYER ${esc(i.playerName)}`
+                : ""
+              }
 
-                <br>
+              <br>
 
-                ${
-                  i.promo
-                    ? `
-                      <span
-                        style="
-                          color:#d65a63;
-                          text-decoration:line-through;
-                          font-size:10px">
-                        ${money(i.oldPrice)}
-                      </span>
+              ${money(
+                (Number(i.price)||0)*
+                (Number(i.quantity)||1)
+              )}
 
-                      <span
-                        style="
-                          color:var(--green);
-                          font-weight:900">
-                        ${money(i.price)}
-                      </span>
-                      `
+            </div>
 
-                    :
-
-                      money(
-                        (Number(i.price)||0) *
-                        (Number(i.quantity)||1)
-                      )
-                }
-
-              </div>
-
-            `
-          ).join("")
+          `).join("")
         }
 
-
-        <strong
-          style="
-            display:block;
-            margin-top:8px;
-            font-size:16px">
-
-          المجموع:
-          ${money(o.total)}
-
+        <strong style="
+          display:block;
+          margin-top:8px;
+          font-size:15px">
+          TOTAL: ${money(o.total)}
         </strong>
 
       </div>
 
-
       <div class="order-status-actions">
 
         <button
-          type="button"
           class="status-done ${done?"current":""}"
-          onclick="changeStatus('${esc(o.id)}','Confirmed')">
+          onclick="changeStatus(
+            '${esc(o.id)}',
+            'Confirmed'
+          )">
           ✓ تم
         </button>
 
-
         <button
-          type="button"
           class="status-wait ${status==="New"?"current":""}"
-          onclick="changeStatus('${esc(o.id)}','New')">
+          onclick="changeStatus(
+            '${esc(o.id)}',
+            'New'
+          )">
           ◷ انتظار
         </button>
 
-
         <button
-          type="button"
           class="status-reject ${rejected?"current":""}"
-          onclick="changeStatus('${esc(o.id)}','Cancelled')">
+          onclick="changeStatus(
+            '${esc(o.id)}',
+            'Cancelled'
+          )">
           ✕ رفض
         </button>
 
       </div>
 
-
-      <div
-        style="
-          display:flex;
-          justify-content:flex-end;
-          margin-top:12px">
+      <div style="
+        display:flex;
+        justify-content:flex-end;
+        margin-top:10px">
 
         <button
           class="btn danger small"
           onclick="deleteOrder('${esc(o.id)}')">
-          حذف الطلب
+          DELETE ORDER
         </button>
 
       </div>
 
     </div>
-
   `;
-
 }
 
-
-/* =========================================================
-   FILTER ORDERS
-   ========================================================= */
-
 function filterOrders(){
-
-  const f =
-    $("orderFilter").value;
-
+  const f=$("orderFilter").value;
 
   document
     .querySelectorAll(
@@ -5190,386 +2991,207 @@ function filterOrders(){
     )
     .forEach(card=>{
 
-      const status =
+      const status=
         card.dataset.status;
 
+      let matches=
+        f==="all"||
+        status===f;
 
-      const matches =
-        f==="all" ||
-        status===f ||
-        (
-          f==="Confirmed" &&
-          [
-            "Confirmed",
-            "Shipped",
-            "Completed"
-          ].includes(status)
-        );
-
+      if(
+        f==="Confirmed" &&
+        ["Confirmed","Shipped","Completed"]
+          .includes(status)
+      ){
+        matches=true;
+      }
 
       card.classList.toggle(
         "hidden",
         !matches
       );
-
     });
-
 }
 
-
-/* =========================================================
-   EXACT SIZE STOCK RESTORATION
-   ========================================================= */
-
-function restoreItemStock(item){
-
-  const p =
-    state.products.find(
-      x=>x.id===item.productId
-    );
-
-
-  if(!p)
-    return;
-
-
-  const qty =
-    Number(
-      item.quantity
-    ) || 0;
-
-
-  const sizes =
-    normalizeSizes(p);
-
-
-  /*
-    Exact size restoration.
-  */
-
-  if(
-    item.size &&
-    SIZES.includes(item.size)
-  ){
-
-    sizes[item.size] += qty;
-
-  }else{
-
-    /*
-      Legacy / no-size order:
-      restore quantity into the first
-      inventory bucket to avoid losing stock.
-      New orders always contain exact size
-      when size selection is enabled.
-    */
-
-    sizes.S += qty;
-
-  }
-
-
-  p.sizes =
-    sizes;
-
-}
-
-
-/* =========================================================
-   EXACT SIZE DEDUCTION
-   ========================================================= */
-
-function canDeductItemStock(item){
-
-  const p =
-    state.products.find(
-      x=>x.id===item.productId
-    );
-
-
-  if(!p)
-    return false;
-
-
-  const qty =
-    Number(
-      item.quantity
-    ) || 0;
-
-
-  if(
-    item.size &&
-    SIZES.includes(item.size)
-  ){
-
-    return stockForSize(
-      p,
-      item.size
-    ) >= qty;
-
-  }
-
-
-  return stockOf(p)>=qty;
-
-}
-
-
-function deductItemStock(item){
-
-  const p =
-    state.products.find(
-      x=>x.id===item.productId
-    );
-
-
-  if(!p)
-    return;
-
-
-  const qty =
-    Number(
-      item.quantity
-    ) || 0;
-
-
-  const sizes =
-    normalizeSizes(p);
-
-
-  if(
-    item.size &&
-    SIZES.includes(item.size)
-  ){
-
-    sizes[item.size] -= qty;
-
-  }else{
-
-    let remaining =
-      qty;
-
-
-    for(
-      const size of SIZES
-    ){
-
-      if(remaining<=0)
-        break;
-
-
-      const take =
-        Math.min(
-          sizes[size],
-          remaining
-        );
-
-
-      sizes[size] -= take;
-
-      remaining -= take;
-
-    }
-
-  }
-
-
-  p.sizes =
-    sizes;
-
-}
-
-
-/* =========================================================
-   CHANGE ORDER STATUS
-   ========================================================= */
-
-async function changeStatus(
-  id,
-  status
-){
-
-  const o =
+async function changeStatus(id,status){
+  const o=
     state.orders.find(
       x=>x.id===id
     );
 
+  if(!o)return;
 
-  if(!o)
-    return;
+  const oldStatus=
+    o.status||"New";
 
-
-  const oldStatus =
-    o.status || "New";
-
-
-  /*
-    CANCEL:
-    restore exact selected size.
-  */
-
+  /* CANCEL -> RESTORE EXACT SIZE */
   if(
     status==="Cancelled" &&
     oldStatus!=="Cancelled" &&
     o.stockDeducted
   ){
 
-    for(
-      const item of
-      (o.items||[])
-    ){
+    for(const item of o.items||[]){
 
-      restoreItemStock(
-        item
-      );
+      const p=
+        state.products.find(
+          x=>x.id===item.productId
+        );
+
+      if(!p)continue;
+
+      const qty=
+        Number(item.quantity)||0;
+
+      if(item.size){
+        const sizes=
+          normalizeSizes(p);
+
+        sizes[item.size]=
+          stockForSize(p,item.size)+qty;
+
+        p.sizes=sizes;
+      }
 
     }
 
-
-    o.stockDeducted =
-      false;
-
+    o.stockDeducted=false;
   }
 
-
-  /*
-    REACTIVATE:
-    verify exact selected size.
-  */
-
+  /* REACTIVATE -> DEDUCT EXACT SIZE */
   else if(
     oldStatus==="Cancelled" &&
     status!=="Cancelled" &&
     !o.stockDeducted
   ){
 
-    for(
-      const item of
-      (o.items||[])
-    ){
+    for(const item of o.items||[]){
 
-      if(
-        !canDeductItemStock(
-          item
-        )
-      ){
-
-        notify(
-          `Cannot reactivate order: insufficient stock for ${item.name}${item.size?` size ${item.size}`:""}.`
+      const p=
+        state.products.find(
+          x=>x.id===item.productId
         );
 
+      const qty=
+        Number(item.quantity)||0;
+
+      if(
+        !p ||
+        !item.size
+      ){
+        notify(
+          "Cannot reactivate a legacy order without a recorded size."
+        );
         renderAdmin();
-
         return;
+      }
 
+      if(
+        stockForSize(
+          p,
+          item.size
+        )<qty
+      ){
+        notify(
+          `Insufficient ${item.size} stock for ${item.name}.`
+        );
+        renderAdmin();
+        return;
       }
 
     }
 
+    for(const item of o.items||[]){
 
-    for(
-      const item of
-      (o.items||[])
-    ){
+      const p=
+        state.products.find(
+          x=>x.id===item.productId
+        );
 
-      deductItemStock(
-        item
-      );
+      const qty=
+        Number(item.quantity)||0;
 
+      if(p && item.size){
+        const sizes=
+          normalizeSizes(p);
+
+        sizes[item.size]-=qty;
+
+        p.sizes=sizes;
+      }
     }
 
-
-    o.stockDeducted =
-      true;
-
+    o.stockDeducted=true;
   }
 
-
-  o.status =
-    status;
-
+  o.status=status;
 
   await saveState();
-
   renderAdmin();
 
-  notify(
-    "Order updated."
-  );
-
+  notify("Order updated.");
 }
 
-
-/* =========================================================
-   DELETE ORDER
-   ========================================================= */
-
 async function deleteOrder(id){
-
-  const o =
+  const o=
     state.orders.find(
       x=>x.id===id
     );
-
 
   if(
     !o ||
     !confirm(
       "Delete this order permanently?"
     )
-  )
+  ){
     return;
-
-
-  /*
-    Active order:
-    restore exact inventory before deletion.
-  */
+  }
 
   if(
     o.stockDeducted &&
     (o.status||"New")!=="Cancelled"
   ){
 
-    for(
-      const item of
-      (o.items||[])
-    ){
+    for(const item of o.items||[]){
 
-      restoreItemStock(
-        item
-      );
+      const p=
+        state.products.find(
+          x=>x.id===item.productId
+        );
 
+      if(
+        p &&
+        item.size
+      ){
+
+        const sizes=
+          normalizeSizes(p);
+
+        sizes[item.size]=
+          stockForSize(
+            p,
+            item.size
+          )+
+          (Number(item.quantity)||0);
+
+        p.sizes=sizes;
+      }
     }
-
   }
 
-
-  state.orders =
+  state.orders=
     state.orders.filter(
       x=>x.id!==id
     );
 
-
   await saveState();
-
   renderAdmin();
 
-  notify(
-    "Order deleted."
-  );
-
+  notify("Order deleted.");
 }
 
-
-/* =========================================================
-   CSV EXPORT
-   ========================================================= */
-
 function exportOrders(){
-
-  const rows = [
-
+  const rows=[
     [
       "Order ID",
       "Date",
@@ -5577,320 +3199,1424 @@ function exportOrders(){
       "Name",
       "Phone",
       "Address",
-      "Notes",
       "Player Name",
+      "Notes",
       "Product",
       "Quantity",
       "Size",
-      "Number",
-      "Unit Price",
-      "Old Price",
-      "Promo",
+      "Player Number",
       "Total"
     ]
-
   ];
-
 
   state.orders.forEach(o=>{
 
-    const c =
-      o.customer || {};
+    const c=o.customer||{};
 
+    (o.items||[]).forEach(i=>{
 
-    (o.items||[])
-      .forEach(i=>{
+      rows.push([
+        o.id,
+        o.createdAt,
+        o.status,
+        c.name,
+        c.phone,
+        c.address,
+        c.playerName,
+        c.notes,
+        i.name,
+        i.quantity,
+        i.size||"",
+        i.playerNumber||"",
+        o.total
+      ]);
 
-        rows.push([
-
-          o.id,
-
-          o.createdAt,
-
-          o.status,
-
-          c.name,
-
-          c.phone,
-
-          c.address,
-
-          c.notes,
-
-          c.playerName ||
-            i.playerName ||
-            "",
-
-          i.name,
-
-          i.quantity,
-
-          i.size,
-
-          i.number,
-
-          i.price,
-
-          i.oldPrice || "",
-
-          i.promo
-            ? "YES"
-            : "NO",
-
-          (
-            Number(i.price)||0
-          ) *
-          (
-            Number(i.quantity)||1
-          )
-
-        ]);
-
-      });
+    });
 
   });
 
-
-  const csv =
+  const csv=
     rows
-      .map(
-        r =>
-          r.map(
-            v =>
-              '"' +
-              String(
-                v ?? ""
-              ).replace(
-                /"/g,
-                '""'
-              ) +
-              '"'
-          ).join(",")
+      .map(row=>
+        row
+          .map(v=>
+            '"'+
+            String(v??"")
+              .replace(/"/g,'""')+
+            '"'
+          )
+          .join(",")
       )
       .join("\r\n");
 
-
-  const url =
+  const url=
     URL.createObjectURL(
       new Blob(
         ["\ufeff"+csv],
         {
-          type:
-            "text/csv;charset=utf-8"
+          type:"text/csv;charset=utf-8"
         }
       )
     );
 
+  const a=
+    document.createElement("a");
 
-  const a =
-    document.createElement(
-      "a"
-    );
-
-  a.href =
-    url;
-
-  a.download =
+  a.href=url;
+  a.download=
     "AZMOUR_FOOTBALL_ACADEMY_ORDERS.csv";
 
   a.click();
 
-  URL.revokeObjectURL(
-    url
-  );
-
+  URL.revokeObjectURL(url);
 }
 
+/* =========================================================
+   PLAYER ANALYSIS
+========================================================= */
+
+function attendanceStatus(player){
+  const status=
+    player?.attendanceStatus||
+    "normal";
+
+  if(status==="orange")
+    return {
+      key:"orange",
+      text:"IRREGULAR ATTENDANCE",
+      dot:"dot-orange"
+    };
+
+  if(status==="red")
+    return {
+      key:"red",
+      text:"LOW ATTENDANCE",
+      dot:"dot-red"
+    };
+
+  return {
+    key:"green",
+    text:"REGULAR ATTENDANCE",
+    dot:"dot-green"
+  };
+}
+
+function playerAgeCategory(p){
+  return p.ageCategory||
+    p.category||
+    "Not specified";
+}
+
+function renderPlayers(){
+  const grid=$("playersGrid");
+
+  if(!grid)return;
+
+  if(!state.players.length){
+    grid.innerHTML=`
+      <div class="empty">
+        No player profiles available yet.
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML=
+    state.players.map(p=>{
+
+      const a=
+        attendanceStatus(p);
+
+      const img=
+        imageURL(p.image);
+
+      return `
+        <article
+          class="player-card"
+          onclick="openPlayerDetails('${esc(p.id)}')">
+
+          ${
+            img
+            ? `<img
+                 class="player-photo"
+                 src="${esc(img)}"
+                 alt="${esc(
+                   p.firstName+
+                   " "+
+                   p.lastName
+                 )}">`
+            : `<div class="player-photo"
+                    style="
+                    display:grid;
+                    place-items:center;
+                    color:#697585;
+                    font-size:10px;">
+                 PLAYER
+               </div>`
+          }
+
+          <div class="player-info">
+
+            <div class="player-name">
+              ${esc(
+                p.firstName+
+                " "+
+                p.lastName
+              )}
+            </div>
+
+            <div class="player-age">
+              ${esc(
+                playerAgeCategory(p)
+              )}
+            </div>
+
+            <div class="attendance">
+
+              <span
+                class="attendance-dot ${a.dot}">
+              </span>
+
+              ${a.text}
+
+            </div>
+
+          </div>
+
+        </article>
+      `;
+    }).join("");
+}
+
+function openPlayerDetails(id){
+  const p=
+    state.players.find(
+      x=>x.id===id
+    );
+
+  if(!p){
+    notify("Player not found.");
+    return;
+  }
+
+  const a=
+    attendanceStatus(p);
+
+  const img=
+    imageURL(p.image);
+
+  $("playerDetailContent").innerHTML=`
+
+    <div class="section"
+         style="
+         padding:25px;
+         max-width:none;
+         margin:0">
+
+      <div class="heading">
+
+        <div>
+          <div class="eyebrow">
+            AZMOUR FOOTBALL ACADEMY
+          </div>
+
+          <h2>
+            PLAYER PROFILE
+          </h2>
+        </div>
+
+        <button
+          class="btn outline small"
+          onclick="closePlayerDetails()">
+          CLOSE
+        </button>
+
+      </div>
+
+      <div class="analysis-detail">
+
+        <div class="profile-card">
+
+          ${
+            img
+            ? `<img
+                 class="profile-photo"
+                 src="${esc(img)}"
+                 alt="${esc(
+                   p.firstName+
+                   " "+
+                   p.lastName
+                 )}">`
+            : `<div class="profile-photo"
+                    style="
+                    display:grid;
+                    place-items:center;
+                    color:#687587;
+                    font-size:10px;">
+                 PLAYER PHOTO
+               </div>`
+          }
+
+          <div>
+
+            <div class="profile-name">
+              ${esc(
+                p.firstName+
+                " "+
+                p.lastName
+              )}
+            </div>
+
+            <div class="profile-category">
+              ${esc(
+                playerAgeCategory(p)
+              )}
+            </div>
+
+            <div class="profile-status">
+              <span
+                class="attendance-dot ${a.dot}">
+              </span>
+
+              ${a.text}
+            </div>
+
+            <div class="profile-data">
+
+              ${profileRow(
+                "LAST NAME",
+                p.lastName
+              )}
+
+              ${profileRow(
+                "FIRST NAME",
+                p.firstName
+              )}
+
+              ${profileRow(
+                "STRONG FOOT",
+                p.strongFoot
+              )}
+
+              ${profileRow(
+                "AGE CATEGORY",
+                playerAgeCategory(p)
+              )}
+
+              ${profileRow(
+                "DATE OF BIRTH",
+                p.birthDate
+              )}
+
+              ${profileRow(
+                "PREFERRED POSITION",
+                p.primaryPosition
+              )}
+
+              ${profileRow(
+                "SECONDARY POSITION",
+                p.secondaryPosition
+              )}
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="radar-card">
+
+          <h3>
+            PERFORMANCE ANALYSIS
+          </h3>
+
+          <p class="muted"
+             style="font-size:10px">
+            Player statistics provided by the academy.
+          </p>
+
+          <div class="radar-wrap">
+            <canvas
+              id="playerRadar"
+              width="700"
+              height="700">
+            </canvas>
+          </div>
+
+          <div class="notes">
+
+            <strong style="
+              color:#fff;
+              display:block;
+              margin-bottom:7px">
+              NOTES
+            </strong>
+
+            ${esc(
+              p.notes||
+              "No notes added."
+            )}
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  `;
+
+  $("playerDetailOverlay")
+    .classList.remove("hidden");
+
+  setTimeout(()=>{
+    drawRadar(
+      p.stats||{}
+    );
+  },30);
+}
+
+function profileRow(label,value){
+  return `
+    <div class="data-row">
+
+      <span>
+        ${label}
+      </span>
+
+      <span>
+        ${esc(
+          value||
+          "—"
+        )}
+      </span>
+
+    </div>
+  `;
+}
+
+function closePlayerDetails(){
+  $("playerDetailOverlay")
+    .classList.add("hidden");
+}
+
+function drawRadar(stats){
+  const canvas=$("playerRadar");
+
+  if(!canvas)return;
+
+  const ctx=
+    canvas.getContext("2d");
+
+  const w=canvas.width;
+  const h=canvas.height;
+
+  ctx.clearRect(0,0,w,h);
+
+  const cx=w/2;
+  const cy=h/2;
+
+  const radius=
+    Math.min(w,h)*.34;
+
+  const labels=[
+    ["Endurance","endurance"],
+    ["Speed","speed"],
+    ["Shooting Power","shootingPower"],
+    ["Shooting Accuracy","shootingAccuracy"],
+    ["Passing","passing"],
+    ["Intelligence","intelligence"],
+    ["Skill","skill"]
+  ];
+
+  const count=labels.length;
+
+  const getValue=key=>{
+    let v=Number(
+      stats?.[key]||0
+    );
+
+    return Math.max(
+      0,
+      Math.min(100,v)
+    );
+  };
+
+  ctx.font="bold 22px -apple-system,BlinkMacSystemFont,Arial";
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+
+  /* grid */
+  for(let level=20;level<=100;level+=20){
+
+    const r=
+      radius*(level/100);
+
+    ctx.beginPath();
+
+    for(let i=0;i<count;i++){
+
+      const angle=
+        -Math.PI/2+
+        i*2*Math.PI/count;
+
+      const x=
+        cx+
+        Math.cos(angle)*r;
+
+      const y=
+        cy+
+        Math.sin(angle)*r;
+
+      if(i===0)
+        ctx.moveTo(x,y);
+      else
+        ctx.lineTo(x,y);
+    }
+
+    ctx.closePath();
+
+    ctx.strokeStyle=
+      "rgba(120,145,175,.22)";
+
+    ctx.lineWidth=2;
+
+    ctx.stroke();
+  }
+
+  /* axes */
+  for(let i=0;i<count;i++){
+
+    const angle=
+      -Math.PI/2+
+      i*2*Math.PI/count;
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+      cx,
+      cy
+    );
+
+    ctx.lineTo(
+      cx+
+      Math.cos(angle)*radius,
+      cy+
+      Math.sin(angle)*radius
+    );
+
+    ctx.strokeStyle=
+      "rgba(120,145,175,.24)";
+
+    ctx.stroke();
+  }
+
+  /* player area */
+  ctx.beginPath();
+
+  labels.forEach((item,i)=>{
+
+    const angle=
+      -Math.PI/2+
+      i*2*Math.PI/count;
+
+    const value=
+      getValue(item[1]);
+
+    const r=
+      radius*(value/100);
+
+    const x=
+      cx+
+      Math.cos(angle)*r;
+
+    const y=
+      cy+
+      Math.sin(angle)*r;
+
+    if(i===0)
+      ctx.moveTo(x,y);
+    else
+      ctx.lineTo(x,y);
+  });
+
+  ctx.closePath();
+
+  ctx.fillStyle=
+    "rgba(22,119,255,.18)";
+
+  ctx.fill();
+
+  ctx.strokeStyle=
+    "#4ba3ff";
+
+  ctx.lineWidth=4;
+
+  ctx.stroke();
+
+  /* points */
+  labels.forEach((item,i)=>{
+
+    const angle=
+      -Math.PI/2+
+      i*2*Math.PI/count;
+
+    const value=
+      getValue(item[1]);
+
+    const r=
+      radius*(value/100);
+
+    const x=
+      cx+
+      Math.cos(angle)*r;
+
+    const y=
+      cy+
+      Math.sin(angle)*r;
+
+    ctx.beginPath();
+
+    ctx.arc(
+      x,
+      y,
+      7,
+      0,
+      Math.PI*2
+    );
+
+    ctx.fillStyle=
+      "#4ba3ff";
+
+    ctx.fill();
+  });
+
+  /* labels */
+  labels.forEach((item,i)=>{
+
+    const angle=
+      -Math.PI/2+
+      i*2*Math.PI/count;
+
+    const labelRadius=
+      radius+62;
+
+    const x=
+      cx+
+      Math.cos(angle)*labelRadius;
+
+    const y=
+      cy+
+      Math.sin(angle)*labelRadius;
+
+    ctx.fillStyle=
+      "#aeb9c8";
+
+    ctx.font=
+      "bold 18px -apple-system,BlinkMacSystemFont,Arial";
+
+    ctx.fillText(
+      item[0],
+      x,
+      y
+    );
+
+    ctx.fillStyle=
+      "#4ba3ff";
+
+    ctx.font=
+      "900 16px -apple-system,BlinkMacSystemFont,Arial";
+
+    ctx.fillText(
+      getValue(item[1])+"%",
+      x,
+      y+25
+    );
+  });
+}
 
 /* =========================================================
-   CUSTOMIZE
-   ========================================================= */
+   PLAYERS ADMIN
+========================================================= */
 
-function customizeHTML(){
-
-  const s =
-    state.settings;
-
-
+function playersAdminHTML(){
   return `
+    <div class="heading">
 
-    <h2>
-      Customize storefront
-    </h2>
+      <div>
+        <h2>Player Analysis</h2>
 
+        <p class="muted">
+          ${state.players.length}
+          player profiles
+        </p>
+      </div>
 
-    <div class="notice">
-
-      Everything below changes the public storefront.
-      Product options such as promo, sizes, numbers and player name
-      are managed inside each product.
+      <button
+        class="btn"
+        onclick="newPlayer()">
+        + ADD PLAYER
+      </button>
 
     </div>
 
+    <div id="playerEditor"></div>
 
-    <form
-      onsubmit="saveCustomization(event)">
+    ${
+      state.players.length
+      ? state.players
+          .map(playerAdminHTML)
+          .join("")
+      : `<div class="empty">
+          No players yet.
+         </div>`
+    }
+  `;
+}
 
+function playerAdminHTML(p){
+  const a=
+    attendanceStatus(p);
+
+  const img=
+    imageURL(p.image);
+
+  return `
+    <div class="player-admin-card">
+
+      ${
+        img
+        ? `<img
+             class="player-admin-photo"
+             src="${esc(img)}"
+             alt="">`
+        : `<div
+             class="player-admin-photo"
+             style="
+             display:grid;
+             place-items:center;
+             color:#687587;
+             font-size:8px;">
+             PLAYER
+           </div>`
+      }
+
+      <div class="player-admin-info">
+
+        <strong>
+          ${esc(
+            p.firstName+
+            " "+
+            p.lastName
+          )}
+        </strong>
+
+        <small>
+          ${esc(
+            playerAgeCategory(p)
+          )}
+        </small>
+
+        <br>
+
+        <small>
+          <span
+            class="attendance-dot ${a.dot}">
+          </span>
+
+          ${a.text}
+        </small>
+
+      </div>
+
+      <div class="admin-product-actions">
+
+        <button
+          class="btn outline small"
+          onclick="editPlayer('${esc(p.id)}')">
+          EDIT
+        </button>
+
+        <button
+          class="btn danger small"
+          onclick="deletePlayer('${esc(p.id)}')">
+          DELETE
+        </button>
+
+      </div>
+
+    </div>
+  `;
+}
+
+function newPlayer(){
+  editingPlayer=null;
+  openTab("analysis");
+
+  setTimeout(()=>{
+    playerEditor(null);
+  },30);
+}
+
+function editPlayer(id){
+  editingPlayer=id;
+  openTab("analysis");
+
+  setTimeout(()=>{
+    const p=
+      state.players.find(
+        x=>x.id===id
+      );
+
+    if(p)
+      playerEditor(p);
+  },30);
+}
+
+function playerEditor(p){
+  const root=$("playerEditor");
+
+  if(!root)return;
+
+  const stats=p?.stats||{};
+
+  root.innerHTML=`
+
+    <div class="modal"
+         style="
+         width:100%;
+         max-height:none;
+         margin-bottom:20px">
+
+      <h3>
+        ${p?"EDIT PLAYER":"ADD PLAYER"}
+      </h3>
+
+      <form
+        id="playerForm"
+        onsubmit="savePlayer(event)">
+
+        <div class="row">
+
+          <div class="field">
+            <label>FIRST NAME *</label>
+
+            <input
+              name="firstName"
+              required
+              maxlength="60"
+              value="${esc(
+                p?.firstName||""
+              )}">
+          </div>
+
+          <div class="field">
+            <label>LAST NAME *</label>
+
+            <input
+              name="lastName"
+              required
+              maxlength="60"
+              value="${esc(
+                p?.lastName||""
+              )}">
+          </div>
+
+        </div>
+
+        <div class="field">
+          <label>PLAYER PHOTO</label>
+
+          <input
+            id="playerImageFile"
+            type="file"
+            accept="image/*">
+        </div>
+
+        <div class="field">
+          <label>OR IMAGE URL</label>
+
+          <input
+            name="imageUrl"
+            type="url"
+            value="${esc(
+              p?.image||""
+            )}"
+            placeholder="https://...">
+        </div>
+
+        <div class="row">
+
+          <div class="field">
+            <label>AGE CATEGORY *</label>
+
+            <input
+              name="ageCategory"
+              required
+              maxlength="40"
+              placeholder="U17 / U16 / U15..."
+              value="${esc(
+                p?.ageCategory||""
+              )}">
+          </div>
+
+          <div class="field">
+            <label>DATE OF BIRTH</label>
+
+            <input
+              name="birthDate"
+              type="date"
+              value="${esc(
+                p?.birthDate||""
+              )}">
+          </div>
+
+        </div>
+
+        <div class="row">
+
+          <div class="field">
+            <label>STRONG FOOT</label>
+
+            <select name="strongFoot">
+
+              ${[
+                "Right",
+                "Left",
+                "Both"
+              ].map(x=>`
+                <option
+                  ${p?.strongFoot===x?"selected":""}>
+                  ${x}
+                </option>
+              `).join("")}
+
+            </select>
+          </div>
+
+          <div class="field">
+            <label>PREFERRED POSITION</label>
+
+            <input
+              name="primaryPosition"
+              maxlength="50"
+              placeholder="CM / CDM / CAM / CB..."
+              value="${esc(
+                p?.primaryPosition||""
+              )}">
+          </div>
+
+        </div>
+
+        <div class="field">
+          <label>SECONDARY POSITION</label>
+
+          <input
+            name="secondaryPosition"
+            maxlength="50"
+            value="${esc(
+              p?.secondaryPosition||""
+            )}">
+        </div>
+
+        <div class="field">
+
+          <label>ATTENDANCE</label>
+
+          <select name="attendanceStatus">
+
+            <option
+              value="normal"
+              ${(!p||p.attendanceStatus==="normal")?"selected":""}>
+              REGULAR / NORMAL
+            </option>
+
+            <option
+              value="orange"
+              ${p?.attendanceStatus==="orange"?"selected":""}>
+              IRREGULAR / ORANGE
+            </option>
+
+            <option
+              value="red"
+              ${p?.attendanceStatus==="red"?"selected":""}>
+              LOW / RED
+            </option>
+
+          </select>
+
+        </div>
+
+        <div class="notice">
+          Choose the attendance status manually.
+          Green = regular attendance,
+          Orange = attendance changed / irregular,
+          Red = frequent absence.
+        </div>
+
+        <h3 style="margin-top:25px">
+          PERFORMANCE %
+        </h3>
+
+        <p class="muted"
+           style="font-size:10px">
+          Enter values from 0% to 100%.
+        </p>
+
+        <div class="field">
+          <label>ENDURANCE</label>
+          <input
+            name="endurance"
+            type="number"
+            min="0"
+            max="100"
+            value="${Number(stats.endurance||0)}">
+        </div>
+
+        <div class="field">
+          <label>SPEED</label>
+          <input
+            name="speed"
+            type="number"
+            min="0"
+            max="100"
+            value="${Number(stats.speed||0)}">
+        </div>
+
+        <div class="field">
+          <label>SHOOTING POWER</label>
+          <input
+            name="shootingPower"
+            type="number"
+            min="0"
+            max="100"
+            value="${Number(stats.shootingPower||0)}">
+        </div>
+
+        <div class="field">
+          <label>SHOOTING ACCURACY</label>
+          <input
+            name="shootingAccuracy"
+            type="number"
+            min="0"
+            max="100"
+            value="${Number(stats.shootingAccuracy||0)}">
+        </div>
+
+        <div class="field">
+          <label>PASSING ACCURACY</label>
+          <input
+            name="passing"
+            type="number"
+            min="0"
+            max="100"
+            value="${Number(stats.passing||0)}">
+        </div>
+
+        <div class="field">
+          <label>INTELLIGENCE</label>
+          <input
+            name="intelligence"
+            type="number"
+            min="0"
+            max="100"
+            value="${Number(stats.intelligence||0)}">
+        </div>
+
+        <div class="field">
+          <label>SKILL</label>
+          <input
+            name="skill"
+            type="number"
+            min="0"
+            max="100"
+            value="${Number(stats.skill||0)}">
+        </div>
+
+        <div class="field">
+          <label>NOTES</label>
+
+          <textarea
+            name="notes"
+            maxlength="3000"
+            placeholder="Player observations...">${esc(
+              p?.notes||""
+            )}</textarea>
+        </div>
+
+        <div class="row"
+             style="margin-top:18px">
+
+          <button
+            type="button"
+            class="btn outline"
+            onclick="renderAdmin()">
+            CANCEL
+          </button>
+
+          <button
+            type="submit"
+            class="btn">
+            SAVE PLAYER
+          </button>
+
+        </div>
+
+      </form>
+    </div>
+  `;
+
+  root.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+async function savePlayer(e){
+  e.preventDefault();
+
+  const form=e.target;
+  const data=new FormData(form);
+  const submit=
+    form.querySelector(
+      '[type="submit"]'
+    );
+
+  submit.disabled=true;
+  submit.textContent="SAVING...";
+
+  try{
+
+    const old=
+      state.players.find(
+        p=>p.id===editingPlayer
+      );
+
+    let image=
+      String(
+        data.get("imageUrl")||""
+      ).trim();
+
+    const file=
+      $("playerImageFile").files[0];
+
+    if(file){
+      image=
+        await uploadImage(file);
+    }else if(old && !image){
+      image=old.image||"";
+    }
+
+    const clamp=n=>
+      Math.max(
+        0,
+        Math.min(
+          100,
+          Math.round(
+            Number(n)||0
+          )
+        )
+      );
+
+    const player={
+      id:
+        editingPlayer||uid(),
+
+      firstName:
+        String(
+          data.get("firstName")||""
+        ).trim(),
+
+      lastName:
+        String(
+          data.get("lastName")||""
+        ).trim(),
+
+      image,
+
+      ageCategory:
+        String(
+          data.get("ageCategory")||""
+        ).trim(),
+
+      birthDate:
+        String(
+          data.get("birthDate")||""
+        ),
+
+      strongFoot:
+        String(
+          data.get("strongFoot")||""
+        ),
+
+      primaryPosition:
+        String(
+          data.get("primaryPosition")||""
+        ).trim(),
+
+      secondaryPosition:
+        String(
+          data.get("secondaryPosition")||""
+        ).trim(),
+
+      attendanceStatus:
+        String(
+          data.get("attendanceStatus")||
+          "normal"
+        ),
+
+      stats:{
+        endurance:
+          clamp(data.get("endurance")),
+
+        speed:
+          clamp(data.get("speed")),
+
+        shootingPower:
+          clamp(
+            data.get(
+              "shootingPower"
+            )
+          ),
+
+        shootingAccuracy:
+          clamp(
+            data.get(
+              "shootingAccuracy"
+            )
+          ),
+
+        passing:
+          clamp(
+            data.get("passing")
+          ),
+
+        intelligence:
+          clamp(
+            data.get(
+              "intelligence"
+            )
+          ),
+
+        skill:
+          clamp(
+            data.get("skill")
+          )
+      },
+
+      notes:
+        String(
+          data.get("notes")||""
+        ).trim(),
+
+      createdAt:
+        old?.createdAt||
+        new Date().toISOString(),
+
+      updatedAt:
+        new Date().toISOString()
+    };
+
+    if(
+      !player.firstName ||
+      !player.lastName ||
+      !player.ageCategory
+    ){
+      throw Error(
+        "Complete the player name and age category."
+      );
+    }
+
+    if(old){
+
+      state.players=
+        state.players.map(
+          x=>
+            x.id===old.id
+            ?player
+            :x
+        );
+
+    }else{
+      state.players.unshift(player);
+    }
+
+    editingPlayer=null;
+
+    await saveState();
+
+    renderAdmin();
+
+    notify(
+      cloudReady
+      ?"Player profile saved and synchronized."
+      :"Player profile saved locally."
+    );
+
+  }catch(err){
+
+    notify(
+      err.message||
+      "Could not save player."
+    );
+
+    submit.disabled=false;
+    submit.textContent="SAVE PLAYER";
+  }
+}
+
+async function deletePlayer(id){
+  const p=
+    state.players.find(
+      x=>x.id===id
+    );
+
+  if(
+    !p ||
+    !confirm(
+      `Delete ${p.firstName} ${p.lastName}?`
+    )
+  ){
+    return;
+  }
+
+  state.players=
+    state.players.filter(
+      x=>x.id!==id
+    );
+
+  await saveState();
+
+  renderAdmin();
+
+  notify("Player deleted.");
+}
+
+/* =========================================================
+   CUSTOMIZE
+========================================================= */
+
+function customizeHTML(){
+  const s=state.settings;
+
+  return `
+    <h2>Customize Academy</h2>
+
+    <form onsubmit="saveCustomization(event)">
 
       <div class="field">
+        <label>ACADEMY LOGO</label>
 
-        <label>
-          HERO LABEL
-        </label>
+        <input
+          id="academyLogoFile"
+          type="file"
+          accept="image/png,image/webp,image/jpeg">
+      </div>
+
+      ${
+        imageURL(s.academyLogo)
+        ? `
+          <div class="player-form-preview">
+
+            <img
+              src="${esc(
+                imageURL(
+                  s.academyLogo
+                )
+              )}">
+
+            <div>
+              <strong>
+                Current academy logo
+              </strong>
+
+              <p class="muted"
+                 style="font-size:10px">
+                Upload a new transparent PNG to replace it.
+              </p>
+
+              <button
+                type="button"
+                class="btn danger small"
+                onclick="removeAcademyLogo()">
+                REMOVE LOGO
+              </button>
+            </div>
+
+          </div>
+        `
+        : `
+          <div class="notice">
+            No academy logo uploaded yet.
+            Upload your transparent PNG here and it will be used
+            in the header and homepage.
+          </div>
+        `
+      }
+
+      <div class="field">
+        <label>HERO LABEL</label>
 
         <input
           name="heroTag"
           maxlength="100"
-          value="${esc(s.heroTag)}">
-
+          value="${esc(
+            s.heroTag
+          )}">
       </div>
 
-
       <div class="field">
-
-        <label>
-          HERO TITLE
-        </label>
+        <label>HERO TITLE</label>
 
         <input
           name="heroTitle"
-          maxlength="100"
-          value="${esc(s.heroTitle)}">
-
+          maxlength="120"
+          value="${esc(
+            s.heroTitle
+          )}">
       </div>
 
-
       <div class="field">
-
-        <label>
-          HERO DESCRIPTION
-        </label>
+        <label>HERO DESCRIPTION</label>
 
         <textarea
           name="heroDescription"
-          maxlength="1000">${esc(s.heroDescription)}</textarea>
-
+          maxlength="1000">${esc(
+            s.heroDescription
+          )}</textarea>
       </div>
 
-
       <div class="field">
-
-        <label>
-          SMALL SIGNATURE
-        </label>
-
-        <input
-          name="heroSignature"
-          maxlength="150"
-          value="${esc(
-            s.heroSignature ||
-            defaults.settings.heroSignature
-          )}">
-
-      </div>
-
-
-      <div class="field">
-
-        <label>
-          SHOP TITLE
-        </label>
+        <label>SHOP TITLE</label>
 
         <input
           name="shopTitle"
           maxlength="100"
-          value="${esc(s.shopTitle)}">
-
+          value="${esc(
+            s.shopTitle
+          )}">
       </div>
 
-
       <div class="field">
-
-        <label>
-          SHOP DESCRIPTION
-        </label>
+        <label>SHOP DESCRIPTION</label>
 
         <textarea
           name="shopDescription"
-          maxlength="1000">${esc(s.shopDescription)}</textarea>
-
+          maxlength="1000">${esc(
+            s.shopDescription
+          )}</textarea>
       </div>
 
-
       <div class="field">
-
-        <label>
-          FOOTER / COPYRIGHT
-        </label>
+        <label>FOOTER TEXT</label>
 
         <input
           name="footerText"
           maxlength="250"
-          value="${esc(s.footerText)}">
-
+          value="${esc(
+            s.footerText
+          )}">
       </div>
-
-
-      <div class="field">
-
-        <label>
-          ACADEMY LOGO PNG / IMAGE
-        </label>
-
-        <input
-          id="logoFile"
-          type="file"
-          accept="image/png,image/webp,image/jpeg,image/*">
-
-      </div>
-
-
-      <div class="field">
-
-        <label>
-          OR LOGO IMAGE URL
-        </label>
-
-        <input
-          name="logoUrl"
-          type="url"
-          value="${esc(s.logo||"")}"
-          placeholder="https://...">
-
-      </div>
-
-
-      ${
-        imageURL(s.logo)
-
-          ?
-
-            `
-            <div
-              style="
-                width:120px;
-                height:120px;
-                border:1px solid #27303a;
-                border-radius:14px;
-                background:#07090b;
-                padding:10px;
-                margin-bottom:18px">
-
-              <img
-                src="${esc(imageURL(s.logo))}"
-                style="
-                  width:100%;
-                  height:100%;
-                  object-fit:contain">
-
-            </div>
-            `
-
-          :
-
-            ""
-      }
-
 
       <button
         class="btn"
@@ -5900,8 +4626,13 @@ function customizeHTML(){
 
     </form>
 
-
     <p style="margin-top:15px">
+
+      <button
+        class="btn outline"
+        onclick="showPage('home')">
+        PREVIEW HOME
+      </button>
 
       <button
         class="btn outline"
@@ -5910,136 +4641,140 @@ function customizeHTML(){
       </button>
 
     </p>
-
   `;
-
 }
-
 
 async function saveCustomization(e){
-
   e.preventDefault();
 
+  const d=
+    new FormData(e.target);
 
-  const form =
-    e.target;
+  const file=
+    $("academyLogoFile").files[0];
 
-  const d =
-    new FormData(form);
+  try{
 
+    if(file){
 
-  const logoFile =
-    $("logoFile")
-      ?.files[0];
+      if(
+        ![
+          "image/png",
+          "image/webp",
+          "image/jpeg"
+        ].includes(file.type)
+      ){
+        throw Error(
+          "Use PNG, WebP or JPEG."
+        );
+      }
 
+      state.settings.academyLogo=
+        await uploadAcademyLogo(file);
+    }
 
-  let logo =
-    String(
-      d.get("logoUrl")||""
-    ).trim();
+    [
+      "heroTag",
+      "heroTitle",
+      "heroDescription",
+      "shopTitle",
+      "shopDescription",
+      "footerText"
+    ].forEach(k=>{
+      state.settings[k]=
+        String(
+          d.get(k)||""
+        ).trim();
+    });
 
+    await saveState();
 
-  if(
-    logoFile
-  ){
+    renderAdmin();
 
-    logo =
-      await uploadImage(
-        logoFile
-      );
+    notify(
+      "Academy customization saved."
+    );
 
-  }else if(
-    !logo
-  ){
-
-    logo =
-      state.settings.logo ||
-      "";
-
+  }catch(err){
+    notify(
+      err.message||
+      "Could not save customization."
+    );
   }
-
-
-  [
-    "heroTag",
-    "heroTitle",
-    "heroDescription",
-    "heroSignature",
-    "shopTitle",
-    "shopDescription",
-    "footerText"
-  ].forEach(k=>{
-
-    state.settings[k] =
-      String(
-        d.get(k)||""
-      ).trim();
-
-  });
-
-
-  state.settings.logo =
-    logo;
-
-
-  await saveState();
-
-  renderAdmin();
-
-  notify(
-    "Storefront updated."
-  );
-
 }
 
+async function uploadAcademyLogo(file){
+  return await new Promise((resolve,reject)=>{
+
+    const reader=
+      new FileReader();
+
+    reader.onload=()=>{
+      resolve(
+        reader.result
+      );
+    };
+
+    reader.onerror=()=>{
+      reject(
+        Error(
+          "Could not read logo."
+        )
+      );
+    };
+
+    reader.readAsDataURL(file);
+  });
+}
+
+async function removeAcademyLogo(){
+  if(
+    !confirm(
+      "Remove academy logo?"
+    )
+  ){
+    return;
+  }
+
+  state.settings.academyLogo="";
+  await saveState();
+  renderAdmin();
+
+  notify("Academy logo removed.");
+}
 
 /* =========================================================
    SETTINGS
-   ========================================================= */
+========================================================= */
 
 function settingsHTML(){
-
   return `
-
-    <h2>
-      Settings
-    </h2>
-
+    <h2>Settings</h2>
 
     <div class="field">
-
-      <label>
-        CURRENCY
-      </label>
+      <label>CURRENCY</label>
 
       <select id="currency">
 
-        ${
-          [
-            "TND",
-            "EUR",
-            "USD",
-            "GBP",
-            "SAR",
-            "AED",
-            "DZD",
-            "MAD"
-          ]
-          .map(
-            x =>
-              `
-              <option
-                ${state.settings.currency===x?"selected":""}>
-                ${x}
-              </option>
-              `
-          )
-          .join("")
-        }
+        ${[
+          "TND",
+          "EUR",
+          "USD",
+          "GBP",
+          "SAR",
+          "AED",
+          "DZD",
+          "MAD"
+        ].map(x=>`
+          <option
+            value="${x}"
+            ${state.settings.currency===x?"selected":""}>
+            ${x}
+          </option>
+        `).join("")}
 
       </select>
-
     </div>
-
 
     <button
       class="btn"
@@ -6047,18 +4782,12 @@ function settingsHTML(){
       SAVE SETTINGS
     </button>
 
+    <hr style="
+      border:0;
+      border-top:1px solid #273342;
+      margin:25px 0">
 
-    <hr
-      style="
-        border:0;
-        border-top:1px solid #252e38;
-        margin:25px 0">
-
-
-    <h3>
-      Backup
-    </h3>
-
+    <h3>BACKUP</h3>
 
     <div class="row">
 
@@ -6068,7 +4797,6 @@ function settingsHTML(){
         EXPORT
       </button>
 
-
       <button
         class="btn outline"
         onclick="$('backupFile').click()">
@@ -6077,7 +4805,6 @@ function settingsHTML(){
 
     </div>
 
-
     <input
       id="backupFile"
       class="hidden"
@@ -6085,55 +4812,29 @@ function settingsHTML(){
       accept=".json,application/json"
       onchange="importBackup(event)">
 
-
-    <p
-      class="muted"
-      style="
-        margin-top:20px;
-        font-size:10px;
-        line-height:1.8">
-
+    <p class="muted"
+       style="margin-top:20px;font-size:10px">
       ${
         cloudReady
-
-          ?
-            "Firebase cloud synchronization is active."
-
-          :
-            "Firebase is not configured; data is limited to this browser."
+        ? "Firebase cloud synchronization is active."
+        : "Firebase is not configured or unavailable."
       }
-
     </p>
-
   `;
-
 }
-
 
 async function saveSettings(){
-
-  state.settings.currency =
+  state.settings.currency=
     $("currency").value;
 
-
   await saveState();
-
   renderAdmin();
 
-  notify(
-    "Settings saved."
-  );
-
+  notify("Settings saved.");
 }
 
-
-/* =========================================================
-   BACKUP EXPORT
-   ========================================================= */
-
 function exportBackup(){
-
-  const url =
+  const url=
     URL.createObjectURL(
       new Blob(
         [
@@ -6144,81 +4845,55 @@ function exportBackup(){
           )
         ],
         {
-          type:
-            "application/json"
+          type:"application/json"
         }
       )
     );
 
+  const a=
+    document.createElement("a");
 
-  const a =
-    document.createElement(
-      "a"
-    );
-
-  a.href =
-    url;
-
-  a.download =
-    "AZMOUR_FOOTBALL_ACADEMY_backup.json";
+  a.href=url;
+  a.download=
+    "AZMOUR_FOOTBALL_ACADEMY_BACKUP.json";
 
   a.click();
 
-  URL.revokeObjectURL(
-    url
-  );
-
+  URL.revokeObjectURL(url);
 }
 
-
-/* =========================================================
-   BACKUP IMPORT
-   ========================================================= */
-
 async function importBackup(e){
+  const f=e.target.files[0];
 
-  const f =
-    e.target.files[0];
-
-
-  if(!f)
-    return;
-
+  if(!f)return;
 
   try{
 
-    const d =
+    const d=
       JSON.parse(
         await f.text()
       );
 
-
     if(
-      !Array.isArray(
-        d.products
-      ) ||
-      !Array.isArray(
-        d.orders
-      )
-    )
+      !Array.isArray(d.products)||
+      !Array.isArray(d.orders)||
+      !Array.isArray(d.players)
+    ){
       throw Error(
         "Invalid backup."
       );
-
+    }
 
     if(
       !confirm(
-        "Replace current store data with this backup?"
+        "Replace current academy data with this backup?"
       )
-    )
+    ){
       return;
+    }
 
-
-    state =
-      normalizeState(
-        d
-      );
-
+    state=
+      normalizeState(d);
 
     await saveState();
 
@@ -6228,174 +4903,142 @@ async function importBackup(e){
       "Backup imported."
     );
 
-
   }catch(err){
 
     notify(
-      err.message ||
+      err.message||
       "Import failed."
     );
 
   }finally{
 
-    e.target.value =
-      "";
-
+    e.target.value="";
   }
-
 }
-
 
 /* =========================================================
    FIREBASE
-   ========================================================= */
+========================================================= */
 
 function loadScript(src){
-
   return new Promise(
     (resolve,reject)=>{
 
-      const s =
-        document.createElement(
-          "script"
-        );
+      const s=
+        document.createElement("script");
 
-      s.src =
-        src;
+      s.src=src;
 
-      s.onload =
-        resolve;
+      s.onload=resolve;
 
-      s.onerror =
-        ()=>reject(
+      s.onerror=()=>{
+        reject(
           Error(
             "Firebase SDK failed to load."
           )
         );
+      };
 
-      document.head.appendChild(
-        s
-      );
-
+      document.head.appendChild(s);
     }
   );
-
 }
-
 
 async function initFirebase(){
 
   if(!configured){
-
     updateNotice();
-
     return;
-
   }
-
 
   try{
 
     await loadScript(
-      SDK+"firebase-app-compat.js"
+      SDK+
+      "firebase-app-compat.js"
     );
 
     await loadScript(
-      SDK+"firebase-database-compat.js"
+      SDK+
+      "firebase-database-compat.js"
     );
 
     await loadScript(
-      SDK+"firebase-storage-compat.js"
+      SDK+
+      "firebase-storage-compat.js"
     );
 
-
-    if(!firebase.apps.length)
+    if(!firebase.apps.length){
       firebase.initializeApp(
         firebaseConfig
       );
+    }
 
-
-    db =
+    db=
       firebase.database();
 
-    storage =
+    storage=
       firebase.storage();
 
+    const ref=
+      db.ref(
+        "azmourAcademy"
+      );
 
-    const ref =
-      db.ref("vyro01");
-
-
-    const snap =
+    const snap=
       await ref.once(
         "value"
       );
 
-
-    const cloud =
+    const cloud=
       snap.val();
-
 
     if(
       cloud &&
       typeof cloud==="object"
     ){
 
-      state =
+      state=
         normalizeState(
           cloud
         );
 
     }else{
 
-      state =
-        normalizeState(
-          state
-        );
-
       await ref.set(
         state
       );
-
     }
 
-
-    cloudReady =
-      true;
-
+    cloudReady=true;
 
     saveLocal();
-
     renderStore();
-
+    renderPlayers();
     updateNotice();
-
 
     ref.on(
       "value",
       s=>{
 
-        const d =
+        const d=
           s.val();
-
 
         if(
           !d ||
           typeof d!=="object"
-        )
+        ){
           return;
+        }
 
-
-        state =
+        state=
           normalizeState(
             d
           );
 
-
         saveLocal();
-
         renderStore();
-
+        renderPlayers();
 
         if(
           loggedIn &&
@@ -6403,28 +5046,17 @@ async function initFirebase(){
             .classList
             .contains("hidden")
         ){
-
           renderAdmin();
-
         }
 
       },
-
       err=>{
+        console.error(err);
 
-        console.error(
-          err
-        );
-
-        cloudReady =
-          false;
-
+        cloudReady=false;
         updateNotice();
-
       }
-
     );
-
 
   }catch(err){
 
@@ -6433,78 +5065,83 @@ async function initFirebase(){
       err
     );
 
-    cloudReady =
-      false;
-
+    cloudReady=false;
     updateNotice();
-
   }
-
 }
 
-
 /* =========================================================
-   INITIALIZATION
-   ========================================================= */
+   INIT
+========================================================= */
 
 loadLocal();
-
-state =
-  normalizeState(
-    state
-  );
-
+renderSettings();
 renderStore();
-
+renderPlayers();
 updateNotice();
-
 initFirebase();
 
-
-/* =========================================================
-   OVERLAY EVENTS
-   ========================================================= */
-
 $("passwordOverlay")
-  .addEventListener(
-    "click",
-    e=>{
-      if(
-        e.target===
-        $("passwordOverlay")
-      )
-        closePassword();
+.addEventListener(
+  "click",
+  e=>{
+    if(
+      e.target===
+      $("passwordOverlay")
+    ){
+      closePassword();
     }
-  );
-
+  }
+);
 
 $("orderOverlay")
-  .addEventListener(
-    "click",
-    e=>{
-      if(
-        e.target===
-        $("orderOverlay")
-      )
-        closeOrder();
+.addEventListener(
+  "click",
+  e=>{
+    if(
+      e.target===
+      $("orderOverlay")
+    ){
+      closeOrder();
     }
-  );
+  }
+);
 
+$("productDetailOverlay")
+.addEventListener(
+  "click",
+  e=>{
+    if(
+      e.target===
+      $("productDetailOverlay")
+    ){
+      closeProductDetails();
+    }
+  }
+);
+
+$("playerDetailOverlay")
+.addEventListener(
+  "click",
+  e=>{
+    if(
+      e.target===
+      $("playerDetailOverlay")
+    ){
+      closePlayerDetails();
+    }
+  }
+);
 
 document.addEventListener(
   "keydown",
   e=>{
-
     if(e.key==="Escape"){
-
       closePassword();
-
       closeOrder();
-
       closeProductDetails();
-
+      closePlayerDetails();
     }
-
   }
 );
 
