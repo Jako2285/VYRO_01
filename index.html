@@ -1,353 +1,2215 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#05080d">
 <title>AZMOUR FOOTBALL ACADEMY</title>
+
 <style>
-:root{--bg:#05080d;--panel:#0c1118;--panel2:#101722;--line:#202a36;--muted:#8d98a8;--white:#f7f9fc;--blue:#1677ff;--blue2:#4ba3ff;--green:#24c779;--orange:#ff9d3d;--red:#e84b57;--yellow:#f3c84b}
+:root{
+--bg:#05080d;--panel:#0c1118;--panel2:#101722;--line:#253140;
+--muted:#8995a5;--white:#f7f9fc;--blue:#1677ff;--blue2:#4ba3ff;
+--green:#24c779;--orange:#ff9d3d;--red:#e84b57;--yellow:#f3c84b;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(circle at 50% -10%,#1677ff12,transparent 35%),var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif}
+body{margin:0;background:radial-gradient(circle at 50% -10%,rgba(22,119,255,.09),transparent 35%),var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif}
+body[dir="rtl"]{font-family:Arial,Tahoma,sans-serif}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer;transition:.18s ease}
+button{cursor:pointer;transition:.18s}
 button:active{transform:scale(.98)}
 button:disabled{opacity:.4;cursor:not-allowed}
 .hidden{display:none!important}
-header{height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#05080dee;backdrop-filter:blur(20px);z-index:50}
+img{max-width:100%}
+header{height:70px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(5,8,13,.94);backdrop-filter:blur(20px);z-index:50}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand-logo{width:42px;height:42px;object-fit:contain;display:none}
 .brand-logo.show{display:block}
-.logo-text{font-size:14px;font-weight:950;letter-spacing:1.2px}
+.logo-text{font-size:14px;font-weight:950;letter-spacing:1px}
 .logo-text span{display:block;color:var(--blue2);font-size:9px;letter-spacing:2px;margin-top:4px}
-.actions{display:flex;gap:6px}
-.btn{border:1px solid var(--blue);background:var(--blue);color:white;padding:11px 16px;font-weight:850;border-radius:11px;box-shadow:0 5px 20px #1677ff18}
+.actions{display:flex;gap:7px;align-items:center}
+.btn{border:1px solid var(--blue);background:var(--blue);color:#fff;padding:11px 16px;font-weight:850;border-radius:11px;box-shadow:0 5px 25px #1677ff18}
 .btn:hover{background:#2b87ff}
-.outline{background:#ffffff04;color:white;border-color:#34404f;box-shadow:none}
-.outline:hover{border-color:#4d617b;background:#ffffff08}
+.outline{background:#ffffff04;color:#fff;border-color:#34404f;box-shadow:none}
 .danger{background:#2a1014;color:#ff7b84;border-color:#63262d;box-shadow:none}
-.green{background:#123d2b;color:#65e4a0;border-color:#216c48}
-.small{padding:8px 11px;font-size:10px;border-radius:9px}
-.hero{min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);display:flex;align-items:center;justify-content:center;text-align:center;padding:45px 20px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 32%,#1467dc22,transparent 28%),linear-gradient(180deg,#07101c,#05080d 75%)}
-.hero:before{content:"";position:absolute;width:430px;height:430px;border:1px solid #4ba3ff1c;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 100px #1677ff10,inset 0 0 100px #1677ff08}
-.hero-content{width:min(850px,100%);position:relative;z-index:2}
-.hero-logo{width:min(155px,40vw);height:min(155px,40vw);object-fit:contain;margin:0 auto 24px;filter:drop-shadow(0 15px 40px #0009)}
+.small{padding:8px 11px;font-size:10px}
+.hero{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);display:flex;align-items:center;justify-content:center;text-align:center;padding:55px 20px;background:radial-gradient(circle at 50% 32%,#1467dc25,transparent 28%),linear-gradient(180deg,#07101c,#05080d)}
+.hero-content{width:min(850px,100%)}
+.hero-logo{width:min(145px,38vw);height:min(145px,38vw);object-fit:contain;margin:0 auto 25px}
 .eyebrow{color:#aab7c8;letter-spacing:3px;font-size:10px;font-weight:900}
-.hero h1{margin:20px 0 12px;font-size:clamp(38px,9vw,82px);line-height:.98;letter-spacing:-2px;font-weight:950}
+.hero h1{margin:20px 0 12px;font-size:clamp(38px,9vw,82px);line-height:.95;letter-spacing:-2px;font-weight:950}
 .hero h1 span{color:var(--blue2)}
 .hero p{color:#aeb8c7;max-width:650px;margin:18px auto;line-height:1.8;font-size:15px}
 .hero-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:27px}
-.section{max-width:1450px;margin:auto;padding:42px 5% 70px;min-height:70vh}
-.heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:23px}
+.section{max-width:1450px;margin:auto;padding:40px 5% 70px;min-height:70vh}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:24px}
 .heading h2{margin:7px 0 0;font-size:clamp(25px,4vw,35px);font-weight:950}
 .muted{color:var(--muted)}
-.products,.players-grid,.matches-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.product,.player-card,.match-card{background:linear-gradient(145deg,#111821,#090d12);border:1px solid #253140;border-radius:16px;overflow:hidden;transition:.2s}
-.product:hover,.player-card:hover,.match-card:hover{transform:translateY(-3px);border-color:#1677ff77}
-.product-image,.player-photo{width:100%;aspect-ratio:1/1.08;object-fit:cover;background:#111821;display:block}
-.product-image{object-fit:contain;padding:10px;cursor:pointer}
+.products,.players-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.product,.player-card{background:linear-gradient(145deg,#111821,#090d12);border:1px solid #253140;border-radius:16px;overflow:hidden;transition:.2s}
+.product:hover,.player-card:hover{transform:translateY(-3px);border-color:#1677ff88}
+.product-image{aspect-ratio:1/1.08;background:#0b1017;padding:10px;cursor:pointer}
+.product-image img{width:100%;height:100%;object-fit:contain}
 .product-info,.player-info{padding:13px}
-.product-info h3,.player-name{margin:0 0 7px;font-size:14px;font-weight:950}
-.description{color:#8995a5;font-size:11px;line-height:1.6;min-height:30px}
+.product-info h3{margin:0 0 7px;font-size:14px}
+.description{color:#8995a5;font-size:11px;line-height:1.6;min-height:32px}
 .price{font-size:18px;font-weight:950;margin:12px 0}
-.promo-old{color:#ed5d67;text-decoration:line-through;font-size:13px;margin-right:7px;font-weight:800}
+.promo-old{color:#ed5d67;text-decoration:line-through;font-size:13px;margin-inline-end:7px}
 .promo-new{color:#32d783;font-size:19px;font-weight:950}
 .stock{color:var(--green);font-size:10px;font-weight:850;margin:10px 0}
 .stock.low{color:var(--orange)}.stock.sold{color:#ff6d77}
+.sizes-mini{color:#8895a6;font-size:9px;margin-bottom:10px}
 .product-info .btn{width:100%}
 .empty{border:1px dashed #303b49;border-radius:16px;padding:35px 20px;text-align:center;color:#758091;grid-column:1/-1}
-footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:#657181;font-size:10px;letter-spacing:1px}
-.overlay{position:fixed;inset:0;background:#000c;backdrop-filter:blur(14px);z-index:100;display:flex;align-items:center;justify-content:center;padding:15px}
-.modal{width:min(500px,100%);max-height:92vh;max-height:92svh;overflow:auto;background:linear-gradient(145deg,#111821,#090d12);border:1px solid #293544;border-radius:20px;padding:22px;box-shadow:0 30px 100px #000b}
+footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:#657181;font-size:10px;letter-spacing:1px}
+.overlay{position:fixed;inset:0;background:#000c;backdrop-filter:blur(15px);z-index:100;display:flex;align-items:center;justify-content:center;padding:15px}
+.modal{width:min(500px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#111821,#090d12);border:1px solid #293544;border-radius:20px;padding:22px;box-shadow:0 30px 100px #000b}
 .modal h2{margin:0 0 8px}
-.modal.wide{width:min(1050px,100%);padding:0}
-#productDetailContent,#playerDetailContent{display:grid;grid-template-columns:1fr 1fr}
-.detail-image{min-height:450px;padding:22px;background:radial-gradient(circle,#18212c,#090d12);display:flex;align-items:center;justify-content:center;position:relative}
-.detail-image img{width:100%;height:100%;max-height:70vh;object-fit:contain}
-.detail-content{padding:35px;align-self:center}
-.detail-content h2{font-size:30px;font-weight:950;margin:14px 0}
-.detail-description{color:#aab4c1;line-height:1.8;white-space:pre-wrap;font-size:13px}
-.close-detail{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid #394656;background:#080c12;color:white;font-size:22px;z-index:3}
 .field{display:flex;flex-direction:column;gap:6px;margin:13px 0}
-.field label{color:#aab4c1;font-size:10px;font-weight:900;letter-spacing:.7px}
-.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #2c3846;background:#070b10;color:white;border-radius:10px;outline:none}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1677ff18}
+.field label{color:#aab4c1;font-size:10px;font-weight:900;letter-spacing:.5px}
+.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #2c3846;background:#070b10;color:white;border-radius:10px;outline:none;min-width:0}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}
 .field textarea{min-height:80px;resize:vertical}
-.field input[type=file]{padding:9px}
 .row{display:flex;gap:9px}.row>*{flex:1;min-width:0}
-.check{display:flex;align-items:center;gap:8px;font-size:11px;color:#aab4c1;margin:9px 0}.check input{width:auto}
-.notice{border:1px solid #273342;background:#0d131b;border-radius:12px;padding:12px;color:#8f9baa;font-size:10px;line-height:1.7;margin:12px 0}
+.check{display:flex;align-items:center;gap:8px;font-size:11px;color:#aab4c1;margin:8px 0}
+.check input{width:auto}
 .admin-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px}
 .admin-nav{display:flex;flex-direction:column;gap:7px}
-.admin-nav button{text-align:left;border-radius:10px}
+.admin-nav button{text-align:start;border-radius:10px}
 .admin-nav button.active{border-color:var(--blue);color:#66b4ff;background:#1677ff12}
 .admin-content{min-width:0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 24px}
-.stat{background:linear-gradient(145deg,#111821,#090d12);border:1px solid #24303e;border-radius:13px;padding:15px}
+.notice{border:1px solid #273342;background:#0d131b;border-radius:12px;padding:12px;color:#8f9baa;font-size:10px;line-height:1.7;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.stat{background:#101720;border:1px solid #24303e;border-radius:13px;padding:15px}
 .stat span{display:block;color:#778393;font-size:9px;font-weight:900;margin-bottom:8px}
-.stat strong{font-size:23px}
-.admin-product,.order-card,.player-admin-card,.match-admin-card{background:linear-gradient(145deg,#111821,#090d12);border:1px solid #273342;border-radius:14px;padding:13px;margin-bottom:10px}
-.admin-product,.player-admin-card{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stat strong{font-size:24px}
+.admin-product,.order-card,.player-admin-card,.training-admin-card{background:#101720;border:1px solid #273342;border-radius:13px;padding:13px;margin-bottom:10px}
+.admin-product,.player-admin-card,.training-admin-card{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .admin-product img,.player-admin-photo{width:58px;height:65px;object-fit:cover;border-radius:9px;background:#080c11}
-.admin-product-info,.player-admin-info{flex:1;min-width:110px}
-.admin-product-info strong,.player-admin-info strong{display:block;margin-bottom:5px;font-size:13px}
-.admin-product-info small,.player-admin-info small{color:#7f8b9a}
-.admin-product-actions{display:flex;gap:5px;flex-wrap:wrap}
-.order-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.order-top strong{font-size:13px}
-.order-details{color:#aeb8c4;font-size:12px;line-height:1.8;white-space:pre-wrap;margin:12px 0}
-.order-items{border-top:1px solid #283341;padding-top:11px;color:#dce3eb;font-size:12px;line-height:1.8}
-.order-status-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:13px}
-.order-status-actions button{padding:10px 4px;border-radius:9px;border:1px solid transparent;font-size:10px;font-weight:950}
+.admin-product-info,.player-admin-info,.training-admin-info{flex:1;min-width:120px}
+.admin-product-info strong,.player-admin-info strong,.training-admin-info strong{display:block;margin-bottom:5px}
+.admin-product-info small,.player-admin-info small,.training-admin-info small{color:#8995a5}
+.admin-product-actions{display:flex;gap:6px;flex-wrap:wrap}
+.order-details{color:#aeb8c4;font-size:12px;line-height:1.8;margin:12px 0}
+.order-items{border-top:1px solid #283341;padding-top:10px;color:#dce3eb;font-size:12px;line-height:1.8}
+.order-status-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.order-status-actions button{padding:9px 4px;border-radius:8px;border:1px solid transparent;font-size:10px;font-weight:950}
 .status-done{background:#123c2a;color:#62dfa0;border-color:#216c48!important}
 .status-wait{background:#3c3012;color:#f5d06d;border-color:#66521f!important}
 .status-reject{background:#3a151a;color:#ff7880;border-color:#6c252d!important}
-.badge{font-size:9px;font-weight:950;padding:6px 8px;border-radius:7px;background:#112b4a;color:#67b6ff}
-.players-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.player-photo{width:100%;aspect-ratio:1/1.08;object-fit:cover;background:#111821}
+.player-name{font-weight:950;font-size:15px}
+.player-age{color:#8b97a7;font-size:10px;margin-top:5px}
+.player-rate{font-size:30px;font-weight:950;margin-top:12px}
+.player-rate small{font-size:9px;color:#8290a1}
+.analysis-detail{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;padding:20px}
+.profile-card,.radar-card{background:linear-gradient(145deg,#111821,#090d12);border:1px solid #273342;border-radius:16px;padding:17px;min-width:0}
+.profile-photo{width:100%;aspect-ratio:4/4.5;object-fit:cover;object-position:center;border-radius:12px;background:#101720;border:1px solid #283748}
+.profile-name{font-size:24px;font-weight:950;margin:14px 0 5px;overflow-wrap:anywhere}
+.profile-position{color:#91a0b2;font-size:11px}
+.profile-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:17px}
+.profile-data-item{padding:11px;background:#080e15;border:1px solid #263343;border-radius:10px;min-width:0}
+.profile-data-item span{display:block;color:#7f8da0;font-size:9px;margin-bottom:6px}
+.profile-data-item strong{font-size:12px;overflow-wrap:anywhere}
+.radar-wrap{width:100%;max-width:520px;margin:5px auto;aspect-ratio:1/1}
+canvas{width:100%;height:100%;display:block}
+.section-mini-title{font-size:11px;font-weight:950;color:#aebdd0;margin:19px 0 10px;letter-spacing:.5px;padding-bottom:9px;border-bottom:1px solid #263342}
+.rating-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:16px}
+.rating-tile{border-radius:12px;padding:12px 9px;text-align:center;border:1px solid transparent;min-width:0}
+.rating-tile strong{display:block;font-size:23px;font-weight:950}
+.rating-tile span{display:block;font-size:10px;font-weight:850;margin-top:5px;overflow-wrap:anywhere}
+.rating-red{background:#42171c;border-color:#85313b;color:#ff737d}
+.rating-orange{background:#482710;border-color:#9b5a25;color:#ffab54}
+.rating-yellow{background:#453c12;border-color:#93802a;color:#ffe06b}
+.rating-green{background:#123b29;border-color:#277a50;color:#58e19b}
+.trait-list{display:flex;flex-wrap:wrap;gap:8px}
+.trait-chip{padding:10px 14px;border-radius:9px;font-size:11px;font-weight:950;border:1px solid}
+.medal-gold{color:#ffe18a;background:linear-gradient(135deg,#4a3510,#231b0b);border-color:#a47a24}
+.medal-silver{color:#e5eaf2;background:linear-gradient(135deg,#343c48,#171d26);border-color:#788596}
+.medal-bronze{color:#e7ae83;background:linear-gradient(135deg,#492c1d,#21140d);border-color:#99603e}
+.notes{margin-top:15px;padding:13px;border:1px solid #263342;border-radius:11px;color:#aeb8c4;font-size:12px;line-height:1.8;white-space:pre-wrap}
+.match-card,.training-card{background:linear-gradient(145deg,#111a25,#090e15);border:1px solid #29384a;border-radius:15px;padding:15px;margin:12px 0}
+.match-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.match-meta div{background:#080e16;border:1px solid #202e3d;border-radius:9px;padding:10px}
+.match-meta small{display:block;color:#8290a1;font-size:9px;margin-bottom:5px}
+.match-meta strong{font-size:12px}
+.match-roster{display:flex;flex-wrap:wrap;gap:7px}
+.roster-player{border:1px solid #34485d;background:#101c2a;color:#d9e8f8;border-radius:8px;padding:7px 10px;font-size:10px}
+.match-photo{width:100%;max-height:220px;object-fit:cover;border-radius:11px;margin-top:12px}
+.training-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.training-card h3{margin:0 0 12px;font-size:17px}
+.training-category{color:var(--blue2);font-size:10px;font-weight:900;margin-bottom:8px}
+.training-info{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #253140;font-size:11px}
+.training-info span{color:#8290a1}
+.badge{font-size:9px;font-weight:950;padding:6px 8px;border-radius:7px}
+.badge-blue{background:#112b4a;color:#67b6ff}
+.upload-box{border:1px dashed #3a5069;border-radius:12px;padding:14px;background:#0a111a;margin:12px 0}
+.upload-box label{display:block;font-size:10px;font-weight:900;color:#aebdd0;margin-bottom:9px}
+.upload-box input{width:100%;font-size:11px;color:#aeb8c4}
+.upload-preview{width:100%;max-width:160px;height:150px;object-fit:contain;border-radius:10px;background:#080c11;border:1px solid #263342;margin-top:10px}
+.upload-hint{font-size:9px;color:#8190a2;margin-top:7px;line-height:1.6}
 .player-card{cursor:pointer}
-.player-name{font-size:14px}
-.player-age{color:#8b97a7;font-size:10px;margin-top:4px}
-.player-rating{font-size:25px;font-weight:950;color:#fff;margin-top:8px}
-.player-rating small{font-size:10px;color:#8b97a7}
-.analysis-detail{padding:22px}
-.profile-head{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:start}
-.profile-photo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#101720}
-.profile-name{font-size:26px;font-weight:950;margin:5px 0}
-.rate-big{font-size:45px;font-weight:950;color:var(--blue2)}
-.rate-big small{font-size:12px;color:#8b97a7}
-.attribute-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0}
-.attribute{background:#ffffff08;border:1px solid #ffffff12;border-radius:12px;padding:12px;backdrop-filter:blur(12px)}
-.attribute-top{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:850}
-.bar{height:5px;background:#263342;border-radius:10px;margin-top:9px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#1677ff,#4ba3ff);border-radius:10px}
-.trait-list{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
-.trait{padding:8px 11px;background:#ffffff0b;border:1px solid #ffffff18;border-radius:11px;color:#dce6f2;font-size:10px;backdrop-filter:blur(12px)}
-.trend{font-size:13px;font-weight:950;margin-left:5px}
-.up{color:#24c779}.down{color:#e84b57}.stable{color:#f3c84b}
-.weakness-list{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
-.weakness{background:#3a151a;color:#ff8790;border:1px solid #6c252d;border-radius:9px;padding:8px 10px;font-size:10px}
-.match-card{padding:16px}
-.match-date{font-size:10px;color:#8c9aad}
-.match-card h3{margin:9px 0;font-size:17px}
-.match-meta{font-size:11px;color:#aab4c1;line-height:1.9}
-.match-fee{margin-top:10px;padding-top:10px;border-top:1px solid #283341;font-size:12px;font-weight:900}
-.match-players{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.match-player{padding:6px 8px;border:1px solid #2c3a49;border-radius:8px;font-size:9px;color:#c8d4e2}
-#toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#f5f7fa;color:#10151b;padding:12px 17px;z-index:200;max-width:90%;font-size:11px;font-weight:800;border-radius:12px;box-shadow:0 10px 40px #0009;text-align:center}
-@media(max-width:1000px){.products,.players-grid,.matches-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:800px){.admin-layout{grid-template-columns:1fr}.admin-nav{display:grid;grid-template-columns:repeat(3,1fr)}.admin-nav button{text-align:center}.stats{grid-template-columns:repeat(2,1fr)}.products,.players-grid,.matches-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){header{height:60px;padding:0 3%}.brand-logo{width:32px;height:32px}.logo-text{font-size:10px}.actions{gap:4px}.actions .btn{padding:8px 7px;font-size:8px}.hero{min-height:85svh}.hero-logo{width:115px;height:115px}.hero h1{font-size:40px}.section{padding:28px 4% 50px}.products,.players-grid,.matches-grid{gap:8px}.product-info,.player-info{padding:9px}.product-info h3,.player-name{font-size:12px}.product-info .btn{font-size:9px;padding:9px 4px}.modal{padding:17px}.modal.wide{padding:0}#productDetailContent,#playerDetailContent{grid-template-columns:1fr}.detail-image{min-height:270px;height:40vh}.detail-content{padding:20px}.detail-content h2{font-size:24px}.profile-head{grid-template-columns:100px 1fr;gap:12px}.profile-name{font-size:19px}.rate-big{font-size:34px}.attribute-grid{gap:6px}.attribute{padding:9px}.admin-nav{grid-template-columns:repeat(3,1fr)}.admin-nav button{font-size:9px;padding:9px 3px}.order-status-actions button{font-size:9px}}
+.player-card .player-photo{object-fit:cover}
+.player-card .player-info{position:relative}
+.player-card .player-rate{font-size:27px}
+.player-card .player-rate small{font-size:9px}
+.player-traits-preview{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.player-traits-preview span{font-size:8px;padding:4px 6px;border-radius:5px;border:1px solid}
+.player-profile-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.profile-overall{font-size:35px;font-weight:950;text-align:center;padding:12px;border:1px solid #283748;background:#080e15;border-radius:12px;min-width:90px}
+.profile-overall small{display:block;font-size:9px;color:#8290a1}
+.profile-divider{height:1px;background:#273342;margin:16px 0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f5f7fa;color:#10151b;padding:12px 17px;z-index:200;max-width:90%;font-size:11px;font-weight:800;border-radius:11px;box-shadow:0 10px 40px #0009;text-align:center}
+.number-option{border:1px solid #34404f;background:#101720;color:#fff;border-radius:8px;padding:8px 3px;font-size:11px}
+.number-option.active{background:var(--blue);border-color:var(--blue)}
+@media(max-width:950px){
+.products,.players-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.training-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.analysis-detail{grid-template-columns:260px minmax(0,1fr)}
+}
+@media(max-width:760px){
+.admin-layout{grid-template-columns:1fr}
+.admin-nav{display:grid;grid-template-columns:repeat(4,1fr)}
+.admin-nav button{text-align:center;padding:9px 5px;font-size:10px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.analysis-detail{grid-template-columns:1fr;padding:12px}
+.profile-card{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px}
+.profile-photo{height:155px;aspect-ratio:auto}
+.profile-data{grid-column:1/-1}
+}
+@media(max-width:600px){
+header{height:60px;padding:0 3%}
+.brand-logo{width:32px;height:32px}
+.logo-text{font-size:9px}
+.logo-text span{font-size:6px;letter-spacing:1px}
+.actions{gap:4px}
+.actions .btn{padding:7px 8px;font-size:9px}
+.hero h1{font-size:43px}
+.section{padding:28px 4% 50px}
+.products,.players-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.product-info,.player-info{padding:9px}
+.product-info h3,.player-name{font-size:12px}
+.description{font-size:9px}
+.product-info .btn{font-size:10px;padding:9px 4px}
+.training-grid{grid-template-columns:1fr}
+.profile-card{display:block}
+.profile-photo{height:auto;aspect-ratio:1/1}
+.rating-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.profile-data{grid-template-columns:repeat(2,minmax(0,1fr))}
+.admin-nav{grid-template-columns:repeat(3,1fr)}
+.modal{padding:17px}
+.analysis-detail{padding:9px}
+.player-profile-top{grid-template-columns:1fr auto}
+}
 </style>
 </head>
+
 <body>
 <header>
-  <div class="brand">
-    <img id="headerLogo" class="brand-logo" alt="Academy logo">
-    <div class="logo-text">AZMOUR FOOTBALL ACADEMY<span>OFFICIAL ACADEMY PLATFORM</span></div>
-  </div>
-  <div class="actions">
-    <button class="btn outline small" onclick="showPage('home')">HOME</button>
-    <button class="btn outline small" onclick="showPage('analysis')">PLAYERS</button>
-    <button class="btn outline small" onclick="showPage('matches')">MATCH</button>
-    <button class="btn small" onclick="openAdmin()">ADMIN</button>
-  </div>
+ <div class="brand">
+  <img id="headerLogo" class="brand-logo" alt="Academy logo">
+  <div class="logo-text">AZMOUR FOOTBALL ACADEMY<span>OFFICIAL ACADEMY WEBSITE</span></div>
+ </div>
+ <div class="actions">
+  <button class="btn outline small" onclick="setLanguage(currentLang==='en'?'ar':'en')" id="languageButton">العربية</button>
+  <button class="btn outline small" onclick="showPage('home')" data-i18n="home">HOME</button>
+  <button class="btn outline small" onclick="showPage('analysis')" data-i18n="players">PLAYERS</button>
+  <button class="btn small" onclick="openAdmin()" data-i18n="admin">ADMIN</button>
+ </div>
 </header>
 
 <main>
 <section id="homePage" class="hero">
-  <div class="hero-content">
-    <img id="heroLogo" class="hero-logo hidden" alt="Academy logo">
-    <div class="eyebrow" id="heroTag">AZMOUR FOOTBALL ACADEMY</div>
-    <h1 id="heroTitle">AZMOUR <span>FOOTBALL ACADEMY</span></h1>
-    <p id="heroDescription">Official academy platform — player analysis, match information and academy products.</p>
-    <div class="hero-buttons">
-      <button class="btn" onclick="showPage('analysis')">PLAYER ANALYSIS</button>
-      <button class="btn outline" onclick="showPage('matches')">UPCOMING MATCHES</button>
-      <button class="btn outline" onclick="showPage('shop')">OFFICIAL STORE</button>
-    </div>
+ <div class="hero-content">
+  <img id="heroLogo" class="hero-logo hidden" alt="Academy logo">
+  <div class="eyebrow" id="heroTag">AZMOUR FOOTBALL ACADEMY</div>
+  <h1 id="heroTitle">AZMOUR <span>FOOTBALL ACADEMY</span></h1>
+  <p id="heroDescription">Official academy store and player performance analysis.</p>
+  <div class="hero-buttons">
+   <button class="btn" onclick="showPage('shop')" data-i18n="store">OFFICIAL STORE</button>
+   <button class="btn outline" onclick="showPage('analysis')" data-i18n="playerAnalysis">PLAYER ANALYSIS</button>
   </div>
+ </div>
 </section>
 
 <section id="shopPage" class="section hidden">
-  <div class="heading"><div><div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div><h2 id="shopTitle">OFFICIAL STORE</h2></div><button class="btn outline small" onclick="showPage('home')">HOME</button></div>
-  <p id="shopDescription" class="muted"></p><div id="productsGrid" class="products"></div>
+ <div class="heading">
+  <div><div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div><h2 id="shopTitle">OFFICIAL STORE</h2></div>
+  <button class="btn outline small" onclick="showPage('home')" data-i18n="backHome">BACK HOME</button>
+ </div>
+ <p id="shopDescription" class="muted"></p>
+ <div id="productsGrid" class="products"></div>
 </section>
 
 <section id="analysisPage" class="section hidden">
-  <div class="heading"><div><div class="eyebrow">PERFORMANCE CENTER</div><h2>PLAYER ANALYSIS</h2></div><button class="btn outline small" onclick="showPage('home')">HOME</button></div>
-  <p class="muted">Player profiles, position-based ratings and performance development.</p>
-  <div id="playersGrid" class="players-grid"></div>
-</section>
-
-<section id="matchesPage" class="section hidden">
-  <div class="heading"><div><div class="eyebrow">FIXTURES & CALL-UPS</div><h2>MATCH</h2></div><button class="btn outline small" onclick="showPage('home')">HOME</button></div>
-  <div id="matchesGrid" class="matches-grid"></div>
+ <div class="heading">
+  <div><div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div><h2 data-i18n="playerAnalysis">PLAYER ANALYSIS</h2></div>
+  <button class="btn outline small" onclick="showPage('home')" data-i18n="backHome">BACK HOME</button>
+ </div>
+ <div id="upcomingMatches"></div>
+ <div style="margin:35px 0">
+  <div class="heading"><div><div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div><h2 data-i18n="trainingSchedule">TRAINING SCHEDULE</h2></div></div>
+  <div id="trainingSchedule" class="training-grid"></div>
+ </div>
+ <div class="heading"><h2 data-i18n="playersProfiles">PLAYERS PROFILES</h2></div>
+ <div id="playersGrid" class="players-grid"></div>
 </section>
 
 <section id="adminPage" class="section hidden">
-  <div class="heading"><div><div class="eyebrow">PRIVATE AREA</div><h2>ADMIN PANEL</h2></div><button class="btn outline small" onclick="logout()">LOG OUT</button></div>
-  <div id="connectionNotice" class="notice"></div>
-  <div class="admin-layout">
-    <nav class="admin-nav">
-      <button class="btn outline active" data-tab="dashboard" onclick="openTab('dashboard')">Dashboard</button>
-      <button class="btn outline" data-tab="players" onclick="openTab('players')">Players</button>
-      <button class="btn outline" data-tab="matches" onclick="openTab('matches')">Match</button>
-      <button class="btn outline" data-tab="products" onclick="openTab('products')">Products</button>
-      <button class="btn outline" data-tab="orders" onclick="openTab('orders')">Orders</button>
-      <button class="btn outline" data-tab="customize" onclick="openTab('customize')">Customize</button>
-      <button class="btn outline" data-tab="settings" onclick="openTab('settings')">Settings</button>
-    </nav>
-    <div id="adminContent" class="admin-content"></div>
-  </div>
+ <div class="heading">
+  <div><div class="eyebrow">PRIVATE AREA</div><h2>ADMIN PANEL</h2></div>
+  <button class="btn outline small" onclick="logout()" data-i18n="logout">LOG OUT</button>
+ </div>
+ <div id="connectionNotice" class="notice"></div>
+ <div class="admin-layout">
+  <nav class="admin-nav">
+   <button class="btn outline active" data-tab="dashboard" onclick="openTab('dashboard')" data-i18n="dashboard">Dashboard</button>
+   <button class="btn outline" data-tab="products" onclick="openTab('products')" data-i18n="products">Products</button>
+   <button class="btn outline" data-tab="orders" onclick="openTab('orders')" data-i18n="orders">Orders</button>
+   <button class="btn outline" data-tab="analysis" onclick="openTab('analysis')" data-i18n="playerAnalysis">Analysis</button>
+   <button class="btn outline" data-tab="matches" onclick="openTab('matches')" data-i18n="matches">Matches</button>
+   <button class="btn outline" data-tab="training" onclick="openTab('training')" data-i18n="training">Training</button>
+   <button class="btn outline" data-tab="customize" onclick="openTab('customize')" data-i18n="customize">Customize</button>
+   <button class="btn outline" data-tab="settings" onclick="openTab('settings')" data-i18n="settings">Settings</button>
+  </nav>
+  <div id="adminContent" class="admin-content"></div>
+ </div>
 </section>
 </main>
-<footer id="footerText">AZMOUR FOOTBALL ACADEMY · OFFICIAL ACADEMY PLATFORM</footer>
+
+<footer id="footerText">AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE</footer>
 
 <div id="passwordOverlay" class="overlay hidden">
-  <form class="modal" onsubmit="login(event)">
-    <h2>ADMIN ACCESS</h2><p class="muted">Enter academy administrator password.</p>
-    <div class="field"><label>PASSWORD</label><input id="passwordInput" type="password" required autocomplete="current-password"></div>
-    <div class="row"><button type="button" class="btn outline" onclick="closePassword()">CANCEL</button><button class="btn">ENTER</button></div>
-  </form>
+ <form class="modal" onsubmit="login(event)">
+  <h2 data-i18n="adminAccess">ADMIN ACCESS</h2>
+  <div class="field"><label data-i18n="password">PASSWORD</label><input id="passwordInput" type="password" required></div>
+  <div class="row"><button class="btn outline" type="button" onclick="closePassword()" data-i18n="cancel">CANCEL</button><button class="btn" type="submit" data-i18n="enter">ENTER</button></div>
+ </form>
 </div>
 
 <div id="orderOverlay" class="overlay hidden">
-  <form class="modal" onsubmit="submitOrder(event)">
-    <h2>PLACE YOUR ORDER</h2><p id="orderSummary" class="muted"></p>
-    <div id="sizeField" class="field hidden"><label>SIZE *</label><select id="customerSize" onchange="updateOrderAvailability()"></select></div>
-    <div id="numberField" class="field hidden"><label>PLAYER NUMBER *</label><div id="numberSelector" class="attribute-grid"></div><input id="customerNumber" type="hidden"></div>
-    <div class="field"><label>FULL NAME *</label><input id="customerName" required maxlength="100"></div>
-    <div class="field"><label>PHONE NUMBER *</label><input id="customerPhone" type="tel" required maxlength="30"></div>
-    <div class="field"><label>DELIVERY ADDRESS *</label><textarea id="customerAddress" required maxlength="500"></textarea></div>
-    <div class="field"><label>QUANTITY *</label><input id="customerQuantity" type="number" min="1" step="1" value="1" required></div>
-    <div id="orderStockInfo" class="stock"></div>
-    <div id="playerNameField" class="field hidden"><label>NOM DE JOUEUR</label><input id="customerPlayerName" maxlength="80" placeholder="Nom du joueur"></div>
-    <div class="field"><label>NOTES (OPTIONAL)</label><textarea id="customerNotes" maxlength="500"></textarea></div>
-    <div class="row"><button type="button" class="btn outline" onclick="closeOrder()">CANCEL</button><button class="btn">CONFIRM ORDER</button></div>
-  </form>
+ <form class="modal" onsubmit="submitOrder(event)">
+  <h2 data-i18n="placeOrder">PLACE YOUR ORDER</h2>
+  <p id="orderSummary" class="muted"></p>
+  <div id="sizeField" class="field hidden"><label data-i18n="size">SIZE</label><select id="customerSize" onchange="updateOrderAvailability()"></select></div>
+  <div id="numberField" class="field hidden"><label data-i18n="playerNumber">PLAYER NUMBER</label><div id="numberSelector" class="rating-grid"></div><input id="customerNumber" type="hidden"></div>
+  <div class="field"><label data-i18n="fullName">FULL NAME</label><input id="customerName" required></div>
+  <div class="field"><label data-i18n="phone">PHONE NUMBER</label><input id="customerPhone" type="tel" required></div>
+  <div class="field"><label data-i18n="address">DELIVERY ADDRESS</label><textarea id="customerAddress" required></textarea></div>
+  <div class="field"><label data-i18n="quantity">QUANTITY</label><input id="customerQuantity" type="number" min="1" value="1" required></div>
+  <div id="orderStockInfo" class="stock"></div>
+  <div class="field"><label data-i18n="playerName">PLAYER NAME (OPTIONAL)</label><input id="customerPlayerName"></div>
+  <div class="field"><label data-i18n="notes">NOTES (OPTIONAL)</label><textarea id="customerNotes"></textarea></div>
+  <div class="row"><button class="btn outline" type="button" onclick="closeOrder()" data-i18n="cancel">CANCEL</button><button class="btn" type="submit" data-i18n="confirmOrder">CONFIRM ORDER</button></div>
+ </form>
 </div>
 
-<div id="productDetailOverlay" class="overlay hidden" onclick="if(event.target===this)closeProductDetails()"><div class="modal wide"><div id="productDetailContent"></div></div></div>
-<div id="playerDetailOverlay" class="overlay hidden" onclick="if(event.target===this)closePlayerDetails()"><div class="modal wide"><div id="playerDetailContent"></div></div></div>
-<div id="matchDetailOverlay" class="overlay hidden" onclick="if(event.target===this)closeMatchDetails()"><div class="modal"><div id="matchDetailContent"></div></div></div>
+<div id="productDetailOverlay" class="overlay hidden" onclick="if(event.target===this)closeProductDetails()">
+ <div class="modal" style="width:min(950px,100%)" id="productDetailContent"></div>
+</div>
+
+<div id="playerDetailOverlay" class="overlay hidden" onclick="if(event.target===this)closePlayerDetails()">
+ <div class="modal" style="width:min(1100px,100%);padding:0" id="playerDetailContent"></div>
+</div>
+
 <div id="toast" class="hidden" role="status" aria-live="polite"></div>
 
 <script>
 const STAFF_PASSWORD="AZMOUR 2026";
 const SIZES=["S","M","L","XL","XXL"];
-const TRAITS=["المنقذ","المنضبط","صانع اللعب","الهداف","حارس المرمى","المتصدي","المتميز","المهاري","السريع","الذكي","الأيقوني"];
-const POSITIONS=["GK","CB","LB","RB","LWB","RWB","CDM","CM","CAM","LM","RM","LW","RW","CF","ST"];
-const GK_ATTRS=[["diving","الارتماء"],["reaction","ردة الفعل"],["positioning","التمركز"],["handling","الإمساك"],["speed","السرعة"],["passing","التمريرة"]];
-const FIELD_ATTRS=[["speed","السرعة"],["passing","التمرير"],["shooting","التسديد"],["defending","الدفاع"],["physical","البنية الجسدية"],["dribbling","المراوغة"],["vision","الرؤية"],["stamina","اللياقة"]];
-const firebaseConfig={apiKey:"AIzaSyBg7mf9-RghLNKwspal_2d9jKHG4VMHy-w",authDomain:"vyro-7d190.firebaseapp.com",databaseURL:"https://vyro-7d190-default-rtdb.europe-west1.firebasedatabase.app",projectId:"vyro-7d190",storageBucket:"vyro-7d190.firebasestorage.app",messagingSenderId:"377590792321",appId:"1:377590792321:web:f15a244aa0db16a7884d80",measurementId:"G-QSB0BL3ECE"};
+const AGE_CATEGORIES=["2009","2010","2011","2012","2013","2014","2015","2016","2017","2018"];
+const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+
+const firebaseConfig={
+ apiKey:"AIzaSyBg7mf9-RghLNKwspal_2d9jKHG4VMHy-w",
+ authDomain:"vyro-7d190.firebaseapp.com",
+ databaseURL:"https://vyro-7d190-default-rtdb.europe-west1.firebasedatabase.app",
+ projectId:"vyro-7d190",
+ storageBucket:"vyro-7d190.firebasestorage.app",
+ messagingSenderId:"377590792321",
+ appId:"1:377590792321:web:f15a244aa0db16a7884d80",
+ measurementId:"G-QSB0BL3ECE"
+};
+
 const SDK="https://www.gstatic.com/firebasejs/10.14.1/";
-const defaults={settings:{heroTag:"AZMOUR FOOTBALL ACADEMY",heroTitle:"AZMOUR FOOTBALL ACADEMY",heroDescription:"Official academy platform — player analysis, match information and academy products.",shopTitle:"OFFICIAL STORE",shopDescription:"Official products of Azmour Football Academy.",footerText:"AZMOUR FOOTBALL ACADEMY · OFFICIAL ACADEMY PLATFORM",currency:"TND",academyLogo:""},products:[],orders:[],players:[],matches:[]};
-let state=JSON.parse(JSON.stringify(defaults)),db=null,cloudReady=false,loggedIn=false,activeTab="dashboard",editingProduct=null,editingPlayer=null,editingMatch=null,selectedProduct=null,toastTimer=null;
-const $=id=>document.getElementById(id),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function imageURL(v){if(!v)return"";if(String(v).startsWith("data:image/"))return String(v);try{let u=new URL(v,location.href);return["https:","http:"].includes(u.protocol)?u.href:""}catch(e){return""}}
-function money(v){return(Number(v)||0).toLocaleString(undefined,{maximumFractionDigits:3})+" "+(state.settings.currency||"TND")}
-function normalizeSizes(p){let o={};SIZES.forEach(s=>o[s]=Math.max(0,Math.floor(Number(p?.sizes?.[s])||0)));return o}
+const configured=!!firebaseConfig.apiKey&&!!firebaseConfig.databaseURL;
+
+const translations={
+ en:{
+  home:"HOME",players:"PLAYERS",admin:"ADMIN",store:"OFFICIAL STORE",playerAnalysis:"PLAYER ANALYSIS",backHome:"BACK HOME",
+  trainingSchedule:"TRAINING SCHEDULE",playersProfiles:"PLAYERS PROFILES",logout:"LOG OUT",dashboard:"Dashboard",
+  products:"Products",orders:"Orders",matches:"Matches",training:"Training",customize:"Customize",settings:"Settings",
+  adminAccess:"ADMIN ACCESS",password:"PASSWORD",cancel:"CANCEL",enter:"ENTER",placeOrder:"PLACE YOUR ORDER",
+  size:"SIZE",playerNumber:"PLAYER NUMBER",fullName:"FULL NAME",phone:"PHONE NUMBER",address:"DELIVERY ADDRESS",
+  quantity:"QUANTITY",playerName:"PLAYER NAME (OPTIONAL)",notes:"NOTES (OPTIONAL)",confirmOrder:"CONFIRM ORDER",
+  noPlayers:"No player profiles available.",noTraining:"Training schedules will be announced soon.",
+  profile:"PLAYER PROFILE",age:"AGE",birthDate:"DATE OF BIRTH",category:"CATEGORY",position:"POSITION",
+  rate:"PLAYER RATE",attributes:"PLAYER ATTRIBUTES",traits:"PLAYER TRAITS",weaknesses:"AREAS TO IMPROVE",
+  improving:"IMPROVING",declining:"DECLINING",stable:"STABLE",active:"ACTIVE",injured:"INJURED",absent:"ABSENT",
+  addPlayer:"ADD PLAYER",editPlayer:"EDIT PLAYER",savePlayer:"SAVE PLAYER",playerNameLabel:"PLAYER NAME",
+  photoUrl:"PLAYER PHOTO",status:"STATUS",additionalNotes:"ADDITIONAL NOTES",trend:"PERFORMANCE TREND",
+  addTrait:"ADD PLAYER TRAIT",traitName:"TRAIT NAME",medal:"MEDAL COLOR",gold:"GOLD",silver:"SILVER",bronze:"BRONZE",
+  remove:"REMOVE",save:"SAVE",add:"ADD",edit:"EDIT",delete:"DELETE",trainingDay:"TRAINING DAY",
+  startTime:"START TIME",endTime:"END TIME",location:"LOCATION",addSession:"ADD SESSION",saveSession:"SAVE SESSION",
+  only:"ONLY",available:"AVAILABLE",outOfStock:"OUT OF STOCK",orderNow:"ORDER NOW",noProducts:"No products available yet.",
+  price:"PRICE",oldPrice:"OLD PRICE",description:"DESCRIPTION",imageUrl:"IMAGE URL",enableSizes:"Enable sizes and stock",
+  enableNumber:"Enable player number",enablePlayerName:"Enable player name",enablePromotion:"Enable promotion",
+  productActive:"Product active",disabledNumbers:"Disabled numbers (comma separated)",saveProduct:"SAVE PRODUCT",
+  addProduct:"ADD PRODUCT",currency:"CURRENCY",saveSettings:"SAVE SETTINGS",heroTitle:"HERO TITLE",
+  heroTag:"HERO TAG",heroDescription:"HERO DESCRIPTION",shopTitle:"SHOP TITLE",shopDescription:"SHOP DESCRIPTION",
+  footer:"FOOTER",logoUrl:"ACADEMY LOGO",saveCustomization:"SAVE CUSTOMIZATION",
+  upcomingMatches:"UPCOMING MATCHES",opponent:"OPPONENT",date:"DATE",kickoff:"KICKOFF TIME",
+  gathering:"GATHERING TIME",departure:"DEPARTURE TIME",transport:"TRANSPORT COST",fee:"PARTICIPATION FEE",
+  captain:"CAPTAIN",calledPlayers:"CALLED-UP PLAYERS",matchType:"MATCH TYPE",friendly:"Friendly",official:"Official",
+  matchNotes:"MATCH NOTES",matchImage:"MATCH IMAGE URL",addMatch:"ADD MATCH",saveMatch:"SAVE MATCH",
+  noOrders:"No orders.",noMatches:"No matches added.",noSessions:"No training sessions added.",
+  chooseCategory:"Choose category",select:"SELECT",traitAdded:"Trait added.",traitExists:"This trait already exists.",
+  fillRequired:"Complete all required fields.",invalidTime:"End time must be later than start time.",
+  sessionOverlap:"This category already has an overlapping session on that day.",
+  playerSaved:"Player saved.",traitDeleted:"Trait removed.",saved:"Saved successfully.",
+  overall:"OVERALL RATING",playerInformation:"PLAYER INFORMATION",playerAttributes:"PLAYER RATINGS",
+  playerTraits:"PLAYER TITLES",uploadPhoto:"UPLOAD PLAYER PHOTO",uploadLogo:"UPLOAD TEAM LOGO",
+  chooseImage:"CHOOSE IMAGE",imageHint:"PNG, JPG or WEBP. Maximum size: 1.5 MB.",
+  noImage:"No photo uploaded",goalkeeper:"Goalkeeper",defender:"Defender",midfielder:"Midfielder",attacker:"Attacker",
+  traitsManagement:"PLAYER TRAITS MANAGEMENT",customTrait:"CUSTOM TRAIT",traitEnglish:"ENGLISH NAME",
+  traitArabic:"ARABIC NAME",selectMedal:"SELECT MEDAL",traitSaved:"Trait added successfully.",
+  imageTooLarge:"Image is too large. Maximum size is 1.5 MB.",invalidImage:"Please select a valid image.",
+  noTraits:"No traits added.",teamLogo:"TEAM LOGO"
+ },
+ ar:{
+  home:"الرئيسية",players:"اللاعبون",admin:"الإدارة",store:"المتجر الرسمي",playerAnalysis:"تحليل اللاعبين",backHome:"العودة للرئيسية",
+  trainingSchedule:"جدول التدريبات",playersProfiles:"ملفات اللاعبين",logout:"تسجيل الخروج",dashboard:"لوحة التحكم",
+  products:"المنتجات",orders:"الطلبات",matches:"المباريات",training:"التدريبات",customize:"التخصيص",settings:"الإعدادات",
+  adminAccess:"دخول الإدارة",password:"كلمة المرور",cancel:"إلغاء",enter:"دخول",placeOrder:"تأكيد الطلب",
+  size:"المقاس",playerNumber:"رقم اللاعب",fullName:"الاسم الكامل",phone:"رقم الهاتف",address:"عنوان التوصيل",
+  quantity:"الكمية",playerName:"اسم اللاعب (اختياري)",notes:"ملاحظات (اختياري)",confirmOrder:"تأكيد الطلب",
+  noPlayers:"لا توجد ملفات لاعبين حاليا.",noTraining:"سيتم الإعلان عن مواعيد التدريبات قريبا.",
+  profile:"ملف اللاعب",age:"العمر",birthDate:"تاريخ الميلاد",category:"الفئة",position:"المركز",
+  rate:"تقييم اللاعب",attributes:"تقييمات المهارات",traits:"سمات اللاعب",weaknesses:"نقاط تحتاج إلى تحسين",
+  improving:"في تطور",declining:"تراجع",stable:"مستقر",active:"نشط",injured:"مصاب",absent:"غائب",
+  addPlayer:"إضافة لاعب",editPlayer:"تعديل لاعب",savePlayer:"حفظ اللاعب",playerNameLabel:"اسم اللاعب",
+  photoUrl:"صورة اللاعب",status:"الحالة",additionalNotes:"ملاحظات إضافية",trend:"تطور الأداء",
+  addTrait:"إضافة سمة للاعب",traitName:"اسم السمة",medal:"لون الوسام",gold:"ذهبي",silver:"فضي",bronze:"برونزي",
+  remove:"حذف",save:"حفظ",add:"إضافة",edit:"تعديل",delete:"حذف",trainingDay:"يوم التدريب",
+  startTime:"وقت البداية",endTime:"وقت النهاية",location:"المكان",addSession:"إضافة حصة",saveSession:"حفظ الحصة",
+  only:"بقي",available:"متوفر",outOfStock:"نفد المخزون",orderNow:"اطلب الآن",noProducts:"لا توجد منتجات حاليا.",
+  price:"السعر",oldPrice:"السعر القديم",description:"الوصف",imageUrl:"رابط الصورة",enableSizes:"تفعيل المقاسات والمخزون",
+  enableNumber:"تفعيل رقم اللاعب",enablePlayerName:"تفعيل اسم اللاعب",enablePromotion:"تفعيل التخفيض",
+  productActive:"المنتج نشط",disabledNumbers:"الأرقام المحجوبة (مفصولة بفواصل)",saveProduct:"حفظ المنتج",
+  addProduct:"إضافة منتج",currency:"العملة",saveSettings:"حفظ الإعدادات",heroTitle:"العنوان الرئيسي",
+  heroTag:"الشريط العلوي",heroDescription:"الوصف الرئيسي",shopTitle:"عنوان المتجر",shopDescription:"وصف المتجر",
+  footer:"النص السفلي",logoUrl:"شعار الأكاديمية",saveCustomization:"حفظ التخصيص",
+  upcomingMatches:"المباريات القادمة",opponent:"الفريق المنافس",date:"التاريخ",kickoff:"توقيت المباراة",
+  gathering:"وقت التجمع",departure:"وقت الانطلاق",transport:"تكلفة النقل",fee:"معلوم المشاركة",
+  captain:"قائد الفريق",calledPlayers:"اللاعبون المدعوون",matchType:"نوع المباراة",friendly:"ودية",official:"رسمية",
+  matchNotes:"ملاحظات المباراة",matchImage:"رابط صورة المباراة",addMatch:"إضافة مباراة",saveMatch:"حفظ المباراة",
+  noOrders:"لا توجد طلبات.",noMatches:"لا توجد مباريات.",noSessions:"لا توجد حصص تدريبية.",
+  chooseCategory:"اختر الفئة",select:"اختر",traitAdded:"تمت إضافة السمة.",traitExists:"هذه السمة موجودة بالفعل.",
+  fillRequired:"يرجى إكمال الخانات المطلوبة.",invalidTime:"يجب أن يكون وقت النهاية بعد وقت البداية.",
+  sessionOverlap:"توجد حصة متداخلة لهذه الفئة في نفس اليوم.",
+  playerSaved:"تم حفظ اللاعب.",traitDeleted:"تم حذف السمة.",saved:"تم الحفظ بنجاح.",
+  overall:"التقييم العام",playerInformation:"معلومات اللاعب",playerAttributes:"تقييمات اللاعب",
+  playerTraits:"ألقاب اللاعب",uploadPhoto:"رفع صورة اللاعب",uploadLogo:"رفع شعار الفريق",
+  chooseImage:"اختر صورة",imageHint:"PNG أو JPG أو WEBP. الحجم الأقصى 1.5 ميغابايت.",
+  noImage:"لم يتم رفع صورة",goalkeeper:"حارس مرمى",defender:"مدافع",midfielder:"وسط ميدان",attacker:"مهاجم",
+  traitsManagement:"إدارة سمات اللاعبين",customTrait:"سمة مخصصة",traitEnglish:"الاسم بالإنجليزية",
+  traitArabic:"الاسم بالعربية",selectMedal:"اختر لون الوسام",traitSaved:"تمت إضافة السمة بنجاح.",
+  imageTooLarge:"الصورة كبيرة جدا. الحجم الأقصى 1.5 ميغابايت.",invalidImage:"يرجى اختيار صورة صحيحة.",
+  noTraits:"لم تتم إضافة سمات.",teamLogo:"شعار الفريق"
+ }
+};
+
+let currentLang="en";
+const t=k=>translations[currentLang]?.[k]||translations.en[k]||k;
+
+function setLanguage(lang){
+ currentLang=lang;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ $("languageButton").textContent=lang==="en"?"العربية":"English";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(translations[lang][key])el.textContent=translations[lang][key];
+ });
+ renderSettings();
+ renderStore();
+ renderPlayers();
+ renderUpcomingMatches();
+ renderTrainingSchedule();
+ if(loggedIn)renderAdmin();
+}
+
+const DEFAULT_TRAITS=[
+ {id:"default-goal",name:"Top Scorer",ar:"هداف",medal:"gold"},
+ {id:"default-legend",name:"Legendary",ar:"أسطوري",medal:"gold"},
+ {id:"default-captain",name:"Captain",ar:"قائد",medal:"gold"},
+ {id:"default-playmaker",name:"Playmaker",ar:"صانع ألعاب",medal:"silver"},
+ {id:"default-warrior",name:"Warrior",ar:"محارب",medal:"silver"},
+ {id:"default-rising",name:"Rising Star",ar:"موهبة صاعدة",medal:"bronze"}
+];
+
+const defaults={
+ settings:{
+  heroTag:"AZMOUR FOOTBALL ACADEMY",
+  heroTitle:"AZMOUR FOOTBALL ACADEMY",
+  heroDescription:"Official academy store and player performance analysis.",
+  shopTitle:"OFFICIAL STORE",
+  shopDescription:"Official products of Azmour Football Academy.",
+  footerText:"AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE",
+  currency:"TND",
+  academyLogo:""
+ },
+ products:[],orders:[],players:[],matches:[],trainingSessions:[],
+ customTraits:DEFAULT_TRAITS.map(x=>({...x}))
+};
+
+let state=JSON.parse(JSON.stringify(defaults));
+let db=null,storage=null,cloudReady=false,storageReady=false,loggedIn=false,activeTab="dashboard";
+let selectedProduct=null,toastTimer=null,editingPlayerId=null;
+
+const $=id=>document.getElementById(id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clamp=(v,min=0,max=100)=>Math.max(min,Math.min(max,Number(v)||0));
+
+function imageURL(v){
+ if(!v)return "";
+ if(String(v).startsWith("data:image/"))return v;
+ try{
+  const u=new URL(v,location.href);
+  if(["https:","http:"].includes(u.protocol))return u.href;
+ }catch(e){}
+ return "";
+}
+
+function readImageFile(file){
+ return new Promise((resolve,reject)=>{
+  if(!file||!file.type.startsWith("image/"))return reject(new Error("invalid"));
+  if(file.size>1.5*1024*1024)return reject(new Error("large"));
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(new Error("read"));
+  reader.readAsDataURL(file);
+ });
+}
+
+/* FIREBASE STORAGE IMAGE UPLOAD */
+
+async function uploadImageToStorage(dataURL,folder,id){
+ if(!dataURL||!String(dataURL).startsWith("data:image/"))return dataURL||"";
+
+ if(!storageReady||!storage){
+  throw new Error("Firebase Storage is not ready. Check your Firebase Storage setup and try again.");
+ }
+
+ const match=String(dataURL).match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,/);
+ if(!match)throw new Error("Invalid image format.");
+
+ const mimeType=match[1];
+ const extension={
+  "image/jpeg":"jpg",
+  "image/jpg":"jpg",
+  "image/png":"png",
+  "image/webp":"webp",
+  "image/gif":"gif"
+ }[mimeType]||"jpg";
+
+ const safeFolder=String(folder).replace(/[^a-zA-Z0-9_-]/g,"");
+ const safeId=String(id||uid()).replace(/[^a-zA-Z0-9_-]/g,"");
+ const filePath=`azmourAcademy/${safeFolder}/${safeId}/${uid()}.${extension}`;
+
+ const storageModule=await import(SDK+"firebase-storage.js");
+ const fileRef=storageModule.ref(storage,filePath);
+
+ await storageModule.uploadString(fileRef,dataURL,"data_url",{
+  contentType:mimeType,
+  cacheControl:"public,max-age=31536000"
+ });
+
+ return await storageModule.getDownloadURL(fileRef);
+}
+
+/*
+  Converts any old Base64 player photos and academy logos into
+  Firebase Storage download URLs before saving the database.
+*/
+async function migrateEmbeddedImages(){
+ if(!storageReady){
+  const hasEmbeddedImages=
+   state.players.some(p=>String(p.photo||"").startsWith("data:image/"))||
+   String(state.settings.academyLogo||"").startsWith("data:image/");
+
+  if(hasEmbeddedImages){
+   throw new Error("Firebase Storage is not ready. Your images have not been saved.");
+  }
+  return;
+ }
+
+ for(let i=0;i<state.players.length;i++){
+  const player=state.players[i];
+
+  if(String(player.photo||"").startsWith("data:image/")){
+   player.photo=await uploadImageToStorage(player.photo,"players",player.id);
+  }
+ }
+
+ if(String(state.settings.academyLogo||"").startsWith("data:image/")){
+  state.settings.academyLogo=await uploadImageToStorage(
+   state.settings.academyLogo,
+   "academy-logo",
+   "main"
+  );
+ }
+}
+
+function money(v){
+ return (Number(v)||0).toLocaleString(undefined,{maximumFractionDigits:3})+" "+(state.settings.currency||"TND");
+}
+
+function normalizeSizes(p){
+ const out={};
+ SIZES.forEach(s=>out[s]=Math.max(0,Math.floor(Number(p?.sizes?.[s])||0)));
+ return out;
+}
 function stockOf(p){return Object.values(normalizeSizes(p)).reduce((a,b)=>a+b,0)}
 function stockForSize(p,s){return normalizeSizes(p)[s]||0}
-function sizeSummary(p){let s=normalizeSizes(p);return SIZES.filter(x=>s[x]>0).map(x=>x+": "+s[x]).join(" · ")}
-function normalizeProduct(p){let x={...p};if(!x.sizes){x.legacyStock=Math.max(0,Number(x.stock)||0);x.sizes=normalizeSizes({})}else x.sizes=normalizeSizes(x);return x}
-function normalizeState(d){return{settings:{...defaults.settings,...(d?.settings||{})},products:Array.isArray(d?.products)?d.products.map(normalizeProduct):[],orders:Array.isArray(d?.orders)?d.orders:[],players:Array.isArray(d?.players)?d.players:[],matches:Array.isArray(d?.matches)?d.matches:[]}}
-function notify(s){$("toast").textContent=s;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3000)}
-function saveLocal(){try{localStorage.setItem("azmour_academy_store",JSON.stringify(state))}catch(e){notify("Storage is full. Use smaller images.")}}
-function loadLocal(){try{let d=JSON.parse(localStorage.getItem("azmour_academy_store")||"null");if(d)state=normalizeState(d)}catch(e){}}
-async function saveState(){state=normalizeState(state);saveLocal();renderStore();renderPlayers();renderMatches();if(cloudReady){try{await db.ref("azmourAcademy").set(state)}catch(e){console.error(e);notify("Cloud save failed. Check Firebase permissions.")}}updateNotice()}
-function renderSettings(){let s=state.settings;$("heroTag").textContent=s.heroTag;$("heroTitle").innerHTML=esc(s.heroTitle).replace("FOOTBALL ACADEMY","<span>FOOTBALL ACADEMY</span>");$("heroDescription").textContent=s.heroDescription;$("shopTitle").textContent=s.shopTitle;$("shopDescription").textContent=s.shopDescription;$("footerText").textContent=s.footerText;document.title=(s.heroTitle||"AZMOUR FOOTBALL ACADEMY")+" | Official Academy";let logo=imageURL(s.academyLogo);$("headerLogo").classList.toggle("show",!!logo);if(logo){$("headerLogo").src=logo;$("heroLogo").src=logo;$("heroLogo").classList.remove("hidden")}else $("heroLogo").classList.add("hidden")}
-function showPage(p){["home","shop","analysis","matches","admin"].forEach(x=>$(x+"Page").classList.toggle("hidden",x!==p));if(p==="shop")renderStore();if(p==="analysis")renderPlayers();if(p==="matches")renderMatches();if(p==="admin"&&loggedIn)renderAdmin();window.scrollTo({top:0,behavior:"smooth"})}
-function openAdmin(){if(loggedIn){showPage("admin");return}$("passwordInput").value="";$("passwordOverlay").classList.remove("hidden")}
-function closePassword(){$("passwordOverlay").classList.add("hidden")}
-function login(e){e.preventDefault();if($("passwordInput").value!==STAFF_PASSWORD){notify("Incorrect password.");return}loggedIn=true;closePassword();showPage("admin");notify("Welcome to AZMOUR admin.")}
-function logout(){loggedIn=false;editingProduct=editingPlayer=editingMatch=null;showPage("home")}
-function compressImage(file,max=1100){return new Promise((resolve,reject)=>{if(!file||!file.type.startsWith("image/"))return reject(Error("Choose an image file."));let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let scale=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext("2d").drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",.78))};im.onerror=()=>reject(Error("Invalid image"));im.src=r.result};r.onerror=()=>reject(Error("Cannot read image"));r.readAsDataURL(file)})}
-function renderStore(){renderSettings();let a=state.products.filter(p=>p.active!==false);$("productsGrid").innerHTML=a.length?a.map(p=>{let n=stockOf(p),promo=p.promo?`<div><span class="promo-old">${money(p.oldPrice)}</span><br><span class="promo-new">${money(p.price)}</span></div>`:`<div class="price">${money(p.price)}</div>`;return`<article class="product"><img class="product-image" src="${esc(imageURL(p.image))}" alt="${esc(p.name)}" onclick="openProductDetails('${esc(p.id)}')"><div class="product-info"><h3>${esc(p.name)}</h3><div class="description">${esc(p.description||"")}</div>${promo}<div class="stock ${n===0?"sold":n<=3?"low":""}">${n===0?"OUT OF STOCK":n+" AVAILABLE"}</div><div class="description">${esc(sizeSummary(p))}</div><button class="btn" ${n===0?"disabled":""} onclick="openOrder('${esc(p.id)}')">${n===0?"SOLD OUT":"ORDER NOW"}</button></div></article>`}).join(""):'<div class="empty">No products available yet.</div>'}
-function openProductDetails(id){let p=state.products.find(x=>x.id===id);if(!p)return;let im=imageURL(p.image);$("productDetailContent").innerHTML=`<div class="detail-image"><button class="close-detail" onclick="closeProductDetails()">×</button><img src="${esc(im)}" alt="${esc(p.name)}"></div><div class="detail-content"><div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div><h2>${esc(p.name)}</h2>${p.promo?`<span class="promo-old">${money(p.oldPrice)}</span><div class="promo-new">${money(p.price)}</div>`:`<div class="price">${money(p.price)}</div>`}<p class="detail-description">${esc(p.description||"")}</p><p class="muted">${esc(sizeSummary(p))}</p><button class="btn" onclick="closeProductDetails();openOrder('${esc(p.id)}')">ORDER THIS PRODUCT</button></div>`;$("productDetailOverlay").classList.remove("hidden")}
-function closeProductDetails(){$("productDetailOverlay").classList.add("hidden")}
-function openOrder(id){let p=state.products.find(x=>x.id===id);if(!p||p.active===false||stockOf(p)<1){notify("Product unavailable.");return}selectedProduct=id;$("orderSummary").textContent=p.name+" — "+money(p.price);["customerName","customerPhone","customerAddress","customerNotes","customerPlayerName"].forEach(x=>$(x).value="");$("customerQuantity").value=1;$("customerNumber").value="";$("sizeField").classList.toggle("hidden",!p.enableSizes);$("customerSize").innerHTML='<option value="">SELECT SIZE</option>'+SIZES.map(s=>`<option value="${s}" ${stockForSize(p,s)<1?"disabled":""}>${s} — ${stockForSize(p,s)} available</option>`).join("");$("numberField").classList.toggle("hidden",!p.enableNumber);$("playerNameField").classList.toggle("hidden",!p.enablePlayerName);$("numberSelector").innerHTML=Array.from({length:99},(_,i)=>i+1).map(n=>`<button type="button" class="attribute" ${p.disabledNumbers?.includes(n)?"disabled":""} onclick="chooseNumber(${n})">${n}</button>`).join("");updateOrderAvailability();$("orderOverlay").classList.remove("hidden")}
-function chooseNumber(n){$("customerNumber").value=n;[...$("numberSelector").children].forEach(b=>b.style.borderColor=Number(b.textContent)===n?"#1677ff":"#ffffff12")}
-function updateOrderAvailability(){let p=state.products.find(x=>x.id===selectedProduct);if(!p)return;let n=p.enableSizes?stockForSize(p,$("customerSize").value):stockOf(p);$("customerQuantity").max=n;$("orderStockInfo").textContent=p.enableSizes&&!$("customerSize").value?"Choose a size first.":n+" available"}
-function closeOrder(){$("orderOverlay").classList.add("hidden");selectedProduct=null}
-async function submitOrder(e){e.preventDefault();let p=state.products.find(x=>x.id===selectedProduct);if(!p)return;let size=p.enableSizes?$("customerSize").value:null;if(p.enableSizes&&!size)return notify("Choose a size.");let number=p.enableNumber?Number($("customerNumber").value):null;if(p.enableNumber&&!number)return notify("Choose a shirt number.");if(p.enableNumber&&p.disabledNumbers?.includes(number))return notify("This number is unavailable.");let qty=Number($("customerQuantity").value),available=p.enableSizes?stockForSize(p,size):stockOf(p);if(!Number.isInteger(qty)||qty<1||qty>available)return notify("Quantity is not available.");let customer={name:$("customerName").value.trim(),phone:$("customerPhone").value.trim(),address:$("customerAddress").value.trim(),playerName:$("customerPlayerName").value.trim(),notes:$("customerNotes").value.trim()};if(!customer.name||!customer.phone||!customer.address)return notify("Complete all required fields.");let item={productId:p.id,name:p.name,price:Number(p.price)||0,quantity:qty,size,playerNumber:number,playerName:customer.playerName||null};if(p.enableSizes)p.sizes[size]-=qty;else p.stock=(Number(p.stock)||0)-qty;state.orders.unshift({id:uid(),createdAt:new Date().toISOString(),status:"New",customer,items:[item],total:(Number(p.price)||0)*qty,stockDeducted:true});closeOrder();await saveState();notify("Order saved.");showPage("shop")}
 
-/* POSITION-WEIGHTED PLAYER RATINGS */
-function positionGroup(pos){pos=String(pos||"").toUpperCase();if(pos==="GK")return"gk";if(["CB","LB","RB","LWB","RWB"].includes(pos))return"def";if(["CDM","CM","CAM","LM","RM"].includes(pos))return"mid";return"att"}
-function playerAttributes(p){return positionGroup(p.primaryPosition)==="gk"?GK_ATTRS:FIELD_ATTRS}
-function ratingWeights(pos){switch(positionGroup(pos)){case"gk":return{diving:2.2,reaction:2.4,positioning:2.1,handling:1.8,speed:1.2,passing:1.3};case"def":return{speed:1.2,passing:1.1,shooting:.45,defending:2.5,physical:2.3,dribbling:.7,vision:1.0,stamina:1.5};case"mid":return{speed:1.2,passing:2.5,shooting:1.5,defending:1.2,physical:1.0,dribbling:1.5,vision:2.2,stamina:1.5};default:return{speed:1.8,passing:1.1,shooting:2.5,defending:.5,physical:1.6,dribbling:2.0,vision:1.2,stamina:1.4}}}
-function playerRate(p){let attrs=playerAttributes(p),w=ratingWeights(p.primaryPosition),stats=p.stats||{},sum=0,weights=0;attrs.forEach(([k])=>{let weight=w[k]||1;sum+=(Math.max(0,Math.min(100,Number(stats[k])||0)))*weight;weights+=weight});return weights?Math.round(sum/weights):0}
-function trendHTML(t){if(t==="up")return'<span class="trend up">↑</span>';if(t==="down")return'<span class="trend down">↓</span>';return'<span class="trend stable">—</span>'}
-function attendanceStatus(p){let s=p.attendanceStatus||"normal";return s==="red"?"LOW ATTENDANCE":s==="orange"?"IRREGULAR ATTENDANCE":"REGULAR ATTENDANCE"}
-function renderPlayers(){let a=state.players;$("playersGrid").innerHTML=a.length?a.map(p=>`<article class="player-card" onclick="openPlayerDetails('${esc(p.id)}')"><img class="player-photo" src="${esc(imageURL(p.image))}" alt=""><div class="player-info"><div class="player-name">${esc(p.firstName)} ${esc(p.lastName)}</div><div class="player-age">${esc(p.ageCategory||"")} · ${esc(p.primaryPosition||"—")}</div><div class="player-rating">${playerRate(p)}<small> / 100 RATE</small>${trendHTML(p.trend)}</div><div class="player-age">${esc(attendanceStatus(p))}</div></div></article>`).join(""):'<div class="empty">No player profiles available yet.</div>'}
-function profileRow(k,v){return`<div class="data-row"><span>${esc(k)}</span><span>${esc(v||"—")}</span></div>`}
-function openPlayerDetails(id){let p=state.players.find(x=>x.id===id);if(!p)return;let gk=positionGroup(p.primaryPosition)==="gk",attrs=playerAttributes(p),stats=p.stats||{};let traits=(p.traits||[]).map(t=>`<span class="trait">${esc(t)}</span>`).join("");let weak=(p.weaknesses||[]).map(t=>`<span class="weakness">${esc(t)}</span>`).join("");$("playerDetailContent").innerHTML=`<div class="analysis-detail"><div class="profile-head"><img class="profile-photo" src="${esc(imageURL(p.image))}" alt=""><div><div class="eyebrow">AZMOUR PLAYER PROFILE</div><div class="profile-name">${esc(p.firstName)} ${esc(p.lastName)}</div><div class="muted">${esc(p.ageCategory||"")} · ${esc(p.primaryPosition||"")}</div><div class="rate-big">${playerRate(p)}<small> / 100</small>${trendHTML(p.trend)}</div><p class="muted">${esc(attendanceStatus(p))}</p>${profileRow("Secondary position",p.secondaryPosition)}${profileRow("Strong foot",p.strongFoot)}</div></div><div><h3>${gk?"GOALKEEPER PERFORMANCE":"PERFORMANCE ANALYSIS"}</h3><div class="attribute-grid">${attrs.map(([k,label])=>{let v=Math.max(0,Math.min(100,Number(stats[k])||0));return`<div class="attribute"><div class="attribute-top"><span>${label}</span><strong>${v}</strong></div><div class="bar"><i style="width:${v}%"></i></div></div>`}).join("")}</div><h3>PLAYER TRAITS</h3><div class="trait-list">${traits||'<span class="muted">No traits assigned.</span>'}</div><h3>AREAS TO IMPROVE</h3><div class="weakness-list">${weak||'<span class="muted">No notes recorded.</span>'}</div><div class="notes">${esc(p.notes||"")}</div><button class="btn outline small" onclick="closePlayerDetails()">CLOSE</button></div></div>`;$("playerDetailOverlay").classList.remove("hidden")}
-function closePlayerDetails(){$("playerDetailOverlay").classList.add("hidden")}
+function normalizePlayer(p){
+ return {
+  ...p,
+  stats:p.stats&&typeof p.stats==="object"?p.stats:{},
+  traits:Array.isArray(p.traits)?p.traits:[],
+  weaknesses:Array.isArray(p.weaknesses)?p.weaknesses:[],
+  trend:p.trend||"stable"
+ };
+}
+
+function normalizeState(d){
+ const traits=Array.isArray(d?.customTraits)&&d.customTraits.length
+  ?d.customTraits
+  :DEFAULT_TRAITS.map(x=>({...x}));
+
+ return {
+  settings:{...defaults.settings,...(d?.settings||{})},
+  products:Array.isArray(d?.products)?d.products.map(p=>({...p,sizes:normalizeSizes(p)})):[],
+  orders:Array.isArray(d?.orders)?d.orders:[],
+  players:Array.isArray(d?.players)?d.players.map(normalizePlayer):[],
+  matches:Array.isArray(d?.matches)?d.matches:[],
+  trainingSessions:Array.isArray(d?.trainingSessions)?d.trainingSessions:[],
+  customTraits:traits
+ };
+}
+
+function notify(msg){
+ $("toast").textContent=msg;
+ $("toast").classList.remove("hidden");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),2800);
+}
+
+function loadLocal(){
+ try{
+  const d=JSON.parse(localStorage.getItem("azmour_academy_store")||"null");
+  if(d)state=normalizeState(d);
+ }catch(e){}
+}
+
+function saveLocal(){
+ try{
+  localStorage.setItem("azmour_academy_store",JSON.stringify(state));
+ }catch(e){
+  notify(currentLang==="ar"?"مساحة التخزين غير كافية.":"Storage is full.");
+ }
+}
+
+async function saveState(){
+ try{
+  await migrateEmbeddedImages();
+ }catch(e){
+  console.error("Image upload failed:",e);
+  notify(e.message||"Image upload failed. Your changes were not saved.");
+  return false;
+ }
+
+ state=normalizeState(state);
+ saveLocal();
+ renderSettings();
+ renderStore();
+ renderPlayers();
+ renderUpcomingMatches();
+ renderTrainingSchedule();
+
+ if(cloudReady){
+  try{
+   await db.ref("azmourAcademy").set(state);
+  }catch(e){
+   console.error(e);
+   notify("Cloud save failed.");
+   return false;
+  }
+ }
+
+ updateNotice();
+ return true;
+}
+
+function renderSettings(){
+ const s=state.settings;
+ $("heroTag").textContent=s.heroTag;
+ $("heroTitle").innerHTML=esc(s.heroTitle).replace(/FOOTBALL ACADEMY/,'<span>FOOTBALL ACADEMY</span>');
+ $("heroDescription").textContent=s.heroDescription;
+ $("shopTitle").textContent=s.shopTitle;
+ $("shopDescription").textContent=s.shopDescription;
+ $("footerText").textContent=s.footerText;
+ document.title=s.heroTitle+" | Azmour Academy";
+
+ const logo=imageURL(s.academyLogo);
+ if(logo){
+  $("headerLogo").src=logo;
+  $("headerLogo").classList.add("show");
+  $("heroLogo").src=logo;
+  $("heroLogo").classList.remove("hidden");
+ }else{
+  $("headerLogo").classList.remove("show");
+  $("heroLogo").classList.add("hidden");
+ }
+}
+
+function showPage(page){
+ ["home","shop","analysis","admin"].forEach(x=>{
+  $(x+"Page").classList.toggle("hidden",x!==page);
+ });
+ if(page==="shop")renderStore();
+ if(page==="analysis"){
+  renderPlayers();
+  renderUpcomingMatches();
+  renderTrainingSchedule();
+ }
+ if(page==="admin"&&loggedIn)renderAdmin();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openAdmin(){
+ if(loggedIn){showPage("admin");return}
+ $("passwordInput").value="";
+ $("passwordOverlay").classList.remove("hidden");
+}
+function closePassword(){$("passwordOverlay").classList.add("hidden")}
+function login(e){
+ e.preventDefault();
+ if($("passwordInput").value!==STAFF_PASSWORD){
+  notify("Incorrect password.");
+  return;
+ }
+ loggedIn=true;
+ closePassword();
+ showPage("admin");
+}
+function logout(){loggedIn=false;showPage("home")}
+
+/* STORE */
+
+function renderStore(){
+ const list=state.products.filter(p=>p.active!==false);
+
+ $("productsGrid").innerHTML=list.map(p=>{
+  const stock=stockOf(p),sold=stock<=0,img=imageURL(p.image);
+
+  return `<article class="product">
+   <div class="product-image" onclick="openProductDetails('${esc(p.id)}')">
+    ${img?`<img src="${esc(img)}" alt="${esc(p.name)}">`:""}
+   </div>
+   <div class="product-info">
+    <h3>${esc(p.name)}</h3>
+    <div class="description">${esc(p.description||"")}</div>
+    ${p.promo?`<div><span class="promo-old">${money(p.oldPrice)}</span><span class="promo-new">${money(p.price)}</span></div>`:`<div class="price">${money(p.price)}</div>`}
+    <div class="stock ${sold?"sold":stock<=3?"low":""}">
+     ${sold?t("outOfStock"):stock+" "+t("available")}
+    </div>
+    <button class="btn ${sold?"outline":""}" ${sold?"disabled":""} onclick="openOrder('${esc(p.id)}')">
+     ${sold?t("outOfStock"):t("orderNow")}
+    </button>
+   </div>
+  </article>`;
+ }).join("")||`<div class="empty">${t("noProducts")}</div>`;
+}
+
+function openProductDetails(id){
+ const p=state.products.find(x=>x.id===id);
+ if(!p)return;
+
+ $("productDetailContent").innerHTML=`
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px">
+  <img src="${esc(imageURL(p.image))}" style="width:100%;max-height:65vh;object-fit:contain;background:#080c12;border-radius:12px">
+  <div style="align-self:center">
+   <button class="btn outline small" onclick="closeProductDetails()">×</button>
+   <h2>${esc(p.name)}</h2>
+   <div class="price">${money(p.price)}</div>
+   <p class="muted">${esc(p.description||"")}</p>
+   <button class="btn" onclick="closeProductDetails();openOrder('${esc(p.id)}')">${t("orderNow")}</button>
+  </div>
+ </div>`;
+
+ $("productDetailOverlay").classList.remove("hidden");
+}
+function closeProductDetails(){$("productDetailOverlay").classList.add("hidden")}
+
+/* ORDER */
+
+function openOrder(id){
+ const p=state.products.find(x=>x.id===id);
+ if(!p||stockOf(p)<=0)return notify(t("outOfStock"));
+
+ selectedProduct=id;
+ $("orderSummary").textContent=p.name+" — "+money(p.price);
+
+ ["customerName","customerPhone","customerAddress","customerNotes","customerPlayerName"].forEach(x=>$(x).value="");
+
+ $("customerQuantity").value=1;
+ $("sizeField").classList.toggle("hidden",!p.enableSizes);
+
+ $("customerSize").innerHTML=`<option value="">${t("select")}</option>`+
+ SIZES.map(s=>`<option value="${s}" ${stockForSize(p,s)<=0?"disabled":""}>${s} (${stockForSize(p,s)})</option>`).join("");
+
+ $("numberField").classList.toggle("hidden",!p.enableNumber);
+
+ $("numberSelector").innerHTML=Array.from({length:99},(_,i)=>i+1)
+ .map(n=>`<button type="button" class="number-option" onclick="chooseNumber(${n})">${n}</button>`).join("");
+
+ $("customerNumber").value="";
+ updateOrderAvailability();
+ $("orderOverlay").classList.remove("hidden");
+}
+
+function chooseNumber(n){
+ $("customerNumber").value=n;
+ document.querySelectorAll("#numberSelector button").forEach(b=>{
+  b.classList.toggle("active",Number(b.textContent)===n);
+ });
+}
+
+function updateOrderAvailability(){
+ const p=state.products.find(x=>x.id===selectedProduct);
+ if(!p)return;
+ const available=p.enableSizes?stockForSize(p,$("customerSize").value):stockOf(p);
+ $("customerQuantity").max=available;
+ $("orderStockInfo").textContent=available+" "+t("available");
+}
+
+function closeOrder(){
+ $("orderOverlay").classList.add("hidden");
+ selectedProduct=null;
+}
+
+async function submitOrder(e){
+ e.preventDefault();
+
+ const p=state.products.find(x=>x.id===selectedProduct);
+ if(!p)return;
+
+ const size=p.enableSizes?$("customerSize").value:"";
+ if(p.enableSizes&&!size)return notify(t("size"));
+
+ const number=p.enableNumber?Number($("customerNumber").value):null;
+ if(p.enableNumber&&!number)return notify(t("playerNumber"));
+
+ const qty=Number($("customerQuantity").value);
+ const available=p.enableSizes?stockForSize(p,size):stockOf(p);
+
+ if(!Number.isInteger(qty)||qty<1||qty>available)return notify(t("outOfStock"));
+
+ const customer={
+  name:$("customerName").value.trim(),
+  phone:$("customerPhone").value.trim(),
+  address:$("customerAddress").value.trim(),
+  playerName:$("customerPlayerName").value.trim(),
+  notes:$("customerNotes").value.trim()
+ };
+
+ if(!customer.name||!customer.phone||!customer.address)return notify(t("fillRequired"));
+
+ if(p.enableSizes)p.sizes[size]-=qty;
+
+ state.orders.unshift({
+  id:uid(),
+  createdAt:new Date().toISOString(),
+  status:"New",
+  customer,
+  items:[{
+   productId:p.id,name:p.name,price:p.price,
+   quantity:qty,size,playerNumber:number
+  }],
+  total:p.price*qty
+ });
+
+ closeOrder();
+ const saved=await saveState();
+ if(saved){
+  notify(t("saved"));
+  showPage("shop");
+ }
+}
+
+/* ADMIN */
+
+function updateNotice(){
+ $("connectionNotice").textContent=cloudReady
+ ?"CLOUD CONNECTED — changes are synchronized."
+ :"LOCAL MODE — data is saved on this device.";
+}
+
+function openTab(tab){
+ activeTab=tab;
+ document.querySelectorAll(".admin-nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.tab===tab);
+ });
+ renderAdmin();
+}
+
+function renderAdmin(){
+ if(!loggedIn)return;
+ updateNotice();
+
+ const c=$("adminContent");
+ const views={
+  dashboard:renderDashboard,
+  products:renderProductsAdmin,
+  orders:renderOrdersAdmin,
+  analysis:renderAnalysisAdmin,
+  matches:renderMatchesAdmin,
+  training:renderTrainingAdmin,
+  customize:renderCustomizeAdmin,
+  settings:renderSettingsAdmin
+ };
+
+ c.innerHTML=(views[activeTab]||renderDashboard)();
+}
+
+function openAdminModal(html){
+ closeAdminModal();
+ const d=document.createElement("div");
+ d.id="adminModalOverlay";
+ d.className="overlay";
+ d.innerHTML=html;
+ d.addEventListener("click",e=>{
+  if(e.target===d)closeAdminModal();
+ });
+ document.body.appendChild(d);
+}
+
+function closeAdminModal(){
+ const m=$("adminModalOverlay");
+ if(m)m.remove();
+}
+
+function renderDashboard(){
+ return `<h3>${t("dashboard")}</h3>
+ <div class="stats">
+  <div class="stat"><span>PLAYERS</span><strong>${state.players.length}</strong></div>
+  <div class="stat"><span>PRODUCTS</span><strong>${state.products.length}</strong></div>
+  <div class="stat"><span>ORDERS</span><strong>${state.orders.length}</strong></div>
+  <div class="stat"><span>TRAINING</span><strong>${state.trainingSessions.length}</strong></div>
+ </div>`;
+}
+
+/* PRODUCTS ADMIN */
+
+function renderProductsAdmin(){
+ return `<div class="heading">
+ <h3>${t("products")}</h3>
+ <button class="btn small" onclick="productForm()">${t("addProduct")}</button>
+ </div>
+ ${state.products.map(p=>`
+ <div class="admin-product">
+  <img src="${esc(imageURL(p.image))}">
+  <div class="admin-product-info">
+   <strong>${esc(p.name)}</strong>
+   <small>${money(p.price)} · ${stockOf(p)} ${t("available")}</small>
+  </div>
+  <button class="btn outline small" onclick="productForm('${esc(p.id)}')">${t("edit")}</button>
+  <button class="btn danger small" onclick="deleteProduct('${esc(p.id)}')">${t("delete")}</button>
+ </div>`).join("")||`<div class="empty">${t("noProducts")}</div>`}`;
+}
+
+function productForm(id){
+ const p=state.products.find(x=>x.id===id)||{
+  name:"",description:"",price:0,oldPrice:0,image:"",sizes:{},active:true
+ };
+
+ openAdminModal(`
+ <div class="modal" style="width:min(650px,100%)">
+ <h2>${id?t("edit"):t("add")} ${t("products")}</h2>
+
+ <div class="field"><label>${t("products")}</label><input id="pfName" value="${esc(p.name)}"></div>
+ <div class="field"><label>${t("description")}</label><textarea id="pfDescription">${esc(p.description)}</textarea></div>
+
+ <div class="row">
+  <div class="field"><label>${t("price")}</label><input id="pfPrice" type="number" step=".001" value="${p.price}"></div>
+  <div class="field"><label>${t("oldPrice")}</label><input id="pfOldPrice" type="number" step=".001" value="${p.oldPrice||0}"></div>
+ </div>
+
+ <div class="field"><label>${t("imageUrl")}</label><input id="pfImage" value="${esc(p.image)}"></div>
+
+ <label class="check"><input id="pfPromo" type="checkbox" ${p.promo?"checked":""}>${t("enablePromotion")}</label>
+ <label class="check"><input id="pfSizes" type="checkbox" ${p.enableSizes?"checked":""}>${t("enableSizes")}</label>
+
+ <div class="rating-grid">
+ ${SIZES.map(s=>`
+ <div class="field"><label>${s}</label><input id="pf${s}" type="number" min="0" value="${stockForSize(p,s)}"></div>
+ `).join("")}
+ </div>
+
+ <label class="check"><input id="pfNumber" type="checkbox" ${p.enableNumber?"checked":""}>${t("enableNumber")}</label>
+ <label class="check"><input id="pfPlayerName" type="checkbox" ${p.enablePlayerName?"checked":""}>${t("enablePlayerName")}</label>
+
+ <div class="field"><label>${t("disabledNumbers")}</label><input id="pfDisabled" value="${(p.disabledNumbers||[]).join(",")}"></div>
+
+ <label class="check"><input id="pfActive" type="checkbox" ${p.active!==false?"checked":""}>${t("productActive")}</label>
+
+ <div class="row">
+  <button class="btn outline" onclick="closeAdminModal();renderAdmin()">${t("cancel")}</button>
+  <button class="btn" onclick="saveProduct('${esc(id||"")}')">${t("saveProduct")}</button>
+ </div>
+ </div>`);
+}
+
+async function saveProduct(id){
+ const p={
+  id:id||uid(),
+  name:$("pfName").value.trim(),
+  description:$("pfDescription").value,
+  price:Number($("pfPrice").value)||0,
+  oldPrice:Number($("pfOldPrice").value)||0,
+  image:$("pfImage").value.trim(),
+  promo:$("pfPromo").checked,
+  enableSizes:$("pfSizes").checked,
+  enableNumber:$("pfNumber").checked,
+  enablePlayerName:$("pfPlayerName").checked,
+  active:$("pfActive").checked,
+  sizes:{},
+  disabledNumbers:$("pfDisabled").value.split(",").map(Number).filter(n=>n>0)
+ };
+
+ SIZES.forEach(s=>p.sizes[s]=Number($("pf"+s).value)||0);
+
+ if(!p.name)return notify(t("fillRequired"));
+
+ const i=state.products.findIndex(x=>x.id===id);
+ if(i>=0)state.products[i]=p;
+ else state.products.push(p);
+
+ closeAdminModal();
+ const saved=await saveState();
+ if(saved){
+  renderAdmin();
+  notify(t("saved"));
+ }
+}
+
+async function deleteProduct(id){
+ if(!confirm(t("delete")+"?"))return;
+ state.products=state.products.filter(p=>p.id!==id);
+ await saveState();
+ renderAdmin();
+}
+
+/* ORDERS */
+
+function renderOrdersAdmin(){
+ return `<h3>${t("orders")}</h3>
+ ${state.orders.map(o=>`
+ <div class="order-card">
+  <strong>${esc(o.customer?.name||"Customer")} · ${esc(o.status)}</strong>
+  <div class="order-details">${esc(o.customer?.phone||"")}<br>${esc(o.customer?.address||"")}</div>
+  <div class="order-items">
+   ${(o.items||[]).map(i=>`${esc(i.name)} × ${i.quantity} ${esc(i.size||"")}`).join("<br>")}
+   <br><b>${money(o.total)}</b>
+  </div>
+  <div class="order-status-actions">
+   <button class="status-wait" onclick="setOrderStatus('${esc(o.id)}','Processing')">PROCESS</button>
+   <button class="status-done" onclick="setOrderStatus('${esc(o.id)}','Completed')">DONE</button>
+   <button class="status-reject" onclick="setOrderStatus('${esc(o.id)}','Cancelled')">CANCEL</button>
+  </div>
+ </div>`).join("")||`<div class="empty">${t("noOrders")}</div>`}`;
+}
+
+async function setOrderStatus(id,status){
+ const o=state.orders.find(x=>x.id===id);
+ if(o)o.status=status;
+ await saveState();
+ renderAdmin();
+}
+
+/* PLAYER RATING SYSTEM */
+
+const POSITION_STATS={
+ GK:["Diving","Reflexes","Positioning","Handling","Speed","Distribution"],
+ DEF:["Passing","Shooting","Speed","Dribbling","Defending","Physical","Stamina","Game IQ"],
+ MID:["Passing","Shooting","Speed","Dribbling","Defending","Physical","Stamina","Game IQ"],
+ ATT:["Passing","Shooting","Speed","Dribbling","Defending","Physical","Stamina","Game IQ"]
+};
+
+const STAT_AR={
+ Diving:"الارتماء",
+ Reflexes:"ردة الفعل",
+ Positioning:"التمركز",
+ Handling:"الإمساك",
+ Distribution:"التوزيع",
+ Passing:"التمرير",
+ Shooting:"التسديد",
+ Speed:"السرعة",
+ Dribbling:"المراوغة",
+ Defending:"الدفاع",
+ Physical:"القوة البدنية",
+ Stamina:"التحمل",
+ "Game IQ":"الذكاء التكتيكي"
+};
+
+function isGK(pos){return pos==="GK"}
+
+function getStatNames(pos){
+ return POSITION_STATS[isGK(pos)?"GK":pos==="DEF"?"DEF":pos==="ATT"?"ATT":"MID"];
+}
+
+function ratingClass(n){
+ if(n<50)return "rating-red";
+ if(n<70)return "rating-orange";
+ if(n<80)return "rating-yellow";
+ return "rating-green";
+}
+
+function medalClass(m){
+ return "medal-"+(["gold","silver","bronze"].includes(m)?m:"bronze");
+}
+
+function medalLabel(m){
+ return t(m||"bronze");
+}
+
+function playerRate(p){
+ const vals=getStatNames(p.position).map(k=>Number(p.stats?.[k])||0);
+ return vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0;
+}
+
+function ageFromDOB(dob){
+ if(!dob)return "";
+ const birth=new Date(dob+"T00:00:00");
+ if(isNaN(birth))return "";
+ const now=new Date();
+ let age=now.getFullYear()-birth.getFullYear();
+ if(now.getMonth()<birth.getMonth()||
+ (now.getMonth()===birth.getMonth()&&now.getDate()<birth.getDate()))age--;
+ return age;
+}
+
+function categoryFromDOB(dob){
+ return dob?new Date(dob+"T00:00:00").getFullYear():"";
+}
+
+function localizedStat(s){
+ return currentLang==="ar"?(STAT_AR[s]||s):s;
+}
+
+function localizedTrait(tr){
+ return currentLang==="ar"?(tr.ar||tr.name):tr.name;
+}
+
+function localizedPosition(pos){
+ const map={
+  GK:"goalkeeper",
+  DEF:"defender",
+  MID:"midfielder",
+  ATT:"attacker"
+ };
+ return t(map[pos]||"position");
+}
+
+function renderAnalysisAdmin(){
+ return `<div class="heading">
+ <h3>${t("playerAnalysis")}</h3>
+ <button class="btn small" onclick="playerForm()">${t("addPlayer")}</button>
+ </div>
+
+ <div class="section-mini-title">${t("traitsManagement")}</div>
+ <div class="admin-product">
+  <div class="admin-product-info">
+   <strong>${t("playerTraits")}</strong>
+   <small>${state.customTraits.length} ${t("available")}</small>
+  </div>
+  <button class="btn outline small" onclick="traitManagementForm()">${t("edit")}</button>
+ </div>
+
+ ${state.players.map(p=>`
+ <div class="player-admin-card">
+  <img class="player-admin-photo" src="${esc(imageURL(p.photo))}">
+  <div class="player-admin-info">
+   <strong>${esc(p.name)}</strong>
+   <small>${esc(p.position)} · ${playerRate(p)}/100 · ${esc(p.category||"")}</small>
+  </div>
+  <button class="btn outline small" onclick="playerForm('${esc(p.id)}')">${t("edit")}</button>
+  <button class="btn danger small" onclick="deletePlayer('${esc(p.id)}')">${t("delete")}</button>
+ </div>`).join("")||`<div class="empty">${t("noPlayers")}</div>`}`;
+}
+
+/* TRAITS MANAGEMENT */
+
+function traitManagementForm(){
+ openAdminModal(`
+ <div class="modal" style="width:min(600px,100%)">
+ <h2>${t("traitsManagement")}</h2>
+
+ <div class="field">
+  <label>${t("traitEnglish")}</label>
+  <input id="traitManageEnglish" placeholder="Example: Top Scorer">
+ </div>
+
+ <div class="field">
+  <label>${t("traitArabic")}</label>
+  <input id="traitManageArabic" placeholder="مثال: هداف">
+ </div>
+
+ <div class="field">
+  <label>${t("selectMedal")}</label>
+  <select id="traitManageMedal">
+   <option value="gold">${t("gold")}</option>
+   <option value="silver">${t("silver")}</option>
+   <option value="bronze">${t("bronze")}</option>
+  </select>
+ </div>
+
+ <button class="btn" style="width:100%" onclick="saveManagedTrait()">${t("addTrait")}</button>
+
+ <div class="section-mini-title">${t("playerTraits")}</div>
+
+ <div id="traitManagementList">
+ ${state.customTraits.map(tr=>`
+  <div class="admin-product">
+   <div class="admin-product-info">
+    <strong>${esc(tr.name)}</strong>
+    <small>${esc(tr.ar||tr.name)}</small>
+   </div>
+   <span class="trait-chip ${medalClass(tr.medal)}">${medalLabel(tr.medal)}</span>
+   ${tr.id.startsWith("default-")?"":`<button class="btn danger small" onclick="deleteManagedTrait('${esc(tr.id)}')">${t("delete")}</button>`}
+  </div>
+ `).join("")||`<div class="empty">${t("noTraits")}</div>`}
+ </div>
+
+ <button class="btn outline" style="width:100%;margin-top:15px" onclick="closeAdminModal();renderAdmin()">${t("cancel")}</button>
+ </div>`);
+}
+
+async function saveManagedTrait(){
+ const name=$("traitManageEnglish").value.trim();
+ const ar=$("traitManageArabic").value.trim();
+ const medal=$("traitManageMedal").value;
+
+ if(!name)return notify(t("fillRequired"));
+
+ if(state.customTraits.some(x=>x.name.toLowerCase()===name.toLowerCase())){
+  return notify(t("traitExists"));
+ }
+
+ state.customTraits.push({
+  id:uid(),
+  name,
+  ar:ar||name,
+  medal
+ });
+
+ const saved=await saveState();
+ if(saved){
+  traitManagementForm();
+  notify(t("traitSaved"));
+ }
+}
+
+async function deleteManagedTrait(id){
+ if(!confirm(t("delete")+"?"))return;
+
+ state.customTraits=state.customTraits.filter(x=>x.id!==id);
+
+ state.players=state.players.map(p=>({
+  ...p,
+  traits:(p.traits||[]).filter(tr=>tr.id!==id)
+ }));
+
+ const saved=await saveState();
+ if(saved)traitManagementForm();
+}
+
+/* PLAYER FORM */
+
+function playerForm(id){
+ editingPlayerId=id||null;
+
+ const p=normalizePlayer(state.players.find(x=>x.id===id)||{
+  name:"",
+  position:"MID",
+  dob:"",
+  category:"",
+  photo:"",
+  status:"Active",
+  stats:{},
+  traits:[],
+  weaknesses:[],
+  trend:"stable",
+  notes:""
+ });
+
+ const names=getStatNames(p.position);
+
+ const statsHTML=names.map((s,i)=>`
+ <div class="field">
+  <label>${localizedStat(s).toUpperCase()} (0–100)</label>
+  <input id="ps${i}" type="number" min="0" max="100" value="${Number(p.stats[s])||0}">
+ </div>`).join("");
+
+ const traitChecks=state.customTraits.map((tr,i)=>`
+ <label class="check">
+  <input type="checkbox" id="ptr${i}" ${p.traits.some(x=>x.id===tr.id)?"checked":""}>
+  ${esc(localizedTrait(tr))}
+  <span class="${medalClass(tr.medal)}" style="padding:3px 6px;border-radius:5px">${medalLabel(tr.medal)}</span>
+ </label>`).join("");
+
+ openAdminModal(`
+ <div class="modal" style="width:min(760px,100%)">
+ <h2>${id?t("editPlayer"):t("addPlayer")}</h2>
+
+ <div class="field">
+  <label>${t("playerNameLabel")}</label>
+  <input id="playerName" value="${esc(p.name)}">
+ </div>
+
+ <div class="row">
+  <div class="field">
+   <label>${t("position")}</label>
+   <select id="playerPosition" onchange="refreshPlayerStats()">
+    <option value="GK" ${p.position==="GK"?"selected":""}>GK · ${t("goalkeeper")}</option>
+    <option value="DEF" ${p.position==="DEF"?"selected":""}>DEF · ${t("defender")}</option>
+    <option value="MID" ${p.position==="MID"?"selected":""}>MID · ${t("midfielder")}</option>
+    <option value="ATT" ${p.position==="ATT"?"selected":""}>ATT · ${t("attacker")}</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>${t("birthDate")}</label>
+   <input id="playerDOB" type="date" value="${esc(p.dob||"")}" onchange="updatePlayerBirthInfo()">
+  </div>
+ </div>
+
+ <div class="row">
+  <div class="field">
+   <label>${t("age")}</label>
+   <input id="playerAge" readonly value="${esc(p.dob?ageFromDOB(p.dob):"")}">
+  </div>
+
+  <div class="field">
+   <label>${t("category")}</label>
+   <input id="playerCategory" value="${esc(p.category||categoryFromDOB(p.dob))}" placeholder="2010">
+  </div>
+ </div>
+
+ <div class="section-mini-title">${t("uploadPhoto")}</div>
+
+ <div class="upload-box">
+  <label>${t("uploadPhoto")}</label>
+  <input id="playerPhotoFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewPlayerUpload(event)">
+  <img id="playerPhotoPreview" class="upload-preview" src="${esc(imageURL(p.photo))}" style="${p.photo?"":"display:none"}">
+  <div class="upload-hint">${t("imageHint")}</div>
+ </div>
+
+ <div class="field">
+  <label>${t("photoUrl")}</label>
+  <input id="playerPhoto" value="${esc(p.photo)}" placeholder="https://...">
+ </div>
+
+ <div class="field">
+  <label>${t("status")}</label>
+  <select id="playerStatus">
+   <option value="Active" ${p.status==="Active"?"selected":""}>${t("active")}</option>
+   <option value="Injured" ${p.status==="Injured"?"selected":""}>${t("injured")}</option>
+   <option value="Absent" ${p.status==="Absent"?"selected":""}>${t("absent")}</option>
+  </select>
+ </div>
+
+ <div class="section-mini-title">${t("attributes")}</div>
+ <div id="playerStatsFields" class="rating-grid">${statsHTML}</div>
+
+ <div class="section-mini-title">${t("traits")}</div>
+ <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px">
+  ${traitChecks||t("noTraits")}
+ </div>
+
+ <div class="section-mini-title">${t("trend")}</div>
+ <select id="playerTrend">
+  <option value="up" ${p.trend==="up"?"selected":""}>↑ ${t("improving")}</option>
+  <option value="down" ${p.trend==="down"?"selected":""}>↓ ${t("declining")}</option>
+  <option value="stable" ${p.trend==="stable"?"selected":""}>— ${t("stable")}</option>
+ </select>
+
+ <div class="field">
+  <label>${t("additionalNotes")}</label>
+  <textarea id="playerNotes">${esc(p.notes)}</textarea>
+ </div>
+
+ <div class="row">
+  <button class="btn outline" onclick="closeAdminModal();renderAdmin()">${t("cancel")}</button>
+  <button class="btn" id="savePlayerButton" onclick="savePlayer('${esc(id||"")}')">${t("savePlayer")}</button>
+ </div>
+ </div>`);
+}
+
+function previewPlayerUpload(event){
+ const file=event.target.files[0];
+ if(!file)return;
+
+ readImageFile(file).then(data=>{
+  $("playerPhoto").value=data;
+  $("playerPhotoPreview").src=data;
+  $("playerPhotoPreview").style.display="block";
+ }).catch(e=>{
+  notify(e.message==="large"?t("imageTooLarge"):t("invalidImage"));
+  event.target.value="";
+ });
+}
+
+function updatePlayerBirthInfo(){
+ const dob=$("playerDOB").value;
+ $("playerAge").value=ageFromDOB(dob);
+ if(!$("playerCategory").value){
+  $("playerCategory").value=categoryFromDOB(dob);
+ }
+}
+
+function refreshPlayerStats(){
+ const names=getStatNames($("playerPosition").value);
+
+ $("playerStatsFields").innerHTML=names.map((s,i)=>`
+ <div class="field">
+  <label>${localizedStat(s).toUpperCase()} (0–100)</label>
+  <input id="ps${i}" type="number" min="0" max="100" value="0">
+ </div>`).join("");
+}
+
+async function savePlayer(id){
+ const button=$("savePlayerButton");
+ if(button){
+  button.disabled=true;
+  button.textContent=currentLang==="ar"?"جارٍ الحفظ...":"UPLOADING...";
+ }
+
+ try{
+  const pos=$("playerPosition").value;
+  const names=getStatNames(pos);
+  const stats={};
+
+  names.forEach((s,i)=>{
+   stats[s]=clamp($("ps"+i).value);
+  });
+
+  const traits=state.customTraits.filter((tr,i)=>{
+   return $("ptr"+i)?.checked;
+  }).map(tr=>({...tr}));
+
+  const dob=$("playerDOB").value;
+
+  const p={
+   id:id||uid(),
+   name:$("playerName").value.trim(),
+   position:pos,
+   dob,
+   age:ageFromDOB(dob),
+   category:$("playerCategory").value.trim()||categoryFromDOB(dob),
+   photo:$("playerPhoto").value.trim(),
+   status:$("playerStatus").value,
+   stats,
+   traits,
+   weaknesses:[],
+   trend:$("playerTrend").value,
+   notes:$("playerNotes").value.trim()
+  };
+
+  if(!p.name){
+   if(button)button.disabled=false;
+   return notify(t("fillRequired"));
+  }
+
+  if(p.photo.startsWith("data:image/")){
+   if(!storageReady){
+    if(button)button.disabled=false;
+    return notify("Firebase Storage is not ready. Check your Storage configuration.");
+   }
+
+   p.photo=await uploadImageToStorage(p.photo,"players",p.id);
+  }
+
+  const i=state.players.findIndex(x=>x.id===id);
+  if(i>=0)state.players[i]=p;
+  else state.players.push(p);
+
+  editingPlayerId=null;
+  closeAdminModal();
+
+  const saved=await saveState();
+  if(saved){
+   renderAdmin();
+   notify(t("playerSaved"));
+  }
+ }catch(error){
+  console.error("Player save error:",error);
+  notify(error.message||"Unable to save player image.");
+  if(button)button.disabled=false;
+ }
+}
+
+async function deletePlayer(id){
+ if(!confirm(t("delete")+"?"))return;
+ state.players=state.players.filter(p=>p.id!==id);
+ await saveState();
+ renderAdmin();
+}
+
+/* PLAYER CARDS */
+
+function renderPlayers(){
+ $("playersGrid").innerHTML=state.players.map(p=>{
+  const rate=playerRate(p);
+  const traits=(p.traits||[]).slice(0,3);
+  const photo=imageURL(p.photo);
+
+  return `
+  <article class="player-card" onclick="openPlayerDetails('${esc(p.id)}')">
+   ${photo?`<img class="player-photo" src="${esc(photo)}" alt="${esc(p.name)}">`:`<div class="player-photo"></div>`}
+   <div class="player-info">
+    <div class="player-name">${esc(p.name)}</div>
+    <div class="player-age">${esc(p.position)} · ${esc(p.category||"")}</div>
+    <div class="player-rate">${rate} <small>/100</small></div>
+    <div class="player-traits-preview">
+     ${traits.map(tr=>`<span class="${medalClass(tr.medal)}">${esc(localizedTrait(tr))}</span>`).join("")}
+    </div>
+   </div>
+  </article>`;
+ }).join("")||`<div class="empty">${t("noPlayers")}</div>`;
+}
+
+/* PLAYER PROFILE */
+
+function openPlayerDetails(id){
+ const p=state.players.find(x=>x.id===id);
+ if(!p)return;
+
+ const names=getStatNames(p.position);
+ const age=ageFromDOB(p.dob);
+ const status=p.status||"Active";
+ const trend=p.trend||"stable";
+ const traits=p.traits||[];
+ const overall=playerRate(p);
+
+ const position=localizedPosition(p.position);
+ const photo=imageURL(p.photo);
+
+ $("playerDetailContent").innerHTML=`
+ <div style="display:flex;justify-content:flex-end;padding:12px 15px 0">
+  <button class="btn outline small" onclick="closePlayerDetails()">✕</button>
+ </div>
+
+ <div class="analysis-detail">
+
+  <div class="profile-card">
+
+   ${photo?`<img class="profile-photo" src="${esc(photo)}" alt="${esc(p.name)}">`:`<div class="profile-photo"></div>`}
+
+   <div class="player-profile-top">
+    <div>
+     <div class="profile-name">${esc(p.name)}</div>
+     <div class="profile-position">${position}</div>
+    </div>
+
+    <div class="profile-overall ${ratingClass(overall)}">
+     ${overall}
+     <small>/100</small>
+    </div>
+   </div>
+
+   <div class="profile-divider"></div>
+
+   <div class="section-mini-title">${t("playerInformation")}</div>
+
+   <div class="profile-data">
+
+    <div class="profile-data-item">
+     <span>${t("age")}</span>
+     <strong>${age!==""?age:"—"}</strong>
+    </div>
+
+    <div class="profile-data-item">
+     <span>${t("category")}</span>
+     <strong>${esc(p.category||categoryFromDOB(p.dob)||"—")}</strong>
+    </div>
+
+    <div class="profile-data-item">
+     <span>${t("birthDate")}</span>
+     <strong>${esc(p.dob||"—")}</strong>
+    </div>
+
+    <div class="profile-data-item">
+     <span>${t("position")}</span>
+     <strong>${position}</strong>
+    </div>
+
+    <div class="profile-data-item">
+     <span>${t("status")}</span>
+     <strong>${t(status.toLowerCase())||esc(status)}</strong>
+    </div>
+
+    <div class="profile-data-item">
+     <span>${t("trend")}</span>
+     <strong>${t(trend==="up"?"improving":trend==="down"?"declining":"stable")}</strong>
+    </div>
+
+   </div>
+
+   ${traits.length?`
+   <div class="section-mini-title">${t("playerTraits")}</div>
+   <div class="trait-list">
+    ${traits.map(tr=>`
+     <span class="trait-chip ${medalClass(tr.medal)}">
+      ${esc(localizedTrait(tr))}
+     </span>
+    `).join("")}
+   </div>`:""}
+
+  </div>
+
+  <div class="radar-card">
+
+   <div class="heading">
+    <div>
+     <div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div>
+     <h3>${t("playerAttributes")}</h3>
+    </div>
+    <span class="badge badge-blue">${esc(p.position)}</span>
+   </div>
+
+   <div class="radar-wrap">
+    <canvas id="playerRadar"></canvas>
+   </div>
+
+   <div class="section-mini-title">${t("playerAttributes")}</div>
+
+   <div class="rating-grid">
+    ${names.map(s=>{
+     const value=Number(p.stats?.[s])||0;
+     return `
+      <div class="rating-tile ${ratingClass(value)}">
+       <strong>${value}</strong>
+       <span>${esc(localizedStat(s))}</span>
+      </div>`;
+    }).join("")}
+   </div>
+
+   <div class="section-mini-title">${t("overall")}</div>
+
+   <div class="rating-tile ${ratingClass(overall)}" style="padding:18px">
+    <strong style="font-size:35px">${overall}<small style="font-size:13px">/100</small></strong>
+    <span>${t("rate")}</span>
+   </div>
+
+   ${p.notes?`
+   <div class="section-mini-title">${t("additionalNotes")}</div>
+   <div class="notes">${esc(p.notes)}</div>
+   `:""}
+
+  </div>
+
+ </div>`;
+
+ $("playerDetailOverlay").classList.remove("hidden");
+
+ requestAnimationFrame(()=>{
+  drawRadar(names,p.stats||{});
+ });
+}
+
+function closePlayerDetails(){
+ $("playerDetailOverlay").classList.add("hidden");
+}
+
+function drawRadar(labels,stats){
+ const canvas=$("playerRadar");
+ if(!canvas)return;
+
+ const ctx=canvas.getContext("2d");
+ const rect=canvas.getBoundingClientRect();
+ const dpr=window.devicePixelRatio||1;
+
+ if(!rect.width||!rect.height)return;
+
+ canvas.width=rect.width*dpr;
+ canvas.height=rect.height*dpr;
+
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+
+ const w=rect.width,h=rect.height;
+ const cx=w/2,cy=h/2;
+ const r=Math.min(w,h)*.30;
+ const n=labels.length;
+
+ ctx.strokeStyle="#344354";
+ ctx.fillStyle="#aab6c5";
+ ctx.font="10px Arial";
+ ctx.textAlign="center";
+
+ for(let ring=1;ring<=4;ring++){
+  ctx.beginPath();
+  for(let i=0;i<n;i++){
+   const a=-Math.PI/2+i*2*Math.PI/n;
+   const x=cx+Math.cos(a)*r*ring/4;
+   const y=cy+Math.sin(a)*r*ring/4;
+   i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+  }
+  ctx.closePath();
+  ctx.stroke();
+ }
+
+ labels.forEach((label,i)=>{
+  const a=-Math.PI/2+i*2*Math.PI/n;
+  ctx.beginPath();
+  ctx.moveTo(cx,cy);
+  ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);
+  ctx.stroke();
+
+  ctx.fillText(
+   localizedStat(label),
+   cx+Math.cos(a)*(r+22),
+   cy+Math.sin(a)*(r+22)
+  );
+ });
+
+ ctx.beginPath();
+
+ labels.forEach((label,i)=>{
+  const a=-Math.PI/2+i*2*Math.PI/n;
+  const v=clamp(stats[label])/100;
+  const x=cx+Math.cos(a)*r*v;
+  const y=cy+Math.sin(a)*r*v;
+  i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+ });
+
+ ctx.closePath();
+ ctx.fillStyle="rgba(22,119,255,.22)";
+ ctx.strokeStyle="#4ba3ff";
+ ctx.lineWidth=2;
+ ctx.fill();
+ ctx.stroke();
+}
+
+/* TRAINING */
+
+function renderTrainingSchedule(){
+ const el=$("trainingSchedule");
+ if(!el)return;
+
+ const list=(state.trainingSessions||[]).slice().sort((a,b)=>
+  DAYS.indexOf(a.day)-DAYS.indexOf(b.day)||a.startTime.localeCompare(b.startTime)
+ );
+
+ el.innerHTML=list.map(s=>`
+ <article class="training-card">
+  <div class="training-category">AZMOUR FOOTBALL ACADEMY</div>
+  <h3>U${esc(s.category)}</h3>
+  <div class="training-info"><span>${t("trainingDay")}</span><strong>${esc(s.day)}</strong></div>
+  <div class="training-info"><span>${t("startTime")} – ${t("endTime")}</span><strong>${esc(s.startTime)} – ${esc(s.endTime)}</strong></div>
+  ${s.location?`<div class="training-info"><span>${t("location")}</span><strong>${esc(s.location)}</strong></div>`:""}
+  ${s.notes?`<div class="notes">${esc(s.notes)}</div>`:""}
+ </article>
+ `).join("")||`<div class="empty">${t("noTraining")}</div>`;
+}
+
+function renderTrainingAdmin(){
+ return `
+ <div class="heading">
+  <h3>${t("trainingSchedule")}</h3>
+  <button class="btn small" onclick="trainingForm()">${t("addSession")}</button>
+ </div>
+
+ ${(state.trainingSessions||[]).map(s=>`
+ <div class="training-admin-card">
+  <div class="training-admin-info">
+   <strong>U${esc(s.category)} · ${esc(s.day)}</strong>
+   <small>${esc(s.startTime)} – ${esc(s.endTime)} · ${esc(s.location||"")}</small>
+  </div>
+  <button class="btn outline small" onclick="trainingForm('${esc(s.id)}')">${t("edit")}</button>
+  <button class="btn danger small" onclick="deleteTraining('${esc(s.id)}')">${t("delete")}</button>
+ </div>
+ `).join("")||`<div class="empty">${t("noSessions")}</div>`}`;
+}
+
+function trainingForm(id){
+ const s=state.trainingSessions.find(x=>x.id===id)||{
+  category:"2009",day:"Monday",startTime:"17:00",endTime:"18:30",location:"",notes:""
+ };
+
+ openAdminModal(`
+ <div class="modal">
+ <h2>${id?t("edit"):t("add")} ${t("training")}</h2>
+
+ <div class="field">
+  <label>${t("category")}</label>
+  <select id="tfCategory">
+   ${AGE_CATEGORIES.map(c=>`<option ${s.category===c?"selected":""}>${c}</option>`).join("")}
+  </select>
+ </div>
+
+ <div class="field">
+  <label>${t("trainingDay")}</label>
+  <select id="tfDay">
+   ${DAYS.map(d=>`<option ${s.day===d?"selected":""}>${d}</option>`).join("")}
+  </select>
+ </div>
+
+ <div class="row">
+  <div class="field"><label>${t("startTime")}</label><input id="tfStart" type="time" value="${esc(s.startTime)}"></div>
+  <div class="field"><label>${t("endTime")}</label><input id="tfEnd" type="time" value="${esc(s.endTime)}"></div>
+ </div>
+
+ <div class="field"><label>${t("location")}</label><input id="tfLocation" value="${esc(s.location||"")}"></div>
+ <div class="field"><label>${t("notes")}</label><textarea id="tfNotes">${esc(s.notes||"")}</textarea></div>
+
+ <div class="row">
+  <button class="btn outline" onclick="closeAdminModal();renderAdmin()">${t("cancel")}</button>
+  <button class="btn" onclick="saveTraining('${esc(id||"")}')">${t("saveSession")}</button>
+ </div>
+ </div>`);
+}
+
+async function saveTraining(id){
+ const category=$("tfCategory").value;
+ const day=$("tfDay").value;
+ const startTime=$("tfStart").value;
+ const endTime=$("tfEnd").value;
+
+ if(!category||!day||!startTime||!endTime)return notify(t("fillRequired"));
+ if(startTime>=endTime)return notify(t("invalidTime"));
+
+ const duplicate=state.trainingSessions.find(s=>
+  s.id!==id&&s.category===category&&s.day===day&&startTime<s.endTime&&endTime>s.startTime
+ );
+
+ if(duplicate)return notify(t("sessionOverlap"));
+
+ const session={
+  id:id||uid(),
+  category,day,startTime,endTime,
+  location:$("tfLocation").value.trim(),
+  notes:$("tfNotes").value.trim()
+ };
+
+ const i=state.trainingSessions.findIndex(x=>x.id===id);
+ if(i>=0)state.trainingSessions[i]=session;
+ else state.trainingSessions.push(session);
+
+ closeAdminModal();
+ const saved=await saveState();
+ if(saved){
+  renderAdmin();
+  notify(t("saved"));
+ }
+}
+
+async function deleteTraining(id){
+ if(!confirm(t("delete")+"?"))return;
+ state.trainingSessions=state.trainingSessions.filter(s=>s.id!==id);
+ await saveState();
+ renderAdmin();
+}
 
 /* MATCHES */
-function renderMatches(){let a=state.matches.filter(m=>m.active!==false).sort((x,y)=>(x.date||"").localeCompare(y.date||""));$("matchesGrid").innerHTML=a.length?a.map(m=>`<article class="match-card" onclick="openMatchDetails('${esc(m.id)}')"><div class="match-date">${esc(m.date||"DATE TBA")} · ${esc(m.time||"TIME TBA")}</div><h3>AZMOUR vs ${esc(m.opponent||"Opponent")}</h3><div class="match-meta">${esc(m.type||"Friendly")} · ${esc(m.venue||"Venue TBA")}</div><div class="match-fee">${money((Number(m.transportFee)||0)+(Number(m.participationFee)||0))} TOTAL CONTRIBUTION</div></article>`).join(""):'<div class="empty">No matches announced yet.</div>'}
-function openMatchDetails(id){let m=state.matches.find(x=>x.id===id);if(!m)return;let names=(m.playerIds||[]).map(pid=>state.players.find(p=>p.id===pid)).filter(Boolean);$("matchDetailContent").innerHTML=`<div class="eyebrow">AZMOUR FOOTBALL ACADEMY · MATCH</div><h2>AZMOUR vs ${esc(m.opponent)}</h2><p class="muted">${esc(m.type||"Friendly")} · ${esc(m.venue||"")}</p><div class="match-meta">Date: ${esc(m.date)}<br>Kick-off: ${esc(m.time)}<br>Meeting: ${esc(m.meetingTime||"—")}<br>Departure: ${esc(m.departureTime||"—")}</div><div class="match-fee">Transport: ${money(m.transportFee)}<br>Participation: ${money(m.participationFee)}<br>Total: ${money((Number(m.transportFee)||0)+(Number(m.participationFee)||0))}</div><h3>CALLED-UP PLAYERS (${names.length})</h3><div class="match-players">${names.map(p=>`<span class="match-player">${esc(p.firstName)} ${esc(p.lastName)}</span>`).join("")||"No players selected"}</div><p class="detail-description">${esc(m.details||"")}</p><button class="btn outline" onclick="closeMatchDetails()">CLOSE</button>`;$("matchDetailOverlay").classList.remove("hidden")}
-function closeMatchDetails(){$("matchDetailOverlay").classList.add("hidden")}
 
-/* ADMIN NAVIGATION */
-function updateNotice(){$("connectionNotice").textContent=cloudReady?"CLOUD CONNECTED — academy data synchronizes through Firebase.":"LOCAL MODE — data is stored on this device until Firebase connects."}
-function openTab(t){activeTab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));renderAdmin()}
-function renderAdmin(){if(!loggedIn)return;updateNotice();let c=$("adminContent");c.innerHTML=({dashboard:dashboardHTML,players:playersAdminHTML,matches:matchesAdminHTML,products:productsAdminHTML,orders:ordersAdminHTML,customize:customizeHTML,settings:settingsHTML}[activeTab]||dashboardHTML)()}
-function dashboardHTML(){let revenue=state.orders.filter(o=>o.status!=="Cancelled").reduce((a,o)=>a+(Number(o.total)||0),0);return`<h2>Dashboard</h2><div class="stats"><div class="stat"><span>PLAYERS</span><strong>${state.players.length}</strong></div><div class="stat"><span>MATCHES</span><strong>${state.matches.length}</strong></div><div class="stat"><span>PRODUCTS</span><strong>${state.products.length}</strong></div><div class="stat"><span>ORDERS VALUE</span><strong style="font-size:15px">${money(revenue)}</strong></div></div><button class="btn" onclick="newPlayer()">+ ADD PLAYER</button> <button class="btn outline" onclick="newMatch()">+ ADD MATCH</button>`}
+function renderUpcomingMatches(){
+ const el=$("upcomingMatches");
+ if(!el)return;
 
-/* PLAYER ADMIN */
-function playersAdminHTML(){return`<div class="heading"><h2>Player Analysis</h2><button class="btn" onclick="newPlayer()">+ ADD PLAYER</button></div><div id="playerEditor"></div>${state.players.map(p=>`<div class="player-admin-card"><img class="player-admin-photo" src="${esc(imageURL(p.image))}"><div class="player-admin-info"><strong>${esc(p.firstName)} ${esc(p.lastName)}</strong><small>${esc(p.primaryPosition||"")} · RATE ${playerRate(p)}/100 ${trendHTML(p.trend)}</small></div><button class="btn outline small" onclick="editPlayer('${esc(p.id)}')">EDIT</button><button class="btn danger small" onclick="deletePlayer('${esc(p.id)}')">DELETE</button></div>`).join("")}`}
-function newPlayer(){editingPlayer=null;openTab("players");setTimeout(()=>playerEditor(null),20)}
-function editPlayer(id){editingPlayer=id;openTab("players");setTimeout(()=>playerEditor(state.players.find(p=>p.id===id)),20)}
-function playerEditor(p){let s=p?.stats||{},gk=p?positionGroup(p.primaryPosition)==="gk":false,attrs=gk?GK_ATTRS:FIELD_ATTRS;let root=$("playerEditor");root.innerHTML=`<div class="modal" style="width:100%;max-height:none;margin-bottom:20px"><h3>${p?"EDIT PLAYER":"ADD PLAYER"}</h3><form onsubmit="savePlayer(event)"><div class="row"><div class="field"><label>FIRST NAME *</label><input name="firstName" required value="${esc(p?.firstName||"")}"></div><div class="field"><label>LAST NAME *</label><input name="lastName" required value="${esc(p?.lastName||"")}"></div></div><div class="field"><label>PLAYER PHOTO</label><input id="playerImageFile" type="file" accept="image/*"></div><div class="row"><div class="field"><label>AGE CATEGORY</label><input name="ageCategory" placeholder="U17 / U16 / U15" value="${esc(p?.ageCategory||"")}"></div><div class="field"><label>DATE OF BIRTH</label><input name="birthDate" type="date" value="${esc(p?.birthDate||"")}"></div></div><div class="row"><div class="field"><label>PRIMARY POSITION *</label><select name="primaryPosition" id="playerPosition" onchange="refreshPlayerAttributes()">${POSITIONS.map(x=>`<option ${p?.primaryPosition===x?"selected":""}>${x}</option>`).join("")}</select></div><div class="field"><label>SECONDARY POSITION</label><select name="secondaryPosition"><option value="">None</option>${POSITIONS.map(x=>`<option ${p?.secondaryPosition===x?"selected":""}>${x}</option>`).join("")}</select></div></div><div class="row"><div class="field"><label>STRONG FOOT</label><select name="strongFoot">${["Right","Left","Both"].map(x=>`<option ${p?.strongFoot===x?"selected":""}>${x}</option>`).join("")}</select></div><div class="field"><label>ATTENDANCE</label><select name="attendanceStatus">${[["normal","Regular"],["orange","Irregular"],["red","Low"]].map(([v,l])=>`<option value="${v}" ${(p?.attendanceStatus||"normal")===v?"selected":""}>${l}</option>`).join("")}</select></div></div><div class="field"><label>PLAYER TREND</label><select name="trend"><option value="stable" ${p?.trend==="stable"||!p?"selected":""}>— Stable</option><option value="up" ${p?.trend==="up"?"selected":""}>↑ Improving</option><option value="down" ${p?.trend==="down"?"selected":""}>↓ Declining</option></select></div><div class="notice">The overall RATE is calculated automatically out of 100. Attribute weights change according to the primary position. Goalkeepers use their own six attributes.</div><h3>PLAYER ATTRIBUTES (0–100)</h3><div id="playerAttributesFields" class="attribute-grid">${attrs.map(([k,l])=>`<div class="field"><label>${l}</label><input name="stat_${k}" type="number" min="0" max="100" value="${Number(s[k]||0)}"></div>`).join("")}</div><h3>PLAYER TRAITS</h3><div class="attribute-grid">${TRAITS.map(t=>`<label class="check"><input type="checkbox" name="trait" value="${esc(t)}" ${(p?.traits||[]).includes(t)?"checked":""}>${esc(t)}</label>`).join("")}</div><h3>WEAKNESSES / DISCIPLINE NOTES</h3><div class="field"><label>SELECT AREAS TO IMPROVE</label><div class="attribute-grid">${["انضباط أكثر","التزام","رؤية للملعب","أنانية","ضعف التسديد","ضعف التمرير","إساءة لزميل","عقوبات","ضعف اللياقة","التركيز"].map(t=>`<label class="check"><input type="checkbox" name="weakness" value="${t}" ${(p?.weaknesses||[]).includes(t)?"checked":""}>${t}</label>`).join("")}</div></div><div class="field"><label>ADDITIONAL NOTES / SANCTIONS</label><textarea name="notes" maxlength="2500">${esc(p?.notes||"")}</textarea></div><div class="row"><button type="button" class="btn outline" onclick="renderAdmin()">CANCEL</button><button class="btn">SAVE PLAYER</button></div></form></div>`}
-function refreshPlayerAttributes(){let pos=$("playerPosition").value,attrs=pos==="GK"?GK_ATTRS:FIELD_ATTRS;let old={};document.querySelectorAll("#playerAttributesFields input").forEach(i=>old[i.name.replace("stat_","")]=i.value);$("playerAttributesFields").innerHTML=attrs.map(([k,l])=>`<div class="field"><label>${l}</label><input name="stat_${k}" type="number" min="0" max="100" value="${old[k]||0}"></div>`).join("")}
-async function savePlayer(e){e.preventDefault();let f=e.target,d=new FormData(f),old=state.players.find(p=>p.id===editingPlayer),image=old?.image||"";try{if($("playerImageFile").files[0])image=await compressImage($("playerImageFile").files[0]);let pos=d.get("primaryPosition"),attrs=pos==="GK"?GK_ATTRS:FIELD_ATTRS,stats={};attrs.forEach(([k])=>stats[k]=Math.max(0,Math.min(100,Number(d.get("stat_"+k))||0)));let p={id:editingPlayer||uid(),firstName:String(d.get("firstName")).trim(),lastName:String(d.get("lastName")).trim(),image,ageCategory:d.get("ageCategory")||"",birthDate:d.get("birthDate")||"",primaryPosition:pos,secondaryPosition:d.get("secondaryPosition")||"",strongFoot:d.get("strongFoot"),attendanceStatus:d.get("attendanceStatus"),trend:d.get("trend"),stats,traits:d.getAll("trait"),weaknesses:d.getAll("weakness"),notes:String(d.get("notes")||"").trim(),createdAt:old?.createdAt||new Date().toISOString()};if(old)state.players=state.players.map(x=>x.id===old.id?p:x);else state.players.unshift(p);editingPlayer=null;await saveState();renderAdmin();notify("Player profile saved.")}catch(err){notify(err.message||"Could not save player.")}}
-async function deletePlayer(id){let p=state.players.find(x=>x.id===id);if(!p||!confirm("Delete this player?"))return;state.players=state.players.filter(x=>x.id!==id);await saveState();renderAdmin()}
+ const list=state.matches.filter(m=>
+  m.date&&new Date(m.date+"T23:59:59")>=new Date()
+ ).sort((a,b)=>a.date.localeCompare(b.date));
 
-/* MATCH ADMIN */
-function matchesAdminHTML(){return`<div class="heading"><h2>Match Management</h2><button class="btn" onclick="newMatch()">+ ADD MATCH</button></div><div id="matchEditor"></div>${state.matches.map(m=>`<div class="match-admin-card"><div class="order-top"><strong>AZMOUR vs ${esc(m.opponent)}</strong><span class="badge">${esc(m.type)}</span></div><p class="muted">${esc(m.date)} · ${esc(m.time)}</p><button class="btn outline small" onclick="editMatch('${esc(m.id)}')">EDIT</button> <button class="btn danger small" onclick="deleteMatch('${esc(m.id)}')">DELETE</button></div>`).join("")}`}
-function newMatch(){editingMatch=null;openTab("matches");setTimeout(()=>matchEditor(null),20)}
-function editMatch(id){editingMatch=id;openTab("matches");setTimeout(()=>matchEditor(state.matches.find(m=>m.id===id)),20)}
-function matchEditor(m){let selected=m?.playerIds||[];$("matchEditor").innerHTML=`<div class="modal" style="width:100%;max-height:none;margin-bottom:20px"><h3>${m?"EDIT MATCH":"ADD MATCH"}</h3><form onsubmit="saveMatch(event)"><div class="field"><label>OPPONENT *</label><input name="opponent" required value="${esc(m?.opponent||"")}"></div><div class="row"><div class="field"><label>MATCH TYPE</label><select name="type"><option ${m?.type==="Friendly"?"selected":""}>Friendly</option><option ${m?.type==="Official"?"selected":""}>Official</option></select></div><div class="field"><label>VENUE</label><input name="venue" value="${esc(m?.venue||"")}"></div></div><div class="row"><div class="field"><label>DATE *</label><input name="date" type="date" required value="${esc(m?.date||"")}"></div><div class="field"><label>KICK-OFF TIME</label><input name="time" type="time" value="${esc(m?.time||"")}"></div></div><div class="row"><div class="field"><label>MEETING TIME</label><input name="meetingTime" type="time" value="${esc(m?.meetingTime||"")}"></div><div class="field"><label>DEPARTURE TIME</label><input name="departureTime" type="time" value="${esc(m?.departureTime||"")}"></div></div><h3>PLAYER CONTRIBUTIONS</h3><div class="row"><div class="field"><label>TRANSPORT FEE (DT)</label><input name="transportFee" type="number" min="0" step=".1" value="${Number(m?.transportFee||0)}"></div><div class="field"><label>PARTICIPATION FEE (DT)</label><input name="participationFee" type="number" min="0" step=".1" value="${Number(m?.participationFee||0)}"></div></div><div class="field"><label>CALLED-UP PLAYERS</label><div class="attribute-grid">${state.players.map(p=>`<label class="check"><input type="checkbox" name="calledPlayer" value="${esc(p.id)}" ${selected.includes(p.id)?"checked":""}>${esc(p.firstName)} ${esc(p.lastName)} · ${esc(p.primaryPosition||"")}</label>`).join("")||"Add players first."}</div></div><div class="field"><label>ADDITIONAL DETAILS</label><textarea name="details">${esc(m?.details||"")}</textarea></div><label class="check"><input type="checkbox" name="active" ${m?.active===false?"":"checked"}> Publish this match</label><div class="row"><button type="button" class="btn outline" onclick="renderAdmin()">CANCEL</button><button class="btn">SAVE MATCH</button></div></form></div>`}
-async function saveMatch(e){e.preventDefault();let d=new FormData(e.target),old=state.matches.find(m=>m.id===editingMatch),m={id:editingMatch||uid(),opponent:String(d.get("opponent")).trim(),type:d.get("type"),venue:d.get("venue"),date:d.get("date"),time:d.get("time"),meetingTime:d.get("meetingTime"),departureTime:d.get("departureTime"),transportFee:Number(d.get("transportFee"))||0,participationFee:Number(d.get("participationFee"))||0,playerIds:d.getAll("calledPlayer"),details:d.get("details"),active:d.get("active")==="on"};if(old)state.matches=state.matches.map(x=>x.id===old.id?m:x);else state.matches.unshift(m);editingMatch=null;await saveState();renderAdmin();notify("Match saved.")}
-async function deleteMatch(id){if(!confirm("Delete this match?"))return;state.matches=state.matches.filter(m=>m.id!==id);await saveState();renderAdmin()}
+ el.innerHTML=list.length?
+ `<div class="section-mini-title">${t("upcomingMatches")}</div>${list.map(m=>matchHTML(m,false)).join("")}`:"";
+}
 
-/* PRODUCT ADMIN */
-function productsAdminHTML(){return`<div class="heading"><h2>Products</h2><button class="btn" onclick="newProduct()">+ ADD PRODUCT</button></div><div id="productEditor"></div>${state.products.map(p=>`<div class="admin-product"><img src="${esc(imageURL(p.image))}"><div class="admin-product-info"><strong>${esc(p.name)}</strong><small>${money(p.price)} · ${esc(sizeSummary(p))}</small></div><div class="admin-product-actions"><button class="btn outline small" onclick="editProduct('${esc(p.id)}')">EDIT</button><button class="btn outline small" onclick="toggleProduct('${esc(p.id)}')">${p.active===false?"SHOW":"HIDE"}</button><button class="btn danger small" onclick="deleteProduct('${esc(p.id)}')">DELETE</button></div></div>`).join("")}`}
-function newProduct(){editingProduct=null;openTab("products");setTimeout(()=>productEditor(null),20)}
-function editProduct(id){editingProduct=id;openTab("products");setTimeout(()=>productEditor(state.products.find(p=>p.id===id)),20)}
-function productEditor(p){let sizes=normalizeSizes(p||{});$("productEditor").innerHTML=`<div class="modal" style="width:100%;max-height:none;margin-bottom:20px"><h3>${p?"EDIT PRODUCT":"ADD PRODUCT"}</h3><form onsubmit="saveProduct(event)"><div class="field"><label>PRODUCT NAME *</label><input name="name" required value="${esc(p?.name||"")}"></div><div class="field"><label>DESCRIPTION</label><textarea name="description">${esc(p?.description||"")}</textarea></div><div class="row"><div class="field"><label>PRICE *</label><input name="price" type="number" min="0" step=".001" required value="${Number(p?.price||0)}"></div><div class="field"><label>PRODUCT IMAGE</label><input id="productImageFile" type="file" accept="image/*"></div></div><div class="field"><label>IMAGE URL (OPTIONAL)</label><input name="imageUrl" value="${esc(p?.image||"")}"></div><label class="check"><input name="enableSizes" type="checkbox" ${p?.enableSizes===false?"":"checked"}> Enable size selection</label><div class="attribute-grid">${SIZES.map(s=>`<div class="field"><label>SIZE ${s}</label><input name="size_${s}" type="number" min="0" value="${sizes[s]}"></div>`).join("")}</div><label class="check"><input name="promo" type="checkbox" ${p?.promo?"checked":""}> Enable promotional price</label><div class="field"><label>OLD PRICE</label><input name="oldPrice" type="number" min="0" step=".001" value="${Number(p?.oldPrice||0)}"></div><label class="check"><input name="enableNumber" type="checkbox" ${p?.enableNumber?"checked":""}> Enable shirt number selection</label><div class="field"><label>UNAVAILABLE NUMBERS (COMMA SEPARATED)</label><input name="disabledNumbers" value="${esc((p?.disabledNumbers||[]).join(","))}" placeholder="1, 7, 10"></div><label class="check"><input name="enablePlayerName" type="checkbox" ${p?.enablePlayerName?"checked":""}> Enable Nom de joueur field</label><label class="check"><input name="active" type="checkbox" ${p?.active===false?"":"checked"}> Publish product</label><div class="row"><button type="button" class="btn outline" onclick="renderAdmin()">CANCEL</button><button class="btn">SAVE PRODUCT</button></div></form></div>`}
-async function saveProduct(e){e.preventDefault();let d=new FormData(e.target),old=state.products.find(p=>p.id===editingProduct),image=String(d.get("imageUrl")||old?.image||"").trim();try{if($("productImageFile").files[0])image=await compressImage($("productImageFile").files[0]);let sizes={};SIZES.forEach(s=>sizes[s]=Math.max(0,Math.floor(Number(d.get("size_"+s))||0)));let p={id:editingProduct||uid(),name:String(d.get("name")).trim(),description:d.get("description"),price:Number(d.get("price")),oldPrice:Number(d.get("oldPrice"))||0,promo:d.get("promo")==="on",sizes,enableSizes:d.get("enableSizes")==="on",enableNumber:d.get("enableNumber")==="on",disabledNumbers:String(d.get("disabledNumbers")||"").split(",").map(x=>Number(x.trim())).filter(x=>Number.isInteger(x)&&x>=1&&x<=99),enablePlayerName:d.get("enablePlayerName")==="on",active:d.get("active")==="on",image};if(!p.name||!Number.isFinite(p.price)||p.price<0)throw Error("Check product name and price.");if(old)state.products=state.products.map(x=>x.id===old.id?p:x);else state.products.unshift(p);editingProduct=null;await saveState();renderAdmin();notify("Product saved.")}catch(err){notify(err.message||"Could not save product.")}}
-async function toggleProduct(id){let p=state.products.find(x=>x.id===id);if(!p)return;p.active=p.active===false;await saveState();renderAdmin()}
-async function deleteProduct(id){if(!confirm("Delete this product?"))return;state.products=state.products.filter(p=>p.id!==id);await saveState();renderAdmin()}
+function matchHTML(m,admin){
+ const players=(m.players||[]).map(id=>state.players.find(p=>p.id===id)).filter(Boolean);
+ const captain=state.players.find(p=>p.id===m.captain);
 
-/* ORDER ADMIN */
-function ordersAdminHTML(){return`<div class="heading"><h2>Orders (${state.orders.length})</h2><button class="btn outline small" onclick="exportOrders()">EXPORT CSV</button></div><div id="ordersList">${state.orders.map(orderHTML).join("")||'<div class="empty">No orders yet.</div>'}</div>`}
-function orderHTML(o){let c=o.customer||{};return`<div class="order-card"><div class="order-top"><strong>ORDER #${esc(o.id)}</strong><span class="badge">${esc(o.status||"New")}</span></div><p class="muted">${esc(o.createdAt||"")}</p><div class="order-details">Name: ${esc(c.name)}\nPhone: ${esc(c.phone)}\nAddress: ${esc(c.address)}\nNom de joueur: ${esc(c.playerName||"—")}\nNotes: ${esc(c.notes||"—")}</div><div class="order-items">${(o.items||[]).map(i=>`${esc(i.name)} · Size ${esc(i.size||"—")} · Number ${esc(i.playerNumber||"—")} · Qty ${i.quantity}`).join("<br>")}<br><strong>Total: ${money(o.total)}</strong></div><div class="order-status-actions"><button class="status-done" onclick="changeStatus('${esc(o.id)}','Confirmed')">✓ CONFIRMED</button><button class="status-wait" onclick="changeStatus('${esc(o.id)}','New')">WAITING</button><button class="status-reject" onclick="changeStatus('${esc(o.id)}','Cancelled')">CANCEL</button></div><button class="btn danger small" style="margin-top:10px" onclick="deleteOrder('${esc(o.id)}')">DELETE ORDER</button></div>`}
-function restoreItemStock(item){let p=state.products.find(x=>x.id===item.productId);if(!p)return;if(item.size&&p.sizes)p.sizes[item.size]=(Number(p.sizes[item.size])||0)+(Number(item.quantity)||0);else if(!item.size)p.stock=(Number(p.stock)||0)+(Number(item.quantity)||0)}
-function deductItemStock(item){let p=state.products.find(x=>x.id===item.productId);if(!p)return false;if(item.size){if((Number(p.sizes?.[item.size])||0)<item.quantity)return false;p.sizes[item.size]-=item.quantity}else{if((Number(p.stock)||0)<item.quantity)return false;p.stock-=item.quantity}return true}
-async function changeStatus(id,status){let o=state.orders.find(x=>x.id===id);if(!o)return;let old=o.status||"New";if(status==="Cancelled"&&old!=="Cancelled"&&o.stockDeducted){(o.items||[]).forEach(restoreItemStock);o.stockDeducted=false}else if(old==="Cancelled"&&status!=="Cancelled"&&!o.stockDeducted){for(let i of o.items||[]){let p=state.products.find(x=>x.id===i.productId);let available=i.size?Number(p?.sizes?.[i.size])||0:Number(p?.stock)||0;if(!p||available<(Number(i.quantity)||0))return notify("Insufficient stock to reactivate order.")}for(let i of o.items||[])deductItemStock(i);o.stockDeducted=true}o.status=status;await saveState();renderAdmin()}
-async function deleteOrder(id){let o=state.orders.find(x=>x.id===id);if(!o||!confirm("Delete order?"))return;if(o.stockDeducted&&o.status!=="Cancelled")(o.items||[]).forEach(restoreItemStock);state.orders=state.orders.filter(x=>x.id!==id);await saveState();renderAdmin()}
-function exportOrders(){let rows=[["Order","Date","Status","Customer","Phone","Address","Player","Products","Total"]];state.orders.forEach(o=>rows.push([o.id,o.createdAt,o.status,o.customer?.name,o.customer?.phone,o.customer?.address,o.customer?.playerName,(o.items||[]).map(i=>`${i.name} ${i.size||""} ${i.playerNumber||""} x${i.quantity}`).join(";"),o.total]));let csv=rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\r\n"),url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="AZMOUR_ORDERS.csv";a.click();URL.revokeObjectURL(url)}
+ return `
+ <article class="match-card">
+  <div class="heading">
+   <div>
+    <div class="eyebrow">${esc(m.type||"Friendly")}</div>
+    <h3>AZMOUR vs ${esc(m.opponent)}</h3>
+    <small class="muted">${esc(m.date)} · ${esc(m.kickoff||"")}</small>
+   </div>
+   ${admin?`
+    <button class="btn outline small" onclick="matchForm('${esc(m.id)}')">${t("edit")}</button>
+    <button class="btn danger small" onclick="deleteMatch('${esc(m.id)}')">${t("delete")}</button>
+   `:""}
+  </div>
 
-/* CUSTOMIZE / SETTINGS */
-function customizeHTML(){let s=state.settings;return`<h2>Customize Academy</h2><form onsubmit="saveCustomization(event)"><div class="field"><label>ACADEMY LOGO PNG / IMAGE</label><input id="academyLogoFile" type="file" accept="image/png,image/webp,image/jpeg"></div>${s.academyLogo?`<img src="${esc(imageURL(s.academyLogo))}" style="width:100px;height:100px;object-fit:contain"><button type="button" class="btn danger small" onclick="removeLogo()">REMOVE LOGO</button>`:""}<div class="field"><label>HERO LABEL</label><input name="heroTag" value="${esc(s.heroTag)}"></div><div class="field"><label>HERO TITLE</label><input name="heroTitle" value="${esc(s.heroTitle)}"></div><div class="field"><label>HERO DESCRIPTION</label><textarea name="heroDescription">${esc(s.heroDescription)}</textarea></div><div class="field"><label>SHOP TITLE</label><input name="shopTitle" value="${esc(s.shopTitle)}"></div><div class="field"><label>SHOP DESCRIPTION</label><textarea name="shopDescription">${esc(s.shopDescription)}</textarea></div><div class="field"><label>FOOTER TEXT</label><input name="footerText" value="${esc(s.footerText)}"></div><button class="btn">SAVE CUSTOMIZATION</button></form>`}
-async function saveCustomization(e){e.preventDefault();let d=new FormData(e.target);try{if($("academyLogoFile").files[0])state.settings.academyLogo=await compressImage($("academyLogoFile").files[0],700);["heroTag","heroTitle","heroDescription","shopTitle","shopDescription","footerText"].forEach(k=>state.settings[k]=String(d.get(k)||"").trim());await saveState();renderAdmin();notify("Customization saved.")}catch(err){notify(err.message)}}
-async function removeLogo(){state.settings.academyLogo="";await saveState();renderAdmin()}
-function settingsHTML(){return`<h2>Settings</h2><div class="field"><label>CURRENCY</label><select id="currency">${["TND","EUR","USD","GBP","SAR","AED","DZD","MAD"].map(x=>`<option ${state.settings.currency===x?"selected":""}>${x}</option>`).join("")}</select></div><button class="btn" onclick="saveSettings()">SAVE</button><hr style="border-color:#273342;margin:25px 0"><h3>BACKUP</h3><button class="btn outline" onclick="exportBackup()">EXPORT BACKUP</button> <button class="btn outline" onclick="$('backupFile').click()">IMPORT BACKUP</button><input id="backupFile" class="hidden" type="file" accept=".json" onchange="importBackup(event)">`}
-async function saveSettings(){state.settings.currency=$("currency").value;await saveState();renderAdmin()}
-function exportBackup(){let a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.href=url;a.download="AZMOUR_BACKUP.json";a.click();URL.revokeObjectURL(url)}
-async function importBackup(e){try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.players)||!Array.isArray(d.products)||!Array.isArray(d.orders))throw Error("Invalid backup");if(!confirm("Replace all current data?"))return;state=normalizeState(d);await saveState();renderAdmin();notify("Backup imported")}catch(err){notify(err.message)}e.target.value=""}
+  <div class="match-meta">
+   <div><small>${t("gathering")}</small><strong>${esc(m.gathering||"—")}</strong></div>
+   <div><small>${t("departure")}</small><strong>${esc(m.departure||"—")}</strong></div>
+   <div><small>${t("transport")}</small><strong>${money(m.transport)}</strong></div>
+   <div><small>${t("fee")}</small><strong>${money(m.fee)}</strong></div>
+   <div><small>${t("captain")}</small><strong>${esc(captain?.name||"—")}</strong></div>
+   <div><small>${t("calledPlayers")}</small><strong>${players.length}</strong></div>
+  </div>
 
-/* FIREBASE */
-function loadScript(src){return new Promise((res,rej)=>{let s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(Error("Firebase SDK failed"));document.head.appendChild(s)})}
-async function initFirebase(){if(!firebaseConfig.apiKey.startsWith("AIza"))return;try{await loadScript(SDK+"firebase-app-compat.js");await loadScript(SDK+"firebase-database-compat.js");if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);db=firebase.database();let ref=db.ref("azmourAcademy"),snap=await ref.once("value"),d=snap.val();if(d)state=normalizeState(d);else await ref.set(state);cloudReady=true;saveLocal();renderStore();renderPlayers();renderMatches();updateNotice();ref.on("value",s=>{let d=s.val();if(!d)return;state=normalizeState(d);saveLocal();renderStore();renderPlayers();renderMatches();if(loggedIn&&!$("adminPage").classList.contains("hidden"))renderAdmin()},e=>{console.error(e);cloudReady=false;updateNotice()})}catch(e){console.error(e);cloudReady=false;updateNotice()}}
-loadLocal();renderSettings();renderStore();renderPlayers();renderMatches();updateNotice();initFirebase();
-$("passwordOverlay").addEventListener("click",e=>{if(e.target===$("passwordOverlay"))closePassword()});
-$("orderOverlay").addEventListener("click",e=>{if(e.target===$("orderOverlay"))closeOrder()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closePassword();closeOrder();closeProductDetails();closePlayerDetails();closeMatchDetails()}});
+  ${m.photo?`<img class="match-photo" src="${esc(imageURL(m.photo))}">`:""}
+
+  <div class="section-mini-title">${t("calledPlayers")}</div>
+
+  <div class="match-roster">
+   ${players.map(p=>`
+    <button class="roster-player" onclick="openPlayerDetails('${esc(p.id)}')">${esc(p.name)}</button>
+   `).join("")}
+  </div>
+
+  ${m.notes?`<div class="notes">${esc(m.notes)}</div>`:""}
+ </article>`;
+}
+
+function renderMatchesAdmin(){
+ return `
+ <div class="heading">
+  <h3>${t("matches")}</h3>
+  <button class="btn small" onclick="matchForm()">${t("addMatch")}</button>
+ </div>
+ ${state.matches.map(m=>matchHTML(m,true)).join("")||`<div class="empty">${t("noMatches")}</div>`}`;
+}
+
+function matchForm(id){
+ const m=state.matches.find(x=>x.id===id)||{
+  opponent:"",date:"",type:"Friendly",kickoff:"",gathering:"",
+  departure:"",transport:0,fee:0,captain:"",players:[],notes:"",photo:""
+ };
+
+ openAdminModal(`
+ <div class="modal" style="width:min(700px,100%)">
+ <h2>${t("addMatch")}</h2>
+
+ <div class="field"><label>${t("opponent")}</label><input id="mfOpponent" value="${esc(m.opponent)}"></div>
+
+ <div class="row">
+  <div class="field"><label>${t("date")}</label><input id="mfDate" type="date" value="${esc(m.date)}"></div>
+  <div class="field">
+   <label>${t("matchType")}</label>
+   <select id="mfType">
+    <option value="Friendly" ${m.type==="Friendly"?"selected":""}>Friendly</option>
+    <option value="Official" ${m.type==="Official"?"selected":""}>Official</option>
+   </select>
+  </div>
+ </div>
+
+ <div class="field"><label>${t("kickoff")}</label><input id="mfKickoff" type="time" value="${esc(m.kickoff)}"></div>
+
+ <div class="row">
+  <div class="field"><label>${t("gathering")}</label><input id="mfGathering" type="time" value="${esc(m.gathering)}"></div>
+  <div class="field"><label>${t("departure")}</label><input id="mfDeparture" type="time" value="${esc(m.departure)}"></div>
+ </div>
+
+ <div class="row">
+  <div class="field"><label>${t("transport")}</label><input id="mfTransport" type="number" value="${m.transport||0}"></div>
+  <div class="field"><label>${t("fee")}</label><input id="mfFee" type="number" value="${m.fee||0}"></div>
+ </div>
+
+ <div class="field">
+  <label>${t("captain")}</label>
+  <select id="mfCaptain">
+   <option value="">—</option>
+   ${state.players.map(p=>`<option value="${esc(p.id)}" ${p.id===m.captain?"selected":""}>${esc(p.name)}</option>`).join("")}
+  </select>
+ </div>
+
+ <div class="section-mini-title">${t("calledPlayers")}</div>
+ <div style="display:grid;grid-template-columns:repeat(2,1fr)">
+  ${state.players.map(p=>`
+   <label class="check">
+    <input type="checkbox" class="matchPlayer" value="${esc(p.id)}" ${(m.players||[]).includes(p.id)?"checked":""}>
+    ${esc(p.name)}
+   </label>
+  `).join("")}
+ </div>
+
+ <div class="field"><label>${t("matchImage")}</label><input id="mfPhoto" value="${esc(m.photo)}"></div>
+ <div class="field"><label>${t("matchNotes")}</label><textarea id="mfNotes">${esc(m.notes)}</textarea></div>
+
+ <div class="row">
+  <button class="btn outline" onclick="closeAdminModal();renderAdmin()">${t("cancel")}</button>
+  <button class="btn" onclick="saveMatch('${esc(id||"")}')">${t("saveMatch")}</button>
+ </div>
+ </div>`);
+}
+
+async function saveMatch(id){
+ const m={
+  id:id||uid(),
+  opponent:$("mfOpponent").value.trim(),
+  date:$("mfDate").value,
+  type:$("mfType").value,
+  kickoff:$("mfKickoff").value,
+  gathering:$("mfGathering").value,
+  departure:$("mfDeparture").value,
+  transport:Number($("mfTransport").value)||0,
+  fee:Number($("mfFee").value)||0,
+  captain:$("mfCaptain").value,
+  players:[...document.querySelectorAll(".matchPlayer:checked")].map(x=>x.value),
+  photo:$("mfPhoto").value,
+  notes:$("mfNotes").value
+ };
+
+ if(!m.opponent||!m.date)return notify(t("fillRequired"));
+
+ const i=state.matches.findIndex(x=>x.id===id);
+ if(i>=0)state.matches[i]=m;
+ else state.matches.push(m);
+
+ closeAdminModal();
+ const saved=await saveState();
+ if(saved)renderAdmin();
+}
+
+async function deleteMatch(id){
+ if(!confirm(t("delete")+"?"))return;
+ state.matches=state.matches.filter(x=>x.id!==id);
+ await saveState();
+ renderAdmin();
+}
+
+/* CUSTOMIZE / TEAM LOGO */
+
+function renderCustomizeAdmin(){
+ const s=state.settings;
+
+ return `
+ <h3>${t("customize")}</h3>
+
+ ${fieldHTML("cHeroTag","heroTag",s.heroTag)}
+ ${fieldHTML("cHeroTitle","heroTitle",s.heroTitle)}
+
+ <div class="field">
+  <label>${t("heroDescription")}</label>
+  <textarea id="cHeroDescription">${esc(s.heroDescription)}</textarea>
+ </div>
+
+ ${fieldHTML("cShopTitle","shopTitle",s.shopTitle)}
+
+ <div class="field">
+  <label>${t("shopDescription")}</label>
+  <textarea id="cShopDescription">${esc(s.shopDescription)}</textarea>
+ </div>
+
+ ${fieldHTML("cFooter","footer",s.footerText)}
+
+ <div class="section-mini-title">${t("teamLogo")}</div>
+
+ <div class="upload-box">
+  <label>${t("uploadLogo")}</label>
+  <input id="academyLogoFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewAcademyLogo(event)">
+  ${s.academyLogo?`<img id="academyLogoPreview" class="upload-preview" src="${esc(imageURL(s.academyLogo))}">`:`<img id="academyLogoPreview" class="upload-preview" style="display:none">`}
+  <div class="upload-hint">${t("imageHint")}</div>
+ </div>
+
+ ${fieldHTML("cLogo","logoUrl",s.academyLogo)}
+
+ <button class="btn" id="saveCustomizeButton" onclick="saveCustomize()">${t("saveCustomization")}</button>`;
+}
+
+function previewAcademyLogo(event){
+ const file=event.target.files[0];
+ if(!file)return;
+
+ readImageFile(file).then(data=>{
+  $("cLogo").value=data;
+  $("academyLogoPreview").src=data;
+  $("academyLogoPreview").style.display="block";
+ }).catch(e=>{
+  notify(e.message==="large"?t("imageTooLarge"):t("invalidImage"));
+  event.target.value="";
+ });
+}
+
+function fieldHTML(id,key,value){
+ return `<div class="field"><label>${t(key)}</label><input id="${id}" value="${esc(value||"")}"></div>`;
+}
+
+async function saveCustomize(){
+ const button=$("saveCustomizeButton");
+ if(button){
+  button.disabled=true;
+  button.textContent=currentLang==="ar"?"جارٍ الحفظ...":"UPLOADING...";
+ }
+
+ try{
+  let academyLogo=$("cLogo").value.trim();
+
+  if(academyLogo.startsWith("data:image/")){
+   if(!storageReady){
+    throw new Error("Firebase Storage is not ready. Check your Storage configuration.");
+   }
+
+   academyLogo=await uploadImageToStorage(academyLogo,"academy-logo","main");
+  }
+
+  Object.assign(state.settings,{
+   heroTag:$("cHeroTag").value,
+   heroTitle:$("cHeroTitle").value,
+   heroDescription:$("cHeroDescription").value,
+   shopTitle:$("cShopTitle").value,
+   shopDescription:$("cShopDescription").value,
+   footerText:$("cFooter").value,
+   academyLogo
+  });
+
+  const saved=await saveState();
+  if(saved){
+   renderAdmin();
+   notify(t("saved"));
+  }
+ }catch(error){
+  console.error("Logo upload error:",error);
+  notify(error.message||"Unable to upload academy logo.");
+  if(button)button.disabled=false;
+ }
+}
+
+/* SETTINGS */
+
+function renderSettingsAdmin(){
+ return `
+ <h3>${t("settings")}</h3>
+ <div class="field">
+  <label>${t("currency")}</label>
+  <select id="settingsCurrency">
+   <option ${state.settings.currency==="TND"?"selected":""}>TND</option>
+   <option ${state.settings.currency==="DT"?"selected":""}>DT</option>
+   <option ${state.settings.currency==="EUR"?"selected":""}>EUR</option>
+  </select>
+ </div>
+ <button class="btn" onclick="saveSettings()">${t("saveSettings")}</button>`;
+}
+
+async function saveSettings(){
+ state.settings.currency=$("settingsCurrency").value;
+ const saved=await saveState();
+ if(saved){
+  renderAdmin();
+  notify(t("saved"));
+ }
+}
+
+/* FIREBASE INITIALIZATION */
+
+async function initialize(){
+ loadLocal();
+ state=normalizeState(state);
+
+ renderSettings();
+ renderStore();
+ renderPlayers();
+ renderUpcomingMatches();
+ renderTrainingSchedule();
+
+ if(!configured){
+  cloudReady=false;
+  storageReady=false;
+  updateNotice();
+  return;
+ }
+
+ try{
+  const appModule=await import(SDK+"firebase-app.js");
+  const dbModule=await import(SDK+"firebase-database.js");
+  const storageModule=await import(SDK+"firebase-storage.js");
+
+  const app=appModule.initializeApp(firebaseConfig);
+
+  db=dbModule.getDatabase(app);
+  storage=storageModule.getStorage(app);
+
+  storageReady=true;
+
+  dbModule.onValue(dbModule.ref(db,"azmourAcademy"),snapshot=>{
+   const data=snapshot.val();
+
+   if(data){
+    state=normalizeState(data);
+    saveLocal();
+    renderSettings();
+    renderStore();
+    renderPlayers();
+    renderUpcomingMatches();
+    renderTrainingSchedule();
+
+    if(loggedIn)renderAdmin();
+
+    if(!$("playerDetailOverlay").classList.contains("hidden")){
+     const playerId=$("playerDetailOverlay").dataset.playerId;
+     if(playerId)openPlayerDetails(playerId);
+    }
+   }
+
+   cloudReady=true;
+   updateNotice();
+  },error=>{
+   console.error("Firebase Database listener error:",error);
+   cloudReady=false;
+   updateNotice();
+  });
+
+ }catch(e){
+  console.error("Firebase initialization error:",e);
+  cloudReady=false;
+  storageReady=false;
+  updateNotice();
+ }
+}
+
+/* EVENTS */
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  closePassword();
+  closeOrder();
+  closeProductDetails();
+  closePlayerDetails();
+  closeAdminModal();
+ }
+});
+
+window.addEventListener("resize",()=>{
+ const overlay=$("playerDetailOverlay");
+
+ if(!overlay.classList.contains("hidden")){
+  const canvas=$("playerRadar");
+  if(canvas){
+   const playerId=overlay.dataset.playerId;
+   const p=state.players.find(x=>x.id===playerId);
+   if(p)drawRadar(getStatNames(p.position),p.stats||{});
+  }
+ }
+});
+
+/* PLAYER PROFILE ID TRACKING */
+
+const originalOpenPlayerDetails=openPlayerDetails;
+openPlayerDetails=function(id){
+ $("playerDetailOverlay").dataset.playerId=id;
+ originalOpenPlayerDetails(id);
+};
+
+initialize();
 </script>
 </body>
 </html>
