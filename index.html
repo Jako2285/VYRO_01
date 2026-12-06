@@ -7,116 +7,53 @@
 <meta name="theme-color" content="#1769aa">
 <title>WELCOME TO KELIBIA</title>
 <style>
-:root{
---blue:#1769aa;--blue2:#2589d5;--dark:#12365a;
---bg:#f3f8fd;--white:#fff;--text:#18334e;
---muted:#8194a8;--line:#e4edf5;--gold:#ffb900;
---shadow:0 5px 22px rgba(28,83,130,.09);
-}
+:root{--blue:#1769aa;--blue2:#2589d5;--dark:#12365a;--bg:#f3f8fd;--white:#fff;--text:#18334e;--muted:#8194a8;--line:#e4edf5;--gold:#ffb900;--shadow:0 5px 22px rgba(28,83,130,.09)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-img{max-width:100%;display:block}
-.hidden{display:none!important}
-button:disabled{opacity:.5;cursor:not-allowed}
+button,input,textarea,select{font:inherit}button{cursor:pointer}img{max-width:100%;display:block}.hidden{display:none!important}button:disabled{opacity:.5;cursor:not-allowed}
 #app{min-height:100vh;padding-bottom:30px}
 .topbar{height:65px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;color:var(--blue);letter-spacing:1px}
-.brand img{width:37px;height:37px;object-fit:contain;border-radius:9px}
-.brand-icon{width:37px;height:37px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;display:grid;place-items:center;font-weight:900}
-.top-actions{display:flex;gap:8px;align-items:center}
-.small-btn{border:0;background:#edf5fc;color:var(--blue);padding:9px 13px;border-radius:10px;font-weight:800;font-size:12px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;color:var(--blue);letter-spacing:1px}.brand img{width:37px;height:37px;object-fit:contain;border-radius:9px}.brand-icon{width:37px;height:37px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;display:grid;place-items:center;font-weight:900}
+.top-actions{display:flex;gap:8px;align-items:center}.small-btn{border:0;background:#edf5fc;color:var(--blue);padding:9px 13px;border-radius:10px;font-weight:800;font-size:12px}
 .page{max-width:1100px;margin:auto;padding:20px 16px}
 .hero{min-height:460px;border-radius:25px;overflow:hidden;position:relative;background:linear-gradient(130deg,#0d477b,#2387c9);display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:35px 20px}
-.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,36,69,.25),rgba(5,36,69,.82))}
-.hero-content{position:relative;z-index:2;width:100%}
-.hero-logo{width:90px;height:90px;object-fit:contain;margin:0 auto 22px;border-radius:20px}
-.hero h1{font-size:clamp(30px,7vw,54px);font-weight:950;letter-spacing:1px;line-height:1.15}
-.hero h2{font-size:15px;letter-spacing:5px;margin:13px 0 20px;color:#d6edff}
-.hero p{max-width:540px;margin:auto;color:#e4f3ff;line-height:1.8;font-size:14px}
-.hero-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.primary-btn,.outline-btn{border:0;padding:15px 29px;border-radius:13px;font-weight:900;letter-spacing:1px;transition:.2s}
-.primary-btn{background:white;color:var(--blue)}
-.outline-btn{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.6);color:white}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,36,69,.25),rgba(5,36,69,.82))}
+.hero-content{position:relative;z-index:2;width:100%}.hero-logo{width:90px;height:90px;object-fit:contain;margin:0 auto 22px;border-radius:20px}
+.hero h1{font-size:clamp(30px,7vw,54px);font-weight:950;letter-spacing:1px;line-height:1.15}.hero h2{font-size:15px;letter-spacing:5px;margin:13px 0 20px;color:#d6edff}
+.hero p{max-width:540px;margin:auto;color:#e4f3ff;line-height:1.8;font-size:14px}.hero-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.primary-btn,.outline-btn{border:0;padding:15px 29px;border-radius:13px;font-weight:900;letter-spacing:1px;transition:.2s}.primary-btn{background:white;color:var(--blue)}.outline-btn{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.6);color:white}
 .primary-btn:active,.outline-btn:active{transform:scale(.97)}
-.section-title{font-size:23px;font-weight:900;margin:20px 0 5px}
-.section-sub{font-size:13px;color:var(--muted);margin-bottom:19px}
-.bio-box{background:white;padding:22px;border-radius:18px;margin-top:20px;box-shadow:var(--shadow);line-height:1.8;font-size:14px}
-.footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 10px}
+.section-title{font-size:23px;font-weight:900;margin:20px 0 5px}.section-sub{font-size:13px;color:var(--muted);margin-bottom:19px}
+.bio-box{background:white;padding:22px;border-radius:18px;margin-top:20px;box-shadow:var(--shadow);line-height:1.8;font-size:14px}.footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 10px}
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 18px;flex-wrap:wrap}
 .search{width:100%;max-width:350px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;outline:none;background:white;color:var(--text)}
 .search:focus,input:focus,textarea:focus,select:focus{border-color:var(--blue)!important}
-.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 13px;scrollbar-width:none}
-.filters::-webkit-scrollbar{display:none}
-.filter{white-space:nowrap;padding:10px 16px;border-radius:30px;border:1px solid var(--line);background:white;color:#657b91;font-size:12px;font-weight:800}
-.filter.active{background:var(--blue);border-color:var(--blue);color:white}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.business-card{background:white;border-radius:17px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:.2s;min-width:0}
-.business-card:active{transform:scale(.985)}
-.card-image{height:185px;width:100%;object-fit:cover;background:#e8f1f9}
-.card-body{padding:14px}
-.card-name{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card-category{color:var(--muted);font-size:11px;margin-top:5px}
-.stars{color:var(--gold);letter-spacing:1px;font-size:16px;white-space:nowrap}
-.rating-line{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:5px}
-.rating-number{font-weight:900;font-size:13px}
-.count{font-size:10px;color:var(--muted)}
-.empty{text-align:center;padding:65px 20px;background:white;border-radius:17px;color:var(--muted)}
-.empty-icon{font-size:45px;margin-bottom:12px}
-.detail-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.back-btn{border:0;background:white;color:var(--blue);padding:11px 15px;border-radius:10px;font-weight:800}
-.detail-cover{width:100%;height:340px;object-fit:cover;border-radius:20px;background:#e8f1f9}
-.gallery{display:flex;gap:10px;overflow-x:auto;margin:12px 0 22px;padding-bottom:5px}
-.gallery img{width:105px;height:82px;object-fit:cover;border-radius:11px;cursor:pointer;flex-shrink:0}
-.detail-name{font-size:29px;font-weight:950;margin:10px 0}
-.detail-category{color:var(--muted);font-size:13px}
-.detail-rating{display:flex;align-items:center;gap:10px;margin:16px 0}
-.detail-section{background:white;padding:20px;border-radius:17px;margin:13px 0;box-shadow:var(--shadow)}
-.detail-section h3{font-size:16px;margin-bottom:12px}
-.detail-section p{font-size:14px;line-height:1.8;color:#60768c;white-space:pre-wrap}
-.info-row{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.6}
-.rate-stars{display:flex;gap:8px;margin:15px 0}
-.rate-star{font-size:35px;color:#d8e0e9;background:none;border:0;padding:0}
-.rate-star.active{color:var(--gold)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 13px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
+.filter{white-space:nowrap;padding:10px 16px;border-radius:30px;border:1px solid var(--line);background:white;color:#657b91;font-size:12px;font-weight:800}.filter.active{background:var(--blue);border-color:var(--blue);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.business-card{background:white;border-radius:17px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:.2s;min-width:0}.business-card:active{transform:scale(.985)}
+.card-image{height:185px;width:100%;object-fit:cover;background:#e8f1f9}.card-body{padding:14px}.card-name{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-category{color:var(--muted);font-size:11px;margin-top:5px}
+.stars{color:var(--gold);letter-spacing:1px;font-size:16px;white-space:nowrap}.rating-line{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:5px}.rating-number{font-weight:900;font-size:13px}.count{font-size:10px;color:var(--muted)}
+.empty{text-align:center;padding:65px 20px;background:white;border-radius:17px;color:var(--muted)}.empty-icon{font-size:45px;margin-bottom:12px}
+.detail-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.back-btn{border:0;background:white;color:var(--blue);padding:11px 15px;border-radius:10px;font-weight:800}
+.detail-cover{width:100%;height:340px;object-fit:cover;border-radius:20px;background:#e8f1f9}.gallery{display:flex;gap:10px;overflow-x:auto;margin:12px 0 22px;padding-bottom:5px}.gallery img{width:105px;height:82px;object-fit:cover;border-radius:11px;cursor:pointer;flex-shrink:0}
+.detail-name{font-size:29px;font-weight:950;margin:10px 0}.detail-category{color:var(--muted);font-size:13px}.detail-rating{display:flex;align-items:center;gap:10px;margin:16px 0}
+.detail-section{background:white;padding:20px;border-radius:17px;margin:13px 0;box-shadow:var(--shadow)}.detail-section h3{font-size:16px;margin-bottom:12px}.detail-section p{font-size:14px;line-height:1.8;color:#60768c;white-space:pre-wrap}
+.info-row{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.6}.rate-stars{display:flex;gap:8px;margin:15px 0}.rate-star{font-size:35px;color:#d8e0e9;background:none;border:0;padding:0}.rate-star.active{color:var(--gold)}
 .rate-submit{width:100%;padding:14px;background:var(--blue);color:white;border:0;border-radius:12px;font-weight:900}
-.admin-login{max-width:420px;margin:60px auto;background:white;padding:27px;border-radius:20px;box-shadow:var(--shadow)}
-.admin-login h2{text-align:center;margin-bottom:20px}
-.field{margin:13px 0}
-.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px;color:#55718b}
-.field input,.field textarea,.field select{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:white;outline:none;color:var(--text);font-size:14px}
-.field textarea{min-height:100px;resize:vertical}
-.admin-tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0}
-.admin-tab{border:0;background:white;color:#637b93;padding:11px 15px;border-radius:10px;white-space:nowrap;font-weight:800;font-size:12px}
-.admin-tab.active{background:var(--blue);color:white}
-.admin-panel{background:white;padding:20px;border-radius:17px;box-shadow:var(--shadow);margin-bottom:15px}
-.admin-panel h3{margin-bottom:15px}
-.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
-.stat{padding:16px 10px;background:#eef6fd;border-radius:13px;text-align:center}
-.stat strong{display:block;font-size:24px;color:var(--blue)}
-.stat span{font-size:10px;color:#71869a}
-.action-btn{border:0;padding:10px 13px;border-radius:9px;background:var(--blue);color:white;font-size:12px;font-weight:800}
-.action-btn.secondary{background:#edf4fa;color:var(--blue)}
-.action-btn.danger{background:#fff0f0;color:#d34444}
-.action-btn.success{background:#e9f8ef;color:#20834b}
-.action-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.business-admin-row{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
-.business-admin-row img{width:62px;height:55px;object-fit:cover;border-radius:9px}
-.business-admin-info{flex:1;min-width:0}
-.business-admin-info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
-.business-admin-info small{color:var(--muted);font-size:10px}
-.upload-box{border:2px dashed #c8dceb;padding:17px;border-radius:12px;text-align:center;background:#f7fbff}
-.upload-box input{max-width:100%;margin-top:10px}
-.preview-images{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.preview-item{position:relative}
-.preview-item img{width:75px;height:65px;object-fit:cover;border-radius:8px}
-.preview-item button{position:absolute;top:-7px;right:-7px;border:0;background:#d83c3c;color:white;width:22px;height:22px;border-radius:50%}
-.modal{position:fixed;inset:0;background:rgba(5,24,43,.6);z-index:100;display:flex;align-items:center;justify-content:center;padding:15px}
-.modal-box{background:white;width:100%;max-width:500px;max-height:90vh;overflow:auto;border-radius:19px;padding:22px}
-.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.close-btn{border:0;background:#eef4f9;color:var(--blue);width:33px;height:33px;border-radius:50%;font-size:20px}
+.admin-login{max-width:420px;margin:60px auto;background:white;padding:27px;border-radius:20px;box-shadow:var(--shadow)}.admin-login h2{text-align:center;margin-bottom:20px}
+.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px;color:#55718b}.field input,.field textarea,.field select{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:white;outline:none;color:var(--text);font-size:14px}.field textarea{min-height:100px;resize:vertical}
+.admin-tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0}.admin-tab{border:0;background:white;color:#637b93;padding:11px 15px;border-radius:10px;white-space:nowrap;font-weight:800;font-size:12px}.admin-tab.active{background:var(--blue);color:white}
+.admin-panel{background:white;padding:20px;border-radius:17px;box-shadow:var(--shadow);margin-bottom:15px}.admin-panel h3{margin-bottom:15px}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.stat{padding:16px 10px;background:#eef6fd;border-radius:13px;text-align:center}.stat strong{display:block;font-size:24px;color:var(--blue)}.stat span{font-size:10px;color:#71869a}
+.action-btn{border:0;padding:10px 13px;border-radius:9px;background:var(--blue);color:white;font-size:12px;font-weight:800}.action-btn.secondary{background:#edf4fa;color:var(--blue)}.action-btn.danger{background:#fff0f0;color:#d34444}.action-btn.success{background:#e9f8ef;color:#20834b}
+.action-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.business-admin-row{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+.business-admin-row img{width:62px;height:55px;object-fit:cover;border-radius:9px}.business-admin-info{flex:1;min-width:0}.business-admin-info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.business-admin-info small{color:var(--muted);font-size:10px}
+.upload-box{border:2px dashed #c8dceb;padding:17px;border-radius:12px;text-align:center;background:#f7fbff}.upload-box input{max-width:100%;margin-top:10px}
+.preview-images{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.preview-item{position:relative}.preview-item img{width:75px;height:65px;object-fit:cover;border-radius:8px}.preview-item button{position:absolute;top:-7px;right:-7px;border:0;background:#d83c3c;color:white;width:22px;height:22px;border-radius:50%}
+.modal{position:fixed;inset:0;background:rgba(5,24,43,.6);z-index:100;display:flex;align-items:center;justify-content:center;padding:15px}.modal-box{background:white;width:100%;max-width:500px;max-height:90vh;overflow:auto;border-radius:19px;padding:22px}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.close-btn{border:0;background:#eef4f9;color:var(--blue);width:33px;height:33px;border-radius:50%;font-size:20px}
 .toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#173d60;color:white;padding:13px 20px;border-radius:12px;z-index:200;font-size:13px;box-shadow:var(--shadow);max-width:90%;text-align:center}
+.connection-status{font-size:10px;color:#20834b;font-weight:800;margin-left:5px}
 @media(max-width:750px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card-image{height:145px}.card-body{padding:11px}.card-name{font-size:14px}.admin-stats{grid-template-columns:repeat(2,1fr)}.hero{min-height:420px}.detail-cover{height:260px}}
 @media(max-width:390px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-image{height:125px}.stars{font-size:13px}}
 </style>
@@ -124,29 +61,47 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <body>
 <div id="app">
 <header class="topbar">
-<div class="brand" id="brand">
-<div class="brand-icon">K</div>
-<span>KELIBIA</span>
-</div>
-<div class="top-actions">
-<button class="small-btn" onclick="goHome()">HOME</button>
-<button class="small-btn" onclick="openAdmin()">ADMIN</button>
-</div>
+ <div class="brand" id="brand"><div class="brand-icon">K</div><span>KELIBIA</span></div>
+ <div class="top-actions">
+  <span id="connectionStatus" class="connection-status">CONNECTING</span>
+  <button class="small-btn" onclick="goHome()">HOME</button>
+  <button class="small-btn" onclick="openAdmin()">ADMIN</button>
+ </div>
 </header>
-<main class="page" id="main"></main>
+<main class="page" id="main"><div class="empty"><div class="empty-icon">🌊</div><strong>CONNECTING TO KELIBIA...</strong></div></main>
 <footer class="footer" id="footer">DISCOVER • EXPLORE • LOVE KELIBIA</footer>
 </div>
 <div id="modal" class="hidden"></div>
 <div id="toast" class="toast hidden"></div>
-<script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getDatabase, ref, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+import { getStorage, ref as storageRef, uploadString, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
+
 "use strict";
 
-/* =========================================
-   KELIBIA APPLICATION
-   Single-file version
-   ========================================= */
+/* FIREBASE CONFIGURATION */
+const firebaseConfig={
+ apiKey:"AIzaSyBg7mf9-RghLNKwspal_2d9jKHG4VMHy-w",
+ authDomain:"vyro-7d190.firebaseapp.com",
+ databaseURL:"https://vyro-7d190-default-rtdb.europe-west1.firebasedatabase.app",
+ projectId:"vyro-7d190",
+ storageBucket:"vyro-7d190.firebasestorage.app",
+ messagingSenderId:"377590792321",
+ appId:"1:377590792321:web:f15a244aa0db16a7884d80",
+ measurementId:"G-QSB0BL3ECE"
+};
 
-const STORAGE_KEY="kelibia_database_v1";
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+const storage=getStorage(app);
+
+/* All KELIBIA data is isolated under this path */
+const DB_PATH="kelibia";
+const STORAGE_PATH="kelibia";
+const ADMIN_PASSWORD="JIJI";
+
 const DEFAULT_SETTINGS={
  title:"WELCOME TO KELIBIA",
  subtitle:"DISCOVER • EXPLORE • RATE",
@@ -154,110 +109,125 @@ const DEFAULT_SETTINGS={
  about:"Kelibia is a beautiful coastal city in Tunisia, famous for its beaches, its historic fortress, its fishing harbor and its Mediterranean lifestyle. Welcome to our city!",
  logo:"",
  hero:"",
- footer:"DISCOVER • EXPLORE • LOVE KELIBIA",
- adminPassword:"1234"
+ footer:"DISCOVER • EXPLORE • LOVE KELIBIA"
 };
 
-let database=loadDatabase();
-let currentPage="home";
-let currentCategory="ALL";
-let searchText="";
-let selectedBusiness=null;
-let selectedRating=0;
-let editingId=null;
-let pendingImages=[];
-let adminTab="dashboard";
-let isAdmin=false;
-let toastTimer=null;
+let database={businesses:[],settings:{...DEFAULT_SETTINGS},reviews:[]};
+let currentPage="home",currentCategory="ALL",searchText="",selectedBusiness=null,selectedRating=0;
+let editingId=null,pendingImages=[],adminTab="dashboard",isAdmin=false,toastTimer=null;
+let databaseReady=false;
 
-function loadDatabase(){
- try{
-  const saved=localStorage.getItem(STORAGE_KEY);
-  if(saved){
-   const parsed=JSON.parse(saved);
-   return {
-    businesses:Array.isArray(parsed.businesses)?parsed.businesses:[],
-    settings:{...DEFAULT_SETTINGS,...(parsed.settings||{})},
-    reviews:Array.isArray(parsed.reviews)?parsed.reviews:[]
-   };
-  }
- }catch(e){console.error(e)}
- return {businesses:[],settings:{...DEFAULT_SETTINGS},reviews:[]};
+/* FIREBASE REALTIME SYNC */
+function normalizeArray(value){
+ if(Array.isArray(value))return value;
+ if(value&&typeof value==="object")return Object.values(value);
+ return [];
 }
 
-function saveDatabase(){
+function normalizeDatabase(value){
+ const data=value||{};
+ return {
+  businesses:normalizeArray(data.businesses),
+  settings:{...DEFAULT_SETTINGS,...(data.settings||{})},
+  reviews:normalizeArray(data.reviews)
+ };
+}
+
+function setConnectionStatus(text,ok=false){
+ const el=document.getElementById("connectionStatus");
+ if(el){el.textContent=text;el.style.color=ok?"#20834b":"#d34444";}
+}
+
+onValue(ref(db,DB_PATH),snapshot=>{
+ database=normalizeDatabase(snapshot.val());
+ databaseReady=true;
+ setConnectionStatus("LIVE SYNC",true);
+ render();
+},error=>{
+ console.error("Firebase read error:",error);
+ setConnectionStatus("DATABASE ERROR");
+ notify("Firebase connection failed: "+error.message);
+});
+
+async function saveDatabase(){
  try{
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(database));
+  const clean={
+   businesses:database.businesses,
+   settings:database.settings,
+   reviews:database.reviews
+  };
+  await set(ref(db,DB_PATH),clean);
   return true;
- }catch(e){
-  notify("Storage is full. Try using smaller images.");
+ }catch(error){
+  console.error("Firebase save error:",error);
+  notify("Firebase save failed: "+error.message);
   return false;
  }
 }
 
+/* HELPERS */
 function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
 function notify(message){
  const el=document.getElementById("toast");
- el.textContent=message;
- el.classList.remove("hidden");
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>el.classList.add("hidden"),2700);
+ el.textContent=message;el.classList.remove("hidden");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add("hidden"),3200);
 }
-
 function imageFallback(){
- return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(
- '<svg xmlns="http://www.w3.org/2000/svg" width="700" height="400"><rect width="100%" height="100%" fill="#e5f1fa"/><text x="50%" y="48%" text-anchor="middle" font-size="42" fill="#1769aa" font-family="Arial" font-weight="bold">KELIBIA</text><text x="50%" y="62%" text-anchor="middle" font-size="17" fill="#6486a4" font-family="Arial">DISCOVER YOUR CITY</text></svg>'
- );
+ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="700" height="400"><rect width="100%" height="100%" fill="#e5f1fa"/><text x="50%" y="48%" text-anchor="middle" font-size="42" fill="#1769aa" font-family="Arial" font-weight="bold">KELIBIA</text><text x="50%" y="62%" text-anchor="middle" font-size="17" fill="#6486a4" font-family="Arial">DISCOVER YOUR CITY</text></svg>');
 }
-
-function getImage(b,index=0){
- return b.images?.[index]||b.image||imageFallback();
-}
-
+function getImage(b,index=0){return b.images?.[index]||b.image||imageFallback();}
 function averageRating(id){
  const reviews=database.reviews.filter(r=>r.businessId===id);
  if(!reviews.length)return 0;
- return reviews.reduce((sum,r)=>sum+r.rating,0)/reviews.length;
+ return reviews.reduce((sum,r)=>sum+Number(r.rating||0),0)/reviews.length;
 }
-
-function reviewCount(id){
- return database.reviews.filter(r=>r.businessId===id).length;
-}
-
+function reviewCount(id){return database.reviews.filter(r=>r.businessId===id).length;}
 function starsHTML(rating){
  const rounded=Math.round(rating);
  return `<span class="stars">${[1,2,3,4,5].map(i=>i<=rounded?"★":"☆").join("")}</span>`;
 }
-
 function sortedBusinesses(list){
  return [...list].sort((a,b)=>{
   const diff=averageRating(b.id)-averageRating(a.id);
-  if(diff!==0)return diff;
-  return (a.name||"").localeCompare(b.name||"");
+  return diff!==0?diff:(a.name||"").localeCompare(b.name||"");
  });
 }
-
 function categoryName(category){
- const names={
- CLOTHES:"Clothes",
- FOOD:"Food & Restaurants",
- SHOPPING:"Shopping",
- OTHERS:"Others"
- };
- return names[category]||category;
+ return ({CLOTHES:"Clothes",FOOD:"Food & Restaurants",SHOPPING:"Shopping",OTHERS:"Others"})[category]||category;
 }
 
-function goHome(){
- currentPage="home";
- render();
- window.scrollTo(0,0);
+/* IMAGE STORAGE */
+async function uploadImageToStorage(dataURL,folder){
+ if(!dataURL||!dataURL.startsWith("data:image/"))return dataURL;
+ const id=(crypto.randomUUID?crypto.randomUUID():Date.now()+"_"+Math.random().toString(36).slice(2));
+ const path=`${STORAGE_PATH}/${folder}/${id}.jpg`;
+ const imageRef=storageRef(storage,path);
+ await uploadString(imageRef,dataURL,"data_url",{contentType:"image/jpeg"});
+ return await getDownloadURL(imageRef);
+}
+async function uploadImages(images,folder){
+ const output=[];
+ for(let i=0;i<images.length;i++){
+  const image=images[i];
+  if(typeof image==="string"&&image.startsWith("data:image/")){
+   notify(`Uploading image ${i+1} of ${images.length}...`);
+   output.push(await uploadImageToStorage(image,folder));
+  }else output.push(image);
+ }
+ return output;
+}
+async function deleteStorageImage(url){
+ if(!url||!url.includes("firebasestorage.googleapis.com"))return;
+ try{
+  const decoded=decodeURIComponent(url.split("/o/")[1].split("?")[0]);
+  await deleteObject(storageRef(storage,decoded));
+ }catch(error){console.warn("Could not delete storage image:",error);}
 }
 
+/* NAVIGATION */
+function goHome(){currentPage="home";render();window.scrollTo(0,0);}
 function render(){
  updateBrand();
  const main=document.getElementById("main");
@@ -268,68 +238,34 @@ function render(){
  else if(currentPage==="admin")renderAdmin(main);
  document.getElementById("footer").textContent=database.settings.footer;
 }
-
 function updateBrand(){
  const brand=document.getElementById("brand");
- if(database.settings.logo){
-  brand.innerHTML=`<img src="${database.settings.logo}" alt="Logo"><span>KELIBIA</span>`;
- }else{
-  brand.innerHTML='<div class="brand-icon">K</div><span>KELIBIA</span>';
- }
+ if(database.settings.logo)brand.innerHTML=`<img src="${escapeHTML(database.settings.logo)}" alt="Logo"><span>KELIBIA</span>`;
+ else brand.innerHTML='<div class="brand-icon">K</div><span>KELIBIA</span>';
 }
-
 function renderHome(main){
  main.innerHTML=`
  <section class="hero">
-  <img class="hero-image" src="${database.settings.hero||imageFallback()}" alt="">
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-   ${database.settings.logo?`<img class="hero-logo" src="${database.settings.logo}" alt="Logo">`:''}
-   <h1>${escapeHTML(database.settings.title)}</h1>
-   <h2>${escapeHTML(database.settings.subtitle)}</h2>
+  <img class="hero-image" src="${escapeHTML(database.settings.hero||imageFallback())}" alt="">
+  <div class="hero-overlay"></div><div class="hero-content">
+   ${database.settings.logo?`<img class="hero-logo" src="${escapeHTML(database.settings.logo)}" alt="Logo">`:""}
+   <h1>${escapeHTML(database.settings.title)}</h1><h2>${escapeHTML(database.settings.subtitle)}</h2>
    <p>${escapeHTML(database.settings.bio)}</p>
-   <div class="hero-buttons">
-    <button class="primary-btn" onclick="openDirectory()">WELCOME</button>
-    <button class="outline-btn" onclick="showAbout()">ABOUT KELIBIA</button>
-   </div>
+   <div class="hero-buttons"><button class="primary-btn" onclick="openDirectory()">WELCOME</button><button class="outline-btn" onclick="showAbout()">ABOUT KELIBIA</button></div>
   </div>
  </section>
- <section class="bio-box">
-  <h3 style="color:var(--blue);margin-bottom:8px">ABOUT OUR CITY</h3>
-  <p>${escapeHTML(database.settings.about)}</p>
- </section>
- <div style="text-align:center;margin-top:22px">
-  <button class="small-btn" onclick="openDirectory()">EXPLORE KELIBIA →</button>
- </div>`;
+ <section class="bio-box"><h3 style="color:var(--blue);margin-bottom:8px">ABOUT OUR CITY</h3><p>${escapeHTML(database.settings.about)}</p></section>
+ <div style="text-align:center;margin-top:22px"><button class="small-btn" onclick="openDirectory()">EXPLORE KELIBIA →</button></div>`;
 }
-
 function showAbout(){
- const box=document.createElement("div");
- box.className="modal";
- box.innerHTML=`
- <div class="modal-box">
-  <div class="modal-header"><h2>ABOUT KELIBIA</h2><button class="close-btn" onclick="closeModal()">×</button></div>
-  <p style="line-height:1.9;color:#60768c;font-size:14px">${escapeHTML(database.settings.about)}</p>
-  <button class="rate-submit" style="margin-top:20px" onclick="closeModal()">CLOSE</button>
- </div>`;
- document.getElementById("modal").innerHTML="";
- document.getElementById("modal").appendChild(box);
- document.getElementById("modal").classList.remove("hidden");
+ const box=document.createElement("div");box.className="modal";
+ box.innerHTML=`<div class="modal-box"><div class="modal-header"><h2>ABOUT KELIBIA</h2><button class="close-btn" onclick="closeModal()">×</button></div><p style="line-height:1.9;color:#60768c;font-size:14px">${escapeHTML(database.settings.about)}</p><button class="rate-submit" style="margin-top:20px" onclick="closeModal()">CLOSE</button></div>`;
+ document.getElementById("modal").innerHTML="";document.getElementById("modal").appendChild(box);document.getElementById("modal").classList.remove("hidden");
 }
+function closeModal(){document.getElementById("modal").classList.add("hidden");document.getElementById("modal").innerHTML="";}
+function openDirectory(){currentPage="businesses";currentCategory="ALL";searchText="";render();window.scrollTo(0,0);}
 
-function closeModal(){
- document.getElementById("modal").classList.add("hidden");
- document.getElementById("modal").innerHTML="";
-}
-
-function openDirectory(){
- currentPage="businesses";
- currentCategory="ALL";
- searchText="";
- render();
- window.scrollTo(0,0);
-}
-
+/* DIRECTORY */
 function renderBusinesses(main){
  const categories=["ALL","CLOTHES","FOOD","SHOPPING","OTHERS"];
  let list=database.businesses.filter(b=>{
@@ -340,626 +276,315 @@ function renderBusinesses(main){
  });
  list=sortedBusinesses(list);
  main.innerHTML=`
- <div class="toolbar">
-  <div>
-   <div class="section-title" style="margin:0">DISCOVER KELIBIA</div>
-   <div class="section-sub" style="margin:5px 0 0">Find the best places in our city</div>
-  </div>
-  <input class="search" id="searchInput" placeholder="Search places..." value="${escapeHTML(searchText)}" oninput="updateSearch(this.value)">
- </div>
- <div class="filters">
-  ${categories.map(c=>`<button class="filter ${currentCategory===c?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("")}
- </div>
- <div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0 15px">
-  <span style="font-size:12px;color:var(--muted)">${list.length} PLACES FOUND</span>
-  <span style="font-size:11px;color:var(--blue);font-weight:800">★ TOP RATED FIRST</span>
- </div>
+ <div class="toolbar"><div><div class="section-title" style="margin:0">DISCOVER KELIBIA</div><div class="section-sub" style="margin:5px 0 0">Find the best places in our city</div></div>
+ <input class="search" id="searchInput" placeholder="Search places..." value="${escapeHTML(searchText)}" oninput="updateSearch(this.value)"></div>
+ <div class="filters">${categories.map(c=>`<button class="filter ${currentCategory===c?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("")}</div>
+ <div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0 15px"><span style="font-size:12px;color:var(--muted)">${list.length} PLACES FOUND</span><span style="font-size:11px;color:var(--blue);font-weight:800">★ TOP RATED FIRST</span></div>
  ${list.length?`<div class="grid">${list.map(b=>`
-  <article class="business-card" onclick="openBusiness('${b.id}')">
-   <img class="card-image" src="${getImage(b)}" onerror="this.src=imageFallback()" alt="${escapeHTML(b.name)}">
-   <div class="card-body">
-    <div class="card-name">${escapeHTML(b.name)}</div>
-    <div class="card-category">${escapeHTML(categoryName(b.category))}</div>
-    <div class="rating-line">
-     <div>${starsHTML(averageRating(b.id))}</div>
-     <span class="rating-number">${averageRating(b.id)?averageRating(b.id).toFixed(1):"NEW"}</span>
-    </div>
-    <div class="count">${reviewCount(b.id)} REVIEWS</div>
-   </div>
-  </article>`).join("")}</div>`:
-  `<div class="empty"><div class="empty-icon">🏙️</div><strong>NO PLACES FOUND</strong><p style="margin-top:8px;font-size:13px">There are no businesses in this category yet.</p></div>`}`;
+ <article class="business-card" onclick="openBusiness('${escapeHTML(b.id)}')">
+  <img class="card-image" src="${escapeHTML(getImage(b))}" onerror="this.src=imageFallback()" alt="${escapeHTML(b.name)}">
+  <div class="card-body"><div class="card-name">${escapeHTML(b.name)}</div><div class="card-category">${escapeHTML(categoryName(b.category))}</div>
+  <div class="rating-line"><div>${starsHTML(averageRating(b.id))}</div><span class="rating-number">${averageRating(b.id)?averageRating(b.id).toFixed(1):"NEW"}</span></div>
+  <div class="count">${reviewCount(b.id)} REVIEWS</div></div>
+ </article>`).join("")}</div>`:`<div class="empty"><div class="empty-icon">🏙️</div><strong>NO PLACES FOUND</strong><p style="margin-top:8px;font-size:13px">There are no businesses in this category yet.</p></div>`}`;
 }
-
 function updateSearch(value){
- searchText=value;
- const position=window.scrollY;
- renderBusinesses(document.getElementById("main"));
- window.scrollTo(0,position);
- const input=document.getElementById("searchInput");
- if(input){input.focus();input.setSelectionRange(value.length,value.length)}
+ searchText=value;const position=window.scrollY;renderBusinesses(document.getElementById("main"));window.scrollTo(0,position);
+ const input=document.getElementById("searchInput");if(input){input.focus();input.setSelectionRange(value.length,value.length);}
 }
+function setCategory(category){currentCategory=category;render();}
+function openBusiness(id){selectedBusiness=id;selectedRating=0;currentPage="detail";render();window.scrollTo(0,0);}
 
-function setCategory(category){
- currentCategory=category;
- render();
-}
-
-function openBusiness(id){
- selectedBusiness=id;
- selectedRating=0;
- currentPage="detail";
- render();
- window.scrollTo(0,0);
-}
-
+/* BUSINESS DETAILS AND REVIEWS */
 function renderDetail(main){
- const b=database.businesses.find(x=>x.id===selectedBusiness);
- if(!b){goHome();return}
+ const b=database.businesses.find(x=>x.id===selectedBusiness);if(!b){goHome();return;}
  const rating=averageRating(b.id);
  const reviews=database.reviews.filter(r=>r.businessId===b.id).sort((a,b)=>b.date-a.date);
  main.innerHTML=`
- <div class="detail-head">
-  <button class="back-btn" onclick="openDirectory()">← BACK</button>
-  <span style="font-size:11px;color:var(--muted);font-weight:800">KELIBIA DIRECTORY</span>
- </div>
- <img class="detail-cover" src="${getImage(b)}" onerror="this.src=imageFallback()" alt="${escapeHTML(b.name)}">
- ${b.images&&b.images.length>1?`<div class="gallery">${b.images.map((im,i)=>`<img src="${im}" onclick="showImage('${b.id}',${i})" alt="Photo ${i+1}">`).join("")}</div>`:""}
- <div class="detail-name">${escapeHTML(b.name)}</div>
- <div class="detail-category">${escapeHTML(categoryName(b.category))}</div>
- <div class="detail-rating">
-  ${starsHTML(rating)}
-  <strong>${rating?rating.toFixed(1):"NEW"}/5</strong>
-  <span class="count">(${reviews.length} reviews)</span>
- </div>
- <section class="detail-section">
-  <h3>ABOUT</h3>
-  <p>${escapeHTML(b.bio||"No description available.")}</p>
- </section>
- <section class="detail-section">
-  <h3>LOCATION</h3>
-  <div class="info-row"><span>📍</span><span>${escapeHTML(b.address||"Location not specified")}</span></div>
-  ${b.mapUrl?`<div style="margin-top:15px"><a href="${escapeHTML(b.mapUrl)}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:800;text-decoration:none">OPEN IN GOOGLE MAPS ↗</a></div>`:""}
- </section>
- <section class="detail-section">
-  <h3>RATE THIS PLACE</h3>
-  <p>Share your experience and help others discover the best places.</p>
-  <div class="rate-stars" id="ratingStars">
-   ${[1,2,3,4,5].map(n=>`<button class="rate-star" onclick="selectRating(${n})" id="rateStar${n}">★</button>`).join("")}
-  </div>
-  <div class="field"><label>YOUR NAME</label><input id="reviewName" maxlength="40" placeholder="Enter your name"></div>
-  <div class="field"><label>YOUR REVIEW (OPTIONAL)</label><textarea id="reviewText" maxlength="500" placeholder="Write your experience..."></textarea></div>
-  <button class="rate-submit" onclick="submitRating()">SUBMIT RATING</button>
- </section>
- <section class="detail-section">
-  <h3>COMMUNITY REVIEWS (${reviews.length})</h3>
-  ${reviews.length?reviews.map(r=>`
-   <div style="padding:12px 0;border-bottom:1px solid var(--line)">
-    <div style="display:flex;justify-content:space-between;gap:10px">
-     <strong style="font-size:13px">${escapeHTML(r.name)}</strong>
-     <span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span>
-    </div>
-    ${r.text?`<p style="margin-top:7px">${escapeHTML(r.text)}</p>`:""}
-    <small style="color:var(--muted)">${new Date(r.date).toLocaleDateString()}</small>
-   </div>`).join(""):`<p>No reviews yet. Be the first to rate this place!</p>`}
- </section>`;
+ <div class="detail-head"><button class="back-btn" onclick="openDirectory()">← BACK</button><span style="font-size:11px;color:var(--muted);font-weight:800">KELIBIA DIRECTORY</span></div>
+ <img class="detail-cover" src="${escapeHTML(getImage(b))}" onerror="this.src=imageFallback()" alt="${escapeHTML(b.name)}">
+ ${b.images&&b.images.length>1?`<div class="gallery">${b.images.map((im,i)=>`<img src="${escapeHTML(im)}" onclick="showImage('${escapeHTML(b.id)}',${i})" alt="Photo ${i+1}">`).join("")}</div>`:""}
+ <div class="detail-name">${escapeHTML(b.name)}</div><div class="detail-category">${escapeHTML(categoryName(b.category))}</div>
+ <div class="detail-rating">${starsHTML(rating)}<strong>${rating?rating.toFixed(1):"NEW"}/5</strong><span class="count">(${reviews.length} reviews)</span></div>
+ <section class="detail-section"><h3>ABOUT</h3><p>${escapeHTML(b.bio||"No description available.")}</p></section>
+ <section class="detail-section"><h3>LOCATION</h3><div class="info-row"><span>📍</span><span>${escapeHTML(b.address||"Location not specified")}</span></div>
+ ${b.mapUrl?`<div style="margin-top:15px"><a href="${escapeHTML(b.mapUrl)}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:800;text-decoration:none">OPEN IN GOOGLE MAPS ↗</a></div>`:""}</section>
+ <section class="detail-section"><h3>RATE THIS PLACE</h3><p>Share your experience and help others discover the best places.</p>
+ <div class="rate-stars" id="ratingStars">${[1,2,3,4,5].map(n=>`<button class="rate-star" onclick="selectRating(${n})" id="rateStar${n}">★</button>`).join("")}</div>
+ <div class="field"><label>YOUR NAME</label><input id="reviewName" maxlength="40" placeholder="Enter your name"></div>
+ <div class="field"><label>YOUR REVIEW (OPTIONAL)</label><textarea id="reviewText" maxlength="500" placeholder="Write your experience..."></textarea></div>
+ <button class="rate-submit" onclick="submitRating()">SUBMIT RATING</button></section>
+ <section class="detail-section"><h3>COMMUNITY REVIEWS (${reviews.length})</h3>
+ ${reviews.length?reviews.map(r=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:10px"><strong style="font-size:13px">${escapeHTML(r.name)}</strong><span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span></div>
+ ${r.text?`<p style="margin-top:7px">${escapeHTML(r.text)}</p>`:""}<small style="color:var(--muted)">${new Date(r.date).toLocaleDateString()}</small></div>`).join(""):`<p>No reviews yet. Be the first to rate this place!</p>`}</section>`;
 }
-
 function showImage(id,index){
- const b=database.businesses.find(x=>x.id===id);
- if(!b)return;
- const im=document.createElement("div");
- im.className="modal";
- im.innerHTML=`<div style="max-width:800px;width:100%;position:relative">
- <button onclick="closeModal()" style="position:absolute;right:10px;top:10px;z-index:2;border:0;background:white;width:40px;height:40px;border-radius:50%;font-size:24px">×</button>
- <img src="${getImage(b,index)}" style="width:100%;max-height:80vh;object-fit:contain;border-radius:12px">
- </div>`;
- document.getElementById("modal").innerHTML="";
- document.getElementById("modal").appendChild(im);
- document.getElementById("modal").classList.remove("hidden");
+ const b=database.businesses.find(x=>x.id===id);if(!b)return;
+ const im=document.createElement("div");im.className="modal";
+ im.innerHTML=`<div style="max-width:800px;width:100%;position:relative"><button onclick="closeModal()" style="position:absolute;right:10px;top:10px;z-index:2;border:0;background:white;width:40px;height:40px;border-radius:50%;font-size:24px">×</button><img src="${escapeHTML(getImage(b,index))}" style="width:100%;max-height:80vh;object-fit:contain;border-radius:12px"></div>`;
+ document.getElementById("modal").innerHTML="";document.getElementById("modal").appendChild(im);document.getElementById("modal").classList.remove("hidden");
 }
-
 function selectRating(n){
- selectedRating=n;
- for(let i=1;i<=5;i++){
-  const el=document.getElementById("rateStar"+i);
-  if(el)el.classList.toggle("active",i<=n);
- }
+ selectedRating=n;for(let i=1;i<=5;i++){const el=document.getElementById("rateStar"+i);if(el)el.classList.toggle("active",i<=n);}
 }
-
-function submitRating(){
+async function submitRating(){
  const name=document.getElementById("reviewName").value.trim();
- const text=document.getElementById("reviewText").value.trim();
- if(!selectedRating){notify("Please select a rating.");return}
- if(!name){notify("Please enter your name.");return}
- if(!database.businesses.some(b=>b.id===selectedBusiness)){notify("Business not found.");return}
- const review={
-  id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),
-  businessId:selectedBusiness,
-  name,
-  text,
-  rating:selectedRating,
-  date:Date.now()
- };
+ const textValue=document.getElementById("reviewText").value.trim();
+ if(!selectedRating){notify("Please select a rating.");return;}
+ if(!name){notify("Please enter your name.");return;}
+ if(!database.businesses.some(b=>b.id===selectedBusiness)){notify("Business not found.");return;}
+ const review={id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),businessId:selectedBusiness,name,text:textValue,rating:selectedRating,date:Date.now()};
  database.reviews.push(review);
- if(!saveDatabase()){
-  database.reviews.pop();
-  return;
- }
- notify("Thank you! Your rating has been submitted.");
- render();
+ const ok=await saveDatabase();
+ if(!ok){database.reviews=database.reviews.filter(r=>r.id!==review.id);return;}
+ notify("Thank you! Your rating has been submitted.");render();
 }
 
-/* =========================================
-   ADMIN
-   ========================================= */
-
+/* ADMIN */
 function openAdmin(){
- if(isAdmin){
-  currentPage="admin";
-  render();
- }else{
-  currentPage="admin-login";
-  render();
- }
+ if(isAdmin){currentPage="admin";render();}
+ else{currentPage="admin-login";render();}
  window.scrollTo(0,0);
 }
-
 function renderAdminLogin(main){
- main.innerHTML=`
- <div class="admin-login">
-  <div style="text-align:center;font-size:42px">🔐</div>
-  <h2>ADMIN LOGIN</h2>
-  <p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px">Enter your administrator password.</p>
-  <div class="field">
-   <label>ADMIN PASSWORD</label>
-   <input id="adminPassword" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')loginAdmin()">
-  </div>
-  <button class="rate-submit" onclick="loginAdmin()">LOGIN</button>
-  <button class="action-btn secondary" style="width:100%;margin-top:10px" onclick="goHome()">BACK TO HOME</button>
- </div>`;
+ main.innerHTML=`<div class="admin-login"><div style="text-align:center;font-size:42px">🔐</div><h2>ADMIN LOGIN</h2>
+ <p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px">Enter your administrator password.</p>
+ <div class="field"><label>ADMIN PASSWORD</label><input id="adminPassword" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')loginAdmin()"></div>
+ <button class="rate-submit" onclick="loginAdmin()">LOGIN</button><button class="action-btn secondary" style="width:100%;margin-top:10px" onclick="goHome()">BACK TO HOME</button></div>`;
 }
-
 function loginAdmin(){
  const password=document.getElementById("adminPassword").value;
- if(password!==database.settings.adminPassword){
-  notify("Incorrect password.");
-  return;
- }
- isAdmin=true;
- currentPage="admin";
- adminTab="dashboard";
- render();
+ if(password!==ADMIN_PASSWORD){notify("Incorrect password.");return;}
+ isAdmin=true;currentPage="admin";adminTab="dashboard";render();
 }
-
-function logoutAdmin(){
- isAdmin=false;
- currentPage="home";
- render();
- notify("Logged out.");
-}
-
+function logoutAdmin(){isAdmin=false;currentPage="home";render();notify("Logged out.");}
 function renderAdmin(main){
- if(!isAdmin){currentPage="admin-login";render();return}
- main.innerHTML=`
- <div class="toolbar">
-  <div><div class="section-title" style="margin:0">ADMIN PANEL</div><div class="section-sub" style="margin:5px 0 0">Manage your KELIBIA platform</div></div>
-  <button class="action-btn danger" onclick="logoutAdmin()">LOGOUT</button>
- </div>
- <div class="admin-tabs">
-  ${[
-   ["dashboard","DASHBOARD"],["businesses","BUSINESSES"],["add","ADD PLACE"],["settings","SETTINGS"],["reviews","REVIEWS"]
-  ].map(([id,label])=>`<button class="admin-tab ${adminTab===id?"active":""}" onclick="setAdminTab('${id}')">${label}</button>`).join("")}
- </div>
- <div id="adminContent"></div>`;
+ if(!isAdmin){currentPage="admin-login";render();return;}
+ main.innerHTML=`<div class="toolbar"><div><div class="section-title" style="margin:0">ADMIN PANEL</div><div class="section-sub" style="margin:5px 0 0">Manage your KELIBIA platform</div></div><button class="action-btn danger" onclick="logoutAdmin()">LOGOUT</button></div>
+ <div class="admin-tabs">${[["dashboard","DASHBOARD"],["businesses","BUSINESSES"],["add","ADD PLACE"],["settings","SETTINGS"],["reviews","REVIEWS"]].map(([id,label])=>`<button class="admin-tab ${adminTab===id?"active":""}" onclick="setAdminTab('${id}')">${label}</button>`).join("")}</div><div id="adminContent"></div>`;
  renderAdminContent();
 }
-
-function setAdminTab(tab){
- adminTab=tab;
- render();
-}
-
+function setAdminTab(tab){adminTab=tab;render();}
 function renderAdminContent(){
- const content=document.getElementById("adminContent");
- if(!content)return;
+ const content=document.getElementById("adminContent");if(!content)return;
  if(adminTab==="dashboard")renderDashboard(content);
  else if(adminTab==="businesses")renderBusinessManager(content);
  else if(adminTab==="add")renderBusinessForm(content);
  else if(adminTab==="settings")renderSettings(content);
  else if(adminTab==="reviews")renderReviewManager(content);
 }
-
 function renderDashboard(content){
- const totalReviews=database.reviews.length;
- content.innerHTML=`
- <div class="admin-stats">
-  <div class="stat"><strong>${database.businesses.length}</strong><span>BUSINESSES</span></div>
-  <div class="stat"><strong>${totalReviews}</strong><span>REVIEWS</span></div>
-  <div class="stat"><strong>${database.businesses.filter(b=>b.category==="FOOD").length}</strong><span>FOOD PLACES</span></div>
-  <div class="stat"><strong>${database.businesses.filter(b=>b.category==="CLOTHES").length}</strong><span>CLOTHING STORES</span></div>
- </div>
- <div class="admin-panel">
-  <h3>WELCOME TO KELIBIA ADMIN</h3>
-  <p style="color:var(--muted);font-size:13px;line-height:1.8">Manage all businesses, photos, descriptions, addresses, ratings and application settings from this panel.</p>
-  <div class="action-row">
-   <button class="action-btn" onclick="setAdminTab('add')">+ ADD BUSINESS</button>
-   <button class="action-btn secondary" onclick="setAdminTab('settings')">EDIT WEBSITE</button>
-  </div>
- </div>
- <div class="admin-panel">
-  <h3>TOP RATED BUSINESSES</h3>
-  ${sortedBusinesses(database.businesses).slice(0,5).map(b=>`
-   <div class="business-admin-row">
-    <img src="${getImage(b)}">
-    <div class="business-admin-info"><strong>${escapeHTML(b.name)}</strong><small>${averageRating(b.id).toFixed(1)}/5 · ${reviewCount(b.id)} reviews</small></div>
-   </div>`).join("")||"<p style='color:var(--muted)'>No businesses added yet.</p>"}
- </div>`;
+ content.innerHTML=`<div class="admin-stats">
+ <div class="stat"><strong>${database.businesses.length}</strong><span>BUSINESSES</span></div>
+ <div class="stat"><strong>${database.reviews.length}</strong><span>REVIEWS</span></div>
+ <div class="stat"><strong>${database.businesses.filter(b=>b.category==="FOOD").length}</strong><span>FOOD PLACES</span></div>
+ <div class="stat"><strong>${database.businesses.filter(b=>b.category==="CLOTHES").length}</strong><span>CLOTHING STORES</span></div></div>
+ <div class="admin-panel"><h3>WELCOME TO KELIBIA ADMIN</h3><p style="color:var(--muted);font-size:13px;line-height:1.8">Manage businesses, photos, descriptions, addresses, ratings and application settings from this panel.</p>
+ <div class="action-row"><button class="action-btn" onclick="setAdminTab('add')">+ ADD BUSINESS</button><button class="action-btn secondary" onclick="setAdminTab('settings')">EDIT WEBSITE</button></div></div>
+ <div class="admin-panel"><h3>TOP RATED BUSINESSES</h3>
+ ${sortedBusinesses(database.businesses).slice(0,5).map(b=>`<div class="business-admin-row"><img src="${escapeHTML(getImage(b))}"><div class="business-admin-info"><strong>${escapeHTML(b.name)}</strong><small>${averageRating(b.id).toFixed(1)}/5 · ${reviewCount(b.id)} reviews</small></div></div>`).join("")||"<p style='color:var(--muted)'>No businesses added yet.</p>"}</div>`;
 }
-
 function renderBusinessManager(content){
- content.innerHTML=`
- <div class="admin-panel">
-  <h3>MANAGE BUSINESSES (${database.businesses.length})</h3>
-  <div class="field"><input id="adminSearch" placeholder="Search business..." oninput="filterAdminBusinesses(this.value)"></div>
-  <div id="businessManagerList"></div>
- </div>`;
+ content.innerHTML=`<div class="admin-panel"><h3>MANAGE BUSINESSES (${database.businesses.length})</h3><div class="field"><input id="adminSearch" placeholder="Search business..." oninput="filterAdminBusinesses(this.value)"></div><div id="businessManagerList"></div></div>`;
  filterAdminBusinesses("");
 }
-
 function filterAdminBusinesses(q){
- const list=document.getElementById("businessManagerList");
- if(!list)return;
- const filtered=sortedBusinesses(database.businesses.filter(b=>b.name.toLowerCase().includes(q.toLowerCase())));
- list.innerHTML=filtered.map(b=>`
- <div class="business-admin-row">
-  <img src="${getImage(b)}" alt="">
-  <div class="business-admin-info">
-   <strong>${escapeHTML(b.name)}</strong>
-   <small>${escapeHTML(b.category)} · ${averageRating(b.id).toFixed(1)} ★</small>
-  </div>
-  <div class="action-row" style="margin:0">
-   <button class="action-btn secondary" onclick="editBusiness('${b.id}')">EDIT</button>
-   <button class="action-btn danger" onclick="deleteBusiness('${b.id}')">DELETE</button>
-  </div>
- </div>`).join("")||"<p style='color:var(--muted);padding:20px'>No businesses found.</p>";
+ const list=document.getElementById("businessManagerList");if(!list)return;
+ const filtered=sortedBusinesses(database.businesses.filter(b=>(b.name||"").toLowerCase().includes(q.toLowerCase())));
+ list.innerHTML=filtered.map(b=>`<div class="business-admin-row"><img src="${escapeHTML(getImage(b))}" alt=""><div class="business-admin-info"><strong>${escapeHTML(b.name)}</strong><small>${escapeHTML(b.category)} · ${averageRating(b.id).toFixed(1)} ★</small></div>
+ <div class="action-row" style="margin:0"><button class="action-btn secondary" onclick="editBusiness('${escapeHTML(b.id)}')">EDIT</button><button class="action-btn danger" onclick="deleteBusiness('${escapeHTML(b.id)}')">DELETE</button></div></div>`).join("")||"<p style='color:var(--muted);padding:20px'>No businesses found.</p>";
 }
 
+/* ADD / EDIT BUSINESS */
 function renderBusinessForm(content,business=null){
  editingId=business?business.id:null;
  pendingImages=business?[...(business.images||[business.image].filter(Boolean))]:[];
  const b=business||{};
- content.innerHTML=`
- <div class="admin-panel">
-  <h3>${business?"EDIT BUSINESS":"ADD NEW BUSINESS"}</h3>
-  <form id="businessForm" onsubmit="saveBusinessForm(event)">
-   <div class="field">
-    <label>BUSINESS NAME *</label>
-    <input id="bName" required maxlength="100" value="${escapeHTML(b.name||"")}" placeholder="Business name">
-   </div>
-   <div class="field">
-    <label>CATEGORY *</label>
-    <select id="bCategory" required>
-     ${["FOOD","CLOTHES","SHOPPING","OTHERS"].map(c=>`<option value="${c}" ${b.category===c?"selected":""}>${categoryName(c)}</option>`).join("")}
-    </select>
-   </div>
-   <div class="field">
-    <label>BIO / DESCRIPTION</label>
-    <textarea id="bBio" maxlength="2000" placeholder="Describe this business...">${escapeHTML(b.bio||"")}</textarea>
-   </div>
-   <div class="field">
-    <label>EXACT ADDRESS *</label>
-    <input id="bAddress" required maxlength="250" value="${escapeHTML(b.address||"")}" placeholder="Address in Kelibia">
-   </div>
-   <div class="field">
-    <label>GOOGLE MAPS LINK (OPTIONAL)</label>
-    <input id="bMap" type="url" value="${escapeHTML(b.mapUrl||"")}" placeholder="https://maps.google.com/...">
-   </div>
-   <div class="field">
-    <label>BUSINESS PHOTOS (MAXIMUM 5)</label>
-    <div class="upload-box">
-     <strong>UPLOAD PHOTOS</strong>
-     <p style="font-size:11px;color:var(--muted);margin-top:5px">First photo will be the main image.</p>
-     <input type="file" accept="image/*" multiple onchange="handleBusinessImages(this)">
-     <div id="imagePreviews" class="preview-images"></div>
-    </div>
-   </div>
-   <div class="action-row">
-    <button class="action-btn" type="submit">${business?"SAVE CHANGES":"ADD BUSINESS"}</button>
-    <button class="action-btn secondary" type="button" onclick="setAdminTab('businesses')">CANCEL</button>
-   </div>
-  </form>
- </div>`;
+ content.innerHTML=`<div class="admin-panel"><h3>${business?"EDIT BUSINESS":"ADD NEW BUSINESS"}</h3>
+ <form id="businessForm" onsubmit="saveBusinessForm(event)">
+ <div class="field"><label>BUSINESS NAME *</label><input id="bName" required maxlength="100" value="${escapeHTML(b.name||"")}" placeholder="Business name"></div>
+ <div class="field"><label>CATEGORY *</label><select id="bCategory" required>${["FOOD","CLOTHES","SHOPPING","OTHERS"].map(c=>`<option value="${c}" ${b.category===c?"selected":""}>${categoryName(c)}</option>`).join("")}</select></div>
+ <div class="field"><label>BIO / DESCRIPTION</label><textarea id="bBio" maxlength="2000" placeholder="Describe this business...">${escapeHTML(b.bio||"")}</textarea></div>
+ <div class="field"><label>EXACT ADDRESS *</label><input id="bAddress" required maxlength="250" value="${escapeHTML(b.address||"")}" placeholder="Address in Kelibia"></div>
+ <div class="field"><label>GOOGLE MAPS LINK (OPTIONAL)</label><input id="bMap" type="url" value="${escapeHTML(b.mapUrl||"")}" placeholder="https://maps.google.com/..."></div>
+ <div class="field"><label>BUSINESS PHOTOS (MAXIMUM 5)</label><div class="upload-box"><strong>UPLOAD PHOTOS</strong><p style="font-size:11px;color:var(--muted);margin-top:5px">First photo will be the main image.</p><input type="file" accept="image/*" multiple onchange="handleBusinessImages(this)"><div id="imagePreviews" class="preview-images"></div></div></div>
+ <div class="action-row"><button class="action-btn" type="submit">${business?"SAVE CHANGES":"ADD BUSINESS"}</button><button class="action-btn secondary" type="button" onclick="setAdminTab('businesses')">CANCEL</button></div>
+ </form></div>`;
  renderImagePreviews();
 }
-
 function editBusiness(id){
- const b=database.businesses.find(x=>x.id===id);
- if(!b)return;
- adminTab="add";
- const content=document.getElementById("adminContent");
- renderBusinessForm(content,b);
+ const b=database.businesses.find(x=>x.id===id);if(!b)return;
+ adminTab="add";renderBusinessForm(document.getElementById("adminContent"),b);
  document.querySelector(".admin-tabs").scrollIntoView({behavior:"smooth",block:"start"});
 }
-
-function deleteBusiness(id){
- const b=database.businesses.find(x=>x.id===id);
- if(!b)return;
+async function deleteBusiness(id){
+ const b=database.businesses.find(x=>x.id===id);if(!b)return;
  if(!confirm(`Delete "${b.name}" and all its reviews? This cannot be undone.`))return;
- const oldBusinesses=database.businesses;
- const oldReviews=database.reviews;
+ const oldBusinesses=database.businesses,oldReviews=database.reviews;
  database.businesses=database.businesses.filter(x=>x.id!==id);
  database.reviews=database.reviews.filter(x=>x.businessId!==id);
- if(!saveDatabase()){
-  database.businesses=oldBusinesses;
-  database.reviews=oldReviews;
-  return;
- }
- notify("Business deleted.");
- render();
+ if(!await saveDatabase()){database.businesses=oldBusinesses;database.reviews=oldReviews;return;}
+ for(const image of (b.images||[b.image].filter(Boolean)))await deleteStorageImage(image);
+ notify("Business deleted.");render();
 }
-
 async function handleBusinessImages(input){
  const files=[...input.files];
- if(pendingImages.length+files.length>5){
-  notify("Maximum 5 photos allowed.");
-  input.value="";
-  return;
- }
+ if(pendingImages.length+files.length>5){notify("Maximum 5 photos allowed.");input.value="";return;}
  for(const file of files){
   if(!file.type.startsWith("image/"))continue;
-  if(file.size>3*1024*1024){
-   notify("Each image must be less than 3 MB.");
-   continue;
-  }
-  try{
-   const compressed=await compressImage(file,1000,0.76);
-   pendingImages.push(compressed);
-  }catch(e){notify("Could not load image.")}
+  if(file.size>3*1024*1024){notify("Each image must be less than 3 MB.");continue;}
+  try{pendingImages.push(await compressImage(file,1000,.76));}
+  catch(e){notify("Could not load image.");}
  }
- input.value="";
- renderImagePreviews();
+ input.value="";renderImagePreviews();
 }
-
 function compressImage(file,maxSize,quality){
  return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onerror=reject;
+  const reader=new FileReader();reader.onerror=reject;
   reader.onload=()=>{
-   const img=new Image();
-   img.onerror=reject;
+   const img=new Image();img.onerror=reject;
    img.onload=()=>{
     const ratio=Math.min(1,maxSize/Math.max(img.width,img.height));
     const canvas=document.createElement("canvas");
-    canvas.width=Math.round(img.width*ratio);
-    canvas.height=Math.round(img.height*ratio);
-    const ctx=canvas.getContext("2d");
-    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    canvas.width=Math.round(img.width*ratio);canvas.height=Math.round(img.height*ratio);
+    const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,canvas.width,canvas.height);
     resolve(canvas.toDataURL("image/jpeg",quality));
-   };
-   img.src=reader.result;
-  };
-  reader.readAsDataURL(file);
+   };img.src=reader.result;
+  };reader.readAsDataURL(file);
  });
 }
-
 function renderImagePreviews(){
- const container=document.getElementById("imagePreviews");
- if(!container)return;
- container.innerHTML=pendingImages.map((im,i)=>`
- <div class="preview-item">
-  <img src="${im}">
-  <button type="button" onclick="removePendingImage(${i})">×</button>
-  ${i===0?'<small style="display:block;font-size:9px;color:var(--blue)">MAIN</small>':''}
- </div>`).join("");
+ const container=document.getElementById("imagePreviews");if(!container)return;
+ container.innerHTML=pendingImages.map((im,i)=>`<div class="preview-item"><img src="${escapeHTML(im)}"><button type="button" onclick="removePendingImage(${i})">×</button>${i===0?'<small style="display:block;font-size:9px;color:var(--blue)">MAIN</small>':""}</div>`).join("");
 }
-
-function removePendingImage(i){
- pendingImages.splice(i,1);
- renderImagePreviews();
-}
-
-function saveBusinessForm(event){
+function removePendingImage(i){pendingImages.splice(i,1);renderImagePreviews();}
+async function saveBusinessForm(event){
  event.preventDefault();
  const name=document.getElementById("bName").value.trim();
  const address=document.getElementById("bAddress").value.trim();
- if(!name||!address){notify("Name and address are required.");return}
+ if(!name||!address){notify("Name and address are required.");return;}
  const old=editingId?database.businesses.find(b=>b.id===editingId):null;
- const business={
-  id:editingId||(crypto.randomUUID?crypto.randomUUID():String(Date.now())),
-  name,
-  category:document.getElementById("bCategory").value,
-  bio:document.getElementById("bBio").value.trim(),
-  address,
-  mapUrl:document.getElementById("bMap").value.trim(),
-  images:[...pendingImages],
-  image:pendingImages[0]||""
- };
- if(old){
-  const index=database.businesses.findIndex(x=>x.id===editingId);
-  database.businesses[index]=business;
- }else{
-  database.businesses.push(business);
- }
- if(!saveDatabase()){
+ const previous=old?{...old}:null;
+ const id=editingId||(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
+ const submitButton=document.querySelector('#businessForm button[type="submit"]');
+ if(submitButton){submitButton.disabled=true;submitButton.textContent="SAVING...";}
+ try{
+  const uploadedImages=await uploadImages(pendingImages,`businesses/${id}`);
+  const business={id,name,category:document.getElementById("bCategory").value,bio:document.getElementById("bBio").value.trim(),address,mapUrl:document.getElementById("bMap").value.trim(),images:uploadedImages,image:uploadedImages[0]||""};
   if(old){
    const index=database.businesses.findIndex(x=>x.id===editingId);
-   database.businesses[index]=old;
-  }else{
-   database.businesses=database.businesses.filter(x=>x.id!==business.id);
+   database.businesses[index]=business;
+  }else database.businesses.push(business);
+  if(!await saveDatabase()){
+   if(old){const index=database.businesses.findIndex(x=>x.id===editingId);database.businesses[index]=previous;}
+   else database.businesses=database.businesses.filter(x=>x.id!==id);
+   return;
   }
-  return;
+  if(old){
+   const keep=new Set(uploadedImages);
+   for(const oldImage of (previous.images||[previous.image].filter(Boolean)))if(!keep.has(oldImage))await deleteStorageImage(oldImage);
+  }
+  notify(old?"Business updated successfully.":"Business added successfully.");
+  editingId=null;pendingImages=[];adminTab="businesses";render();
+ }catch(error){
+  console.error(error);notify("Could not save business: "+error.message);
+  if(submitButton)submitButton.disabled=false;
  }
- notify(old?"Business updated successfully.":"Business added successfully.");
- editingId=null;
- pendingImages=[];
- adminTab="businesses";
- render();
 }
 
+/* WEBSITE SETTINGS */
 function renderSettings(content){
  const s=database.settings;
- content.innerHTML=`
- <div class="admin-panel">
-  <h3>WEBSITE CUSTOMIZATION</h3>
-  <div class="field"><label>MAIN TITLE</label><input id="sTitle" value="${escapeHTML(s.title)}"></div>
-  <div class="field"><label>SUBTITLE</label><input id="sSubtitle" value="${escapeHTML(s.subtitle)}"></div>
-  <div class="field"><label>HOME BIO</label><textarea id="sBio">${escapeHTML(s.bio)}</textarea></div>
-  <div class="field"><label>ABOUT KELIBIA</label><textarea id="sAbout">${escapeHTML(s.about)}</textarea></div>
-  <div class="field"><label>FOOTER TEXT</label><input id="sFooter" value="${escapeHTML(s.footer)}"></div>
-  <div class="field">
-   <label>APPLICATION LOGO</label>
-   <div class="upload-box">
-    ${s.logo?`<img src="${s.logo}" style="width:85px;height:85px;object-fit:contain;margin:0 auto 10px">`:"No logo uploaded"}
-    <input type="file" accept="image/*" onchange="uploadSettingImage(this,'logo')">
-    <button class="action-btn danger" style="margin-top:10px" onclick="removeSettingImage('logo')">REMOVE LOGO</button>
-   </div>
-  </div>
-  <div class="field">
-   <label>HOME BACKGROUND IMAGE</label>
-   <div class="upload-box">
-    ${s.hero?`<img src="${s.hero}" style="width:100%;height:100px;object-fit:cover;border-radius:8px">`:"No background uploaded"}
-    <input type="file" accept="image/*" onchange="uploadSettingImage(this,'hero')">
-    <button class="action-btn danger" style="margin-top:10px" onclick="removeSettingImage('hero')">REMOVE BACKGROUND</button>
-   </div>
-  </div>
-  <button class="rate-submit" onclick="saveSettings()">SAVE WEBSITE SETTINGS</button>
- </div>
- <div class="admin-panel">
-  <h3>SECURITY</h3>
-  <div class="field"><label>CURRENT PASSWORD</label><input id="oldPassword" type="password" placeholder="Current password"></div>
-  <div class="field"><label>NEW PASSWORD</label><input id="newPassword" type="password" minlength="6" placeholder="Minimum 6 characters"></div>
-  <div class="field"><label>CONFIRM NEW PASSWORD</label><input id="confirmPassword" type="password" minlength="6" placeholder="Repeat new password"></div>
-  <button class="action-btn" onclick="changePassword()">CHANGE PASSWORD</button>
-  <p style="font-size:11px;color:var(--muted);margin-top:12px">The default password is 1234. Change it before publishing.</p>
- </div>
- <div class="admin-panel">
-  <h3>DATA MANAGEMENT</h3>
-  <p style="font-size:12px;color:var(--muted);line-height:1.7">Export your data for backup or import a previous backup.</p>
-  <div class="action-row">
-   <button class="action-btn" onclick="exportDatabase()">EXPORT BACKUP</button>
-   <label class="action-btn secondary" style="cursor:pointer">IMPORT BACKUP<input type="file" accept=".json,application/json" style="display:none" onchange="importDatabase(this)"></label>
-  </div>
- </div>`;
+ content.innerHTML=`<div class="admin-panel"><h3>WEBSITE CUSTOMIZATION</h3>
+ <div class="field"><label>MAIN TITLE</label><input id="sTitle" value="${escapeHTML(s.title)}"></div>
+ <div class="field"><label>SUBTITLE</label><input id="sSubtitle" value="${escapeHTML(s.subtitle)}"></div>
+ <div class="field"><label>HOME BIO</label><textarea id="sBio">${escapeHTML(s.bio)}</textarea></div>
+ <div class="field"><label>ABOUT KELIBIA</label><textarea id="sAbout">${escapeHTML(s.about)}</textarea></div>
+ <div class="field"><label>FOOTER TEXT</label><input id="sFooter" value="${escapeHTML(s.footer)}"></div>
+ <div class="field"><label>APPLICATION LOGO</label><div class="upload-box">${s.logo?`<img src="${escapeHTML(s.logo)}" style="width:85px;height:85px;object-fit:contain;margin:0 auto 10px">`:"No logo uploaded"}<input type="file" accept="image/*" onchange="uploadSettingImage(this,'logo')"><button class="action-btn danger" style="margin-top:10px" onclick="removeSettingImage('logo')">REMOVE LOGO</button></div></div>
+ <div class="field"><label>HOME BACKGROUND IMAGE</label><div class="upload-box">${s.hero?`<img src="${escapeHTML(s.hero)}" style="width:100%;height:100px;object-fit:cover;border-radius:8px">`:"No background uploaded"}<input type="file" accept="image/*" onchange="uploadSettingImage(this,'hero')"><button class="action-btn danger" style="margin-top:10px" onclick="removeSettingImage('hero')">REMOVE BACKGROUND</button></div></div>
+ <button class="rate-submit" onclick="saveSettings()">SAVE WEBSITE SETTINGS</button></div>
+ <div class="admin-panel"><h3>ADMIN SECURITY</h3><p style="font-size:13px;color:var(--muted);line-height:1.8">The current dashboard password is configured in this website as <strong>JIJI</strong>. For real protection, enable Firebase Authentication and secure your database and storage rules. A password check in browser code alone does not protect the database.</p></div>
+ <div class="admin-panel"><h3>DATA MANAGEMENT</h3><p style="font-size:12px;color:var(--muted);line-height:1.7">Export your data for backup or import a previous backup.</p><div class="action-row"><button class="action-btn" onclick="exportDatabase()">EXPORT BACKUP</button><label class="action-btn secondary" style="cursor:pointer">IMPORT BACKUP<input type="file" accept=".json,application/json" style="display:none" onchange="importDatabase(this)"></label></div></div>`;
 }
-
 async function uploadSettingImage(input,key){
- const file=input.files[0];
- if(!file)return;
- if(!file.type.startsWith("image/")){notify("Please choose an image.");return}
- if(file.size>3*1024*1024){notify("Image must be less than 3 MB.");return}
+ const file=input.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){notify("Please choose an image.");return;}
+ if(file.size>3*1024*1024){notify("Image must be less than 3 MB.");return;}
  try{
-  const image=await compressImage(file,1200,.78);
-  const old=database.settings[key];
-  database.settings[key]=image;
-  if(!saveDatabase()){database.settings[key]=old;return}
-  notify("Image updated.");
-  render();
- }catch(e){notify("Image upload failed.")}
+  const compressed=await compressImage(file,1200,.78);
+  const uploaded=await uploadImageToStorage(compressed,`settings/${key}`);
+  const old=database.settings[key];database.settings[key]=uploaded;
+  if(!await saveDatabase()){database.settings[key]=old;return;}
+  if(old)await deleteStorageImage(old);
+  notify("Image uploaded to Firebase Storage.");render();
+ }catch(e){console.error(e);notify("Image upload failed: "+e.message);}
 }
-
-function removeSettingImage(key){
+async function removeSettingImage(key){
  if(!confirm("Remove this image?"))return;
- const old=database.settings[key];
- database.settings[key]="";
- if(!saveDatabase()){database.settings[key]=old;return}
- render();
- notify("Image removed.");
+ const old=database.settings[key];database.settings[key]="";
+ if(!await saveDatabase()){database.settings[key]=old;return;}
+ await deleteStorageImage(old);render();notify("Image removed.");
 }
-
-function saveSettings(){
+async function saveSettings(){
  const old={...database.settings};
  database.settings.title=document.getElementById("sTitle").value.trim();
  database.settings.subtitle=document.getElementById("sSubtitle").value.trim();
  database.settings.bio=document.getElementById("sBio").value.trim();
  database.settings.about=document.getElementById("sAbout").value.trim();
  database.settings.footer=document.getElementById("sFooter").value.trim();
- if(!saveDatabase()){database.settings=old;return}
- notify("Website settings saved.");
- render();
+ if(!await saveDatabase()){database.settings=old;return;}
+ notify("Website settings saved.");render();
 }
 
-function changePassword(){
- const old=document.getElementById("oldPassword").value;
- const next=document.getElementById("newPassword").value;
- const confirmPassword=document.getElementById("confirmPassword").value;
- if(old!==database.settings.adminPassword){notify("Current password is incorrect.");return}
- if(next.length<6){notify("New password must have at least 6 characters.");return}
- if(next!==confirmPassword){notify("Passwords do not match.");return}
- const previous=database.settings.adminPassword;
- database.settings.adminPassword=next;
- if(!saveDatabase()){database.settings.adminPassword=previous;return}
- notify("Password changed successfully.");
- render();
-}
-
+/* REVIEWS ADMIN */
 function renderReviewManager(content){
- content.innerHTML=`
- <div class="admin-panel">
-  <h3>COMMUNITY REVIEWS (${database.reviews.length})</h3>
-  ${[...database.reviews].sort((a,b)=>b.date-a.date).map(r=>{
-   const b=database.businesses.find(x=>x.id===r.businessId);
-   return `<div style="padding:14px 0;border-bottom:1px solid var(--line)">
-    <div style="display:flex;justify-content:space-between;gap:8px">
-     <strong style="font-size:13px">${escapeHTML(r.name)}</strong>
-     <span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span>
-    </div>
-    <small style="color:var(--blue)">${escapeHTML(b?.name||"Deleted business")}</small>
-    <p style="font-size:12px;color:var(--muted);margin-top:6px">${escapeHTML(r.text||"No comment")}</p>
-    <div class="action-row"><button class="action-btn danger" onclick="deleteReview('${r.id}')">DELETE REVIEW</button></div>
-   </div>`;
-  }).join("")||"<p style='color:var(--muted)'>No reviews yet.</p>"}
- </div>`;
+ content.innerHTML=`<div class="admin-panel"><h3>COMMUNITY REVIEWS (${database.reviews.length})</h3>
+ ${[...database.reviews].sort((a,b)=>b.date-a.date).map(r=>{
+  const b=database.businesses.find(x=>x.id===r.businessId);
+  return `<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><strong style="font-size:13px">${escapeHTML(r.name)}</strong><span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span></div>
+  <small style="color:var(--blue)">${escapeHTML(b?.name||"Deleted business")}</small><p style="font-size:12px;color:var(--muted);margin-top:6px">${escapeHTML(r.text||"No comment")}</p><div class="action-row"><button class="action-btn danger" onclick="deleteReview('${escapeHTML(r.id)}')">DELETE REVIEW</button></div></div>`;
+ }).join("")||"<p style='color:var(--muted)'>No reviews yet.</p>"}</div>`;
 }
-
-function deleteReview(id){
+async function deleteReview(id){
  if(!confirm("Delete this review?"))return;
- const old=database.reviews;
- database.reviews=database.reviews.filter(r=>r.id!==id);
- if(!saveDatabase()){database.reviews=old;return}
- notify("Review deleted.");
- render();
+ const old=database.reviews;database.reviews=database.reviews.filter(r=>r.id!==id);
+ if(!await saveDatabase()){database.reviews=old;return;}
+ notify("Review deleted.");render();
 }
 
+/* BACKUP / RESTORE */
 function exportDatabase(){
  const blob=new Blob([JSON.stringify(database,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="kelibia-backup-"+new Date().toISOString().slice(0,10)+".json";
- a.click();
- URL.revokeObjectURL(url);
- notify("Backup exported.");
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download="kelibia-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();
+ URL.revokeObjectURL(url);notify("Backup exported.");
 }
-
-function importDatabase(input){
- const file=input.files[0];
- if(!file)return;
+async function importDatabase(input){
+ const file=input.files[0];if(!file)return;
  const reader=new FileReader();
- reader.onload=()=>{
+ reader.onload=async()=>{
   try{
    const data=JSON.parse(reader.result);
-   if(!Array.isArray(data.businesses)||!data.settings||!Array.isArray(data.reviews))throw new Error("Invalid");
-   if(!confirm("Importing will replace your current application data. Continue?"))return;
+   if(!Array.isArray(data.businesses)||!data.settings||!Array.isArray(data.reviews))throw new Error("Invalid backup");
+   if(!confirm("Importing will replace your current KELIBIA data in Firebase. Continue?"))return;
    const old=database;
-   database={
-    businesses:data.businesses,
-    settings:{...DEFAULT_SETTINGS,...data.settings},
-    reviews:data.reviews
-   };
-   if(!saveDatabase()){database=old;return}
-   notify("Backup imported successfully.");
-   render();
-  }catch(e){notify("Invalid backup file.")}
+   database={businesses:data.businesses,settings:{...DEFAULT_SETTINGS,...data.settings},reviews:data.reviews};
+   if(!await saveDatabase()){database=old;return;}
+   notify("Backup imported to Firebase successfully.");render();
+  }catch(e){notify("Invalid backup file.");}
  };
- reader.readAsText(file);
- input.value="";
+ reader.readAsText(file);input.value="";
 }
 
-/* =========================================
-   INITIALIZATION
-   ========================================= */
+/* EXPOSE FUNCTIONS FOR HTML BUTTONS */
+Object.assign(window,{
+ goHome,openAdmin,showAbout,closeModal,openDirectory,updateSearch,setCategory,openBusiness,showImage,
+ selectRating,submitRating,loginAdmin,logoutAdmin,setAdminTab,filterAdminBusinesses,editBusiness,
+ deleteBusiness,handleBusinessImages,removePendingImage,saveBusinessForm,uploadSettingImage,
+ removeSettingImage,saveSettings,deleteReview,exportDatabase,importDatabase,imageFallback
+});
 
-render();
 </script>
 </body>
 </html>
