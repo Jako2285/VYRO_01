@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -128,7 +129,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .preview-item img{width:75px;height:65px;object-fit:cover;border-radius:8px}
 .preview-item button{position:absolute;top:-7px;right:-7px;border:0;background:#d83c3c;color:white;width:22px;height:22px;border-radius:50%}
 .modal{position:fixed;inset:0;background:rgba(5,24,43,.6);z-index:100;display:flex;align-items:center;justify-content:center;padding:15px}
-.modal-box{background:white;width:100%;max-width:500px;max-height:90vh;overflow:auto;border-radius:19px;padding:22px}
+.modal-box{background:white;width:100%;max-width:650px;max-height:90vh;overflow:auto;border-radius:19px;padding:22px}
 .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
 .close-btn{border:0;background:#eef4f9;color:var(--blue);width:33px;height:33px;border-radius:50%;font-size:20px}
 .toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#173d60;color:white;padding:13px 20px;border-radius:12px;z-index:200;font-size:13px;box-shadow:var(--shadow);max-width:90%;text-align:center}
@@ -139,6 +140,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .day-result img{width:75px;height:70px;object-fit:cover;border-radius:10px}
 .rental-price{font-size:18px;font-weight:950;color:var(--blue);margin-top:8px}
 .rental-meta{font-size:11px;color:var(--muted);margin-top:5px}
+.student-search-box{background:white;padding:20px;border-radius:17px;box-shadow:var(--shadow);margin:15px 0}
+.student-result{background:white;border-radius:15px;overflow:hidden;box-shadow:var(--shadow);margin:12px 0;display:flex;gap:12px;padding:12px;align-items:center}
+.student-result img{width:105px;height:95px;object-fit:cover;border-radius:11px}
+.student-result-info{flex:1;min-width:0}
+.student-result-info strong{font-size:14px}
+.student-result-info p{font-size:11px;color:var(--muted);margin-top:5px}
+.place-card{background:white;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);margin:12px 0}
+.place-card img{width:100%;height:190px;object-fit:cover}
+.place-card-body{padding:15px}
 @media(max-width:750px){
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .card-image{height:145px}.card-body{padding:11px}.card-name{font-size:14px}
@@ -149,6 +159,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card-image{height:125px}.stars{font-size:13px}
 .topbar{padding:0 10px}.top-actions{gap:5px}.small-btn{padding:8px 9px;font-size:10px}
+.student-result img{width:85px;height:85px}
 }
 </style>
 </head>
@@ -204,8 +215,11 @@ const DEFAULT_SETTINGS={
 let database={
  businesses:[],
  rentals:[],
+ studentRentals:[],
+ touristPlaces:[],
  settings:{...DEFAULT_SETTINGS},
- reviews:[]
+ reviews:[],
+ touristReviews:[]
 };
 
 let currentPage="home";
@@ -213,11 +227,19 @@ let currentCategory="ALL";
 let searchText="";
 let selectedBusiness=null;
 let selectedRental=null;
+let selectedStudentRental=null;
+let selectedTouristPlace=null;
 let selectedRating=0;
+let selectedTouristRating=0;
 let editingId=null;
 let editingRentalId=null;
+let editingStudentRentalId=null;
+let editingTouristPlaceId=null;
 let pendingImages=[];
 let pendingRentalImages=[];
+let pendingStudentImages=[];
+let pendingTouristImages=[];
+let studentSearch={name:"",budget:"",people:"ANY"};
 let adminTab="dashboard";
 let isAdmin=false;
 let toastTimer=null;
@@ -238,8 +260,11 @@ function normalizeDatabase(value){
    offer:b.offer||{}
   })),
   rentals:normalizeArray(data.rentals),
+  studentRentals:normalizeArray(data.studentRentals),
+  touristPlaces:normalizeArray(data.touristPlaces),
   settings:{...DEFAULT_SETTINGS,...(data.settings||{})},
-  reviews:normalizeArray(data.reviews)
+  reviews:normalizeArray(data.reviews),
+  touristReviews:normalizeArray(data.touristReviews)
  };
 }
 
@@ -263,8 +288,11 @@ async function saveDatabase(){
   const clean={
    businesses:database.businesses,
    rentals:database.rentals,
+   studentRentals:database.studentRentals,
+   touristPlaces:database.touristPlaces,
    settings:database.settings,
-   reviews:database.reviews
+   reviews:database.reviews,
+   touristReviews:database.touristReviews
   };
   await set(ref(db,DB_PATH),clean);
   return true;
@@ -307,6 +335,16 @@ function averageRating(id){
 
 function reviewCount(id){
  return database.reviews.filter(r=>r.businessId===id).length;
+}
+
+function touristAverageRating(id){
+ const reviews=database.touristReviews.filter(r=>r.placeId===id);
+ if(!reviews.length)return 0;
+ return reviews.reduce((sum,r)=>sum+Number(r.rating||0),0)/reviews.length;
+}
+
+function touristReviewCount(id){
+ return database.touristReviews.filter(r=>r.placeId===id).length;
 }
 
 function starsHTML(rating){
@@ -360,14 +398,12 @@ function compressImage(file,maxDimension=850,quality=.65,maxBytes=280000){
     const ctx=canvas.getContext("2d");
     let currentQuality=quality;
     let attempts=0;
-
     function makeImage(){
      canvas.width=Math.max(1,Math.round(img.width*scale));
      canvas.height=Math.max(1,Math.round(img.height*scale));
      ctx.clearRect(0,0,canvas.width,canvas.height);
      ctx.drawImage(img,0,0,canvas.width,canvas.height);
      const result=canvas.toDataURL("image/jpeg",currentQuality);
-
      if(result.length>maxBytes*1.4&&attempts<10){
       attempts++;
       if(currentQuality>.42)currentQuality-=.07;
@@ -395,6 +431,10 @@ function render(){
  else if(currentPage==="detail")renderDetail(main);
  else if(currentPage==="rentals")renderRentals(main);
  else if(currentPage==="rental-detail")renderRentalDetail(main);
+ else if(currentPage==="student-rentals")renderStudentRentals(main);
+ else if(currentPage==="student-rental-detail")renderStudentRentalDetail(main);
+ else if(currentPage==="tourist-places")renderTouristPlaces(main);
+ else if(currentPage==="tourist-detail")renderTouristDetail(main);
  else if(currentPage==="myday")renderMyDay(main);
  else if(currentPage==="admin-login")renderAdminLogin(main);
  else if(currentPage==="admin")renderAdmin(main);
@@ -437,6 +477,7 @@ function renderHome(main){
  <div class="nav-actions">
   <button class="nav-action" onclick="openDirectory()">🏙️ BUSINESSES</button>
   <button class="nav-action" onclick="openRentals()">🏠 RENT</button>
+  <button class="nav-action" onclick="openStudentRentals()">🎓 STUDENT RENT</button>
   <button class="nav-action" onclick="openMyDay()">✨ MY DAY</button>
  </div>
 
@@ -447,6 +488,7 @@ function renderHome(main){
 }
 
 function showAbout(){
+ const places=database.touristPlaces;
  const box=document.createElement("div");
  box.className="modal";
  box.innerHTML=`
@@ -455,12 +497,28 @@ function showAbout(){
    <h2>ABOUT KELIBIA</h2>
    <button class="close-btn" onclick="closeModal()">×</button>
   </div>
-  <p style="line-height:1.9;color:#60768c;font-size:14px">${escapeHTML(database.settings.about)}</p>
-  <button class="rate-submit" style="margin-top:20px" onclick="closeModal()">CLOSE</button>
+  <p style="line-height:1.9;color:#60768c;font-size:14px;margin-bottom:18px">${escapeHTML(database.settings.about)}</p>
+  <h3 style="color:var(--blue);margin-bottom:12px">TOURIST PLACES & BEAUTIFUL SPOTS</h3>
+  ${places.length?places.map(p=>`
+   <div class="place-card" onclick="openTouristPlaceFromModal('${escapeHTML(p.id)}')">
+    <img src="${escapeHTML(getImage(p))}" alt="${escapeHTML(p.name)}">
+    <div class="place-card-body">
+     <strong>${escapeHTML(p.name)}</strong>
+     <div class="rating-line">${starsHTML(touristAverageRating(p.id))}<span class="rating-number">${touristAverageRating(p.id)?touristAverageRating(p.id).toFixed(1):"NEW"}</span></div>
+     <p style="font-size:12px;color:var(--muted);margin-top:7px">${escapeHTML(p.description||"")}</p>
+     <button class="action-btn" style="margin-top:10px" onclick="event.stopPropagation();openTouristPlaceFromModal('${escapeHTML(p.id)}')">DISCOVER PLACE</button>
+    </div>
+   </div>`).join(""):'<div class="empty"><div class="empty-icon">🌊</div><strong>NO TOURIST PLACES ADDED YET</strong></div>'}
+  <button class="rate-submit" style="margin-top:15px" onclick="closeModal()">CLOSE</button>
  </div>`;
  document.getElementById("modal").innerHTML="";
  document.getElementById("modal").appendChild(box);
  document.getElementById("modal").classList.remove("hidden");
+}
+
+function openTouristPlaceFromModal(id){
+ closeModal();
+ openTouristPlace(id);
 }
 
 function closeModal(){
@@ -479,23 +537,20 @@ function openDirectory(){
 /* BUSINESS DIRECTORY */
 function renderBusinesses(main){
  const categories=["ALL","CLOTHES","FOOD","SHOPPING","OTHERS"];
-
  let list=database.businesses.filter(b=>{
   const matchesCategory=currentCategory==="ALL"||b.category===currentCategory;
   const q=searchText.toLowerCase();
   const matchesSearch=!q||[b.name,b.bio,b.address,b.category].some(v=>(v||"").toLowerCase().includes(q));
   return matchesCategory&&matchesSearch;
  });
-
  list=sortedBusinesses(list);
-
  main.innerHTML=`
  <div class="nav-actions">
   <button class="nav-action active" onclick="openDirectory()">🏙️ BUSINESSES</button>
   <button class="nav-action" onclick="openRentals()">🏠 RENT</button>
+  <button class="nav-action" onclick="openStudentRentals()">🎓 STUDENT RENT</button>
   <button class="nav-action" onclick="openMyDay()">✨ MY DAY</button>
  </div>
-
  <div class="toolbar">
   <div>
    <div class="section-title" style="margin:0">DISCOVER KELIBIA</div>
@@ -503,16 +558,13 @@ function renderBusinesses(main){
   </div>
   <input class="search" id="searchInput" placeholder="Search places..." value="${escapeHTML(searchText)}" oninput="updateSearch(this.value)">
  </div>
-
  <div class="filters">
   ${categories.map(c=>`<button class="filter ${currentCategory===c?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("")}
  </div>
-
  <div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0 15px">
   <span style="font-size:12px;color:var(--muted)">${list.length} PLACES FOUND</span>
   <span style="font-size:11px;color:var(--blue);font-weight:800">★ TOP RATED FIRST</span>
  </div>
-
  ${list.length?`
  <div class="grid">
   ${list.map(b=>`
@@ -523,19 +575,12 @@ function renderBusinesses(main){
    <div class="card-body">
     <div class="card-name">${escapeHTML(b.name)}</div>
     <div class="card-category">${escapeHTML(categoryName(b.category))}</div>
-    <div class="rating-line">
-     <div>${starsHTML(averageRating(b.id))}</div>
-     <span class="rating-number">${averageRating(b.id)?averageRating(b.id).toFixed(1):"NEW"}</span>
-    </div>
+    <div class="rating-line"><div>${starsHTML(averageRating(b.id))}</div><span class="rating-number">${averageRating(b.id)?averageRating(b.id).toFixed(1):"NEW"}</span></div>
     <div class="count">${reviewCount(b.id)} REVIEWS</div>
    </div>
   </article>`).join("")}
  </div>`:`
- <div class="empty">
-  <div class="empty-icon">🏙️</div>
-  <strong>NO PLACES FOUND</strong>
-  <p style="margin-top:8px;font-size:13px">There are no businesses in this category yet.</p>
- </div>`}`;
+ <div class="empty"><div class="empty-icon">🏙️</div><strong>NO PLACES FOUND</strong><p style="margin-top:8px;font-size:13px">There are no businesses in this category yet.</p></div>`}`;
 }
 
 function updateSearch(value){
@@ -544,16 +589,10 @@ function updateSearch(value){
  renderBusinesses(document.getElementById("main"));
  window.scrollTo(0,position);
  const input=document.getElementById("searchInput");
- if(input){
-  input.focus();
-  input.setSelectionRange(value.length,value.length);
- }
+ if(input){input.focus();input.setSelectionRange(value.length,value.length);}
 }
 
-function setCategory(category){
- currentCategory=category;
- render();
-}
+function setCategory(category){currentCategory=category;render();}
 
 function openBusiness(id){
  selectedBusiness=id;
@@ -567,101 +606,42 @@ function openBusiness(id){
 function renderDetail(main){
  const b=database.businesses.find(x=>x.id===selectedBusiness);
  if(!b){goHome();return;}
-
  const rating=averageRating(b.id);
  const reviews=database.reviews.filter(r=>r.businessId===b.id).sort((a,b)=>b.date-a.date);
  const premium=isPremium(b);
-
  let contactHTML="";
  if(b.phone){
-  contactHTML=premium
-   ?`<a class="contact-link" href="tel:${escapeHTML(b.phone)}">📞 CALL ${escapeHTML(b.phone)}</a>`
-   :`<div class="info-row">📞 <span>${escapeHTML(b.phone)}</span></div>`;
+  contactHTML=premium?`<a class="contact-link" href="tel:${escapeHTML(b.phone)}">📞 CALL ${escapeHTML(b.phone)}</a>`:`<div class="info-row">📞 <span>${escapeHTML(b.phone)}</span></div>`;
  }
-
  if(premium&&b.whatsapp){
   const wa=b.whatsapp.replace(/[^\d]/g,"");
   contactHTML+=`<a class="contact-link whatsapp" href="https://wa.me/${escapeHTML(wa)}" target="_blank" rel="noopener">WHATSAPP</a>`;
  }
-
  if(premium&&b.instagram){
   let insta=b.instagram.trim();
   if(!insta.startsWith("http"))insta="https://www.instagram.com/"+insta.replace("@","")+"/";
   contactHTML+=`<a class="contact-link instagram" href="${escapeHTML(insta)}" target="_blank" rel="noopener">INSTAGRAM</a>`;
  }
-
  main.innerHTML=`
- <div class="detail-head">
-  <button class="back-btn" onclick="openDirectory()">← BACK</button>
-  <span style="font-size:11px;color:var(--muted);font-weight:800">KELIBIA DIRECTORY</span>
- </div>
-
+ <div class="detail-head"><button class="back-btn" onclick="openDirectory()">← BACK</button><span style="font-size:11px;color:var(--muted);font-weight:800">KELIBIA DIRECTORY</span></div>
  <img class="detail-cover" src="${escapeHTML(getImage(b))}" onerror="this.src=imageFallback()" alt="${escapeHTML(b.name)}">
-
- ${b.images&&b.images.length>1?`
- <div class="gallery">
-  ${b.images.map((im,i)=>`<img src="${escapeHTML(im)}" onclick="showImage('${escapeHTML(b.id)}',${i})" alt="Photo ${i+1}">`).join("")}
- </div>`:""}
-
- <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-  <div class="detail-name">${escapeHTML(b.name)}</div>
-  ${subscriptionBadge(b)}
- </div>
-
+ ${b.images&&b.images.length>1?`<div class="gallery">${b.images.map((im,i)=>`<img src="${escapeHTML(im)}" onclick="showImage('${escapeHTML(b.id)}',${i})" alt="Photo ${i+1}">`).join("")}</div>`:""}
+ <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="detail-name">${escapeHTML(b.name)}</div>${subscriptionBadge(b)}</div>
  <div class="detail-category">${escapeHTML(categoryName(b.category))}</div>
- <div class="detail-rating">
-  ${starsHTML(rating)}
-  <strong>${rating?rating.toFixed(1):"NEW"}/5</strong>
-  <span class="count">(${reviews.length} reviews)</span>
- </div>
-
+ <div class="detail-rating">${starsHTML(rating)}<strong>${rating?rating.toFixed(1):"NEW"}/5</strong><span class="count">(${reviews.length} reviews)</span></div>
+ <section class="detail-section"><h3>ABOUT</h3><p>${escapeHTML(b.bio||"No description available.")}</p></section>
+ ${hasActiveOffer(b)?`<section class="detail-section offer-panel"><span class="offer-title">OFFER</span><h3>${escapeHTML(b.offer.title||"SPECIAL OFFER")}</h3><p>${escapeHTML(b.offer.details||"")}</p>${b.offer.image?`<img class="offer-image" src="${escapeHTML(b.offer.image)}" alt="Offer">`:""}${b.offer.endDate?`<p style="margin-top:8px;color:#d34444;font-weight:800">Valid until: ${escapeHTML(b.offer.endDate)}</p>`:""}</section>`:""}
+ <section class="detail-section"><h3>LOCATION</h3><div class="info-row">📍 <span>${escapeHTML(b.address||"Location not specified")}</span></div>${b.mapUrl?`<div style="margin-top:15px"><a href="${escapeHTML(b.mapUrl)}" target="_blank" rel="noopener" class="contact-link">OPEN IN GOOGLE MAPS ↗</a></div>`:""}</section>
+ <section class="detail-section"><h3>CONTACT</h3>${contactHTML||'<p>No contact details available.</p>'}</section>
  <section class="detail-section">
-  <h3>ABOUT</h3>
-  <p>${escapeHTML(b.bio||"No description available.")}</p>
- </section>
-
- ${hasActiveOffer(b)?`
- <section class="detail-section offer-panel">
-  <span class="offer-title">OFFER</span>
-  <h3>${escapeHTML(b.offer.title||"SPECIAL OFFER")}</h3>
-  <p>${escapeHTML(b.offer.details||"")}</p>
-  ${b.offer.image?`<img class="offer-image" src="${escapeHTML(b.offer.image)}" alt="Offer">`:""}
-  ${b.offer.endDate?`<p style="margin-top:8px;color:#d34444;font-weight:800">Valid until: ${escapeHTML(b.offer.endDate)}</p>`:""}
- </section>`:""}
-
- <section class="detail-section">
-  <h3>LOCATION</h3>
-  <div class="info-row">📍 <span>${escapeHTML(b.address||"Location not specified")}</span></div>
-  ${b.mapUrl?`<div style="margin-top:15px"><a href="${escapeHTML(b.mapUrl)}" target="_blank" rel="noopener" class="contact-link">OPEN IN GOOGLE MAPS ↗</a></div>`:""}
- </section>
-
- <section class="detail-section">
-  <h3>CONTACT</h3>
-  ${contactHTML||'<p>No contact details available.</p>'}
- </section>
-
- <section class="detail-section">
-  <h3>RATE THIS PLACE</h3>
-  <p>Share your experience and help others discover the best places.</p>
-  <div class="rate-stars" id="ratingStars">
-   ${[1,2,3,4,5].map(n=>`<button class="rate-star" onclick="selectRating(${n})" id="rateStar${n}">★</button>`).join("")}
-  </div>
+  <h3>RATE THIS PLACE</h3><p>Share your experience and help others discover the best places.</p>
+  <div class="rate-stars" id="ratingStars">${[1,2,3,4,5].map(n=>`<button class="rate-star" onclick="selectRating(${n})" id="rateStar${n}">★</button>`).join("")}</div>
   <div class="field"><label>YOUR NAME</label><input id="reviewName" maxlength="40" placeholder="Enter your name"></div>
   <div class="field"><label>YOUR REVIEW (OPTIONAL)</label><textarea id="reviewText" maxlength="500" placeholder="Write your experience..."></textarea></div>
   <button class="rate-submit" onclick="submitRating()">SUBMIT RATING</button>
  </section>
-
- <section class="detail-section">
-  <h3>COMMUNITY REVIEWS (${reviews.length})</h3>
-  ${reviews.length?reviews.map(r=>`
-   <div style="padding:12px 0;border-bottom:1px solid var(--line)">
-    <div style="display:flex;justify-content:space-between;gap:10px">
-     <strong style="font-size:13px">${escapeHTML(r.name)}</strong>
-     <span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span>
-    </div>
-    ${r.text?`<p style="margin-top:7px">${escapeHTML(r.text)}</p>`:""}
-    <small style="color:var(--muted)">${new Date(r.date).toLocaleDateString()}</small>
-   </div>`).join(""):'<p>No reviews yet. Be the first to rate this place!</p>'}
+ <section class="detail-section"><h3>COMMUNITY REVIEWS (${reviews.length})</h3>
+ ${reviews.length?reviews.map(r=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:10px"><strong style="font-size:13px">${escapeHTML(r.name)}</strong><span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span></div>${r.text?`<p style="margin-top:7px">${escapeHTML(r.text)}</p>`:""}<small style="color:var(--muted)">${new Date(r.date).toLocaleDateString()}</small></div>`).join(""):'<p>No reviews yet. Be the first to rate this place!</p>'}
  </section>`;
 }
 
@@ -670,11 +650,7 @@ function showImage(id,index){
  if(!b)return;
  const im=document.createElement("div");
  im.className="modal";
- im.innerHTML=`
- <div style="max-width:800px;width:100%;position:relative">
-  <button onclick="closeModal()" style="position:absolute;right:10px;top:10px;z-index:2;border:0;background:white;width:40px;height:40px;border-radius:50%;font-size:24px">×</button>
-  <img src="${escapeHTML(getImage(b,index))}" style="width:100%;max-height:80vh;object-fit:contain;border-radius:12px">
- </div>`;
+ im.innerHTML=`<div style="max-width:800px;width:100%;position:relative"><button onclick="closeModal()" style="position:absolute;right:10px;top:10px;z-index:2;border:0;background:white;width:40px;height:40px;border-radius:50%;font-size:24px">×</button><img src="${escapeHTML(getImage(b,index))}" style="width:100%;max-height:80vh;object-fit:contain;border-radius:12px"></div>`;
  document.getElementById("modal").innerHTML="";
  document.getElementById("modal").appendChild(im);
  document.getElementById("modal").classList.remove("hidden");
@@ -682,162 +658,263 @@ function showImage(id,index){
 
 function selectRating(n){
  selectedRating=n;
- for(let i=1;i<=5;i++){
-  const el=document.getElementById("rateStar"+i);
-  if(el)el.classList.toggle("active",i<=n);
- }
+ for(let i=1;i<=5;i++){const el=document.getElementById("rateStar"+i);if(el)el.classList.toggle("active",i<=n);}
 }
 
 async function submitRating(){
  const name=document.getElementById("reviewName").value.trim();
  const textValue=document.getElementById("reviewText").value.trim();
-
  if(!selectedRating){notify("Please select a rating.");return;}
  if(!name){notify("Please enter your name.");return;}
  if(!database.businesses.some(b=>b.id===selectedBusiness)){notify("Business not found.");return;}
-
- const review={
-  id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),
-  businessId:selectedBusiness,
-  name,
-  text:textValue,
-  rating:selectedRating,
-  date:Date.now()
- };
-
+ const review={id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),businessId:selectedBusiness,name,text:textValue,rating:selectedRating,date:Date.now()};
  database.reviews.push(review);
  const ok=await saveDatabase();
-
- if(!ok){
-  database.reviews=database.reviews.filter(r=>r.id!==review.id);
-  return;
- }
-
+ if(!ok){database.reviews=database.reviews.filter(r=>r.id!==review.id);return;}
  notify("Thank you! Your rating has been submitted.");
  render();
 }
 
-/* RENTALS */
-function openRentals(){
- currentPage="rentals";
- render();
- window.scrollTo(0,0);
-}
+/* STANDARD RENT: COMPLETELY SEPARATE FROM STUDENT RENT */
+function openRentals(){currentPage="rentals";render();window.scrollTo(0,0);}
 
 function renderRentals(main){
  const list=[...database.rentals].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-
  main.innerHTML=`
  <div class="nav-actions">
   <button class="nav-action" onclick="openDirectory()">🏙️ BUSINESSES</button>
   <button class="nav-action active" onclick="openRentals()">🏠 RENT</button>
+  <button class="nav-action" onclick="openStudentRentals()">🎓 STUDENT RENT</button>
   <button class="nav-action" onclick="openMyDay()">✨ MY DAY</button>
  </div>
-
  <div class="section-title">RENT IN KELIBIA</div>
  <div class="section-sub">Discover houses and apartments available for rent.</div>
-
- <div class="toolbar">
-  <span style="font-size:12px;color:var(--muted)">${list.length} RENTAL LISTINGS</span>
- </div>
-
- ${list.length?`
- <div class="grid">
-  ${list.map(r=>`
-   <article class="business-card" onclick="openRental('${escapeHTML(r.id)}')">
-    <img class="card-image" src="${escapeHTML(getImage(r))}" onerror="this.src=imageFallback()" alt="${escapeHTML(r.title)}">
-    <div class="card-body">
-     <div class="card-name">${escapeHTML(r.title)}</div>
-     <div class="card-category">📍 ${escapeHTML(r.address||"Kelibia")}</div>
-     <div class="rental-price">${Number(r.price||0).toFixed(0)} DT <small style="font-size:11px;color:var(--muted)">/ ${r.priceType==="NIGHT"?"night":"month"}</small></div>
-     <div class="rental-meta">${r.images?.length||0} PHOTOS</div>
-    </div>
-   </article>`).join("")}
- </div>`:`
- <div class="empty">
-  <div class="empty-icon">🏠</div>
-  <strong>NO RENTAL LISTINGS YET</strong>
-  <p style="margin-top:8px;font-size:13px">New rental properties will appear here.</p>
- </div>`}`;
+ <div class="toolbar"><span style="font-size:12px;color:var(--muted)">${list.length} RENTAL LISTINGS</span></div>
+ ${list.length?`<div class="grid">${list.map(r=>`
+ <article class="business-card" onclick="openRental('${escapeHTML(r.id)}')">
+  <img class="card-image" src="${escapeHTML(getImage(r))}" onerror="this.src=imageFallback()" alt="${escapeHTML(r.title)}">
+  <div class="card-body"><div class="card-name">${escapeHTML(r.title)}</div><div class="card-category">📍 ${escapeHTML(r.address||"Kelibia")}</div>
+  <div class="rental-price">${Number(r.price||0).toFixed(0)} DT <small style="font-size:11px;color:var(--muted)">/ ${r.priceType==="NIGHT"?"night":"month"}</small></div>
+  <div class="rental-meta">${r.images?.length||0} PHOTOS</div></div>
+ </article>`).join("")}</div>`:`<div class="empty"><div class="empty-icon">🏠</div><strong>NO RENTAL LISTINGS YET</strong><p style="margin-top:8px;font-size:13px">New rental properties will appear here.</p></div>`}`;
 }
 
-function openRental(id){
- selectedRental=id;
- currentPage="rental-detail";
- render();
- window.scrollTo(0,0);
-}
+function openRental(id){selectedRental=id;currentPage="rental-detail";render();window.scrollTo(0,0);}
 
 function renderRentalDetail(main){
  const r=database.rentals.find(x=>x.id===selectedRental);
  if(!r){openRentals();return;}
-
  main.innerHTML=`
- <div class="detail-head">
-  <button class="back-btn" onclick="openRentals()">← BACK TO RENTALS</button>
-  <span style="font-size:11px;color:var(--muted);font-weight:800">KELIBIA RENT</span>
- </div>
-
+ <div class="detail-head"><button class="back-btn" onclick="openRentals()">← BACK TO RENTALS</button><span style="font-size:11px;color:var(--muted);font-weight:800">KELIBIA RENT</span></div>
  <img class="detail-cover" src="${escapeHTML(getImage(r))}" onerror="this.src=imageFallback()" alt="${escapeHTML(r.title)}">
-
- ${r.images&&r.images.length>1?`
- <div class="gallery">
-  ${r.images.map((im,i)=>`<img src="${escapeHTML(im)}" onclick="showRentalImage('${escapeHTML(r.id)}',${i})" alt="Photo ${i+1}">`).join("")}
- </div>`:""}
-
+ ${r.images&&r.images.length>1?`<div class="gallery">${r.images.map((im,i)=>`<img src="${escapeHTML(im)}" onclick="showRentalImage('${escapeHTML(r.id)}',${i})" alt="Photo ${i+1}">`).join("")}</div>`:""}
  <div class="detail-name">${escapeHTML(r.title)}</div>
  <div class="rental-price">${Number(r.price||0).toFixed(0)} DT / ${r.priceType==="NIGHT"?"NIGHT":"MONTH"}</div>
-
- <section class="detail-section">
-  <h3>DESCRIPTION</h3>
-  <p>${escapeHTML(r.description||"No description available.")}</p>
- </section>
-
- <section class="detail-section">
-  <h3>LOCATION</h3>
-  <div class="info-row">📍 <span>${escapeHTML(r.address||"Address not specified")}</span></div>
-  ${r.mapUrl?`<a class="contact-link" href="${escapeHTML(r.mapUrl)}" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS ↗</a>`:""}
- </section>
-
- <section class="detail-section">
-  <h3>CONTACT OWNER</h3>
-  ${r.phone?`<a class="contact-link" href="tel:${escapeHTML(r.phone)}">📞 CALL ${escapeHTML(r.phone)}</a>`:"<p>Phone number unavailable.</p>"}
- </section>`;
+ <section class="detail-section"><h3>DESCRIPTION</h3><p>${escapeHTML(r.description||"No description available.")}</p></section>
+ <section class="detail-section"><h3>LOCATION</h3><div class="info-row">📍 <span>${escapeHTML(r.address||"Address not specified")}</span></div>${r.mapUrl?`<a class="contact-link" href="${escapeHTML(r.mapUrl)}" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS ↗</a>`:""}</section>
+ <section class="detail-section"><h3>CONTACT OWNER</h3>${r.phone?`<a class="contact-link" href="tel:${escapeHTML(r.phone)}">📞 CALL ${escapeHTML(r.phone)}</a>`:"<p>Phone number unavailable.</p>"}</section>`;
 }
 
 function showRentalImage(id,index){
- const r=database.rentals.find(x=>x.id===id);
- if(!r)return;
- const box=document.createElement("div");
- box.className="modal";
- box.innerHTML=`
- <div style="max-width:800px;width:100%;position:relative">
-  <button onclick="closeModal()" style="position:absolute;right:10px;top:10px;z-index:2;border:0;background:white;width:40px;height:40px;border-radius:50%;font-size:24px">×</button>
-  <img src="${escapeHTML(getImage(r,index))}" style="width:100%;max-height:80vh;object-fit:contain;border-radius:12px">
- </div>`;
- document.getElementById("modal").innerHTML="";
- document.getElementById("modal").appendChild(box);
- document.getElementById("modal").classList.remove("hidden");
+ const r=database.rentals.find(x=>x.id===id);if(!r)return;
+ const box=document.createElement("div");box.className="modal";
+ box.innerHTML=`<div style="max-width:800px;width:100%;position:relative"><button onclick="closeModal()" style="position:absolute;right:10px;top:10px;z-index:2;border:0;background:white;width:40px;height:40px;border-radius:50%;font-size:24px">×</button><img src="${escapeHTML(getImage(r,index))}" style="width:100%;max-height:80vh;object-fit:contain;border-radius:12px"></div>`;
+ document.getElementById("modal").innerHTML="";document.getElementById("modal").appendChild(box);document.getElementById("modal").classList.remove("hidden");
 }
 
-/* MY DAY */
-function openMyDay(){
- currentPage="myday";
+/* STUDENT RENT: ITS OWN LISTINGS, SEARCH, DETAILS AND ADMIN DATA */
+function openStudentRentals(){
+ currentPage="student-rentals";
  render();
  window.scrollTo(0,0);
 }
+
+function updateStudentSearch(){
+ studentSearch.name=document.getElementById("studentName")?.value.trim()||"";
+ studentSearch.budget=document.getElementById("studentBudget")?.value||"";
+ studentSearch.people=document.getElementById("studentPeople")?.value||"ANY";
+ const main=document.getElementById("studentResults");
+ if(!main)return;
+ const budget=Number(studentSearch.budget);
+ const people=studentSearch.people;
+ const q=studentSearch.name.toLowerCase();
+
+ let results=database.studentRentals.filter(r=>{
+  const matchesName=!q||[r.title,r.address,r.description].some(v=>(v||"").toLowerCase().includes(q));
+  if(!matchesName)return false;
+
+  if(people!=="ANY"&&Number(r.peopleCount||0)!==Number(people))return false;
+
+  if(studentSearch.budget!==""&&Number.isFinite(budget)&&budget>0){
+   if(people==="ANY"){
+    const listingPeople=Number(r.peopleCount||1);
+    const perPerson=Number(r.price||0)/listingPeople;
+    if(perPerson<budget-30||perPerson>budget+30)return false;
+   }else{
+    const totalBudget=budget*Number(people);
+    const price=Number(r.price||0);
+    if(price<totalBudget-30||price>totalBudget+30)return false;
+   }
+  }
+  return true;
+ }).sort((a,b)=>Number(a.price||0)-Number(b.price||0));
+
+ main.innerHTML=results.length?results.map(r=>{
+  const count=Number(r.peopleCount||1);
+  const perPerson=Number(r.price||0)/count;
+  return `<div class="student-result">
+   <img src="${escapeHTML(getImage(r))}" onerror="this.src=imageFallback()" alt="">
+   <div class="student-result-info">
+    <strong>${escapeHTML(r.title)}</strong>
+    <p>📍 ${escapeHTML(r.address||"Kelibia")}</p>
+    <div class="rental-price">${Number(r.price||0).toFixed(0)} DT / MONTH</div>
+    <p>${count} participants · ${perPerson.toFixed(0)} DT per person</p>
+    <button class="action-btn" style="margin-top:8px" onclick="openStudentRental('${escapeHTML(r.id)}')">VIEW HOUSE</button>
+   </div>
+  </div>`;
+ }).join(""):'<div class="empty"><div class="empty-icon">🎓</div><strong>NO MATCHING STUDENT HOMES</strong><p style="margin-top:8px;font-size:13px">Try changing your budget or number of participants.</p></div>';
+}
+
+function renderStudentRentals(main){
+ main.innerHTML=`
+ <div class="nav-actions">
+  <button class="nav-action" onclick="openDirectory()">🏙️ BUSINESSES</button>
+  <button class="nav-action" onclick="openRentals()">🏠 RENT</button>
+  <button class="nav-action active" onclick="openStudentRentals()">🎓 STUDENT RENT</button>
+  <button class="nav-action" onclick="openMyDay()">✨ MY DAY</button>
+ </div>
+ <div class="section-title">STUDENT RENT IN KELIBIA 🎓</div>
+ <div class="section-sub">Find a shared home that matches your personal monthly budget.</div>
+ <div class="student-search-box">
+  <h3 style="margin-bottom:12px">FIND YOUR STUDENT HOME</h3>
+  <div class="field"><label>YOUR NAME</label><input id="studentName" maxlength="60" placeholder="Enter your name" value="${escapeHTML(studentSearch.name)}"></div>
+  <div class="field"><label>YOUR PERSONAL MONTHLY BUDGET (DT)</label><input id="studentBudget" type="number" min="1" step="1" placeholder="Example: 150" value="${escapeHTML(studentSearch.budget)}"></div>
+  <div class="field"><label>NUMBER OF PARTICIPANTS</label>
+   <select id="studentPeople">
+    <option value="ANY" ${studentSearch.people==="ANY"?"selected":""}>Doesn't matter</option>
+    ${Array.from({length:10},(_,i)=>i+1).map(n=>`<option value="${n}" ${studentSearch.people===String(n)?"selected":""}>${n} ${n===1?"person":"people"}</option>`).join("")}
+   </select>
+  </div>
+  <p style="font-size:11px;color:var(--muted);line-height:1.7;margin:8px 0 14px">Your personal budget is multiplied by the number of participants. Matching houses are shown within a ±30 DT margin. If you choose "Doesn't matter", the system compares your budget with the estimated share per person based on the house's participant capacity.</p>
+  <button class="rate-submit" onclick="updateStudentSearch()">SEARCH STUDENT HOMES</button>
+ </div>
+ <div id="studentResults">
+  <div class="empty"><div class="empty-icon">🏠</div><strong>${database.studentRentals.length} STUDENT RENTAL LISTINGS</strong><p style="margin-top:8px;font-size:13px">Enter your budget and search to find a suitable home.</p></div>
+ </div>`;
+}
+
+function openStudentRental(id){
+ selectedStudentRental=id;
+ currentPage="student-rental-detail";
+ render();
+ window.scrollTo(0,0);
+}
+
+function renderStudentRentalDetail(main){
+ const r=database.studentRentals.find(x=>x.id===selectedStudentRental);
+ if(!r){openStudentRentals();return;}
+ const count=Number(r.peopleCount||1);
+ const perPerson=Number(r.price||0)/count;
+ main.innerHTML=`
+ <div class="detail-head"><button class="back-btn" onclick="openStudentRentals()">← BACK TO STUDENT RENT</button><span style="font-size:11px;color:var(--muted);font-weight:800">STUDENT RENT</span></div>
+ <img class="detail-cover" src="${escapeHTML(getImage(r))}" onerror="this.src=imageFallback()" alt="${escapeHTML(r.title)}">
+ ${r.images&&r.images.length>1?`<div class="gallery">${r.images.map((im,i)=>`<img src="${escapeHTML(im)}" onclick="showStudentRentalImage('${escapeHTML(r.id)}',${i})" alt="Photo ${i+1}">`).join("")}</div>`:""}
+ <div class="detail-name">${escapeHTML(r.title)}</div>
+ <div class="rental-price">${Number(r.price||0).toFixed(0)} DT / MONTH</div>
+ <div class="detail-category">${count} participants · approximately ${perPerson.toFixed(0)} DT per person</div>
+ <section class="detail-section"><h3>DESCRIPTION</h3><p>${escapeHTML(r.description||"No description available.")}</p></section>
+ <section class="detail-section"><h3>LOCATION</h3><div class="info-row">📍 <span>${escapeHTML(r.address||"Address not specified")}</span></div>${r.mapUrl?`<a class="contact-link" href="${escapeHTML(r.mapUrl)}" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS ↗</a>`:""}</section>
+ <section class="detail-section"><h3>CONTACT OWNER</h3>${r.phone?`<a class="contact-link" href="tel:${escapeHTML(r.phone)}">📞 CALL ${escapeHTML(r.phone)}</a>`:"<p>Phone number unavailable.</p>"}</section>`;
+}
+
+function showStudentRentalImage(id,index){
+ const r=database.studentRentals.find(x=>x.id===id);if(!r)return;
+ const box=document.createElement("div");box.className="modal";
+ box.innerHTML=`<div style="max-width:800px;width:100%;position:relative"><button onclick="closeModal()" style="position:absolute;right:10px;top:10px;z-index:2;border:0;background:white;width:40px;height:40px;border-radius:50%;font-size:24px">×</button><img src="${escapeHTML(getImage(r,index))}" style="width:100%;max-height:80vh;object-fit:contain;border-radius:12px"></div>`;
+ document.getElementById("modal").innerHTML="";document.getElementById("modal").appendChild(box);document.getElementById("modal").classList.remove("hidden");
+}
+
+/* TOURIST PLACES */
+function openTouristPlaces(){currentPage="tourist-places";render();window.scrollTo(0,0);}
+
+function renderTouristPlaces(main){
+ const places=database.touristPlaces;
+ main.innerHTML=`
+ <div class="detail-head"><button class="back-btn" onclick="goHome()">← HOME</button><span style="font-size:11px;color:var(--muted);font-weight:800">DISCOVER KELIBIA</span></div>
+ <div class="section-title">TOURIST PLACES IN KELIBIA</div>
+ <div class="section-sub">Discover beautiful places, beaches and landmarks.</div>
+ ${places.length?`<div class="grid">${places.map(p=>`
+ <article class="business-card" onclick="openTouristPlace('${escapeHTML(p.id)}')">
+  <img class="card-image" src="${escapeHTML(getImage(p))}" onerror="this.src=imageFallback()" alt="${escapeHTML(p.name)}">
+  <div class="card-body"><div class="card-name">${escapeHTML(p.name)}</div><div class="rating-line">${starsHTML(touristAverageRating(p.id))}<span class="rating-number">${touristAverageRating(p.id)?touristAverageRating(p.id).toFixed(1):"NEW"}</span></div><div class="count">${touristReviewCount(p.id)} REVIEWS</div></div>
+ </article>`).join("")}</div>`:'<div class="empty"><div class="empty-icon">🌊</div><strong>NO TOURIST PLACES ADDED YET</strong></div>'}`;
+}
+
+function openTouristPlace(id){selectedTouristPlace=id;selectedTouristRating=0;currentPage="tourist-detail";render();window.scrollTo(0,0);}
+
+function renderTouristDetail(main){
+ const p=database.touristPlaces.find(x=>x.id===selectedTouristPlace);
+ if(!p){openTouristPlaces();return;}
+ const reviews=database.touristReviews.filter(r=>r.placeId===p.id).sort((a,b)=>b.date-a.date);
+ const rating=touristAverageRating(p.id);
+ main.innerHTML=`
+ <div class="detail-head"><button class="back-btn" onclick="openTouristPlaces()">← BACK TO PLACES</button><span style="font-size:11px;color:var(--muted);font-weight:800">TOURIST PLACE</span></div>
+ <img class="detail-cover" src="${escapeHTML(getImage(p))}" onerror="this.src=imageFallback()" alt="${escapeHTML(p.name)}">
+ ${p.images&&p.images.length>1?`<div class="gallery">${p.images.map((im,i)=>`<img src="${escapeHTML(im)}" onclick="showTouristImage('${escapeHTML(p.id)}',${i})" alt="Photo ${i+1}">`).join("")}</div>`:""}
+ <div class="detail-name">${escapeHTML(p.name)}</div>
+ <div class="detail-rating">${starsHTML(rating)}<strong>${rating?rating.toFixed(1):"NEW"}/5</strong><span class="count">(${reviews.length} reviews)</span></div>
+ <section class="detail-section"><h3>ABOUT THIS PLACE</h3><p>${escapeHTML(p.description||"No description available.")}</p></section>
+ <section class="detail-section"><h3>LOCATION</h3><div class="info-row">📍 <span>${escapeHTML(p.address||"Kelibia")}</span></div>${p.mapUrl?`<a class="contact-link" href="${escapeHTML(p.mapUrl)}" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS ↗</a>`:""}</section>
+ <section class="detail-section">
+  <h3>RATE THIS PLACE</h3>
+  <div class="rate-stars">${[1,2,3,4,5].map(n=>`<button class="rate-star" onclick="selectTouristRating(${n})" id="touristRateStar${n}">★</button>`).join("")}</div>
+  <div class="field"><label>YOUR NAME</label><input id="touristReviewName" maxlength="40" placeholder="Enter your name"></div>
+  <div class="field"><label>YOUR REVIEW (OPTIONAL)</label><textarea id="touristReviewText" maxlength="500" placeholder="Write your experience..."></textarea></div>
+  <button class="rate-submit" onclick="submitTouristRating()">SUBMIT RATING</button>
+ </section>
+ <section class="detail-section"><h3>COMMUNITY REVIEWS (${reviews.length})</h3>
+ ${reviews.length?reviews.map(r=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:10px"><strong style="font-size:13px">${escapeHTML(r.name)}</strong><span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span></div>${r.text?`<p style="margin-top:7px">${escapeHTML(r.text)}</p>`:""}<small style="color:var(--muted)">${new Date(r.date).toLocaleDateString()}</small></div>`).join(""):'<p>No reviews yet. Be the first to rate this place!</p>'}
+ </section>`;
+}
+
+function selectTouristRating(n){
+ selectedTouristRating=n;
+ for(let i=1;i<=5;i++){const el=document.getElementById("touristRateStar"+i);if(el)el.classList.toggle("active",i<=n);}
+}
+
+async function submitTouristRating(){
+ const name=document.getElementById("touristReviewName").value.trim();
+ const textValue=document.getElementById("touristReviewText").value.trim();
+ if(!selectedTouristRating){notify("Please select a rating.");return;}
+ if(!name){notify("Please enter your name.");return;}
+ if(!database.touristPlaces.some(p=>p.id===selectedTouristPlace)){notify("Place not found.");return;}
+ const review={id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),placeId:selectedTouristPlace,name,text:textValue,rating:selectedTouristRating,date:Date.now()};
+ database.touristReviews.push(review);
+ if(!await saveDatabase()){database.touristReviews=database.touristReviews.filter(r=>r.id!==review.id);return;}
+ notify("Thank you for your rating!");
+ render();
+}
+
+function showTouristImage(id,index){
+ const p=database.touristPlaces.find(x=>x.id===id);if(!p)return;
+ const box=document.createElement("div");box.className="modal";
+ box.innerHTML=`<div style="max-width:800px;width:100%;position:relative"><button onclick="closeModal()" style="position:absolute;right:10px;top:10px;z-index:2;border:0;background:white;width:40px;height:40px;border-radius:50%;font-size:24px">×</button><img src="${escapeHTML(getImage(p,index))}" style="width:100%;max-height:80vh;object-fit:contain;border-radius:12px"></div>`;
+ document.getElementById("modal").innerHTML="";document.getElementById("modal").appendChild(box);document.getElementById("modal").classList.remove("hidden");
+}
+
+/* MY DAY */
+function openMyDay(){currentPage="myday";render();window.scrollTo(0,0);}
 
 function renderMyDay(main){
  main.innerHTML=`
  <div class="nav-actions">
   <button class="nav-action" onclick="openDirectory()">🏙️ BUSINESSES</button>
   <button class="nav-action" onclick="openRentals()">🏠 RENT</button>
+  <button class="nav-action" onclick="openStudentRentals()">🎓 STUDENT RENT</button>
   <button class="nav-action active" onclick="openMyDay()">✨ MY DAY</button>
  </div>
-
  <div class="section-title">MY DAY ✨</div>
  <div class="section-sub">Choose what you want to do. KELIBIA will suggest the best rated Premium places.</div>
-
  <div class="admin-panel">
   <h3>PLAN YOUR DAY</h3>
   <label class="day-option"><input type="checkbox" name="dayChoice" value="COFFEE"> ☕ Coffee / Café</label>
@@ -848,14 +925,12 @@ function renderMyDay(main){
   <label class="day-option"><input type="checkbox" name="dayChoice" value="FOOD"> 🍽️ Restaurant / Food</label>
   <button class="rate-submit" style="margin-top:15px" onclick="generateMyDay()">CONFIRM MY DAY</button>
  </div>
-
  <div id="myDayResults"></div>`;
 }
 
 function generateMyDay(){
  const selected=[...document.querySelectorAll('input[name="dayChoice"]:checked')].map(x=>x.value);
  if(!selected.length){notify("Choose at least one activity.");return;}
-
  const result=document.getElementById("myDayResults");
  const mapping={
   COFFEE:{title:"COFFEE",categories:["FOOD"],keywords:["cafe","coffee","قهوة","مقهى"]},
@@ -865,130 +940,83 @@ function generateMyDay(){
   FAMILY:{title:"FAMILY DAY",categories:["FOOD","OTHERS"],keywords:[]},
   FOOD:{title:"RESTAURANT",categories:["FOOD"],keywords:[]}
  };
-
  let html='<div class="admin-panel"><h3>YOUR MY DAY PLAN</h3><p style="font-size:12px;color:var(--muted);margin-bottom:12px">Suggestions are selected from Premium businesses and ordered by their real customer ratings.</p>';
-
  selected.forEach(choice=>{
   const config=mapping[choice];
   const candidates=database.businesses.filter(b=>{
-   if(!isPremium(b))return false;
-   if(!config.categories.includes(b.category))return false;
-   if(config.keywords.length){
-    const content=((b.name||"")+" "+(b.bio||"")).toLowerCase();
-    return config.keywords.some(k=>content.includes(k.toLowerCase()));
-   }
+   if(!isPremium(b)||!config.categories.includes(b.category))return false;
+   if(config.keywords.length){const content=((b.name||"")+" "+(b.bio||"")).toLowerCase();return config.keywords.some(k=>content.includes(k.toLowerCase()));}
    return true;
   }).sort((a,b)=>averageRating(b.id)-averageRating(a.id));
-
   html+=`<h3 style="margin-top:18px;color:var(--blue)">${config.title}</h3>`;
-
   if(candidates.length){
    const best=candidates[0];
-   html+=`
-   <div class="day-result">
-    <img src="${escapeHTML(getImage(best))}" onerror="this.src=imageFallback()">
-    <div style="flex:1;min-width:0">
-     <strong>${escapeHTML(best.name)}</strong>
-     <div style="margin-top:5px">${starsHTML(averageRating(best.id))} <strong>${averageRating(best.id)?averageRating(best.id).toFixed(1):"NEW"}</strong></div>
-     <small style="color:var(--muted)">${escapeHTML(categoryName(best.category))}</small>
-     <div style="margin-top:7px"><button class="action-btn" onclick="openBusiness('${escapeHTML(best.id)}')">VIEW PLACE</button></div>
-    </div>
-   </div>`;
-  }else{
-   html+='<p style="font-size:13px;color:var(--muted);padding:10px 0">No Premium place is available for this activity yet.</p>';
-  }
+   html+=`<div class="day-result"><img src="${escapeHTML(getImage(best))}" onerror="this.src=imageFallback()"><div style="flex:1;min-width:0"><strong>${escapeHTML(best.name)}</strong><div style="margin-top:5px">${starsHTML(averageRating(best.id))} <strong>${averageRating(best.id)?averageRating(best.id).toFixed(1):"NEW"}</strong></div><small style="color:var(--muted)">${escapeHTML(categoryName(best.category))}</small><div style="margin-top:7px"><button class="action-btn" onclick="openBusiness('${escapeHTML(best.id)}')">VIEW PLACE</button></div></div></div>`;
+  }else html+='<p style="font-size:13px;color:var(--muted);padding:10px 0">No Premium place is available for this activity yet.</p>';
  });
-
  html+='<p style="font-size:11px;color:var(--muted);margin-top:15px">Recommendations are based on the ratings currently available in KELIBIA.</p></div>';
  result.innerHTML=html;
 }
 
 /* ADMIN */
 function openAdmin(){
- if(isAdmin){
-  currentPage="admin";
-  render();
- }else{
-  currentPage="admin-login";
-  render();
- }
+ if(isAdmin){currentPage="admin";render();}
+ else{currentPage="admin-login";render();}
  window.scrollTo(0,0);
 }
 
 function renderAdminLogin(main){
  main.innerHTML=`
- <div class="admin-login">
-  <div style="text-align:center;font-size:42px">🔐</div>
-  <h2>ADMIN LOGIN</h2>
-  <p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px">Enter your administrator password.</p>
-  <div class="field">
-   <label>ADMIN PASSWORD</label>
-   <input id="adminPassword" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')loginAdmin()">
-  </div>
-  <button class="rate-submit" onclick="loginAdmin()">LOGIN</button>
-  <button class="action-btn secondary" style="width:100%;margin-top:10px" onclick="goHome()">BACK TO HOME</button>
- </div>`;
+ <div class="admin-login"><div style="text-align:center;font-size:42px">🔐</div><h2>ADMIN LOGIN</h2>
+ <p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px">Enter your administrator password.</p>
+ <div class="field"><label>ADMIN PASSWORD</label><input id="adminPassword" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')loginAdmin()"></div>
+ <button class="rate-submit" onclick="loginAdmin()">LOGIN</button>
+ <button class="action-btn secondary" style="width:100%;margin-top:10px" onclick="goHome()">BACK TO HOME</button></div>`;
 }
 
 function loginAdmin(){
  const password=document.getElementById("adminPassword").value;
  if(password!==ADMIN_PASSWORD){notify("Incorrect password.");return;}
- isAdmin=true;
- currentPage="admin";
- adminTab="dashboard";
- render();
+ isAdmin=true;currentPage="admin";adminTab="dashboard";render();
 }
 
-function logoutAdmin(){
- isAdmin=false;
- currentPage="home";
- render();
- notify("Logged out.");
-}
+function logoutAdmin(){isAdmin=false;currentPage="home";render();notify("Logged out.");}
 
 function renderAdmin(main){
  if(!isAdmin){currentPage="admin-login";render();return;}
-
  const tabs=[
   ["dashboard","DASHBOARD"],
   ["businesses","BUSINESSES"],
   ["add","ADD PLACE"],
   ["rentals","RENTALS"],
   ["addRental","ADD RENTAL"],
+  ["studentRentals","STUDENT RENTALS"],
+  ["addStudentRental","ADD STUDENT RENT"],
+  ["touristPlaces","TOURIST PLACES"],
+  ["addTouristPlace","ADD TOURIST PLACE"],
   ["settings","SETTINGS"],
   ["reviews","REVIEWS"]
  ];
-
  main.innerHTML=`
- <div class="toolbar">
-  <div>
-   <div class="section-title" style="margin:0">ADMIN PANEL</div>
-   <div class="section-sub" style="margin:5px 0 0">Manage your KELIBIA platform</div>
-  </div>
-  <button class="action-btn danger" onclick="logoutAdmin()">LOGOUT</button>
- </div>
- <div class="admin-tabs">
-  ${tabs.map(([id,label])=>`<button class="admin-tab ${adminTab===id?"active":""}" onclick="setAdminTab('${id}')">${label}</button>`).join("")}
- </div>
+ <div class="toolbar"><div><div class="section-title" style="margin:0">ADMIN PANEL</div><div class="section-sub" style="margin:5px 0 0">Manage your KELIBIA platform</div></div><button class="action-btn danger" onclick="logoutAdmin()">LOGOUT</button></div>
+ <div class="admin-tabs">${tabs.map(([id,label])=>`<button class="admin-tab ${adminTab===id?"active":""}" onclick="setAdminTab('${id}')">${label}</button>`).join("")}</div>
  <div id="adminContent"></div>`;
-
  renderAdminContent();
 }
 
-function setAdminTab(tab){
- adminTab=tab;
- render();
-}
+function setAdminTab(tab){adminTab=tab;render();}
 
 function renderAdminContent(){
- const content=document.getElementById("adminContent");
- if(!content)return;
-
+ const content=document.getElementById("adminContent");if(!content)return;
  if(adminTab==="dashboard")renderDashboard(content);
  else if(adminTab==="businesses")renderBusinessManager(content);
  else if(adminTab==="add")renderBusinessForm(content);
  else if(adminTab==="rentals")renderRentalManager(content);
  else if(adminTab==="addRental")renderRentalForm(content);
+ else if(adminTab==="studentRentals")renderStudentRentalManager(content);
+ else if(adminTab==="addStudentRental")renderStudentRentalForm(content);
+ else if(adminTab==="touristPlaces")renderTouristManager(content);
+ else if(adminTab==="addTouristPlace")renderTouristForm(content);
  else if(adminTab==="settings")renderSettings(content);
  else if(adminTab==="reviews")renderReviewManager(content);
 }
@@ -996,7 +1024,6 @@ function renderAdminContent(){
 function renderDashboard(content){
  const premiumCount=database.businesses.filter(isPremium).length;
  const silverCount=database.businesses.length-premiumCount;
-
  content.innerHTML=`
  <div class="admin-stats">
   <div class="stat"><strong>${database.businesses.length}</strong><span>BUSINESSES</span></div>
@@ -1004,66 +1031,36 @@ function renderDashboard(content){
   <div class="stat"><strong>${premiumCount}</strong><span>PREMIUM</span></div>
   <div class="stat"><strong>${database.reviews.length}</strong><span>REVIEWS</span></div>
  </div>
-
  <div class="admin-stats">
   <div class="stat"><strong>${silverCount}</strong><span>SILVER</span></div>
   <div class="stat"><strong>${database.businesses.filter(hasActiveOffer).length}</strong><span>ACTIVE OFFERS</span></div>
-  <div class="stat"><strong>${database.businesses.filter(b=>b.category==="FOOD").length}</strong><span>FOOD PLACES</span></div>
-  <div class="stat"><strong>${database.businesses.filter(b=>b.category==="CLOTHES").length}</strong><span>CLOTHING STORES</span></div>
+  <div class="stat"><strong>${database.studentRentals.length}</strong><span>STUDENT RENTALS</span></div>
+  <div class="stat"><strong>${database.touristPlaces.length}</strong><span>TOURIST PLACES</span></div>
  </div>
-
- <div class="admin-panel">
-  <h3>WELCOME TO KELIBIA ADMIN</h3>
-  <p style="color:var(--muted);font-size:13px;line-height:1.8">Manage businesses, Silver and Premium subscriptions, offers, rental listings, photos, descriptions, ratings and application settings.</p>
-  <div class="action-row">
-   <button class="action-btn" onclick="setAdminTab('add')">+ ADD BUSINESS</button>
-   <button class="action-btn secondary" onclick="setAdminTab('addRental')">+ ADD RENTAL</button>
-   <button class="action-btn secondary" onclick="setAdminTab('settings')">EDIT WEBSITE</button>
-  </div>
- </div>
-
- <div class="admin-panel">
-  <h3>TOP RATED BUSINESSES</h3>
-  ${sortedBusinesses(database.businesses).slice(0,5).map(b=>`
-   <div class="business-admin-row">
-    <img src="${escapeHTML(getImage(b))}">
-    <div class="business-admin-info">
-     <strong>${escapeHTML(b.name)}</strong>
-     <small>${averageRating(b.id).toFixed(1)}/5 · ${reviewCount(b.id)} reviews · ${escapeHTML(b.subscription)}</small>
-    </div>
-   </div>`).join("")||"<p style='color:var(--muted)'>No businesses added yet.</p>"}
+ <div class="admin-panel"><h3>WELCOME TO KELIBIA ADMIN</h3>
+ <p style="color:var(--muted);font-size:13px;line-height:1.8">Manage businesses, subscriptions, offers, standard rentals, separate student rentals, tourist places, photos, descriptions, ratings and application settings.</p>
+ <div class="action-row">
+  <button class="action-btn" onclick="setAdminTab('add')">+ ADD BUSINESS</button>
+  <button class="action-btn secondary" onclick="setAdminTab('addRental')">+ ADD RENT</button>
+  <button class="action-btn secondary" onclick="setAdminTab('addStudentRental')">+ ADD STUDENT RENT</button>
+  <button class="action-btn secondary" onclick="setAdminTab('addTouristPlace')">+ ADD TOURIST PLACE</button>
+  <button class="action-btn secondary" onclick="setAdminTab('settings')">EDIT WEBSITE</button>
+ </div></div>
+ <div class="admin-panel"><h3>TOP RATED BUSINESSES</h3>
+ ${sortedBusinesses(database.businesses).slice(0,5).map(b=>`<div class="business-admin-row"><img src="${escapeHTML(getImage(b))}"><div class="business-admin-info"><strong>${escapeHTML(b.name)}</strong><small>${averageRating(b.id).toFixed(1)}/5 · ${reviewCount(b.id)} reviews · ${escapeHTML(b.subscription)}</small></div></div>`).join("")||"<p style='color:var(--muted)'>No businesses added yet.</p>"}
  </div>`;
 }
 
 /* BUSINESS ADMIN */
 function renderBusinessManager(content){
- content.innerHTML=`
- <div class="admin-panel">
-  <h3>MANAGE BUSINESSES (${database.businesses.length})</h3>
-  <div class="field"><input id="adminSearch" placeholder="Search business..." oninput="filterAdminBusinesses(this.value)"></div>
-  <div id="businessManagerList"></div>
- </div>`;
+ content.innerHTML=`<div class="admin-panel"><h3>MANAGE BUSINESSES (${database.businesses.length})</h3><div class="field"><input id="adminSearch" placeholder="Search business..." oninput="filterAdminBusinesses(this.value)"></div><div id="businessManagerList"></div></div>`;
  filterAdminBusinesses("");
 }
 
 function filterAdminBusinesses(q){
- const list=document.getElementById("businessManagerList");
- if(!list)return;
-
+ const list=document.getElementById("businessManagerList");if(!list)return;
  const filtered=sortedBusinesses(database.businesses.filter(b=>(b.name||"").toLowerCase().includes(q.toLowerCase())));
-
- list.innerHTML=filtered.map(b=>`
- <div class="business-admin-row">
-  <img src="${escapeHTML(getImage(b))}" alt="">
-  <div class="business-admin-info">
-   <strong>${escapeHTML(b.name)}</strong>
-   <small>${escapeHTML(b.category)} · ${escapeHTML(b.subscription)} · ${averageRating(b.id).toFixed(1)} ★</small>
-  </div>
-  <div class="action-row" style="margin:0">
-   <button class="action-btn secondary" onclick="editBusiness('${escapeHTML(b.id)}')">EDIT</button>
-   <button class="action-btn danger" onclick="deleteBusiness('${escapeHTML(b.id)}')">DELETE</button>
-  </div>
- </div>`).join("")||"<p style='color:var(--muted);padding:20px'>No businesses found.</p>";
+ list.innerHTML=filtered.map(b=>`<div class="business-admin-row"><img src="${escapeHTML(getImage(b))}" alt=""><div class="business-admin-info"><strong>${escapeHTML(b.name)}</strong><small>${escapeHTML(b.category)} · ${escapeHTML(b.subscription)} · ${averageRating(b.id).toFixed(1)} ★</small></div><div class="action-row" style="margin:0"><button class="action-btn secondary" onclick="editBusiness('${escapeHTML(b.id)}')">EDIT</button><button class="action-btn danger" onclick="deleteBusiness('${escapeHTML(b.id)}')">DELETE</button></div></div>`).join("")||"<p style='color:var(--muted);padding:20px'>No businesses found.</p>";
 }
 
 function renderBusinessForm(content,business=null){
@@ -1071,767 +1068,465 @@ function renderBusinessForm(content,business=null){
  pendingImages=business?[...(business.images||[business.image].filter(Boolean))]:[];
  const b=business||{};
  const offer=b.offer||{};
-
  content.innerHTML=`
- <div class="admin-panel">
-  <h3>${business?"EDIT BUSINESS":"ADD NEW BUSINESS"}</h3>
-
-  <form id="businessForm" onsubmit="saveBusinessForm(event)">
-   <div class="field">
-    <label>BUSINESS NAME *</label>
-    <input id="bName" required maxlength="100" value="${escapeHTML(b.name||"")}" placeholder="Business name">
-   </div>
-
-   <div class="field">
-    <label>CATEGORY *</label>
-    <select id="bCategory" required>
-     ${["FOOD","CLOTHES","SHOPPING","OTHERS"].map(c=>`<option value="${c}" ${b.category===c?"selected":""}>${categoryName(c)}</option>`).join("")}
-    </select>
-   </div>
-
-   <div class="field">
-    <label>SUBSCRIPTION TYPE *</label>
-    <select id="bSubscription">
-     <option value="SILVER" ${!isPremium(b)?"selected":""}>SILVER — 15 DT / MONTH</option>
-     <option value="PREMIUM" ${isPremium(b)?"selected":""}>PREMIUM — 25 DT / MONTH</option>
-    </select>
-   </div>
-
-   <div class="field">
-    <label>PHONE NUMBER</label>
-    <input id="bPhone" type="tel" maxlength="40" value="${escapeHTML(b.phone||"")}" placeholder="Phone number">
-   </div>
-
-   <div class="field">
-    <label>INSTAGRAM USERNAME OR LINK (PREMIUM)</label>
-    <input id="bInstagram" maxlength="150" value="${escapeHTML(b.instagram||"")}" placeholder="@username or Instagram URL">
-   </div>
-
-   <div class="field">
-    <label>WHATSAPP NUMBER (PREMIUM)</label>
-    <input id="bWhatsapp" type="tel" maxlength="40" value="${escapeHTML(b.whatsapp||"")}" placeholder="WhatsApp number with country code">
-   </div>
-
-   <div class="field">
-    <label>BIO / DESCRIPTION</label>
-    <textarea id="bBio" maxlength="2000" placeholder="Describe this business...">${escapeHTML(b.bio||"")}</textarea>
-   </div>
-
-   <div class="field">
-    <label>EXACT ADDRESS *</label>
-    <input id="bAddress" required maxlength="250" value="${escapeHTML(b.address||"")}" placeholder="Address in Kelibia">
-   </div>
-
-   <div class="field">
-    <label>GOOGLE MAPS LINK (OPTIONAL)</label>
-    <input id="bMap" type="url" value="${escapeHTML(b.mapUrl||"")}" placeholder="https://maps.google.com/...">
-   </div>
-
-   <div class="field">
-    <label>BUSINESS PHOTOS (MAXIMUM 5)</label>
-    <div class="upload-box">
-     <strong>UPLOAD PHOTOS</strong>
-     <p style="font-size:11px;color:var(--muted);margin-top:5px">First photo is the main image.</p>
-     <input type="file" accept="image/*" multiple onchange="handleBusinessImages(this)">
-     <div id="imagePreviews" class="preview-images"></div>
-    </div>
-   </div>
-
-   <div class="admin-panel" style="background:#fff8f8;border:1px solid #ffdada">
-    <h3 style="color:#d34444">PREMIUM OFFER</h3>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Offers are available only for Premium businesses. An active offer displays a red OFFER label on the business card.</p>
-
-    <div class="field">
-     <label><input id="bOfferEnabled" type="checkbox" ${offer.enabled?"checked":""} style="width:auto"> ENABLE OFFER</label>
-    </div>
-    <div class="field">
-     <label>OFFER TITLE</label>
-     <input id="bOfferTitle" maxlength="100" value="${escapeHTML(offer.title||"")}" placeholder="Example: 20% OFF">
-    </div>
-    <div class="field">
-     <label>OFFER DETAILS</label>
-     <textarea id="bOfferDetails" maxlength="1000" placeholder="Offer details...">${escapeHTML(offer.details||"")}</textarea>
-    </div>
-    <div class="field">
-     <label>OFFER END DATE (OPTIONAL)</label>
-     <input id="bOfferEnd" type="date" value="${escapeHTML(offer.endDate||"")}">
-    </div>
-    <div class="field">
-     <label>OFFER IMAGE (OPTIONAL)</label>
-     <div class="upload-box">
-      ${offer.image?`<img src="${escapeHTML(offer.image)}" style="width:100%;max-height:130px;object-fit:contain;margin-bottom:10px">`:"No offer image uploaded"}
-      <input id="bOfferImage" type="file" accept="image/*">
-     </div>
-    </div>
-   </div>
-
-   <div class="action-row">
-    <button class="action-btn" type="submit">${business?"SAVE CHANGES":"ADD BUSINESS"}</button>
-    <button class="action-btn secondary" type="button" onclick="setAdminTab('businesses')">CANCEL</button>
-   </div>
-  </form>
- </div>`;
-
+ <div class="admin-panel"><h3>${business?"EDIT BUSINESS":"ADD NEW BUSINESS"}</h3>
+ <form id="businessForm" onsubmit="saveBusinessForm(event)">
+ <div class="field"><label>BUSINESS NAME *</label><input id="bName" required maxlength="100" value="${escapeHTML(b.name||"")}" placeholder="Business name"></div>
+ <div class="field"><label>CATEGORY *</label><select id="bCategory" required>${["FOOD","CLOTHES","SHOPPING","OTHERS"].map(c=>`<option value="${c}" ${b.category===c?"selected":""}>${categoryName(c)}</option>`).join("")}</select></div>
+ <div class="field"><label>SUBSCRIPTION TYPE *</label><select id="bSubscription"><option value="SILVER" ${!isPremium(b)?"selected":""}>SILVER — 15 DT / MONTH</option><option value="PREMIUM" ${isPremium(b)?"selected":""}>PREMIUM — 25 DT / MONTH</option></select></div>
+ <div class="field"><label>PHONE NUMBER</label><input id="bPhone" type="tel" maxlength="40" value="${escapeHTML(b.phone||"")}" placeholder="Phone number"></div>
+ <div class="field"><label>INSTAGRAM USERNAME OR LINK (PREMIUM)</label><input id="bInstagram" maxlength="150" value="${escapeHTML(b.instagram||"")}" placeholder="@username or Instagram URL"></div>
+ <div class="field"><label>WHATSAPP NUMBER (PREMIUM)</label><input id="bWhatsapp" type="tel" maxlength="40" value="${escapeHTML(b.whatsapp||"")}" placeholder="WhatsApp number with country code"></div>
+ <div class="field"><label>BIO / DESCRIPTION</label><textarea id="bBio" maxlength="2000" placeholder="Describe this business...">${escapeHTML(b.bio||"")}</textarea></div>
+ <div class="field"><label>EXACT ADDRESS *</label><input id="bAddress" required maxlength="250" value="${escapeHTML(b.address||"")}" placeholder="Address in Kelibia"></div>
+ <div class="field"><label>GOOGLE MAPS LINK (OPTIONAL)</label><input id="bMap" type="url" value="${escapeHTML(b.mapUrl||"")}" placeholder="https://maps.google.com/..."></div>
+ <div class="field"><label>BUSINESS PHOTOS (MAXIMUM 5)</label><div class="upload-box"><strong>UPLOAD PHOTOS</strong><p style="font-size:11px;color:var(--muted);margin-top:5px">First photo is the main image.</p><input type="file" accept="image/*" multiple onchange="handleBusinessImages(this)"><div id="imagePreviews" class="preview-images"></div></div></div>
+ <div class="admin-panel" style="background:#fff8f8;border:1px solid #ffdada"><h3 style="color:#d34444">PREMIUM OFFER</h3><p style="font-size:12px;color:var(--muted);margin-bottom:12px">Offers are available only for Premium businesses.</p>
+ <div class="field"><label><input id="bOfferEnabled" type="checkbox" ${offer.enabled?"checked":""} style="width:auto"> ENABLE OFFER</label></div>
+ <div class="field"><label>OFFER TITLE</label><input id="bOfferTitle" maxlength="100" value="${escapeHTML(offer.title||"")}" placeholder="Example: 20% OFF"></div>
+ <div class="field"><label>OFFER DETAILS</label><textarea id="bOfferDetails" maxlength="1000" placeholder="Offer details...">${escapeHTML(offer.details||"")}</textarea></div>
+ <div class="field"><label>OFFER END DATE (OPTIONAL)</label><input id="bOfferEnd" type="date" value="${escapeHTML(offer.endDate||"")}"></div>
+ <div class="field"><label>OFFER IMAGE (OPTIONAL)</label><div class="upload-box">${offer.image?`<img src="${escapeHTML(offer.image)}" style="width:100%;max-height:130px;object-fit:contain;margin-bottom:10px">`:"No offer image uploaded"}<input id="bOfferImage" type="file" accept="image/*"></div></div>
+ </div>
+ <div class="action-row"><button class="action-btn" type="submit">${business?"SAVE CHANGES":"ADD BUSINESS"}</button><button class="action-btn secondary" type="button" onclick="setAdminTab('businesses')">CANCEL</button></div>
+ </form></div>`;
  renderImagePreviews();
 }
 
-function editBusiness(id){
- const b=database.businesses.find(x=>x.id===id);
- if(!b)return;
- adminTab="add";
- renderBusinessForm(document.getElementById("adminContent"),b);
- document.querySelector(".admin-tabs").scrollIntoView({behavior:"smooth",block:"start"});
-}
+function editBusiness(id){const b=database.businesses.find(x=>x.id===id);if(!b)return;adminTab="add";renderBusinessForm(document.getElementById("adminContent"),b);document.querySelector(".admin-tabs").scrollIntoView({behavior:"smooth",block:"start"});}
 
 async function deleteBusiness(id){
- const b=database.businesses.find(x=>x.id===id);
- if(!b)return;
+ const b=database.businesses.find(x=>x.id===id);if(!b)return;
  if(!confirm(`Delete "${b.name}" and all its reviews? This cannot be undone.`))return;
-
- const oldBusinesses=database.businesses;
- const oldReviews=database.reviews;
-
+ const oldBusinesses=database.businesses;const oldReviews=database.reviews;
  database.businesses=database.businesses.filter(x=>x.id!==id);
  database.reviews=database.reviews.filter(x=>x.businessId!==id);
-
- if(!await saveDatabase()){
-  database.businesses=oldBusinesses;
-  database.reviews=oldReviews;
-  return;
- }
-
- notify("Business deleted.");
- render();
+ if(!await saveDatabase()){database.businesses=oldBusinesses;database.reviews=oldReviews;return;}
+ notify("Business deleted.");render();
 }
 
 async function handleBusinessImages(input){
  const files=[...input.files];
- if(pendingImages.length+files.length>5){
-  notify("Maximum 5 photos allowed.");
-  input.value="";
-  return;
- }
-
+ if(pendingImages.length+files.length>5){notify("Maximum 5 photos allowed.");input.value="";return;}
  for(const file of files){
   if(!file.type.startsWith("image/"))continue;
   if(file.size>12*1024*1024){notify("Choose an image smaller than 12 MB.");continue;}
-
-  try{
-   notify("Compressing image...");
-   const compressed=await compressImage(file,850,.65,280000);
-   if(compressed.length>450000){notify("Image is still too large. Please choose another image.");continue;}
-   pendingImages.push(compressed);
-  }catch(e){
-   console.error(e);
-   notify("Could not load image.");
-  }
+  try{notify("Compressing image...");const compressed=await compressImage(file,850,.65,280000);if(compressed.length>450000){notify("Image is still too large. Please choose another image.");continue;}pendingImages.push(compressed);}
+  catch(e){console.error(e);notify("Could not load image.");}
  }
-
- input.value="";
- renderImagePreviews();
+ input.value="";renderImagePreviews();
 }
 
 function renderImagePreviews(){
- const container=document.getElementById("imagePreviews");
- if(!container)return;
-
- container.innerHTML=pendingImages.map((im,i)=>`
- <div class="preview-item">
-  <img src="${escapeHTML(im)}">
-  <button type="button" onclick="removePendingImage(${i})">×</button>
-  ${i===0?'<small style="display:block;font-size:9px;color:var(--blue)">MAIN</small>':""}
- </div>`).join("");
+ const container=document.getElementById("imagePreviews");if(!container)return;
+ container.innerHTML=pendingImages.map((im,i)=>`<div class="preview-item"><img src="${escapeHTML(im)}"><button type="button" onclick="removePendingImage(${i})">×</button>${i===0?'<small style="display:block;font-size:9px;color:var(--blue)">MAIN</small>':""}</div>`).join("");
 }
-
-function removePendingImage(i){
- pendingImages.splice(i,1);
- renderImagePreviews();
-}
+function removePendingImage(i){pendingImages.splice(i,1);renderImagePreviews();}
 
 async function saveBusinessForm(event){
  event.preventDefault();
-
  const name=document.getElementById("bName").value.trim();
  const address=document.getElementById("bAddress").value.trim();
  if(!name||!address){notify("Name and address are required.");return;}
-
  const old=editingId?database.businesses.find(b=>b.id===editingId):null;
  const previous=old?{...old}:null;
  const id=editingId||(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
  const submitButton=document.querySelector('#businessForm button[type="submit"]');
-
- if(submitButton){
-  submitButton.disabled=true;
-  submitButton.textContent="SAVING...";
- }
-
+ if(submitButton){submitButton.disabled=true;submitButton.textContent="SAVING...";}
  try{
   const images=[...pendingImages];
   const subscription=document.getElementById("bSubscription").value;
   const oldOffer=old?.offer||{};
   const offerImageFile=document.getElementById("bOfferImage").files[0];
   let offerImage=oldOffer.image||"";
-
   if(offerImageFile){
    if(offerImageFile.size>12*1024*1024)throw new Error("Offer image must be smaller than 12 MB.");
    offerImage=await compressImage(offerImageFile,850,.65,250000);
    if(offerImage.length>450000)throw new Error("Offer image is too large.");
   }
-
   const offerEnabled=document.getElementById("bOfferEnabled").checked;
-  if(subscription!=="PREMIUM"&&offerEnabled){
-   throw new Error("Offers are available only for Premium businesses.");
-  }
-
+  if(subscription!=="PREMIUM"&&offerEnabled)throw new Error("Offers are available only for Premium businesses.");
   const business={
-   id,
-   name,
-   category:document.getElementById("bCategory").value,
-   subscription,
+   id,name,category:document.getElementById("bCategory").value,subscription,
    phone:document.getElementById("bPhone").value.trim(),
    instagram:subscription==="PREMIUM"?document.getElementById("bInstagram").value.trim():"",
    whatsapp:subscription==="PREMIUM"?document.getElementById("bWhatsapp").value.trim():"",
-   bio:document.getElementById("bBio").value.trim(),
-   address,
-   mapUrl:document.getElementById("bMap").value.trim(),
-   images,
-   image:images[0]||"",
-   offer:{
-    enabled:subscription==="PREMIUM"&&offerEnabled,
-    title:document.getElementById("bOfferTitle").value.trim(),
-    details:document.getElementById("bOfferDetails").value.trim(),
-    endDate:document.getElementById("bOfferEnd").value,
-    image:offerImage
-   }
+   bio:document.getElementById("bBio").value.trim(),address,
+   mapUrl:document.getElementById("bMap").value.trim(),images,image:images[0]||"",
+   offer:{enabled:subscription==="PREMIUM"&&offerEnabled,title:document.getElementById("bOfferTitle").value.trim(),details:document.getElementById("bOfferDetails").value.trim(),endDate:document.getElementById("bOfferEnd").value,image:offerImage}
   };
-
-  if(old){
-   const index=database.businesses.findIndex(x=>x.id===editingId);
-   database.businesses[index]=business;
-  }else{
-   database.businesses.push(business);
-  }
-
+  if(old){const index=database.businesses.findIndex(x=>x.id===editingId);database.businesses[index]=business;}
+  else database.businesses.push(business);
   if(!await saveDatabase()){
-   if(old){
-    const index=database.businesses.findIndex(x=>x.id===editingId);
-    database.businesses[index]=previous;
-   }else{
-    database.businesses=database.businesses.filter(x=>x.id!==id);
-   }
-   if(submitButton)submitButton.disabled=false;
-   return;
+   if(old){const index=database.businesses.findIndex(x=>x.id===editingId);database.businesses[index]=previous;}
+   else database.businesses=database.businesses.filter(x=>x.id!==id);
+   if(submitButton)submitButton.disabled=false;return;
   }
-
   notify(old?"Business updated successfully.":"Business added successfully.");
-  editingId=null;
-  pendingImages=[];
-  adminTab="businesses";
-  render();
-
- }catch(error){
-  console.error(error);
-  notify("Could not save business: "+error.message);
-  if(submitButton)submitButton.disabled=false;
- }
+  editingId=null;pendingImages=[];adminTab="businesses";render();
+ }catch(error){console.error(error);notify("Could not save business: "+error.message);if(submitButton)submitButton.disabled=false;}
 }
 
-/* RENTAL ADMIN */
+/* STANDARD RENT ADMIN */
 function renderRentalManager(content){
- content.innerHTML=`
- <div class="admin-panel">
-  <h3>MANAGE RENTALS (${database.rentals.length})</h3>
-  <div id="rentalManagerList"></div>
- </div>`;
+ content.innerHTML=`<div class="admin-panel"><h3>MANAGE STANDARD RENTALS (${database.rentals.length})</h3><div id="rentalManagerList"></div></div>`;
  filterAdminRentals();
 }
-
 function filterAdminRentals(){
- const list=document.getElementById("rentalManagerList");
- if(!list)return;
-
- list.innerHTML=database.rentals.map(r=>`
- <div class="business-admin-row">
-  <img src="${escapeHTML(getImage(r))}">
-  <div class="business-admin-info">
-   <strong>${escapeHTML(r.title)}</strong>
-   <small>${Number(r.price||0)} DT / ${r.priceType==="NIGHT"?"night":"month"}</small>
-  </div>
-  <div class="action-row" style="margin:0">
-   <button class="action-btn secondary" onclick="editRental('${escapeHTML(r.id)}')">EDIT</button>
-   <button class="action-btn danger" onclick="deleteRental('${escapeHTML(r.id)}')">DELETE</button>
-  </div>
- </div>`).join("")||'<p style="color:var(--muted)">No rentals added yet.</p>';
+ const list=document.getElementById("rentalManagerList");if(!list)return;
+ list.innerHTML=database.rentals.map(r=>`<div class="business-admin-row"><img src="${escapeHTML(getImage(r))}"><div class="business-admin-info"><strong>${escapeHTML(r.title)}</strong><small>${Number(r.price||0)} DT / ${r.priceType==="NIGHT"?"night":"month"}</small></div><div class="action-row" style="margin:0"><button class="action-btn secondary" onclick="editRental('${escapeHTML(r.id)}')">EDIT</button><button class="action-btn danger" onclick="deleteRental('${escapeHTML(r.id)}')">DELETE</button></div></div>`).join("")||'<p style="color:var(--muted)">No standard rentals added yet.</p>';
 }
-
 function renderRentalForm(content,rental=null){
- editingRentalId=rental?rental.id:null;
- pendingRentalImages=rental?[...(rental.images||[])]:[];
- const r=rental||{};
-
+ editingRentalId=rental?rental.id:null;pendingRentalImages=rental?[...(rental.images||[])]:[];const r=rental||{};
  content.innerHTML=`
- <div class="admin-panel">
-  <h3>${rental?"EDIT RENTAL":"ADD RENTAL LISTING"}</h3>
-
-  <form id="rentalForm" onsubmit="saveRentalForm(event)">
-   <div class="field">
-    <label>PROPERTY TITLE *</label>
-    <input id="rTitle" required maxlength="120" value="${escapeHTML(r.title||"")}" placeholder="Apartment / House title">
-   </div>
-
-   <div class="field">
-    <label>DESCRIPTION</label>
-    <textarea id="rDescription" maxlength="2000" placeholder="Describe the property...">${escapeHTML(r.description||"")}</textarea>
-   </div>
-
-   <div class="field">
-    <label>EXACT ADDRESS *</label>
-    <input id="rAddress" required maxlength="250" value="${escapeHTML(r.address||"")}" placeholder="Property address">
-   </div>
-
-   <div class="field">
-    <label>GOOGLE MAPS LINK</label>
-    <input id="rMap" type="url" value="${escapeHTML(r.mapUrl||"")}" placeholder="https://maps.google.com/...">
-   </div>
-
-   <div class="field">
-    <label>RENT PRICE *</label>
-    <input id="rPrice" type="number" min="0" step="0.5" required value="${escapeHTML(r.price??"")}" placeholder="Price in DT">
-   </div>
-
-   <div class="field">
-    <label>PRICE TYPE *</label>
-    <select id="rPriceType">
-     <option value="MONTH" ${r.priceType!=="NIGHT"?"selected":""}>PER MONTH</option>
-     <option value="NIGHT" ${r.priceType==="NIGHT"?"selected":""}>PER NIGHT</option>
-    </select>
-   </div>
-
-   <div class="field">
-    <label>PHONE NUMBER *</label>
-    <input id="rPhone" type="tel" required maxlength="40" value="${escapeHTML(r.phone||"")}" placeholder="Owner phone number">
-   </div>
-
-   <div class="field">
-    <label>PROPERTY PHOTOS (MAXIMUM 10)</label>
-    <div class="upload-box">
-     <strong>UPLOAD UP TO 10 PHOTOS</strong>
-     <p style="font-size:11px;color:var(--muted);margin-top:5px">First photo is the main image.</p>
-     <input type="file" accept="image/*" multiple onchange="handleRentalImages(this)">
-     <div id="rentalImagePreviews" class="preview-images"></div>
-    </div>
-   </div>
-
-   <div class="action-row">
-    <button class="action-btn" type="submit">${rental?"SAVE RENTAL":"ADD RENTAL"}</button>
-    <button class="action-btn secondary" type="button" onclick="setAdminTab('rentals')">CANCEL</button>
-   </div>
-  </form>
- </div>`;
-
+ <div class="admin-panel"><h3>${rental?"EDIT RENTAL":"ADD STANDARD RENTAL LISTING"}</h3>
+ <form id="rentalForm" onsubmit="saveRentalForm(event)">
+ <div class="field"><label>PROPERTY TITLE *</label><input id="rTitle" required maxlength="120" value="${escapeHTML(r.title||"")}" placeholder="Apartment / House title"></div>
+ <div class="field"><label>DESCRIPTION</label><textarea id="rDescription" maxlength="2000" placeholder="Describe the property...">${escapeHTML(r.description||"")}</textarea></div>
+ <div class="field"><label>EXACT ADDRESS *</label><input id="rAddress" required maxlength="250" value="${escapeHTML(r.address||"")}" placeholder="Property address"></div>
+ <div class="field"><label>GOOGLE MAPS LINK</label><input id="rMap" type="url" value="${escapeHTML(r.mapUrl||"")}" placeholder="https://maps.google.com/..."></div>
+ <div class="field"><label>RENT PRICE *</label><input id="rPrice" type="number" min="0" step="0.5" required value="${escapeHTML(r.price??"")}" placeholder="Price in DT"></div>
+ <div class="field"><label>PRICE TYPE *</label><select id="rPriceType"><option value="MONTH" ${r.priceType!=="NIGHT"?"selected":""}>PER MONTH</option><option value="NIGHT" ${r.priceType==="NIGHT"?"selected":""}>PER NIGHT</option></select></div>
+ <div class="field"><label>PHONE NUMBER *</label><input id="rPhone" type="tel" required maxlength="40" value="${escapeHTML(r.phone||"")}" placeholder="Owner phone number"></div>
+ <div class="field"><label>PROPERTY PHOTOS (MAXIMUM 10)</label><div class="upload-box"><strong>UPLOAD UP TO 10 PHOTOS</strong><p style="font-size:11px;color:var(--muted);margin-top:5px">First photo is the main image.</p><input type="file" accept="image/*" multiple onchange="handleRentalImages(this)"><div id="rentalImagePreviews" class="preview-images"></div></div></div>
+ <div class="action-row"><button class="action-btn" type="submit">${rental?"SAVE RENTAL":"ADD RENTAL"}</button><button class="action-btn secondary" type="button" onclick="setAdminTab('rentals')">CANCEL</button></div>
+ </form></div>`;
  renderRentalImagePreviews();
 }
+function editRental(id){const r=database.rentals.find(x=>x.id===id);if(!r)return;adminTab="addRental";renderRentalForm(document.getElementById("adminContent"),r);document.querySelector(".admin-tabs").scrollIntoView({behavior:"smooth",block:"start"});}
+async function deleteRental(id){
+ const r=database.rentals.find(x=>x.id===id);if(!r)return;if(!confirm(`Delete "${r.title}"?`))return;
+ const old=database.rentals;database.rentals=database.rentals.filter(x=>x.id!==id);
+ if(!await saveDatabase()){database.rentals=old;return;}
+ notify("Rental deleted.");render();
+}
+async function handleRentalImages(input){
+ const files=[...input.files];if(pendingRentalImages.length+files.length>10){notify("Maximum 10 photos allowed.");input.value="";return;}
+ for(const file of files){
+  if(!file.type.startsWith("image/"))continue;if(file.size>12*1024*1024){notify("Choose an image smaller than 12 MB.");continue;}
+  try{notify("Compressing rental photo...");const compressed=await compressImage(file,850,.62,230000);if(compressed.length>450000){notify("Image is too large. Choose another image.");continue;}pendingRentalImages.push(compressed);}
+  catch(e){console.error(e);notify("Could not load image.");}
+ }
+ input.value="";renderRentalImagePreviews();
+}
+function renderRentalImagePreviews(){
+ const container=document.getElementById("rentalImagePreviews");if(!container)return;
+ container.innerHTML=pendingRentalImages.map((im,i)=>`<div class="preview-item"><img src="${escapeHTML(im)}"><button type="button" onclick="removeRentalImage(${i})">×</button>${i===0?'<small style="display:block;font-size:9px;color:var(--blue)">MAIN</small>':""}</div>`).join("");
+}
+function removeRentalImage(i){pendingRentalImages.splice(i,1);renderRentalImagePreviews();}
+async function saveRentalForm(event){
+ event.preventDefault();
+ const title=document.getElementById("rTitle").value.trim(),address=document.getElementById("rAddress").value.trim(),phone=document.getElementById("rPhone").value.trim(),price=Number(document.getElementById("rPrice").value);
+ if(!title||!address||!phone||!Number.isFinite(price)||price<=0){notify("Please complete all required rental information.");return;}
+ const old=editingRentalId?database.rentals.find(r=>r.id===editingRentalId):null,previous=old?{...old}:null;
+ const id=editingRentalId||(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
+ const submitButton=document.querySelector('#rentalForm button[type="submit"]');
+ if(submitButton){submitButton.disabled=true;submitButton.textContent="SAVING...";}
+ const images=[...pendingRentalImages];
+ const rental={id,title,description:document.getElementById("rDescription").value.trim(),address,mapUrl:document.getElementById("rMap").value.trim(),price,priceType:document.getElementById("rPriceType").value,phone,images,image:images[0]||"",createdAt:old?.createdAt||Date.now()};
+ if(old){const index=database.rentals.findIndex(x=>x.id===editingRentalId);database.rentals[index]=rental;}else database.rentals.push(rental);
+ if(!await saveDatabase()){
+  if(old){const index=database.rentals.findIndex(x=>x.id===editingRentalId);database.rentals[index]=previous;}else database.rentals=database.rentals.filter(x=>x.id!==id);
+  if(submitButton)submitButton.disabled=false;return;
+ }
+ notify(old?"Rental updated successfully.":"Rental added successfully.");editingRentalId=null;pendingRentalImages=[];adminTab="rentals";render();
+}
 
-function editRental(id){
- const r=database.rentals.find(x=>x.id===id);
- if(!r)return;
- adminTab="addRental";
- renderRentalForm(document.getElementById("adminContent"),r);
+/* STUDENT RENT ADMIN: SEPARATE DATABASE ARRAY AND CONTROLS */
+function renderStudentRentalManager(content){
+ content.innerHTML=`<div class="admin-panel"><h3>MANAGE STUDENT RENTALS (${database.studentRentals.length})</h3><div id="studentRentalManagerList"></div></div>`;
+ const list=document.getElementById("studentRentalManagerList");
+ list.innerHTML=database.studentRentals.map(r=>`<div class="business-admin-row"><img src="${escapeHTML(getImage(r))}"><div class="business-admin-info"><strong>${escapeHTML(r.title)}</strong><small>${Number(r.price||0)} DT / month · ${Number(r.peopleCount||1)} participants</small></div><div class="action-row" style="margin:0"><button class="action-btn secondary" onclick="editStudentRental('${escapeHTML(r.id)}')">EDIT</button><button class="action-btn danger" onclick="deleteStudentRental('${escapeHTML(r.id)}')">DELETE</button></div></div>`).join("")||'<p style="color:var(--muted)">No student rentals added yet.</p>';
+}
+
+function renderStudentRentalForm(content,rental=null){
+ editingStudentRentalId=rental?rental.id:null;
+ pendingStudentImages=rental?[...(rental.images||[])]:[];
+ const r=rental||{};
+ content.innerHTML=`
+ <div class="admin-panel"><h3>${rental?"EDIT STUDENT RENTAL":"ADD STUDENT RENTAL"}</h3>
+ <p style="font-size:12px;color:var(--muted);margin-bottom:15px">These listings are stored separately from standard RENT and never appear in the standard rental section.</p>
+ <form id="studentRentalForm" onsubmit="saveStudentRentalForm(event)">
+ <div class="field"><label>PROPERTY TITLE *</label><input id="srTitle" required maxlength="120" value="${escapeHTML(r.title||"")}" placeholder="Student shared apartment"></div>
+ <div class="field"><label>DESCRIPTION</label><textarea id="srDescription" maxlength="2000" placeholder="Describe the student property...">${escapeHTML(r.description||"")}</textarea></div>
+ <div class="field"><label>EXACT ADDRESS *</label><input id="srAddress" required maxlength="250" value="${escapeHTML(r.address||"")}" placeholder="Property address"></div>
+ <div class="field"><label>GOOGLE MAPS LINK</label><input id="srMap" type="url" value="${escapeHTML(r.mapUrl||"")}" placeholder="https://maps.google.com/..."></div>
+ <div class="field"><label>TOTAL MONTHLY RENT PRICE (DT) *</label><input id="srPrice" type="number" min="1" step="0.5" required value="${escapeHTML(r.price??"")}" placeholder="Total monthly price"></div>
+ <div class="field"><label>NUMBER OF PARTICIPANTS *</label><select id="srPeopleCount" required>${Array.from({length:10},(_,i)=>i+1).map(n=>`<option value="${n}" ${Number(r.peopleCount||1)===n?"selected":""}>${n} ${n===1?"person":"people"}</option>`).join("")}</select></div>
+ <div class="field"><label>PHONE NUMBER *</label><input id="srPhone" type="tel" required maxlength="40" value="${escapeHTML(r.phone||"")}" placeholder="Owner phone number"></div>
+ <div class="field"><label>PROPERTY PHOTOS (MAXIMUM 10)</label><div class="upload-box"><strong>UPLOAD UP TO 10 PHOTOS</strong><p style="font-size:11px;color:var(--muted);margin-top:5px">First photo is the main image.</p><input type="file" accept="image/*" multiple onchange="handleStudentImages(this)"><div id="studentImagePreviews" class="preview-images"></div></div></div>
+ <div class="action-row"><button class="action-btn" type="submit">${rental?"SAVE STUDENT RENTAL":"ADD STUDENT RENTAL"}</button><button class="action-btn secondary" type="button" onclick="setAdminTab('studentRentals')">CANCEL</button></div>
+ </form></div>`;
+ renderStudentImagePreviews();
+}
+
+function editStudentRental(id){
+ const r=database.studentRentals.find(x=>x.id===id);if(!r)return;
+ adminTab="addStudentRental";renderStudentRentalForm(document.getElementById("adminContent"),r);
  document.querySelector(".admin-tabs").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-async function deleteRental(id){
- const r=database.rentals.find(x=>x.id===id);
- if(!r)return;
- if(!confirm(`Delete "${r.title}"?`))return;
-
- const old=database.rentals;
- database.rentals=database.rentals.filter(x=>x.id!==id);
-
- if(!await saveDatabase()){
-  database.rentals=old;
-  return;
- }
-
- notify("Rental deleted.");
- render();
+async function deleteStudentRental(id){
+ const r=database.studentRentals.find(x=>x.id===id);if(!r)return;
+ if(!confirm(`Delete student rental "${r.title}"?`))return;
+ const old=database.studentRentals;database.studentRentals=database.studentRentals.filter(x=>x.id!==id);
+ if(!await saveDatabase()){database.studentRentals=old;return;}
+ notify("Student rental deleted.");render();
 }
 
-async function handleRentalImages(input){
+async function handleStudentImages(input){
  const files=[...input.files];
-
- if(pendingRentalImages.length+files.length>10){
-  notify("Maximum 10 photos allowed.");
-  input.value="";
-  return;
- }
-
+ if(pendingStudentImages.length+files.length>10){notify("Maximum 10 photos allowed.");input.value="";return;}
  for(const file of files){
   if(!file.type.startsWith("image/"))continue;
   if(file.size>12*1024*1024){notify("Choose an image smaller than 12 MB.");continue;}
-
-  try{
-   notify("Compressing rental photo...");
-   const compressed=await compressImage(file,850,.62,230000);
-   if(compressed.length>450000){notify("Image is too large. Choose another image.");continue;}
-   pendingRentalImages.push(compressed);
-  }catch(e){
-   console.error(e);
-   notify("Could not load image.");
-  }
+  try{notify("Compressing student rental photo...");const compressed=await compressImage(file,850,.62,230000);if(compressed.length>450000){notify("Image is too large. Choose another image.");continue;}pendingStudentImages.push(compressed);}
+  catch(e){console.error(e);notify("Could not load image.");}
  }
-
- input.value="";
- renderRentalImagePreviews();
+ input.value="";renderStudentImagePreviews();
 }
 
-function renderRentalImagePreviews(){
- const container=document.getElementById("rentalImagePreviews");
- if(!container)return;
-
- container.innerHTML=pendingRentalImages.map((im,i)=>`
- <div class="preview-item">
-  <img src="${escapeHTML(im)}">
-  <button type="button" onclick="removeRentalImage(${i})">×</button>
-  ${i===0?'<small style="display:block;font-size:9px;color:var(--blue)">MAIN</small>':""}
- </div>`).join("");
+function renderStudentImagePreviews(){
+ const container=document.getElementById("studentImagePreviews");if(!container)return;
+ container.innerHTML=pendingStudentImages.map((im,i)=>`<div class="preview-item"><img src="${escapeHTML(im)}"><button type="button" onclick="removeStudentImage(${i})">×</button>${i===0?'<small style="display:block;font-size:9px;color:var(--blue)">MAIN</small>':""}</div>`).join("");
 }
+function removeStudentImage(i){pendingStudentImages.splice(i,1);renderStudentImagePreviews();}
 
-function removeRentalImage(i){
- pendingRentalImages.splice(i,1);
- renderRentalImagePreviews();
-}
-
-async function saveRentalForm(event){
+async function saveStudentRentalForm(event){
  event.preventDefault();
-
- const title=document.getElementById("rTitle").value.trim();
- const address=document.getElementById("rAddress").value.trim();
- const phone=document.getElementById("rPhone").value.trim();
- const price=Number(document.getElementById("rPrice").value);
-
- if(!title||!address||!phone||!Number.isFinite(price)||price<=0){
-  notify("Please complete all required rental information.");
-  return;
- }
-
- const old=editingRentalId?database.rentals.find(r=>r.id===editingRentalId):null;
+ const title=document.getElementById("srTitle").value.trim();
+ const address=document.getElementById("srAddress").value.trim();
+ const phone=document.getElementById("srPhone").value.trim();
+ const price=Number(document.getElementById("srPrice").value);
+ const peopleCount=Number(document.getElementById("srPeopleCount").value);
+ if(!title||!address||!phone||!Number.isFinite(price)||price<=0||peopleCount<1||peopleCount>10){notify("Please complete all required student rental information.");return;}
+ const old=editingStudentRentalId?database.studentRentals.find(r=>r.id===editingStudentRentalId):null;
  const previous=old?{...old}:null;
- const id=editingRentalId||(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
- const submitButton=document.querySelector('#rentalForm button[type="submit"]');
-
- if(submitButton){
-  submitButton.disabled=true;
-  submitButton.textContent="SAVING...";
- }
-
- const images=[...pendingRentalImages];
- const rental={
-  id,
-  title,
-  description:document.getElementById("rDescription").value.trim(),
-  address,
-  mapUrl:document.getElementById("rMap").value.trim(),
-  price,
-  priceType:document.getElementById("rPriceType").value,
-  phone,
-  images,
-  image:images[0]||"",
-  createdAt:old?.createdAt||Date.now()
- };
-
- if(old){
-  const index=database.rentals.findIndex(x=>x.id===editingRentalId);
-  database.rentals[index]=rental;
- }else{
-  database.rentals.push(rental);
- }
-
+ const id=editingStudentRentalId||(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
+ const submitButton=document.querySelector('#studentRentalForm button[type="submit"]');
+ if(submitButton){submitButton.disabled=true;submitButton.textContent="SAVING...";}
+ const images=[...pendingStudentImages];
+ const rental={id,title,description:document.getElementById("srDescription").value.trim(),address,mapUrl:document.getElementById("srMap").value.trim(),price,peopleCount,phone,images,image:images[0]||"",createdAt:old?.createdAt||Date.now()};
+ if(old){const index=database.studentRentals.findIndex(x=>x.id===editingStudentRentalId);database.studentRentals[index]=rental;}
+ else database.studentRentals.push(rental);
  if(!await saveDatabase()){
-  if(old){
-   const index=database.rentals.findIndex(x=>x.id===editingRentalId);
-   database.rentals[index]=previous;
-  }else{
-   database.rentals=database.rentals.filter(x=>x.id!==id);
-  }
-  if(submitButton)submitButton.disabled=false;
-  return;
+  if(old){const index=database.studentRentals.findIndex(x=>x.id===editingStudentRentalId);database.studentRentals[index]=previous;}
+  else database.studentRentals=database.studentRentals.filter(x=>x.id!==id);
+  if(submitButton)submitButton.disabled=false;return;
  }
+ notify(old?"Student rental updated.":"Student rental added.");
+ editingStudentRentalId=null;pendingStudentImages=[];adminTab="studentRentals";render();
+}
 
- notify(old?"Rental updated successfully.":"Rental added successfully.");
- editingRentalId=null;
- pendingRentalImages=[];
- adminTab="rentals";
- render();
+/* TOURIST PLACES ADMIN */
+function renderTouristManager(content){
+ content.innerHTML=`<div class="admin-panel"><h3>MANAGE TOURIST PLACES (${database.touristPlaces.length})</h3><div id="touristManagerList"></div></div>`;
+ const list=document.getElementById("touristManagerList");
+ list.innerHTML=database.touristPlaces.map(p=>`<div class="business-admin-row"><img src="${escapeHTML(getImage(p))}"><div class="business-admin-info"><strong>${escapeHTML(p.name)}</strong><small>${touristAverageRating(p.id).toFixed(1)} ★ · ${touristReviewCount(p.id)} reviews</small></div><div class="action-row" style="margin:0"><button class="action-btn secondary" onclick="editTouristPlace('${escapeHTML(p.id)}')">EDIT</button><button class="action-btn danger" onclick="deleteTouristPlace('${escapeHTML(p.id)}')">DELETE</button></div></div>`).join("")||'<p style="color:var(--muted)">No tourist places added yet.</p>';
+}
+
+function renderTouristForm(content,place=null){
+ editingTouristPlaceId=place?place.id:null;
+ pendingTouristImages=place?[...(place.images||[])]:[];
+ const p=place||{};
+ content.innerHTML=`
+ <div class="admin-panel"><h3>${place?"EDIT TOURIST PLACE":"ADD TOURIST PLACE"}</h3>
+ <p style="font-size:12px;color:var(--muted);margin-bottom:15px">Add beaches, landmarks, viewpoints and other public places. Maximum 5 photos.</p>
+ <form id="touristForm" onsubmit="saveTouristForm(event)">
+ <div class="field"><label>PLACE NAME *</label><input id="tpName" required maxlength="120" value="${escapeHTML(p.name||"")}" placeholder="Place name"></div>
+ <div class="field"><label>DESCRIPTION</label><textarea id="tpDescription" maxlength="2500" placeholder="Describe this place...">${escapeHTML(p.description||"")}</textarea></div>
+ <div class="field"><label>ADDRESS / LOCATION</label><input id="tpAddress" maxlength="250" value="${escapeHTML(p.address||"")}" placeholder="Location in Kelibia"></div>
+ <div class="field"><label>GOOGLE MAPS LINK</label><input id="tpMap" type="url" value="${escapeHTML(p.mapUrl||"")}" placeholder="https://maps.google.com/..."></div>
+ <div class="field"><label>PLACE PHOTOS (MAXIMUM 5)</label><div class="upload-box"><strong>UPLOAD UP TO 5 PHOTOS</strong><p style="font-size:11px;color:var(--muted);margin-top:5px">First photo is the main image.</p><input type="file" accept="image/*" multiple onchange="handleTouristImages(this)"><div id="touristImagePreviews" class="preview-images"></div></div></div>
+ <div class="action-row"><button class="action-btn" type="submit">${place?"SAVE CHANGES":"ADD TOURIST PLACE"}</button><button class="action-btn secondary" type="button" onclick="setAdminTab('touristPlaces')">CANCEL</button></div>
+ </form></div>`;
+ renderTouristImagePreviews();
+}
+
+function editTouristPlace(id){
+ const p=database.touristPlaces.find(x=>x.id===id);if(!p)return;
+ adminTab="addTouristPlace";renderTouristForm(document.getElementById("adminContent"),p);
+ document.querySelector(".admin-tabs").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+async function deleteTouristPlace(id){
+ const p=database.touristPlaces.find(x=>x.id===id);if(!p)return;
+ if(!confirm(`Delete "${p.name}" and all its reviews?`))return;
+ const oldPlaces=database.touristPlaces,oldReviews=database.touristReviews;
+ database.touristPlaces=database.touristPlaces.filter(x=>x.id!==id);
+ database.touristReviews=database.touristReviews.filter(x=>x.placeId!==id);
+ if(!await saveDatabase()){database.touristPlaces=oldPlaces;database.touristReviews=oldReviews;return;}
+ notify("Tourist place deleted.");render();
+}
+
+async function handleTouristImages(input){
+ const files=[...input.files];
+ if(pendingTouristImages.length+files.length>5){notify("Maximum 5 photos allowed.");input.value="";return;}
+ for(const file of files){
+  if(!file.type.startsWith("image/"))continue;
+  if(file.size>12*1024*1024){notify("Choose an image smaller than 12 MB.");continue;}
+  try{notify("Compressing tourist place photo...");const compressed=await compressImage(file,850,.65,280000);if(compressed.length>450000){notify("Image is too large. Choose another image.");continue;}pendingTouristImages.push(compressed);}
+  catch(e){console.error(e);notify("Could not load image.");}
+ }
+ input.value="";renderTouristImagePreviews();
+}
+
+function renderTouristImagePreviews(){
+ const container=document.getElementById("touristImagePreviews");if(!container)return;
+ container.innerHTML=pendingTouristImages.map((im,i)=>`<div class="preview-item"><img src="${escapeHTML(im)}"><button type="button" onclick="removeTouristImage(${i})">×</button>${i===0?'<small style="display:block;font-size:9px;color:var(--blue)">MAIN</small>':""}</div>`).join("");
+}
+function removeTouristImage(i){pendingTouristImages.splice(i,1);renderTouristImagePreviews();}
+
+async function saveTouristForm(event){
+ event.preventDefault();
+ const name=document.getElementById("tpName").value.trim();
+ if(!name){notify("Place name is required.");return;}
+ const old=editingTouristPlaceId?database.touristPlaces.find(p=>p.id===editingTouristPlaceId):null;
+ const previous=old?{...old}:null;
+ const id=editingTouristPlaceId||(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
+ const submitButton=document.querySelector('#touristForm button[type="submit"]');
+ if(submitButton){submitButton.disabled=true;submitButton.textContent="SAVING...";}
+ const images=[...pendingTouristImages];
+ const place={id,name,description:document.getElementById("tpDescription").value.trim(),address:document.getElementById("tpAddress").value.trim(),mapUrl:document.getElementById("tpMap").value.trim(),images,image:images[0]||"",createdAt:old?.createdAt||Date.now()};
+ if(old){const index=database.touristPlaces.findIndex(x=>x.id===editingTouristPlaceId);database.touristPlaces[index]=place;}
+ else database.touristPlaces.push(place);
+ if(!await saveDatabase()){
+  if(old){const index=database.touristPlaces.findIndex(x=>x.id===editingTouristPlaceId);database.touristPlaces[index]=previous;}
+  else database.touristPlaces=database.touristPlaces.filter(x=>x.id!==id);
+  if(submitButton)submitButton.disabled=false;return;
+ }
+ notify(old?"Tourist place updated.":"Tourist place added.");
+ editingTouristPlaceId=null;pendingTouristImages=[];adminTab="touristPlaces";render();
 }
 
 /* WEBSITE SETTINGS */
 function renderSettings(content){
  const s=database.settings;
-
  content.innerHTML=`
- <div class="admin-panel">
-  <h3>WEBSITE CUSTOMIZATION</h3>
-
-  <div class="field"><label>MAIN TITLE</label><input id="sTitle" value="${escapeHTML(s.title)}"></div>
-  <div class="field"><label>SUBTITLE</label><input id="sSubtitle" value="${escapeHTML(s.subtitle)}"></div>
-  <div class="field"><label>HOME BIO</label><textarea id="sBio">${escapeHTML(s.bio)}</textarea></div>
-  <div class="field"><label>ABOUT KELIBIA</label><textarea id="sAbout">${escapeHTML(s.about)}</textarea></div>
-  <div class="field"><label>FOOTER TEXT</label><input id="sFooter" value="${escapeHTML(s.footer)}"></div>
-
-  <div class="field">
-   <label>APPLICATION LOGO</label>
-   <div class="upload-box">
-    ${s.logo?`<img src="${escapeHTML(s.logo)}" style="width:85px;height:85px;object-fit:contain;margin:0 auto 10px">`:"No logo uploaded"}
-    <input type="file" accept="image/*" onchange="uploadSettingImage(this,'logo')">
-    <button type="button" class="action-btn danger" style="margin-top:10px" onclick="removeSettingImage('logo')">REMOVE LOGO</button>
-   </div>
-  </div>
-
-  <div class="field">
-   <label>HOME BACKGROUND IMAGE</label>
-   <div class="upload-box">
-    ${s.hero?`<img src="${escapeHTML(s.hero)}" style="width:100%;height:100px;object-fit:cover;border-radius:8px">`:"No background uploaded"}
-    <input type="file" accept="image/*" onchange="uploadSettingImage(this,'hero')">
-    <button type="button" class="action-btn danger" style="margin-top:10px" onclick="removeSettingImage('hero')">REMOVE BACKGROUND</button>
-   </div>
-  </div>
-
-  <button class="rate-submit" onclick="saveSettings()">SAVE WEBSITE SETTINGS</button>
- </div>
-
- <div class="admin-panel">
-  <h3>SUBSCRIPTION PRICES</h3>
-  <p style="font-size:13px;color:var(--muted);line-height:1.8">
-   SILVER: 15 DT / month.<br>
-   PREMIUM: 25 DT / month.<br>
-   RENTAL LISTING: 15 DT / month.
-  </p>
- </div>
-
- <div class="admin-panel">
-  <h3>IMAGE STORAGE</h3>
-  <p style="font-size:13px;color:var(--muted);line-height:1.8">
-   Images are compressed in your browser and stored directly in Firebase Realtime Database. Firebase Storage is not used. Keep photos small to avoid database size limits.
-  </p>
- </div>
-
- <div class="admin-panel">
-  <h3>ADMIN SECURITY</h3>
-  <p style="font-size:13px;color:var(--muted);line-height:1.8">
-   The dashboard password is configured in this website as <strong>JIJI</strong>.
-  </p>
- </div>
-
- <div class="admin-panel">
-  <h3>DATA MANAGEMENT</h3>
-  <p style="font-size:12px;color:var(--muted);line-height:1.7">Export your data for backup or import a previous backup.</p>
-  <div class="action-row">
-   <button class="action-btn" onclick="exportDatabase()">EXPORT BACKUP</button>
-   <label class="action-btn secondary" style="cursor:pointer">IMPORT BACKUP
-    <input type="file" accept=".json,application/json" style="display:none" onchange="importDatabase(this)">
-   </label>
-  </div>
- </div>`;
+ <div class="admin-panel"><h3>WEBSITE CUSTOMIZATION</h3>
+ <div class="field"><label>MAIN TITLE</label><input id="sTitle" value="${escapeHTML(s.title)}"></div>
+ <div class="field"><label>SUBTITLE</label><input id="sSubtitle" value="${escapeHTML(s.subtitle)}"></div>
+ <div class="field"><label>HOME BIO</label><textarea id="sBio">${escapeHTML(s.bio)}</textarea></div>
+ <div class="field"><label>ABOUT KELIBIA</label><textarea id="sAbout">${escapeHTML(s.about)}</textarea></div>
+ <div class="field"><label>FOOTER TEXT</label><input id="sFooter" value="${escapeHTML(s.footer)}"></div>
+ <div class="field"><label>APPLICATION LOGO</label><div class="upload-box">${s.logo?`<img src="${escapeHTML(s.logo)}" style="width:85px;height:85px;object-fit:contain;margin:0 auto 10px">`:"No logo uploaded"}<input type="file" accept="image/*" onchange="uploadSettingImage(this,'logo')"><button type="button" class="action-btn danger" style="margin-top:10px" onclick="removeSettingImage('logo')">REMOVE LOGO</button></div></div>
+ <div class="field"><label>HOME BACKGROUND IMAGE</label><div class="upload-box">${s.hero?`<img src="${escapeHTML(s.hero)}" style="width:100%;height:100px;object-fit:cover;border-radius:8px">`:"No background uploaded"}<input type="file" accept="image/*" onchange="uploadSettingImage(this,'hero')"><button type="button" class="action-btn danger" style="margin-top:10px" onclick="removeSettingImage('hero')">REMOVE BACKGROUND</button></div></div>
+ <button class="rate-submit" onclick="saveSettings()">SAVE WEBSITE SETTINGS</button></div>
+ <div class="admin-panel"><h3>SUBSCRIPTION PRICES</h3><p style="font-size:13px;color:var(--muted);line-height:1.8">SILVER: 15 DT / month.<br>PREMIUM: 25 DT / month.<br>RENTAL LISTING: 15 DT / month.</p></div>
+ <div class="admin-panel"><h3>IMAGE STORAGE</h3><p style="font-size:13px;color:var(--muted);line-height:1.8">Images are compressed in your browser and stored directly in Firebase Realtime Database. Firebase Storage is not used. Keep photos small to avoid database size limits.</p></div>
+ <div class="admin-panel"><h3>ADMIN SECURITY</h3><p style="font-size:13px;color:var(--muted);line-height:1.8">The dashboard password is configured in this website as <strong>JIJI</strong>.</p></div>
+ <div class="admin-panel"><h3>DATA MANAGEMENT</h3><p style="font-size:12px;color:var(--muted);line-height:1.7">Export your data for backup or import a previous backup.</p><div class="action-row"><button class="action-btn" onclick="exportDatabase()">EXPORT BACKUP</button><label class="action-btn secondary" style="cursor:pointer">IMPORT BACKUP<input type="file" accept=".json,application/json" style="display:none" onchange="importDatabase(this)"></label></div></div>`;
 }
 
 async function uploadSettingImage(input,key){
- const file=input.files[0];
- if(!file)return;
+ const file=input.files[0];if(!file)return;
  if(!file.type.startsWith("image/")){notify("Please choose an image.");return;}
  if(file.size>12*1024*1024){notify("Image must be smaller than 12 MB.");return;}
-
  try{
   notify("Compressing image...");
   const isLogo=key==="logo";
   const compressed=await compressImage(file,isLogo?450:900,.65,isLogo?100000:300000);
-
-  if(compressed.length>(isLogo?180000:450000)){
-   notify("Image is too large after compression. Choose another image.");
-   return;
-  }
-
-  const old=database.settings[key];
-  database.settings[key]=compressed;
-
-  if(!await saveDatabase()){
-   database.settings[key]=old;
-   return;
-  }
-
-  notify("Image saved in Firebase Database.");
-  render();
- }catch(e){
-  console.error(e);
-  notify("Image processing failed: "+e.message);
- }
+  if(compressed.length>(isLogo?180000:450000)){notify("Image is too large after compression. Choose another image.");return;}
+  const old=database.settings[key];database.settings[key]=compressed;
+  if(!await saveDatabase()){database.settings[key]=old;return;}
+  notify("Image saved in Firebase Database.");render();
+ }catch(e){console.error(e);notify("Image processing failed: "+e.message);}
 }
 
 async function removeSettingImage(key){
  if(!confirm("Remove this image?"))return;
-
- const old=database.settings[key];
- database.settings[key]="";
-
- if(!await saveDatabase()){
-  database.settings[key]=old;
-  return;
- }
-
- render();
- notify("Image removed.");
+ const old=database.settings[key];database.settings[key]="";
+ if(!await saveDatabase()){database.settings[key]=old;return;}
+ render();notify("Image removed.");
 }
 
 async function saveSettings(){
  const old={...database.settings};
-
  database.settings.title=document.getElementById("sTitle").value.trim();
  database.settings.subtitle=document.getElementById("sSubtitle").value.trim();
  database.settings.bio=document.getElementById("sBio").value.trim();
  database.settings.about=document.getElementById("sAbout").value.trim();
  database.settings.footer=document.getElementById("sFooter").value.trim();
-
- if(!await saveDatabase()){
-  database.settings=old;
-  return;
- }
-
- notify("Website settings saved.");
- render();
+ if(!await saveDatabase()){database.settings=old;return;}
+ notify("Website settings saved.");render();
 }
 
 /* REVIEWS ADMIN */
 function renderReviewManager(content){
  content.innerHTML=`
- <div class="admin-panel">
-  <h3>COMMUNITY REVIEWS (${database.reviews.length})</h3>
-  ${[...database.reviews].sort((a,b)=>b.date-a.date).map(r=>{
-   const b=database.businesses.find(x=>x.id===r.businessId);
-   return `
-   <div style="padding:14px 0;border-bottom:1px solid var(--line)">
-    <div style="display:flex;justify-content:space-between;gap:8px">
-     <strong style="font-size:13px">${escapeHTML(r.name)}</strong>
-     <span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span>
-    </div>
-    <small style="color:var(--blue)">${escapeHTML(b?.name||"Deleted business")}</small>
-    <p style="font-size:12px;color:var(--muted);margin-top:6px">${escapeHTML(r.text||"No comment")}</p>
-    <div class="action-row">
-     <button class="action-btn danger" onclick="deleteReview('${escapeHTML(r.id)}')">DELETE REVIEW</button>
-    </div>
-   </div>`;
-  }).join("")||"<p style='color:var(--muted)'>No reviews yet.</p>"}
+ <div class="admin-panel"><h3>BUSINESS REVIEWS (${database.reviews.length})</h3>
+ ${[...database.reviews].sort((a,b)=>b.date-a.date).map(r=>{
+  const b=database.businesses.find(x=>x.id===r.businessId);
+  return `<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><strong style="font-size:13px">${escapeHTML(r.name)}</strong><span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span></div><small style="color:var(--blue)">${escapeHTML(b?.name||"Deleted business")}</small><p style="font-size:12px;color:var(--muted);margin-top:6px">${escapeHTML(r.text||"No comment")}</p><div class="action-row"><button class="action-btn danger" onclick="deleteReview('${escapeHTML(r.id)}')">DELETE REVIEW</button></div></div>`;
+ }).join("")||"<p style='color:var(--muted)'>No reviews yet.</p>"}
+ </div>
+ <div class="admin-panel"><h3>TOURIST PLACE REVIEWS (${database.touristReviews.length})</h3>
+ ${[...database.touristReviews].sort((a,b)=>b.date-a.date).map(r=>{
+  const p=database.touristPlaces.find(x=>x.id===r.placeId);
+  return `<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><strong style="font-size:13px">${escapeHTML(r.name)}</strong><span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span></div><small style="color:var(--blue)">${escapeHTML(p?.name||"Deleted place")}</small><p style="font-size:12px;color:var(--muted);margin-top:6px">${escapeHTML(r.text||"No comment")}</p><div class="action-row"><button class="action-btn danger" onclick="deleteTouristReview('${escapeHTML(r.id)}')">DELETE REVIEW</button></div></div>`;
+ }).join("")||"<p style='color:var(--muted)'>No tourist place reviews yet.</p>"}
  </div>`;
 }
 
 async function deleteReview(id){
  if(!confirm("Delete this review?"))return;
+ const old=database.reviews;database.reviews=database.reviews.filter(r=>r.id!==id);
+ if(!await saveDatabase()){database.reviews=old;return;}
+ notify("Review deleted.");render();
+}
 
- const old=database.reviews;
- database.reviews=database.reviews.filter(r=>r.id!==id);
-
- if(!await saveDatabase()){
-  database.reviews=old;
-  return;
- }
-
- notify("Review deleted.");
- render();
+async function deleteTouristReview(id){
+ if(!confirm("Delete this tourist place review?"))return;
+ const old=database.touristReviews;database.touristReviews=database.touristReviews.filter(r=>r.id!==id);
+ if(!await saveDatabase()){database.touristReviews=old;return;}
+ notify("Tourist review deleted.");render();
 }
 
 /* BACKUP / RESTORE */
 function exportDatabase(){
  const blob=new Blob([JSON.stringify(database,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="kelibia-backup-"+new Date().toISOString().slice(0,10)+".json";
- a.click();
- URL.revokeObjectURL(url);
- notify("Backup exported.");
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download="kelibia-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);notify("Backup exported.");
 }
 
 async function importDatabase(input){
- const file=input.files[0];
- if(!file)return;
-
+ const file=input.files[0];if(!file)return;
  const reader=new FileReader();
-
  reader.onload=async()=>{
   try{
    const data=JSON.parse(reader.result);
-
-   if(!Array.isArray(data.businesses)||!data.settings||!Array.isArray(data.reviews)){
-    throw new Error("Invalid backup");
-   }
-
+   if(!Array.isArray(data.businesses)||!data.settings||!Array.isArray(data.reviews))throw new Error("Invalid backup");
    if(!confirm("Importing will replace your current KELIBIA data in Firebase. Continue?"))return;
-
    const old=database;
-
    database={
     businesses:data.businesses,
     rentals:Array.isArray(data.rentals)?data.rentals:[],
+    studentRentals:Array.isArray(data.studentRentals)?data.studentRentals:[],
+    touristPlaces:Array.isArray(data.touristPlaces)?data.touristPlaces:[],
     settings:{...DEFAULT_SETTINGS,...data.settings},
-    reviews:data.reviews
+    reviews:data.reviews,
+    touristReviews:Array.isArray(data.touristReviews)?data.touristReviews:[]
    };
-
-   if(!await saveDatabase()){
-    database=old;
-    return;
-   }
-
-   notify("Backup imported to Firebase successfully.");
-   render();
-
-  }catch(e){
-   notify("Invalid backup file.");
-  }
+   if(!await saveDatabase()){database=old;return;}
+   notify("Backup imported to Firebase successfully.");render();
+  }catch(e){notify("Invalid backup file.");}
  };
-
- reader.readAsText(file);
- input.value="";
+ reader.readAsText(file);input.value="";
 }
 
 /* EXPOSE FUNCTIONS FOR HTML BUTTONS */
 Object.assign(window,{
- goHome,
- openAdmin,
- showAbout,
- closeModal,
- openDirectory,
- updateSearch,
- setCategory,
- openBusiness,
- showImage,
- selectRating,
- submitRating,
- loginAdmin,
- logoutAdmin,
- setAdminTab,
- filterAdminBusinesses,
- editBusiness,
- deleteBusiness,
- handleBusinessImages,
- removePendingImage,
- saveBusinessForm,
- openRentals,
- openRental,
- showRentalImage,
- filterAdminRentals,
- editRental,
- deleteRental,
- handleRentalImages,
- removeRentalImage,
- saveRentalForm,
- openMyDay,
- generateMyDay,
- uploadSettingImage,
- removeSettingImage,
- saveSettings,
- deleteReview,
- exportDatabase,
- importDatabase,
- imageFallback
+ goHome,openAdmin,showAbout,closeModal,openDirectory,updateSearch,setCategory,openBusiness,showImage,
+ selectRating,submitRating,loginAdmin,logoutAdmin,setAdminTab,filterAdminBusinesses,editBusiness,
+ deleteBusiness,handleBusinessImages,removePendingImage,saveBusinessForm,
+ openRentals,openRental,showRentalImage,filterAdminRentals,editRental,deleteRental,handleRentalImages,
+ removeRentalImage,saveRentalForm,
+ openStudentRentals,updateStudentSearch,openStudentRental,showStudentRentalImage,editStudentRental,
+ deleteStudentRental,handleStudentImages,removeStudentImage,saveStudentRentalForm,
+ openTouristPlaces,openTouristPlace,showTouristImage,selectTouristRating,submitTouristRating,
+ editTouristPlace,deleteTouristPlace,handleTouristImages,removeTouristImage,saveTouristForm,
+ uploadSettingImage,removeSettingImage,saveSettings,deleteReview,deleteTouristReview,
+ exportDatabase,importDatabase,generateMyDay,imageFallback
 });
 </script>
 </body>
