@@ -1,1533 +1,817 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1769aa">
-<title>WELCOME TO KELIBIA</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#100e0c">
+<title>توقّف | TAWWAQAF</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
 :root{
---blue:#1769aa;--blue2:#2589d5;--dark:#12365a;--bg:#f3f8fd;
---white:#fff;--text:#18334e;--muted:#8194a8;--line:#e4edf5;
---gold:#d9a52b;--silver:#aeb9c5;--red:#e04444;
---shadow:0 5px 22px rgba(28,83,130,.09)
+ --bg:#100e0c;
+ --panel:#1b1713;
+ --panel2:#241e18;
+ --brown:#9b7049;
+ --gold:#c59a6b;
+ --white:#f5eee5;
+ --muted:#91877d;
+ --red:#e45b55;
+ --green:#71c58c;
+ --border:rgba(255,255,255,.075);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-button,input,textarea,select{font:inherit}
+body{
+ background:var(--bg);color:var(--white);
+ font-family:'Cairo',sans-serif;min-height:100vh;
+ overflow-x:hidden;
+}
+button,input,select{font-family:inherit}
 button{cursor:pointer}
-img{max-width:100%;display:block}
-a{color:var(--blue)}
+#app{max-width:520px;margin:auto;min-height:100vh;position:relative;padding-bottom:90px}
+.screen{display:none;min-height:100vh;padding:30px 22px;animation:appear .35s ease}
+.screen.active{display:flex;flex-direction:column}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.4;transform:scale(.96)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shine{0%{left:-100%}100%{left:150%}}
+.logo{
+ font-size:29px;font-weight:900;letter-spacing:2px;
+ color:var(--gold);text-align:center
+}
+.logo span{color:white}
+.subtitle{color:var(--muted);font-size:12px;text-align:center;margin-top:5px}
+.hero{justify-content:center;align-items:center;text-align:center}
+.hero-icon{
+ width:125px;height:125px;border-radius:38px;
+ background:linear-gradient(145deg,#38291c,#17120e);
+ border:1px solid rgba(197,154,107,.3);
+ display:grid;place-items:center;font-size:55px;
+ box-shadow:0 20px 70px #0008;margin-bottom:35px;
+ animation:float 4s ease-in-out infinite;
+}
+.hero h1{font-size:36px;font-weight:900;margin-bottom:10px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);line-height:2;font-size:14px;max-width:320px}
+.primary{
+ border:none;border-radius:17px;padding:16px 20px;
+ background:linear-gradient(135deg,#c69a6b,#825735);
+ color:#160f09;font-size:16px;font-weight:900;
+ width:100%;box-shadow:0 9px 30px #a5794930;
+ transition:.2s;position:relative;overflow:hidden
+}
+.primary:active,.option:active{transform:scale(.97)}
+.primary:disabled{opacity:.4}
+.secondary{
+ border:1px solid var(--border);background:#ffffff08;
+ color:var(--white);border-radius:15px;padding:14px;width:100%;
+ font-weight:700
+}
+.spacer{flex:1}
+.field{margin:20px 0}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:9px}
+.field input,.field select{
+ width:100%;padding:16px;border:1px solid var(--border);
+ border-radius:15px;background:var(--panel);color:white;
+ font-size:16px;outline:none
+}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.step{font-size:12px;color:var(--muted)}
+.progress{height:4px;background:#ffffff12;border-radius:10px;margin-bottom:28px;overflow:hidden}
+.progress div{height:100%;background:var(--gold);width:0;transition:.3s}
+.question-number{color:var(--gold);font-size:12px;margin-bottom:12px}
+.question-title{font-size:23px;font-weight:900;line-height:1.7;margin-bottom:25px}
+.options{display:flex;flex-direction:column;gap:11px}
+.option{
+ display:flex;align-items:center;gap:13px;text-align:right;
+ border:1px solid var(--border);background:var(--panel);
+ padding:15px;border-radius:15px;color:var(--white);
+ font-size:14px;transition:.2s
+}
+.option .circle{
+ width:20px;height:20px;border:1px solid #766b5d;
+ border-radius:50%;flex-shrink:0
+}
+.option.selected{border-color:var(--gold);background:#b38a5b18}
+.option.selected .circle{background:var(--gold);border:5px solid #513a25}
+.question-footer{margin-top:auto;padding-top:30px;display:flex;gap:10px}
+.question-footer button{flex:1}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.small-logo{font-size:22px;font-weight:900;color:var(--gold)}
+.glass{
+ background:linear-gradient(145deg,#ffffff0b,#ffffff03);
+ border:1px solid var(--border);border-radius:22px;
+ backdrop-filter:blur(15px)
+}
+.fingerprint{
+ width:150px;height:150px;border:1px solid #b78b5c66;
+ border-radius:50%;display:grid;place-items:center;
+ font-size:65px;color:var(--gold);
+ margin:45px auto 25px;position:relative;
+ box-shadow:0 0 50px #bd8b4b18
+}
+.fingerprint:after{
+ content:"";position:absolute;inset:-9px;border:1px dashed #b78b5c66;
+ border-radius:50%;animation:spin 15s linear infinite
+}
+.scanline{
+ position:absolute;left:10%;right:10%;height:2px;
+ background:var(--gold);box-shadow:0 0 15px var(--gold);
+ top:30%;animation:scan 2s ease-in-out infinite alternate
+}
+@keyframes scan{to{top:75%}}
+.scan-info{text-align:center;color:var(--muted);font-size:12px;line-height:2}
+.scan-percent{font-size:43px;color:var(--gold);font-weight:900;text-align:center}
+.scan-log{
+ background:#080706;border-radius:13px;padding:13px;
+ margin-top:25px;height:105px;overflow:hidden;
+ color:#a5b38c;font-size:10px;line-height:2.1;text-align:left;direction:ltr
+}
+.dashboard{padding:20px 17px}
+.dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.avatar{
+ width:43px;height:43px;border-radius:15px;background:#493421;
+ display:grid;place-items:center;color:var(--gold);font-size:20px
+}
+.welcome{font-size:12px;color:var(--muted)}
+.welcome strong{display:block;color:white;font-size:16px}
+.day-card{padding:20px;margin-bottom:16px}
+.day-card .date{font-size:12px;color:var(--muted)}
+.day-card h2{font-size:24px;margin:8px 0}
+.day-card p{font-size:12px;color:var(--muted);line-height:2}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat{padding:15px;border-radius:18px;background:var(--panel);border:1px solid var(--border)}
+.stat .symbol{font-size:19px;margin-bottom:8px}
+.stat .name{font-size:11px;color:var(--muted)}
+.stat .value{font-size:23px;font-weight:900;margin-top:4px}
+.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
+.section-title{font-size:16px;font-weight:900;margin:22px 0 13px}
+.streak{padding:18px;margin-bottom:15px}
+.streak-row{display:flex;justify-content:space-between;align-items:center}
+.streak-number{font-size:32px;font-weight:900;color:var(--gold)}
+.week{display:flex;justify-content:space-between;margin-top:18px}
+.week span{text-align:center;font-size:10px;color:var(--muted)}
+.week i{
+ display:grid;place-items:center;width:30px;height:30px;
+ border-radius:50%;background:#ffffff0c;font-style:normal;margin-bottom:5px
+}
+.week .done{background:#4b704f;color:#d4f3d9}
+.action-card{padding:17px;margin-bottom:12px;display:flex;gap:13px;align-items:center}
+.action-icon{
+ width:44px;height:44px;border-radius:14px;background:#b58a5a20;
+ display:grid;place-items:center;font-size:20px;flex-shrink:0
+}
+.action-card h3{font-size:13px}
+.action-card p{font-size:11px;color:var(--muted);margin-top:4px}
+.action-card button{margin-right:auto;border:0;background:#b58a5a22;color:var(--gold);padding:9px 12px;border-radius:10px;font-size:11px}
+.nav{
+ position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+ width:100%;max-width:520px;display:flex;justify-content:space-around;
+ padding:12px 8px calc(12px + env(safe-area-inset-bottom));
+ background:#17130ff2;backdrop-filter:blur(20px);
+ border-top:1px solid var(--border);z-index:10
+}
+.nav button{background:none;border:0;color:#81766a;font-size:10px;display:flex;flex-direction:column;gap:5px;align-items:center}
+.nav button b{font-size:21px;font-weight:400}
+.nav button.active{color:var(--gold)}
 .hidden{display:none!important}
-button:disabled{opacity:.5;cursor:not-allowed}
-#app{min-height:100vh;padding-bottom:30px}
-.topbar{height:65px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;color:var(--blue);letter-spacing:1px}
-.brand img{width:37px;height:37px;object-fit:contain;border-radius:9px}
-.brand-icon{width:37px;height:37px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;display:grid;place-items:center;font-weight:900}
-.top-actions{display:flex;gap:8px;align-items:center}
-.small-btn{border:0;background:#edf5fc;color:var(--blue);padding:9px 13px;border-radius:10px;font-weight:800;font-size:12px}
-.page{max-width:1100px;margin:auto;padding:20px 16px}
-.hero{min-height:460px;border-radius:25px;overflow:hidden;position:relative;background:linear-gradient(130deg,#0d477b,#2387c9);display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:35px 20px}
-.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,36,69,.25),rgba(5,36,69,.82))}
-.hero-content{position:relative;z-index:2;width:100%}
-.hero-logo{width:90px;height:90px;object-fit:contain;margin:0 auto 22px;border-radius:20px}
-.hero h1{font-size:clamp(30px,7vw,54px);font-weight:950;letter-spacing:1px;line-height:1.15}
-.hero h2{font-size:15px;letter-spacing:5px;margin:13px 0 20px;color:#d6edff}
-.hero p{max-width:540px;margin:auto;color:#e4f3ff;line-height:1.8;font-size:14px}
-.hero-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.primary-btn,.outline-btn{border:0;padding:15px 29px;border-radius:13px;font-weight:900;letter-spacing:1px;transition:.2s}
-.primary-btn{background:white;color:var(--blue)}
-.outline-btn{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.6);color:white}
-.primary-btn:active,.outline-btn:active{transform:scale(.97)}
-.section-title{font-size:23px;font-weight:900;margin:20px 0 5px}
-.section-sub{font-size:13px;color:var(--muted);margin-bottom:19px}
-.bio-box{background:white;padding:22px;border-radius:18px;margin-top:20px;box-shadow:var(--shadow);line-height:1.8;font-size:14px}
-.footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 10px}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 18px;flex-wrap:wrap}
-.search{width:100%;max-width:350px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;outline:none;background:white;color:var(--text)}
-.search:focus,input:focus,textarea:focus,select:focus{border-color:var(--blue)!important}
-.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 13px;scrollbar-width:none}
-.filters::-webkit-scrollbar{display:none}
-.filter{white-space:nowrap;padding:10px 16px;border-radius:30px;border:1px solid var(--line);background:white;color:#657b91;font-size:12px;font-weight:800}
-.filter.active{background:var(--blue);border-color:var(--blue);color:white}
-.nav-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 18px}
-.nav-action{border:0;background:white;color:var(--blue);padding:12px 15px;border-radius:12px;font-weight:900;box-shadow:var(--shadow);font-size:12px}
-.nav-action.active{background:var(--blue);color:white}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.business-card{background:white;border-radius:17px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:.2s;min-width:0;position:relative}
-.business-card:active{transform:scale(.985)}
-.card-image{height:185px;width:100%;object-fit:cover;background:#e8f1f9}
-.card-body{padding:14px}
-.card-name{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card-category{color:var(--muted);font-size:11px;margin-top:5px}
-.stars{color:var(--gold);letter-spacing:1px;font-size:16px;white-space:nowrap}
-.rating-line{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:5px}
-.rating-number{font-weight:900;font-size:13px}
-.count{font-size:10px;color:var(--muted)}
-.empty{text-align:center;padding:65px 20px;background:white;border-radius:17px;color:var(--muted)}
-.empty-icon{font-size:45px;margin-bottom:12px}
-.subscription-badge{position:absolute;right:8px;bottom:8px;z-index:3;padding:5px 8px;border-radius:7px;font-size:9px;font-weight:950;letter-spacing:.5px;box-shadow:0 2px 8px #0002}
-.badge-premium{background:linear-gradient(135deg,#f8dc83,#c28a18);color:#543900}
-.badge-silver{background:linear-gradient(135deg,#f0f3f6,#9ca9b6);color:#344354}
-.offer-badge{position:absolute;top:9px;left:9px;background:#e33e3e;color:white;padding:6px 9px;border-radius:7px;font-size:10px;font-weight:950;z-index:4;letter-spacing:1px}
-.detail-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.back-btn{border:0;background:white;color:var(--blue);padding:11px 15px;border-radius:10px;font-weight:800}
-.detail-cover{width:100%;height:340px;object-fit:cover;border-radius:20px;background:#e8f1f9}
-.gallery{display:flex;gap:10px;overflow-x:auto;margin:12px 0 22px;padding-bottom:5px}
-.gallery img{width:105px;height:82px;object-fit:cover;border-radius:11px;cursor:pointer;flex-shrink:0}
-.detail-name{font-size:29px;font-weight:950;margin:10px 0}
-.detail-category{color:var(--muted);font-size:13px}
-.detail-rating{display:flex;align-items:center;gap:10px;margin:16px 0}
-.detail-section{background:white;padding:20px;border-radius:17px;margin:13px 0;box-shadow:var(--shadow)}
-.detail-section h3{font-size:16px;margin-bottom:12px}
-.detail-section p{font-size:14px;line-height:1.8;color:#60768c;white-space:pre-wrap}
-.info-row{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.6;margin:8px 0}
-.contact-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.contact-link{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;background:#edf5fc;border-radius:10px;color:var(--blue);font-size:12px;font-weight:900;text-decoration:none}
-.contact-link.whatsapp{background:#e9f8ef;color:#16834a}
-.contact-link.instagram{background:#fff0f6;color:#c13584}
-.offer-panel{border:1px solid #ffd4d4;background:#fff8f8}
-.offer-title{display:inline-block;background:#e33e3e;color:white;padding:6px 12px;border-radius:7px;font-weight:950;font-size:12px;margin-bottom:12px}
-.offer-image{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin:10px 0}
-.rate-stars{display:flex;gap:8px;margin:15px 0}
-.rate-star{font-size:35px;color:#d8e0e9;background:none;border:0;padding:0}
-.rate-star.active{color:var(--gold)}
-.rate-submit{width:100%;padding:14px;background:var(--blue);color:white;border:0;border-radius:12px;font-weight:900}
-.admin-login{max-width:420px;margin:60px auto;background:white;padding:27px;border-radius:20px;box-shadow:var(--shadow)}
-.admin-login h2{text-align:center;margin-bottom:20px}
-.field{margin:13px 0}
-.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px;color:#55718b}
-.field input,.field textarea,.field select{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:white;outline:none;color:var(--text);font-size:14px}
-.field textarea{min-height:100px;resize:vertical}
-.admin-tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0}
-.admin-tab{border:0;background:white;color:#637b93;padding:11px 15px;border-radius:10px;white-space:nowrap;font-weight:800;font-size:12px}
-.admin-tab.active{background:var(--blue);color:white}
-.admin-panel{background:white;padding:20px;border-radius:17px;box-shadow:var(--shadow);margin-bottom:15px}
-.admin-panel h3{margin-bottom:15px}
-.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
-.stat{padding:16px 10px;background:#eef6fd;border-radius:13px;text-align:center}
-.stat strong{display:block;font-size:24px;color:var(--blue)}
-.stat span{font-size:10px;color:#71869a}
-.action-btn{border:0;padding:10px 13px;border-radius:9px;background:var(--blue);color:white;font-size:12px;font-weight:800}
-.action-btn.secondary{background:#edf4fa;color:var(--blue)}
-.action-btn.danger{background:#fff0f0;color:#d34444}
-.action-btn.success{background:#e9f8ef;color:#20834b}
-.action-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.business-admin-row{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
-.business-admin-row img{width:62px;height:55px;object-fit:cover;border-radius:9px}
-.business-admin-info{flex:1;min-width:0}
-.business-admin-info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
-.business-admin-info small{color:var(--muted);font-size:10px}
-.upload-box{border:2px dashed #c8dceb;padding:17px;border-radius:12px;text-align:center;background:#f7fbff}
-.upload-box input{max-width:100%;margin-top:10px}
-.preview-images{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.preview-item{position:relative}
-.preview-item img{width:75px;height:65px;object-fit:cover;border-radius:8px}
-.preview-item button{position:absolute;top:-7px;right:-7px;border:0;background:#d83c3c;color:white;width:22px;height:22px;border-radius:50%}
-.modal{position:fixed;inset:0;background:rgba(5,24,43,.6);z-index:100;display:flex;align-items:center;justify-content:center;padding:15px}
-.modal-box{background:white;width:100%;max-width:650px;max-height:90vh;overflow:auto;border-radius:19px;padding:22px}
-.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.close-btn{border:0;background:#eef4f9;color:var(--blue);width:33px;height:33px;border-radius:50%;font-size:20px}
-.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#173d60;color:white;padding:13px 20px;border-radius:12px;z-index:200;font-size:13px;box-shadow:var(--shadow);max-width:90%;text-align:center}
-.connection-status{font-size:10px;color:#20834b;font-weight:800;margin-left:5px}
-.day-option{display:flex;align-items:center;gap:10px;padding:13px;background:#f3f8fd;border-radius:12px;margin:8px 0}
-.day-option input{width:18px;height:18px;accent-color:var(--blue)}
-.day-result{padding:14px;border:1px solid var(--line);border-radius:13px;margin:10px 0;display:flex;gap:12px;align-items:center;background:white}
-.day-result img{width:75px;height:70px;object-fit:cover;border-radius:10px}
-.rental-price{font-size:18px;font-weight:950;color:var(--blue);margin-top:8px}
-.rental-meta{font-size:11px;color:var(--muted);margin-top:5px}
-.student-search-box{background:white;padding:20px;border-radius:17px;box-shadow:var(--shadow);margin:15px 0}
-.student-result{background:white;border-radius:15px;overflow:hidden;box-shadow:var(--shadow);margin:12px 0;display:flex;gap:12px;padding:12px;align-items:center}
-.student-result img{width:105px;height:95px;object-fit:cover;border-radius:11px}
-.student-result-info{flex:1;min-width:0}
-.student-result-info strong{font-size:14px}
-.student-result-info p{font-size:11px;color:var(--muted);margin-top:5px}
-.place-card{background:white;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);margin:12px 0}
-.place-card img{width:100%;height:190px;object-fit:cover}
-.place-card-body{padding:15px}
-@media(max-width:750px){
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.card-image{height:145px}.card-body{padding:11px}.card-name{font-size:14px}
-.admin-stats{grid-template-columns:repeat(2,1fr)}
-.hero{min-height:420px}.detail-cover{height:260px}
+.modal{
+ position:fixed;inset:0;background:#000b;z-index:30;
+ display:none;align-items:center;justify-content:center;padding:20px
 }
-@media(max-width:390px){
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card-image{height:125px}.stars{font-size:13px}
-.topbar{padding:0 10px}.top-actions{gap:5px}.small-btn{padding:8px 9px;font-size:10px}
-.student-result img{width:85px;height:85px}
+.modal.show{display:flex}
+.modal-content{background:#201a14;border:1px solid var(--border);padding:25px;border-radius:24px;width:100%;max-width:400px}
+.modal-content h2{margin-bottom:12px}
+.modal-content p{color:var(--muted);font-size:13px;line-height:2;margin-bottom:18px}
+.toast{
+ position:fixed;bottom:100px;left:50%;transform:translateX(-50%);
+ background:#30271e;border:1px solid #b58a5a55;color:white;
+ padding:12px 20px;border-radius:13px;font-size:12px;
+ z-index:50;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap
 }
+.toast.show{opacity:1}
+.chart{height:90px;display:flex;align-items:end;gap:8px;margin-top:15px}
+.chart div{flex:1;background:linear-gradient(#bd9568,#67452b);border-radius:6px 6px 2px 2px;min-height:5px}
+.history-item{padding:15px;border-bottom:1px solid var(--border);font-size:12px;display:flex;justify-content:space-between}
 </style>
 </head>
-
 <body>
 <div id="app">
-<header class="topbar">
- <div class="brand" id="brand"><div class="brand-icon">K</div><span>KELIBIA</span></div>
- <div class="top-actions">
-  <span id="connectionStatus" class="connection-status">CONNECTING</span>
-  <button class="small-btn" onclick="goHome()">HOME</button>
-  <button class="small-btn" onclick="openAdmin()">ADMIN</button>
+
+<!-- البداية -->
+<section id="welcome" class="screen active hero">
+ <div class="logo">TA<span>WWAQAF</span></div>
+ <div class="subtitle">رحلتك نحو نسخة أفضل منك</div>
+ <div class="spacer"></div>
+ <div class="hero-icon">✦</div>
+ <h1>مرحباً بك في <span>توقّف</span></h1>
+ <p>كل عادة تستطيع تغييرها، وكل يوم فرصة جديدة لتستعيد السيطرة على حياتك.</p>
+ <div class="spacer"></div>
+ <button class="primary" onclick="go('nameScreen')">ابدأ رحلتك ←</button>
+ <p style="margin-top:20px;font-size:10px">خصوصيتك أولويتنا · بياناتك محفوظة على جهازك</p>
+</section>
+
+<!-- الاسم -->
+<section id="nameScreen" class="screen">
+ <div class="topline"><span class="small-logo">TAWWAQAF</span><span class="step">01 / 04</span></div>
+ <div class="section-title">لنبدأ بالتعارف 🤝</div>
+ <h2 style="font-size:25px;line-height:1.7">ما الاسم الذي تحب أن نناديك به؟</h2>
+ <p style="color:var(--muted);font-size:12px;margin-top:10px">سنستخدم اسمك أثناء رحلتك لتحفيزك.</p>
+ <div class="field"><label>اسمك</label><input id="userName" placeholder="اكتب اسمك هنا..." maxlength="30"></div>
+ <div class="spacer"></div>
+ <button class="primary" onclick="saveName()">التالي</button>
+</section>
+
+<!-- المعلومات -->
+<section id="profileScreen" class="screen">
+ <div class="topline"><span class="small-logo">TAWWAQAF</span><span class="step">02 / 04</span></div>
+ <h2 style="font-size:25px">أخبرنا قليلاً عنك</h2>
+ <div class="field">
+  <label>الجنس</label>
+  <select id="gender"><option value="">اختر</option><option>ذكر</option><option>أنثى</option><option>أفضل عدم الإجابة</option></select>
  </div>
-</header>
-<main class="page" id="main"><div class="empty"><div class="empty-icon">🌊</div><strong>CONNECTING TO KELIBIA...</strong></div></main>
-<footer class="footer" id="footer">DISCOVER • EXPLORE • LOVE KELIBIA</footer>
+ <div class="field">
+  <label>العمر</label>
+  <input id="age" type="number" min="10" max="85" placeholder="من 10 إلى 85">
+ </div>
+ <div class="spacer"></div>
+ <button class="primary" onclick="saveProfile()">التالي</button>
+</section>
+
+<!-- اختيار العادة -->
+<section id="habitScreen" class="screen">
+ <div class="topline"><span class="small-logo">TAWWAQAF</span><span class="step">03 / 04</span></div>
+ <h2 style="font-size:25px;line-height:1.7">حسناً <span class="gold" id="habitName"></span>، ما الذي تريد التخلص منه؟</h2>
+ <p style="color:var(--muted);font-size:12px;margin:12px 0 25px">اختر هدفك لنخصص لك تجربة تناسب حالتك.</p>
+ <div class="options">
+  <button class="option" onclick="chooseHabit('masturbation',this)"><span class="circle"></span><span>🚫 العادة السرية</span></button>
+  <button class="option" onclick="chooseHabit('smoking',this)"><span class="circle"></span><span>🚭 التدخين</span></button>
+  <button class="option" onclick="chooseHabit('both',this)"><span class="circle"></span><span>🔥 الاثنان معاً</span></button>
+ </div>
+ <div class="spacer"></div>
+ <button class="primary" id="habitNext" disabled onclick="startQuestions()">متابعة</button>
+</section>
+
+<!-- الأسئلة -->
+<section id="quizScreen" class="screen">
+ <div class="topline"><span class="small-logo">TAWWAQAF</span><span class="step" id="quizStep">01 / 20</span></div>
+ <div class="progress"><div id="quizProgress"></div></div>
+ <div class="question-number" id="qNumber">السؤال 01</div>
+ <h2 class="question-title" id="qTitle"></h2>
+ <div class="options" id="qOptions"></div>
+ <div class="question-footer">
+  <button class="secondary" onclick="previousQuestion()">السابق</button>
+  <button class="primary" id="nextQuestion" onclick="nextQuestion()">التالي</button>
+ </div>
+</section>
+
+<!-- الخسائر -->
+<section id="lossScreen" class="screen">
+ <div class="topline"><span class="small-logo">TAWWAQAF</span><span class="step">تحليل إضافي</span></div>
+ <div class="progress"><div id="lossProgress"></div></div>
+ <div class="question-number" id="lossNumber">01 / 05</div>
+ <h2 class="question-title" id="lossTitle"></h2>
+ <div class="options" id="lossOptions"></div>
+ <div class="question-footer">
+  <button class="secondary" onclick="previousLoss()">السابق</button>
+  <button class="primary" onclick="nextLoss()">التالي</button>
+ </div>
+</section>
+
+<!-- البصمة -->
+<section id="fingerScreen" class="screen">
+ <div class="logo" style="margin-top:35px">TA<span>WWAQAF</span></div>
+ <div class="fingerprint" id="finger">♧<div class="scanline"></div></div>
+ <h2 style="text-align:center;font-size:21px">بصمتك، بداية جديدة</h2>
+ <p class="scan-info" id="scanText" style="margin-top:12px">ضع إصبعك على الشاشة لتأكيد التزامك</p>
+ <div class="scan-percent" id="scanPercent">0%</div>
+ <div class="progress"><div id="scanProgress"></div></div>
+ <div class="scan-log" id="scanLog">INITIALIZING SYSTEM...<br>WAITING FOR USER INPUT...</div>
+ <div class="spacer"></div>
+ <button class="primary" id="scanButton" onclick="startScan()">ابدأ التحقق</button>
+ <p style="text-align:center;color:var(--muted);font-size:10px;margin-top:12px">هذا تفاعل رمزي وليس فحصاً بيومترياً حقيقياً.</p>
+</section>
+
+<!-- لوحة التحكم -->
+<section id="dashboard" class="screen dashboard">
+ <div class="dash-header">
+  <div><div class="welcome">أهلاً بعودتك</div><strong id="dashName" style="font-size:20px"></strong></div>
+  <div class="avatar">✦</div>
+ </div>
+ <div class="day-card glass">
+  <div class="date" id="todayDate"></div>
+  <h2>أنت قادر على التغيير.</h2>
+  <p id="dailyMessage">كل يوم دون عادتك هو خطوة نحو حياة أفضل.</p>
+ </div>
+ <div class="stats">
+  <div class="stat"><div class="symbol red">↘</div><div class="name">إجمالي خسائرك السابقة</div><div class="value red" id="lossMoney">0 DT</div></div>
+  <div class="stat"><div class="symbol green">↗</div><div class="name">أموالك التي وفرتها</div><div class="value green" id="savedMoney">0 DT</div></div>
+  <div class="stat"><div class="symbol">♥</div><div class="name">نقاط صحتك التقديرية</div><div class="value green" id="healthPoints">0</div></div>
+  <div class="stat"><div class="symbol">🧠</div><div class="name">وعي عقلك</div><div class="value gold" id="mindPoints">0</div></div>
+  <div class="stat"><div class="symbol">✧</div><div class="name">نقاط حسنات تحفيزية</div><div class="value gold" id="goodPoints">0</div></div>
+  <div class="stat"><div class="symbol">🔥</div><div class="name">سلسلة الالتزام</div><div class="value gold" id="streakNumber">0 يوم</div></div>
+ </div>
+ <div class="section-title">رحلتك هذا الأسبوع</div>
+ <div class="streak glass">
+  <div class="streak-row"><div><span style="font-size:12px;color:var(--muted)">أيام الالتزام</span><div class="streak-number" id="streakBig">0</div></div><div style="font-size:35px">🔥</div></div>
+  <div class="week" id="weekDays"></div>
+ </div>
+ <div class="section-title">مهمتك اليوم 🎯</div>
+ <div class="action-card glass">
+  <div class="action-icon">🧩</div>
+  <div><h3>اختبار الوعي اليومي</h3><p>اختبر معرفتك وتقدمك اليوم.</p></div>
+  <button onclick="dailyTest()">ابدأ</button>
+ </div>
+ <div class="action-card glass">
+  <div class="action-icon">🏆</div>
+  <div><h3>تحدي اليوم</h3><p>تحدّ نفسك بخطوة إيجابية.</p></div>
+  <button onclick="dailyChallenge()">ابدأ</button>
+ </div>
+ <div class="section-title">تحديث حالتك</div>
+ <div class="action-card glass">
+  <div class="action-icon">📋</div>
+  <div><h3>تسجيل يومك</h3><p>هل حافظت على هدفك اليوم؟</p></div>
+  <button onclick="showModal('checkinModal')">تسجيل</button>
+ </div>
+</section>
+
+<!-- الإحصائيات -->
+<section id="statsScreen" class="screen">
+ <div class="header"><span class="small-logo">إحصائياتي</span><span>📊</span></div>
+ <div class="section-title">تطورك المالي</div>
+ <div class="day-card glass">
+  <div class="name">إجمالي الأموال المدخرة</div>
+  <div class="value green" style="font-size:35px" id="statsMoney">0 DT</div>
+  <p>تقدير بناءً على المبالغ التي أدخلتها في البداية.</p>
+ </div>
+ <div class="section-title">تقدمك الصحي</div>
+ <div class="stats">
+  <div class="stat"><div class="name">الصحة</div><div class="value green" id="statsHealth">0</div></div>
+  <div class="stat"><div class="name">الوعي</div><div class="value gold" id="statsMind">0</div></div>
+ </div>
+ <div class="section-title">سجل الأيام</div>
+ <div class="glass" id="historyList"></div>
+ <div class="section-title">ملاحظة</div>
+ <p style="font-size:12px;color:var(--muted);line-height:2">النقاط المعروضة مؤشرات تحفيزية وليست قياسات طبية أو دينية. التعافي يختلف من شخص لآخر، والتقدم لا يُقاس بالأرقام وحدها.</p>
+</section>
+
+<!-- الملف الشخصي -->
+<section id="profilePage" class="screen">
+ <div class="header"><span class="small-logo">حسابي</span><span>⚙️</span></div>
+ <div class="day-card glass" style="text-align:center">
+  <div class="avatar" style="margin:auto;width:65px;height:65px;font-size:30px">✦</div>
+  <h2 id="profileName" style="margin-top:12px"></h2>
+  <p id="profileInfo"></p>
+ </div>
+ <div class="section-title">إعدادات الرحلة</div>
+ <button class="secondary" style="margin-bottom:10px" onclick="showModal('priceModal')">💰 تعديل تكلفة العادة اليومية</button>
+ <button class="secondary" style="margin-bottom:10px" onclick="showModal('resetModal')">🔄 إعادة ضبط الرحلة</button>
+ <div class="section-title">عن توقّف</div>
+ <p style="font-size:12px;color:var(--muted);line-height:2">توقّف هو تطبيق تحفيزي لمساعدتك على فهم عاداتك ومتابعة التقدم اليومي، وليس بديلاً عن الرعاية الطبية أو النفسية.</p>
+</section>
+
+<!-- النوافذ -->
+<div class="modal" id="checkinModal">
+ <div class="modal-content">
+  <h2>كيف كان يومك؟</h2>
+  <p>كن صادقاً مع نفسك. لا يوجد حكم عليك، كل تسجيل يساعدك على فهم رحلتك.</p>
+  <button class="primary" style="margin-bottom:10px" onclick="checkin(true)">✅ حافظت على هدفي</button>
+  <button class="secondary" onclick="checkin(false)">لم أتمكن اليوم</button>
+  <button class="secondary" style="margin-top:10px" onclick="closeModals()">إلغاء</button>
+ </div>
 </div>
-<div id="modal" class="hidden"></div>
-<div id="toast" class="toast hidden"></div>
 
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import {getDatabase,ref,onValue,set} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+<div class="modal" id="priceModal">
+ <div class="modal-content">
+  <h2>تكلفة العادة</h2>
+  <p>أدخل المبلغ الذي كنت تنفقه يومياً بالدينار التونسي.</p>
+  <div class="field"><input id="newCost" type="number" min="0" step=".1" placeholder="مثال: 2.5"></div>
+  <button class="primary" onclick="updateCost()">حفظ</button>
+  <button class="secondary" style="margin-top:10px" onclick="closeModals()">إلغاء</button>
+ </div>
+</div>
 
-"use strict";
+<div class="modal" id="resetModal">
+ <div class="modal-content">
+  <h2>إعادة ضبط الرحلة؟</h2>
+  <p>سيتم حذف بيانات الرحلة المحلية والعودة إلى البداية.</p>
+  <button class="primary" onclick="resetApp()">تأكيد الحذف</button>
+  <button class="secondary" style="margin-top:10px" onclick="closeModals()">إلغاء</button>
+ </div>
+</div>
 
-const firebaseConfig={
- apiKey:"AIzaSyBg7mf9-RghLNKwspal_2d9jKHG4VMHy-w",
- authDomain:"vyro-7d190.firebaseapp.com",
- databaseURL:"https://vyro-7d190-default-rtdb.europe-west1.firebasedatabase.app",
- projectId:"vyro-7d190",
- storageBucket:"vyro-7d190.firebasestorage.app",
- messagingSenderId:"377590792321",
- appId:"1:377590792321:web:f15a244aa0db16a7884d80",
- measurementId:"G-QSB0BL3ECE"
+<div class="modal" id="testModal">
+ <div class="modal-content">
+  <h2 id="testTitle">اختبار اليوم</h2>
+  <p id="testQuestion"></p>
+  <div class="options" id="testOptions"></div>
+  <p id="testResult" style="margin-top:15px"></p>
+  <button class="primary" onclick="closeModals()">إغلاق</button>
+ </div>
+</div>
+
+<nav class="nav hidden" id="nav">
+ <button class="active" onclick="showPage('dashboard',this)"><b>⌂</b>الرئيسية</button>
+ <button onclick="showPage('statsScreen',this)"><b>◷</b>الإحصائيات</button>
+ <button onclick="showPage('profilePage',this)"><b>♙</b>حسابي</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const STORAGE='tawwaqaf_app_v1';
+
+let data={
+ name:'',gender:'',age:0,habit:'',
+ answers:[],lossAnswers:[],
+ cost:0,lossMoney:0,days:0,streak:0,
+ health:0,mind:0,good:0,saved:0,
+ history:[],lastDate:'',started:false
 };
 
-const app=initializeApp(firebaseConfig);
-const db=getDatabase(app);
-const DB_PATH="kelibia";
-const ADMIN_PASSWORD="JIJI";
-
-const DEFAULT_SETTINGS={
- title:"WELCOME TO KELIBIA",
- subtitle:"DISCOVER • EXPLORE • RATE",
- bio:"Discover the beauty of Kelibia. Explore restaurants, cafes, clothing stores and the best local businesses in our city.",
- about:"Kelibia is a beautiful coastal city in Tunisia, famous for its beaches, its historic fortress, its fishing harbor and its Mediterranean lifestyle. Welcome to our city!",
- logo:"",
- hero:"",
- footer:"DISCOVER • EXPLORE • LOVE KELIBIA"
-};
-
-let database={
- businesses:[],
- rentals:[],
- studentRentals:[],
- touristPlaces:[],
- settings:{...DEFAULT_SETTINGS},
- reviews:[],
- touristReviews:[]
-};
-
-let currentPage="home";
-let currentCategory="ALL";
-let searchText="";
-let selectedBusiness=null;
-let selectedRental=null;
-let selectedStudentRental=null;
-let selectedTouristPlace=null;
-let selectedRating=0;
-let selectedTouristRating=0;
-let editingId=null;
-let editingRentalId=null;
-let editingStudentRentalId=null;
-let editingTouristPlaceId=null;
-let pendingImages=[];
-let pendingRentalImages=[];
-let pendingStudentImages=[];
-let pendingTouristImages=[];
-let studentSearch={name:"",budget:"",people:"ANY"};
-let adminTab="dashboard";
-let isAdmin=false;
-let toastTimer=null;
-
-function normalizeArray(value){
- if(Array.isArray(value))return value;
- if(value&&typeof value==="object")return Object.values(value);
- return [];
+function save(){
+ localStorage.setItem(STORAGE,JSON.stringify(data));
 }
-
-function normalizeDatabase(value){
- const data=value||{};
- return {
-  businesses:normalizeArray(data.businesses).map(b=>({
-   ...b,
-   subscription:b.subscription==="PREMIUM"?"PREMIUM":"SILVER",
-   images:normalizeArray(b.images),
-   offer:b.offer||{}
-  })),
-  rentals:normalizeArray(data.rentals),
-  studentRentals:normalizeArray(data.studentRentals),
-  touristPlaces:normalizeArray(data.touristPlaces),
-  settings:{...DEFAULT_SETTINGS,...(data.settings||{})},
-  reviews:normalizeArray(data.reviews),
-  touristReviews:normalizeArray(data.touristReviews)
- };
+function load(){
+ try{
+  const saved=localStorage.getItem(STORAGE);
+  if(saved){
+   data={...data,...JSON.parse(saved)};
+   if(data.started)openDashboard();
+  }
+ }catch(e){}
 }
-
-function setConnectionStatus(text,ok=false){
- const el=document.getElementById("connectionStatus");
- if(el){el.textContent=text;el.style.color=ok?"#20834b":"#d34444";}
+function go(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ $(id).classList.add('active');
 }
-
-onValue(ref(db,DB_PATH),snapshot=>{
- database=normalizeDatabase(snapshot.val());
- setConnectionStatus("LIVE SYNC",true);
- render();
-},error=>{
- console.error(error);
- setConnectionStatus("DATABASE ERROR");
- notify("Firebase connection failed: "+error.message);
+function toast(message){
+ const t=$('toast');t.textContent=message;t.classList.add('show');
+ setTimeout(()=>t.classList.remove('show'),2500);
+}
+function sound(freq=550,duration=.07){
+ try{
+  const ctx=new(window.AudioContext||window.webkitAudioContext)();
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.frequency.value=freq;osc.type='sine';
+  gain.gain.value=.035;
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start();osc.stop(ctx.currentTime+duration);
+ }catch(e){}
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('button'))sound();
 });
 
-async function saveDatabase(){
- try{
-  const clean={
-   businesses:database.businesses,
-   rentals:database.rentals,
-   studentRentals:database.studentRentals,
-   touristPlaces:database.touristPlaces,
-   settings:database.settings,
-   reviews:database.reviews,
-   touristReviews:database.touristReviews
+function saveName(){
+ const name=$('userName').value.trim();
+ if(name.length<2)return toast('اكتب اسماً صحيحاً');
+ data.name=name;
+ $('habitName').textContent=name;
+ save();go('profileScreen');
+}
+function saveProfile(){
+ const gender=$('gender').value,age=Number($('age').value);
+ if(!gender)return toast('اختر الجنس');
+ if(age<10||age>85)return toast('العمر يجب أن يكون بين 10 و85');
+ data.gender=gender;data.age=age;save();go('habitScreen');
+}
+function chooseHabit(h,el){
+ data.habit=h;
+ document.querySelectorAll('#habitScreen .option').forEach(x=>x.classList.remove('selected'));
+ el.classList.add('selected');
+ $('habitNext').disabled=false;
+}
+
+const questionBank={
+ smoking:[
+ ['كم سيجارة تدخن عادة في اليوم؟',['لا أدخن يومياً','1 إلى 5','6 إلى 10','11 إلى 20','أكثر من 20']],
+ ['متى تدخن أول سيجارة؟',['لا أدخن','بعد الاستيقاظ بساعات','خلال أول ساعة','خلال أول 30 دقيقة','فور الاستيقاظ']],
+ ['منذ متى بدأت التدخين؟',['أقل من شهر','من شهر إلى 6 أشهر','من 6 أشهر إلى سنة','من سنة إلى 5 سنوات','أكثر من 5 سنوات']],
+ ['هل تشعر برغبة قوية في التدخين؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
+ ['هل تدخن عندما تكون متوتراً؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
+ ['هل حاولت الإقلاع سابقاً؟',['لم أحاول','مرة واحدة','مرتين','3 إلى 5 مرات','مرات عديدة']],
+ ['ما الذي يدفعك للتدخين غالباً؟',['الفضول','الأصدقاء','التوتر','الملل','أسباب متعددة']],
+ ['هل تدخن وحدك؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
+ ['هل يؤثر التدخين على نشاطك؟',['لا ألاحظ','بشكل بسيط','بشكل متوسط','بشكل واضح','بشكل كبير']],
+ ['هل تفكر في السيجارة خلال اليوم؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
+ ['هل تستطيع قضاء يوم دون تدخين؟',['بسهولة','مع صعوبة بسيطة','بصعوبة متوسطة','بصعوبة كبيرة','لا أستطيع حالياً']],
+ ['هل تدخن رغم عدم رغبتك؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
+ ['هل يؤثر أصدقاؤك على تدخينك؟',['أبداً','قليلاً','أحياناً','غالباً','كثيراً']],
+ ['هل تشعر بالندم بعد التدخين؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
+ ['هل حاولت تقليل عدد السجائر؟',['لم أحاول','نجحت بسهولة','نجحت مؤقتاً','حاولت وفشلت','أحاول حالياً']],
+ ['هل تدخن في أوقات ثابتة؟',['لا','نادراً','أحياناً','غالباً','دائماً']],
+ ['هل تلاحظ تغيراً في التنفس؟',['لا','نادراً','أحياناً','غالباً','بشكل مستمر']],
+ ['ما مدى استعدادك للإقلاع؟',['غير مستعد','قليل','متوسط','مستعد','مستعد جداً']],
+ ['ما أكثر ما تخشاه عند الإقلاع؟',['التوتر','الملل','الاشتياق','ضغط الأصدقاء','لا أخاف شيئاً']],
+ ['ما هدفك الأساسي؟',['الصحة','توفير المال','الرياضة والنشاط','العائلة والمستقبل','كل ما سبق']]
+ ],
+ masturbation:[
+ ['كم مرة تمارس هذه العادة عادة؟',['أقل من مرة أسبوعياً','1 إلى 2 أسبوعياً','3 إلى 4 أسبوعياً','مرة يومياً','أكثر من مرة يومياً']],
+ ['منذ متى أصبحت هذه العادة متكررة؟',['أقل من شهر','من شهر إلى 6 أشهر','6 أشهر إلى سنة','من سنة إلى 3 سنوات','أكثر من 3 سنوات']],
+ ['في أي وقت تزداد الرغبة؟',['الصباح','بعد الظهر','المساء','قبل النوم','أوقات مختلفة']],
+ ['ما أكثر محفز يؤثر عليك؟',['الملل','التوتر','الوحدة','المحتوى المثير','أكثر من عامل']],
+ ['هل تؤثر على نومك؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
+ ['هل تؤثر على دراستك أو عملك؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
+ ['هل حاولت التقليل منها؟',['لم أحاول','مرة واحدة','مرتين','عدة مرات','أحاول حالياً']],
+ ['كيف تشعر بعدها عادة؟',['عادي','بالراحة','بالندم','بالتعب','بمشاعر مختلفة']],
+ ['هل تستخدم الهاتف عند ممارسة العادة؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
+ ['هل تجد صعوبة في التحكم بالرغبة؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
+ ['هل تستعملها للهروب من التوتر؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
+ ['هل تؤثر على وقتك؟',['لا','قليلاً','بشكل متوسط','بشكل واضح','بشكل كبير']],
+ ['هل تشعر بالعزلة بسببها؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
+ ['هل تستطيع تغيير روتينك عند ظهور الرغبة؟',['بسهولة','غالباً','أحياناً','بصعوبة','لا أستطيع حالياً']],
+ ['ما أكثر وقت يصعب عليك فيه التحكم؟',['عندما أكون وحدي','قبل النوم','عند استخدام الهاتف','عند التوتر','لا يوجد وقت محدد']],
+ ['هل تلاحظ ارتباطها بالملل؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
+ ['هل تشعر أنها أصبحت خارج سيطرتك؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
+ ['ما مدى استعدادك للتغيير؟',['غير مستعد','قليل','متوسط','مستعد','مستعد جداً']],
+ ['ما أكثر شيء تريد استعادته؟',['الوقت','التركيز','الثقة بالنفس','التحكم','كل ما سبق']],
+ ['ما هدفك الأساسي؟',['تحسين روتيني','زيادة التركيز','التحكم في سلوكي','الالتزام بقيمي','كل ما سبق']]
+ ]
+};
+
+let questions=[],qIndex=0,lossIndex=0;
+function startQuestions(){
+ const s=questionBank.smoking,m=questionBank.masturbation;
+ if(data.habit==='smoking')questions=s;
+ else if(data.habit==='masturbation')questions=m;
+ else questions=s.map((q,i)=>i%2===0?q:m[i]);
+ qIndex=0;data.answers=[];
+ showQuestion();go('quizScreen');
+}
+function showQuestion(){
+ const q=questions[qIndex];
+ $('qNumber').textContent='السؤال '+String(qIndex+1).padStart(2,'0');
+ $('quizStep').textContent=String(qIndex+1).padStart(2,'0')+' / 20';
+ $('quizProgress').style.width=((qIndex+1)/20*100)+'%';
+ $('qTitle').textContent=q[0];
+ $('qOptions').innerHTML='';
+ q[1].forEach((opt,i)=>{
+  const b=document.createElement('button');
+  b.className='option'+(data.answers[qIndex]===i?' selected':'');
+  b.innerHTML='<span class="circle"></span><span></span>';
+  b.children[1].textContent=opt;
+  b.onclick=()=>{
+   data.answers[qIndex]=i;
+   document.querySelectorAll('#qOptions .option').forEach(x=>x.classList.remove('selected'));
+   b.classList.add('selected');
+   $('nextQuestion').disabled=false;
   };
-  await set(ref(db,DB_PATH),clean);
-  return true;
- }catch(error){
-  console.error("Firebase save error:",error);
-  notify("Firebase save failed: "+error.message);
-  return false;
- }
-}
-
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function notify(message){
- const el=document.getElementById("toast");
- el.textContent=message;
- el.classList.remove("hidden");
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>el.classList.add("hidden"),3500);
-}
-
-function imageFallback(){
- return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(
- '<svg xmlns="http://www.w3.org/2000/svg" width="700" height="400"><rect width="100%" height="100%" fill="#e5f1fa"/><text x="50%" y="48%" text-anchor="middle" font-size="42" fill="#1769aa" font-family="Arial" font-weight="bold">KELIBIA</text><text x="50%" y="62%" text-anchor="middle" font-size="17" fill="#6486a4" font-family="Arial">DISCOVER YOUR CITY</text></svg>'
- );
-}
-
-function getImage(b,index=0){
- return b.images?.[index]||b.image||imageFallback();
-}
-
-function averageRating(id){
- const reviews=database.reviews.filter(r=>r.businessId===id);
- if(!reviews.length)return 0;
- return reviews.reduce((sum,r)=>sum+Number(r.rating||0),0)/reviews.length;
-}
-
-function reviewCount(id){
- return database.reviews.filter(r=>r.businessId===id).length;
-}
-
-function touristAverageRating(id){
- const reviews=database.touristReviews.filter(r=>r.placeId===id);
- if(!reviews.length)return 0;
- return reviews.reduce((sum,r)=>sum+Number(r.rating||0),0)/reviews.length;
-}
-
-function touristReviewCount(id){
- return database.touristReviews.filter(r=>r.placeId===id).length;
-}
-
-function starsHTML(rating){
- const rounded=Math.round(rating);
- return `<span class="stars">${[1,2,3,4,5].map(i=>i<=rounded?"★":"☆").join("")}</span>`;
-}
-
-function sortedBusinesses(list){
- return [...list].sort((a,b)=>{
-  const diff=averageRating(b.id)-averageRating(a.id);
-  return diff!==0?diff:(a.name||"").localeCompare(b.name||"");
+  $('qOptions').appendChild(b);
  });
+ $('nextQuestion').disabled=data.answers[qIndex]===undefined;
 }
-
-function categoryName(category){
- return ({
-  CLOTHES:"Clothes",
-  FOOD:"Food & Restaurants",
-  SHOPPING:"Shopping",
-  OTHERS:"Others"
- })[category]||category;
+function nextQuestion(){
+ if(data.answers[qIndex]===undefined)return toast('اختر إجابة أولاً');
+ if(qIndex<19){qIndex++;showQuestion();}
+ else startLossQuestions();
 }
-
-function isPremium(b){
- return b.subscription==="PREMIUM";
+function previousQuestion(){
+ if(qIndex>0){qIndex--;showQuestion();}
 }
-
-function subscriptionBadge(b){
- return isPremium(b)
-  ?'<span class="subscription-badge badge-premium">★ PREMIUM</span>'
-  :'<span class="subscription-badge badge-silver">SILVER</span>';
-}
-
-function hasActiveOffer(b){
- return isPremium(b)&&b.offer&&b.offer.enabled&&(
-  !b.offer.endDate||new Date(b.offer.endDate+"T23:59:59").getTime()>=Date.now()
+function lossBank(){
+ let arr=[];
+ if(data.habit==='smoking'||data.habit==='both'){
+ arr.push(
+ ['كم سيجارة تدخن في اليوم؟',['لا شيء','1 إلى 5','6 إلى 10','11 إلى 20','أكثر من 20']],
+ ['كم يبلغ سعر علبة السجائر؟',['لا أشتري','أقل من 5 DT','5 إلى 7 DT','7 إلى 10 DT','أكثر من 10 DT']],
+ ['منذ متى وأنت تدخن؟',['أقل من شهر','1 إلى 6 أشهر','6 أشهر إلى سنة','1 إلى 5 سنوات','أكثر من 5 سنوات']]
  );
+ }
+ if(data.habit==='masturbation'||data.habit==='both'){
+ arr.push(
+ ['كم مرة تلاحظ تكرار العادة أسبوعياً؟',['أقل من مرة','1 إلى 2','3 إلى 4','5 إلى 7','أكثر من 7']],
+ ['كم من الوقت تشعر أنه يضيع بسببها؟',['لا وقت يذكر','أقل من 15 دقيقة يومياً','15 إلى 30 دقيقة','30 إلى 60 دقيقة','أكثر من ساعة']]
+ );
+ }
+ arr.push(
+ ['كم مرة حاولت التوقف؟',['لم أحاول','مرة','مرتين','3 إلى 5 مرات','أكثر من 5 مرات']],
+ ['ما أكثر خسارة تشعر بها؟',['لا ألاحظ خسارة','الوقت','التركيز','المال','النشاط والثقة']],
+ ['كيف تصف تأثير العادة على حياتك؟',['لا تأثير','تأثير بسيط','متوسط','كبير','كبير جداً']]
+ );
+ while(arr.length<5)arr.push(['ما الذي ترغب في تحسينه أكثر؟',['الصحة','النوم','التركيز','الوقت','الثقة بالنفس']]);
+ return arr.slice(0,5);
 }
-
-/* IMAGE COMPRESSION: images are stored as Base64 in Realtime Database */
-function compressImage(file,maxDimension=850,quality=.65,maxBytes=280000){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onerror=()=>reject(new Error("Could not read image."));
-  reader.onload=()=>{
-   const img=new Image();
-   img.onerror=()=>reject(new Error("Invalid image."));
-   img.onload=()=>{
-    let scale=Math.min(1,maxDimension/Math.max(img.width,img.height));
-    const canvas=document.createElement("canvas");
-    const ctx=canvas.getContext("2d");
-    let currentQuality=quality;
-    let attempts=0;
-    function makeImage(){
-     canvas.width=Math.max(1,Math.round(img.width*scale));
-     canvas.height=Math.max(1,Math.round(img.height*scale));
-     ctx.clearRect(0,0,canvas.width,canvas.height);
-     ctx.drawImage(img,0,0,canvas.width,canvas.height);
-     const result=canvas.toDataURL("image/jpeg",currentQuality);
-     if(result.length>maxBytes*1.4&&attempts<10){
-      attempts++;
-      if(currentQuality>.42)currentQuality-=.07;
-      else scale*=.82;
-      makeImage();
-      return;
-     }
-     resolve(result);
-    }
-    makeImage();
-   };
-   img.src=reader.result;
+let losses=[];
+function startLossQuestions(){
+ losses=lossBank();lossIndex=0;data.lossAnswers=[];showLoss();go('lossScreen');
+}
+function showLoss(){
+ let q=losses[lossIndex];
+ $('lossNumber').textContent=String(lossIndex+1).padStart(2,'0')+' / 05';
+ $('lossProgress').style.width=((lossIndex+1)/5*100)+'%';
+ $('lossTitle').textContent=q[0];
+ $('lossOptions').innerHTML='';
+ q[1].forEach((opt,i)=>{
+  let b=document.createElement('button');
+  b.className='option'+(data.lossAnswers[lossIndex]===i?' selected':'');
+  b.innerHTML='<span class="circle"></span><span></span>';
+  b.children[1].textContent=opt;
+  b.onclick=()=>{
+   data.lossAnswers[lossIndex]=i;
+   document.querySelectorAll('#lossOptions .option').forEach(x=>x.classList.remove('selected'));
+   b.classList.add('selected');
   };
-  reader.readAsDataURL(file);
+  $('lossOptions').appendChild(b);
  });
 }
-
-/* GENERAL RENDERING */
-function render(){
- updateBrand();
- const main=document.getElementById("main");
-
- if(currentPage==="home")renderHome(main);
- else if(currentPage==="businesses")renderBusinesses(main);
- else if(currentPage==="detail")renderDetail(main);
- else if(currentPage==="rentals")renderRentals(main);
- else if(currentPage==="rental-detail")renderRentalDetail(main);
- else if(currentPage==="student-rentals")renderStudentRentals(main);
- else if(currentPage==="student-rental-detail")renderStudentRentalDetail(main);
- else if(currentPage==="tourist-places")renderTouristPlaces(main);
- else if(currentPage==="tourist-detail")renderTouristDetail(main);
- else if(currentPage==="myday")renderMyDay(main);
- else if(currentPage==="admin-login")renderAdminLogin(main);
- else if(currentPage==="admin")renderAdmin(main);
-
- document.getElementById("footer").textContent=database.settings.footer;
-}
-
-function updateBrand(){
- const brand=document.getElementById("brand");
- if(database.settings.logo){
-  brand.innerHTML=`<img src="${escapeHTML(database.settings.logo)}" alt="Logo"><span>KELIBIA</span>`;
- }else{
-  brand.innerHTML='<div class="brand-icon">K</div><span>KELIBIA</span>';
+function nextLoss(){
+ if(data.lossAnswers[lossIndex]===undefined)return toast('اختر إجابة أولاً');
+ if(lossIndex<4){lossIndex++;showLoss();}
+ else{
+  calculateInitial();
+  go('fingerScreen');
  }
 }
+function previousLoss(){if(lossIndex>0){lossIndex--;showLoss();}}
 
-function goHome(){
- currentPage="home";
- render();
- window.scrollTo(0,0);
-}
-
-function renderHome(main){
- main.innerHTML=`
- <section class="hero">
-  <img class="hero-image" src="${escapeHTML(database.settings.hero||imageFallback())}" alt="">
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-   ${database.settings.logo?`<img class="hero-logo" src="${escapeHTML(database.settings.logo)}" alt="Logo">`:""}
-   <h1>${escapeHTML(database.settings.title)}</h1>
-   <h2>${escapeHTML(database.settings.subtitle)}</h2>
-   <p>${escapeHTML(database.settings.bio)}</p>
-   <div class="hero-buttons">
-    <button class="primary-btn" onclick="openDirectory()">EXPLORE PLACES</button>
-    <button class="outline-btn" onclick="showAbout()">ABOUT KELIBIA</button>
-   </div>
-  </div>
- </section>
-
- <div class="nav-actions">
-  <button class="nav-action" onclick="openDirectory()">🏙️ BUSINESSES</button>
-  <button class="nav-action" onclick="openRentals()">🏠 RENT</button>
-  <button class="nav-action" onclick="openStudentRentals()">🎓 STUDENT RENT</button>
-  <button class="nav-action" onclick="openMyDay()">✨ MY DAY</button>
- </div>
-
- <section class="bio-box">
-  <h3 style="color:var(--blue);margin-bottom:8px">ABOUT OUR CITY</h3>
-  <p>${escapeHTML(database.settings.about)}</p>
- </section>`;
-}
-
-function showAbout(){
- const places=database.touristPlaces;
- const box=document.createElement("div");
- box.className="modal";
- box.innerHTML=`
- <div class="modal-box">
-  <div class="modal-header">
-   <h2>ABOUT KELIBIA</h2>
-   <button class="close-btn" onclick="closeModal()">×</button>
-  </div>
-  <p style="line-height:1.9;color:#60768c;font-size:14px;margin-bottom:18px">${escapeHTML(database.settings.about)}</p>
-  <h3 style="color:var(--blue);margin-bottom:12px">TOURIST PLACES & BEAUTIFUL SPOTS</h3>
-  ${places.length?places.map(p=>`
-   <div class="place-card" onclick="openTouristPlaceFromModal('${escapeHTML(p.id)}')">
-    <img src="${escapeHTML(getImage(p))}" alt="${escapeHTML(p.name)}">
-    <div class="place-card-body">
-     <strong>${escapeHTML(p.name)}</strong>
-     <div class="rating-line">${starsHTML(touristAverageRating(p.id))}<span class="rating-number">${touristAverageRating(p.id)?touristAverageRating(p.id).toFixed(1):"NEW"}</span></div>
-     <p style="font-size:12px;color:var(--muted);margin-top:7px">${escapeHTML(p.description||"")}</p>
-     <button class="action-btn" style="margin-top:10px" onclick="event.stopPropagation();openTouristPlaceFromModal('${escapeHTML(p.id)}')">DISCOVER PLACE</button>
-    </div>
-   </div>`).join(""):'<div class="empty"><div class="empty-icon">🌊</div><strong>NO TOURIST PLACES ADDED YET</strong></div>'}
-  <button class="rate-submit" style="margin-top:15px" onclick="closeModal()">CLOSE</button>
- </div>`;
- document.getElementById("modal").innerHTML="";
- document.getElementById("modal").appendChild(box);
- document.getElementById("modal").classList.remove("hidden");
-}
-
-function openTouristPlaceFromModal(id){
- closeModal();
- openTouristPlace(id);
-}
-
-function closeModal(){
- document.getElementById("modal").classList.add("hidden");
- document.getElementById("modal").innerHTML="";
-}
-
-function openDirectory(){
- currentPage="businesses";
- currentCategory="ALL";
- searchText="";
- render();
- window.scrollTo(0,0);
-}
-
-/* BUSINESS DIRECTORY */
-function renderBusinesses(main){
- const categories=["ALL","CLOTHES","FOOD","SHOPPING","OTHERS"];
- let list=database.businesses.filter(b=>{
-  const matchesCategory=currentCategory==="ALL"||b.category===currentCategory;
-  const q=searchText.toLowerCase();
-  const matchesSearch=!q||[b.name,b.bio,b.address,b.category].some(v=>(v||"").toLowerCase().includes(q));
-  return matchesCategory&&matchesSearch;
- });
- list=sortedBusinesses(list);
- main.innerHTML=`
- <div class="nav-actions">
-  <button class="nav-action active" onclick="openDirectory()">🏙️ BUSINESSES</button>
-  <button class="nav-action" onclick="openRentals()">🏠 RENT</button>
-  <button class="nav-action" onclick="openStudentRentals()">🎓 STUDENT RENT</button>
-  <button class="nav-action" onclick="openMyDay()">✨ MY DAY</button>
- </div>
- <div class="toolbar">
-  <div>
-   <div class="section-title" style="margin:0">DISCOVER KELIBIA</div>
-   <div class="section-sub" style="margin:5px 0 0">Find the best places in our city</div>
-  </div>
-  <input class="search" id="searchInput" placeholder="Search places..." value="${escapeHTML(searchText)}" oninput="updateSearch(this.value)">
- </div>
- <div class="filters">
-  ${categories.map(c=>`<button class="filter ${currentCategory===c?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("")}
- </div>
- <div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0 15px">
-  <span style="font-size:12px;color:var(--muted)">${list.length} PLACES FOUND</span>
-  <span style="font-size:11px;color:var(--blue);font-weight:800">★ TOP RATED FIRST</span>
- </div>
- ${list.length?`
- <div class="grid">
-  ${list.map(b=>`
-  <article class="business-card" onclick="openBusiness('${escapeHTML(b.id)}')">
-   ${hasActiveOffer(b)?'<span class="offer-badge">OFFER</span>':""}
-   <img class="card-image" src="${escapeHTML(getImage(b))}" onerror="this.src=imageFallback()" alt="${escapeHTML(b.name)}">
-   ${subscriptionBadge(b)}
-   <div class="card-body">
-    <div class="card-name">${escapeHTML(b.name)}</div>
-    <div class="card-category">${escapeHTML(categoryName(b.category))}</div>
-    <div class="rating-line"><div>${starsHTML(averageRating(b.id))}</div><span class="rating-number">${averageRating(b.id)?averageRating(b.id).toFixed(1):"NEW"}</span></div>
-    <div class="count">${reviewCount(b.id)} REVIEWS</div>
-   </div>
-  </article>`).join("")}
- </div>`:`
- <div class="empty"><div class="empty-icon">🏙️</div><strong>NO PLACES FOUND</strong><p style="margin-top:8px;font-size:13px">There are no businesses in this category yet.</p></div>`}`;
-}
-
-function updateSearch(value){
- searchText=value;
- const position=window.scrollY;
- renderBusinesses(document.getElementById("main"));
- window.scrollTo(0,position);
- const input=document.getElementById("searchInput");
- if(input){input.focus();input.setSelectionRange(value.length,value.length);}
-}
-
-function setCategory(category){currentCategory=category;render();}
-
-function openBusiness(id){
- selectedBusiness=id;
- selectedRating=0;
- currentPage="detail";
- render();
- window.scrollTo(0,0);
-}
-
-/* BUSINESS DETAIL */
-function renderDetail(main){
- const b=database.businesses.find(x=>x.id===selectedBusiness);
- if(!b){goHome();return;}
- const rating=averageRating(b.id);
- const reviews=database.reviews.filter(r=>r.businessId===b.id).sort((a,b)=>b.date-a.date);
- const premium=isPremium(b);
- let contactHTML="";
- if(b.phone){
-  contactHTML=premium?`<a class="contact-link" href="tel:${escapeHTML(b.phone)}">📞 CALL ${escapeHTML(b.phone)}</a>`:`<div class="info-row">📞 <span>${escapeHTML(b.phone)}</span></div>`;
+function calculateInitial(){
+ let smokeIndex=data.habit==='smoking'?0:data.habit==='both'?0:-1;
+ let money=0;
+ if(smokeIndex>=0){
+  let amount=[0,3,8,15,22][data.lossAnswers[0]??0];
+  let price=[0,4,6,8,12][data.lossAnswers[1]??0];
+  money=(amount/20)*price;
  }
- if(premium&&b.whatsapp){
-  const wa=b.whatsapp.replace(/[^\d]/g,"");
-  contactHTML+=`<a class="contact-link whatsapp" href="https://wa.me/${escapeHTML(wa)}" target="_blank" rel="noopener">WHATSAPP</a>`;
- }
- if(premium&&b.instagram){
-  let insta=b.instagram.trim();
-  if(!insta.startsWith("http"))insta="https://www.instagram.com/"+insta.replace("@","")+"/";
-  contactHTML+=`<a class="contact-link instagram" href="${escapeHTML(insta)}" target="_blank" rel="noopener">INSTAGRAM</a>`;
- }
- main.innerHTML=`
- <div class="detail-head"><button class="back-btn" onclick="openDirectory()">← BACK</button><span style="font-size:11px;color:var(--muted);font-weight:800">KELIBIA DIRECTORY</span></div>
- <img class="detail-cover" src="${escapeHTML(getImage(b))}" onerror="this.src=imageFallback()" alt="${escapeHTML(b.name)}">
- ${b.images&&b.images.length>1?`<div class="gallery">${b.images.map((im,i)=>`<img src="${escapeHTML(im)}" onclick="showImage('${escapeHTML(b.id)}',${i})" alt="Photo ${i+1}">`).join("")}</div>`:""}
- <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="detail-name">${escapeHTML(b.name)}</div>${subscriptionBadge(b)}</div>
- <div class="detail-category">${escapeHTML(categoryName(b.category))}</div>
- <div class="detail-rating">${starsHTML(rating)}<strong>${rating?rating.toFixed(1):"NEW"}/5</strong><span class="count">(${reviews.length} reviews)</span></div>
- <section class="detail-section"><h3>ABOUT</h3><p>${escapeHTML(b.bio||"No description available.")}</p></section>
- ${hasActiveOffer(b)?`<section class="detail-section offer-panel"><span class="offer-title">OFFER</span><h3>${escapeHTML(b.offer.title||"SPECIAL OFFER")}</h3><p>${escapeHTML(b.offer.details||"")}</p>${b.offer.image?`<img class="offer-image" src="${escapeHTML(b.offer.image)}" alt="Offer">`:""}${b.offer.endDate?`<p style="margin-top:8px;color:#d34444;font-weight:800">Valid until: ${escapeHTML(b.offer.endDate)}</p>`:""}</section>`:""}
- <section class="detail-section"><h3>LOCATION</h3><div class="info-row">📍 <span>${escapeHTML(b.address||"Location not specified")}</span></div>${b.mapUrl?`<div style="margin-top:15px"><a href="${escapeHTML(b.mapUrl)}" target="_blank" rel="noopener" class="contact-link">OPEN IN GOOGLE MAPS ↗</a></div>`:""}</section>
- <section class="detail-section"><h3>CONTACT</h3>${contactHTML||'<p>No contact details available.</p>'}</section>
- <section class="detail-section">
-  <h3>RATE THIS PLACE</h3><p>Share your experience and help others discover the best places.</p>
-  <div class="rate-stars" id="ratingStars">${[1,2,3,4,5].map(n=>`<button class="rate-star" onclick="selectRating(${n})" id="rateStar${n}">★</button>`).join("")}</div>
-  <div class="field"><label>YOUR NAME</label><input id="reviewName" maxlength="40" placeholder="Enter your name"></div>
-  <div class="field"><label>YOUR REVIEW (OPTIONAL)</label><textarea id="reviewText" maxlength="500" placeholder="Write your experience..."></textarea></div>
-  <button class="rate-submit" onclick="submitRating()">SUBMIT RATING</button>
- </section>
- <section class="detail-section"><h3>COMMUNITY REVIEWS (${reviews.length})</h3>
- ${reviews.length?reviews.map(r=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:10px"><strong style="font-size:13px">${escapeHTML(r.name)}</strong><span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span></div>${r.text?`<p style="margin-top:7px">${escapeHTML(r.text)}</p>`:""}<small style="color:var(--muted)">${new Date(r.date).toLocaleDateString()}</small></div>`).join(""):'<p>No reviews yet. Be the first to rate this place!</p>'}
- </section>`;
+ data.lossMoney=Math.round(money*100)/100;
+ data.cost=money;
+ save();
 }
 
-function showImage(id,index){
- const b=database.businesses.find(x=>x.id===id);
- if(!b)return;
- const im=document.createElement("div");
- im.className="modal";
- im.innerHTML=`<div style="max-width:800px;width:100%;position:relative"><button onclick="closeModal()" style="position:absolute;right:10px;top:10px;z-index:2;border:0;background:white;width:40px;height:40px;border-radius:50%;font-size:24px">×</button><img src="${escapeHTML(getImage(b,index))}" style="width:100%;max-height:80vh;object-fit:contain;border-radius:12px"></div>`;
- document.getElementById("modal").innerHTML="";
- document.getElementById("modal").appendChild(im);
- document.getElementById("modal").classList.remove("hidden");
-}
-
-function selectRating(n){
- selectedRating=n;
- for(let i=1;i<=5;i++){const el=document.getElementById("rateStar"+i);if(el)el.classList.toggle("active",i<=n);}
-}
-
-async function submitRating(){
- const name=document.getElementById("reviewName").value.trim();
- const textValue=document.getElementById("reviewText").value.trim();
- if(!selectedRating){notify("Please select a rating.");return;}
- if(!name){notify("Please enter your name.");return;}
- if(!database.businesses.some(b=>b.id===selectedBusiness)){notify("Business not found.");return;}
- const review={id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),businessId:selectedBusiness,name,text:textValue,rating:selectedRating,date:Date.now()};
- database.reviews.push(review);
- const ok=await saveDatabase();
- if(!ok){database.reviews=database.reviews.filter(r=>r.id!==review.id);return;}
- notify("Thank you! Your rating has been submitted.");
- render();
-}
-
-/* STANDARD RENT: COMPLETELY SEPARATE FROM STUDENT RENT */
-function openRentals(){currentPage="rentals";render();window.scrollTo(0,0);}
-
-function renderRentals(main){
- const list=[...database.rentals].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
- main.innerHTML=`
- <div class="nav-actions">
-  <button class="nav-action" onclick="openDirectory()">🏙️ BUSINESSES</button>
-  <button class="nav-action active" onclick="openRentals()">🏠 RENT</button>
-  <button class="nav-action" onclick="openStudentRentals()">🎓 STUDENT RENT</button>
-  <button class="nav-action" onclick="openMyDay()">✨ MY DAY</button>
- </div>
- <div class="section-title">RENT IN KELIBIA</div>
- <div class="section-sub">Discover houses and apartments available for rent.</div>
- <div class="toolbar"><span style="font-size:12px;color:var(--muted)">${list.length} RENTAL LISTINGS</span></div>
- ${list.length?`<div class="grid">${list.map(r=>`
- <article class="business-card" onclick="openRental('${escapeHTML(r.id)}')">
-  <img class="card-image" src="${escapeHTML(getImage(r))}" onerror="this.src=imageFallback()" alt="${escapeHTML(r.title)}">
-  <div class="card-body"><div class="card-name">${escapeHTML(r.title)}</div><div class="card-category">📍 ${escapeHTML(r.address||"Kelibia")}</div>
-  <div class="rental-price">${Number(r.price||0).toFixed(0)} DT <small style="font-size:11px;color:var(--muted)">/ ${r.priceType==="NIGHT"?"night":"month"}</small></div>
-  <div class="rental-meta">${r.images?.length||0} PHOTOS</div></div>
- </article>`).join("")}</div>`:`<div class="empty"><div class="empty-icon">🏠</div><strong>NO RENTAL LISTINGS YET</strong><p style="margin-top:8px;font-size:13px">New rental properties will appear here.</p></div>`}`;
-}
-
-function openRental(id){selectedRental=id;currentPage="rental-detail";render();window.scrollTo(0,0);}
-
-function renderRentalDetail(main){
- const r=database.rentals.find(x=>x.id===selectedRental);
- if(!r){openRentals();return;}
- main.innerHTML=`
- <div class="detail-head"><button class="back-btn" onclick="openRentals()">← BACK TO RENTALS</button><span style="font-size:11px;color:var(--muted);font-weight:800">KELIBIA RENT</span></div>
- <img class="detail-cover" src="${escapeHTML(getImage(r))}" onerror="this.src=imageFallback()" alt="${escapeHTML(r.title)}">
- ${r.images&&r.images.length>1?`<div class="gallery">${r.images.map((im,i)=>`<img src="${escapeHTML(im)}" onclick="showRentalImage('${escapeHTML(r.id)}',${i})" alt="Photo ${i+1}">`).join("")}</div>`:""}
- <div class="detail-name">${escapeHTML(r.title)}</div>
- <div class="rental-price">${Number(r.price||0).toFixed(0)} DT / ${r.priceType==="NIGHT"?"NIGHT":"MONTH"}</div>
- <section class="detail-section"><h3>DESCRIPTION</h3><p>${escapeHTML(r.description||"No description available.")}</p></section>
- <section class="detail-section"><h3>LOCATION</h3><div class="info-row">📍 <span>${escapeHTML(r.address||"Address not specified")}</span></div>${r.mapUrl?`<a class="contact-link" href="${escapeHTML(r.mapUrl)}" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS ↗</a>`:""}</section>
- <section class="detail-section"><h3>CONTACT OWNER</h3>${r.phone?`<a class="contact-link" href="tel:${escapeHTML(r.phone)}">📞 CALL ${escapeHTML(r.phone)}</a>`:"<p>Phone number unavailable.</p>"}</section>`;
-}
-
-function showRentalImage(id,index){
- const r=database.rentals.find(x=>x.id===id);if(!r)return;
- const box=document.createElement("div");box.className="modal";
- box.innerHTML=`<div style="max-width:800px;width:100%;position:relative"><button onclick="closeModal()" style="position:absolute;right:10px;top:10px;z-index:2;border:0;background:white;width:40px;height:40px;border-radius:50%;font-size:24px">×</button><img src="${escapeHTML(getImage(r,index))}" style="width:100%;max-height:80vh;object-fit:contain;border-radius:12px"></div>`;
- document.getElementById("modal").innerHTML="";document.getElementById("modal").appendChild(box);document.getElementById("modal").classList.remove("hidden");
-}
-
-/* STUDENT RENT: ITS OWN LISTINGS, SEARCH, DETAILS AND ADMIN DATA */
-function openStudentRentals(){
- currentPage="student-rentals";
- render();
- window.scrollTo(0,0);
-}
-
-function updateStudentSearch(){
- studentSearch.name=document.getElementById("studentName")?.value.trim()||"";
- studentSearch.budget=document.getElementById("studentBudget")?.value||"";
- studentSearch.people=document.getElementById("studentPeople")?.value||"ANY";
- const main=document.getElementById("studentResults");
- if(!main)return;
- const budget=Number(studentSearch.budget);
- const people=studentSearch.people;
- const q=studentSearch.name.toLowerCase();
-
- let results=database.studentRentals.filter(r=>{
-  const matchesName=!q||[r.title,r.address,r.description].some(v=>(v||"").toLowerCase().includes(q));
-  if(!matchesName)return false;
-
-  if(people!=="ANY"&&Number(r.peopleCount||0)!==Number(people))return false;
-
-  if(studentSearch.budget!==""&&Number.isFinite(budget)&&budget>0){
-   if(people==="ANY"){
-    const listingPeople=Number(r.peopleCount||1);
-    const perPerson=Number(r.price||0)/listingPeople;
-    if(perPerson<budget-30||perPerson>budget+30)return false;
-   }else{
-    const totalBudget=budget*Number(people);
-    const price=Number(r.price||0);
-    if(price<totalBudget-30||price>totalBudget+30)return false;
-   }
-  }
-  return true;
- }).sort((a,b)=>Number(a.price||0)-Number(b.price||0));
-
- main.innerHTML=results.length?results.map(r=>{
-  const count=Number(r.peopleCount||1);
-  const perPerson=Number(r.price||0)/count;
-  return `<div class="student-result">
-   <img src="${escapeHTML(getImage(r))}" onerror="this.src=imageFallback()" alt="">
-   <div class="student-result-info">
-    <strong>${escapeHTML(r.title)}</strong>
-    <p>📍 ${escapeHTML(r.address||"Kelibia")}</p>
-    <div class="rental-price">${Number(r.price||0).toFixed(0)} DT / MONTH</div>
-    <p>${count} participants · ${perPerson.toFixed(0)} DT per person</p>
-    <button class="action-btn" style="margin-top:8px" onclick="openStudentRental('${escapeHTML(r.id)}')">VIEW HOUSE</button>
-   </div>
-  </div>`;
- }).join(""):'<div class="empty"><div class="empty-icon">🎓</div><strong>NO MATCHING STUDENT HOMES</strong><p style="margin-top:8px;font-size:13px">Try changing your budget or number of participants.</p></div>';
-}
-
-function renderStudentRentals(main){
- main.innerHTML=`
- <div class="nav-actions">
-  <button class="nav-action" onclick="openDirectory()">🏙️ BUSINESSES</button>
-  <button class="nav-action" onclick="openRentals()">🏠 RENT</button>
-  <button class="nav-action active" onclick="openStudentRentals()">🎓 STUDENT RENT</button>
-  <button class="nav-action" onclick="openMyDay()">✨ MY DAY</button>
- </div>
- <div class="section-title">STUDENT RENT IN KELIBIA 🎓</div>
- <div class="section-sub">Find a shared home that matches your personal monthly budget.</div>
- <div class="student-search-box">
-  <h3 style="margin-bottom:12px">FIND YOUR STUDENT HOME</h3>
-  <div class="field"><label>YOUR NAME</label><input id="studentName" maxlength="60" placeholder="Enter your name" value="${escapeHTML(studentSearch.name)}"></div>
-  <div class="field"><label>YOUR PERSONAL MONTHLY BUDGET (DT)</label><input id="studentBudget" type="number" min="1" step="1" placeholder="Example: 150" value="${escapeHTML(studentSearch.budget)}"></div>
-  <div class="field"><label>NUMBER OF PARTICIPANTS</label>
-   <select id="studentPeople">
-    <option value="ANY" ${studentSearch.people==="ANY"?"selected":""}>Doesn't matter</option>
-    ${Array.from({length:10},(_,i)=>i+1).map(n=>`<option value="${n}" ${studentSearch.people===String(n)?"selected":""}>${n} ${n===1?"person":"people"}</option>`).join("")}
-   </select>
-  </div>
-  <p style="font-size:11px;color:var(--muted);line-height:1.7;margin:8px 0 14px">Your personal budget is multiplied by the number of participants. Matching houses are shown within a ±30 DT margin. If you choose "Doesn't matter", the system compares your budget with the estimated share per person based on the house's participant capacity.</p>
-  <button class="rate-submit" onclick="updateStudentSearch()">SEARCH STUDENT HOMES</button>
- </div>
- <div id="studentResults">
-  <div class="empty"><div class="empty-icon">🏠</div><strong>${database.studentRentals.length} STUDENT RENTAL LISTINGS</strong><p style="margin-top:8px;font-size:13px">Enter your budget and search to find a suitable home.</p></div>
- </div>`;
-}
-
-function openStudentRental(id){
- selectedStudentRental=id;
- currentPage="student-rental-detail";
- render();
- window.scrollTo(0,0);
-}
-
-function renderStudentRentalDetail(main){
- const r=database.studentRentals.find(x=>x.id===selectedStudentRental);
- if(!r){openStudentRentals();return;}
- const count=Number(r.peopleCount||1);
- const perPerson=Number(r.price||0)/count;
- main.innerHTML=`
- <div class="detail-head"><button class="back-btn" onclick="openStudentRentals()">← BACK TO STUDENT RENT</button><span style="font-size:11px;color:var(--muted);font-weight:800">STUDENT RENT</span></div>
- <img class="detail-cover" src="${escapeHTML(getImage(r))}" onerror="this.src=imageFallback()" alt="${escapeHTML(r.title)}">
- ${r.images&&r.images.length>1?`<div class="gallery">${r.images.map((im,i)=>`<img src="${escapeHTML(im)}" onclick="showStudentRentalImage('${escapeHTML(r.id)}',${i})" alt="Photo ${i+1}">`).join("")}</div>`:""}
- <div class="detail-name">${escapeHTML(r.title)}</div>
- <div class="rental-price">${Number(r.price||0).toFixed(0)} DT / MONTH</div>
- <div class="detail-category">${count} participants · approximately ${perPerson.toFixed(0)} DT per person</div>
- <section class="detail-section"><h3>DESCRIPTION</h3><p>${escapeHTML(r.description||"No description available.")}</p></section>
- <section class="detail-section"><h3>LOCATION</h3><div class="info-row">📍 <span>${escapeHTML(r.address||"Address not specified")}</span></div>${r.mapUrl?`<a class="contact-link" href="${escapeHTML(r.mapUrl)}" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS ↗</a>`:""}</section>
- <section class="detail-section"><h3>CONTACT OWNER</h3>${r.phone?`<a class="contact-link" href="tel:${escapeHTML(r.phone)}">📞 CALL ${escapeHTML(r.phone)}</a>`:"<p>Phone number unavailable.</p>"}</section>`;
-}
-
-function showStudentRentalImage(id,index){
- const r=database.studentRentals.find(x=>x.id===id);if(!r)return;
- const box=document.createElement("div");box.className="modal";
- box.innerHTML=`<div style="max-width:800px;width:100%;position:relative"><button onclick="closeModal()" style="position:absolute;right:10px;top:10px;z-index:2;border:0;background:white;width:40px;height:40px;border-radius:50%;font-size:24px">×</button><img src="${escapeHTML(getImage(r,index))}" style="width:100%;max-height:80vh;object-fit:contain;border-radius:12px"></div>`;
- document.getElementById("modal").innerHTML="";document.getElementById("modal").appendChild(box);document.getElementById("modal").classList.remove("hidden");
-}
-
-/* TOURIST PLACES */
-function openTouristPlaces(){currentPage="tourist-places";render();window.scrollTo(0,0);}
-
-function renderTouristPlaces(main){
- const places=database.touristPlaces;
- main.innerHTML=`
- <div class="detail-head"><button class="back-btn" onclick="goHome()">← HOME</button><span style="font-size:11px;color:var(--muted);font-weight:800">DISCOVER KELIBIA</span></div>
- <div class="section-title">TOURIST PLACES IN KELIBIA</div>
- <div class="section-sub">Discover beautiful places, beaches and landmarks.</div>
- ${places.length?`<div class="grid">${places.map(p=>`
- <article class="business-card" onclick="openTouristPlace('${escapeHTML(p.id)}')">
-  <img class="card-image" src="${escapeHTML(getImage(p))}" onerror="this.src=imageFallback()" alt="${escapeHTML(p.name)}">
-  <div class="card-body"><div class="card-name">${escapeHTML(p.name)}</div><div class="rating-line">${starsHTML(touristAverageRating(p.id))}<span class="rating-number">${touristAverageRating(p.id)?touristAverageRating(p.id).toFixed(1):"NEW"}</span></div><div class="count">${touristReviewCount(p.id)} REVIEWS</div></div>
- </article>`).join("")}</div>`:'<div class="empty"><div class="empty-icon">🌊</div><strong>NO TOURIST PLACES ADDED YET</strong></div>'}`;
-}
-
-function openTouristPlace(id){selectedTouristPlace=id;selectedTouristRating=0;currentPage="tourist-detail";render();window.scrollTo(0,0);}
-
-function renderTouristDetail(main){
- const p=database.touristPlaces.find(x=>x.id===selectedTouristPlace);
- if(!p){openTouristPlaces();return;}
- const reviews=database.touristReviews.filter(r=>r.placeId===p.id).sort((a,b)=>b.date-a.date);
- const rating=touristAverageRating(p.id);
- main.innerHTML=`
- <div class="detail-head"><button class="back-btn" onclick="openTouristPlaces()">← BACK TO PLACES</button><span style="font-size:11px;color:var(--muted);font-weight:800">TOURIST PLACE</span></div>
- <img class="detail-cover" src="${escapeHTML(getImage(p))}" onerror="this.src=imageFallback()" alt="${escapeHTML(p.name)}">
- ${p.images&&p.images.length>1?`<div class="gallery">${p.images.map((im,i)=>`<img src="${escapeHTML(im)}" onclick="showTouristImage('${escapeHTML(p.id)}',${i})" alt="Photo ${i+1}">`).join("")}</div>`:""}
- <div class="detail-name">${escapeHTML(p.name)}</div>
- <div class="detail-rating">${starsHTML(rating)}<strong>${rating?rating.toFixed(1):"NEW"}/5</strong><span class="count">(${reviews.length} reviews)</span></div>
- <section class="detail-section"><h3>ABOUT THIS PLACE</h3><p>${escapeHTML(p.description||"No description available.")}</p></section>
- <section class="detail-section"><h3>LOCATION</h3><div class="info-row">📍 <span>${escapeHTML(p.address||"Kelibia")}</span></div>${p.mapUrl?`<a class="contact-link" href="${escapeHTML(p.mapUrl)}" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS ↗</a>`:""}</section>
- <section class="detail-section">
-  <h3>RATE THIS PLACE</h3>
-  <div class="rate-stars">${[1,2,3,4,5].map(n=>`<button class="rate-star" onclick="selectTouristRating(${n})" id="touristRateStar${n}">★</button>`).join("")}</div>
-  <div class="field"><label>YOUR NAME</label><input id="touristReviewName" maxlength="40" placeholder="Enter your name"></div>
-  <div class="field"><label>YOUR REVIEW (OPTIONAL)</label><textarea id="touristReviewText" maxlength="500" placeholder="Write your experience..."></textarea></div>
-  <button class="rate-submit" onclick="submitTouristRating()">SUBMIT RATING</button>
- </section>
- <section class="detail-section"><h3>COMMUNITY REVIEWS (${reviews.length})</h3>
- ${reviews.length?reviews.map(r=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:10px"><strong style="font-size:13px">${escapeHTML(r.name)}</strong><span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span></div>${r.text?`<p style="margin-top:7px">${escapeHTML(r.text)}</p>`:""}<small style="color:var(--muted)">${new Date(r.date).toLocaleDateString()}</small></div>`).join(""):'<p>No reviews yet. Be the first to rate this place!</p>'}
- </section>`;
-}
-
-function selectTouristRating(n){
- selectedTouristRating=n;
- for(let i=1;i<=5;i++){const el=document.getElementById("touristRateStar"+i);if(el)el.classList.toggle("active",i<=n);}
-}
-
-async function submitTouristRating(){
- const name=document.getElementById("touristReviewName").value.trim();
- const textValue=document.getElementById("touristReviewText").value.trim();
- if(!selectedTouristRating){notify("Please select a rating.");return;}
- if(!name){notify("Please enter your name.");return;}
- if(!database.touristPlaces.some(p=>p.id===selectedTouristPlace)){notify("Place not found.");return;}
- const review={id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),placeId:selectedTouristPlace,name,text:textValue,rating:selectedTouristRating,date:Date.now()};
- database.touristReviews.push(review);
- if(!await saveDatabase()){database.touristReviews=database.touristReviews.filter(r=>r.id!==review.id);return;}
- notify("Thank you for your rating!");
- render();
-}
-
-function showTouristImage(id,index){
- const p=database.touristPlaces.find(x=>x.id===id);if(!p)return;
- const box=document.createElement("div");box.className="modal";
- box.innerHTML=`<div style="max-width:800px;width:100%;position:relative"><button onclick="closeModal()" style="position:absolute;right:10px;top:10px;z-index:2;border:0;background:white;width:40px;height:40px;border-radius:50%;font-size:24px">×</button><img src="${escapeHTML(getImage(p,index))}" style="width:100%;max-height:80vh;object-fit:contain;border-radius:12px"></div>`;
- document.getElementById("modal").innerHTML="";document.getElementById("modal").appendChild(box);document.getElementById("modal").classList.remove("hidden");
-}
-
-/* MY DAY */
-function openMyDay(){currentPage="myday";render();window.scrollTo(0,0);}
-
-function renderMyDay(main){
- main.innerHTML=`
- <div class="nav-actions">
-  <button class="nav-action" onclick="openDirectory()">🏙️ BUSINESSES</button>
-  <button class="nav-action" onclick="openRentals()">🏠 RENT</button>
-  <button class="nav-action" onclick="openStudentRentals()">🎓 STUDENT RENT</button>
-  <button class="nav-action active" onclick="openMyDay()">✨ MY DAY</button>
- </div>
- <div class="section-title">MY DAY ✨</div>
- <div class="section-sub">Choose what you want to do. KELIBIA will suggest the best rated Premium places.</div>
- <div class="admin-panel">
-  <h3>PLAN YOUR DAY</h3>
-  <label class="day-option"><input type="checkbox" name="dayChoice" value="COFFEE"> ☕ Coffee / Café</label>
-  <label class="day-option"><input type="checkbox" name="dayChoice" value="SHOPPING"> 🛍️ Shopping</label>
-  <label class="day-option"><input type="checkbox" name="dayChoice" value="FRIENDS"> 👥 Time with friends</label>
-  <label class="day-option"><input type="checkbox" name="dayChoice" value="ROMANTIC"> ❤️ Romantic dinner</label>
-  <label class="day-option"><input type="checkbox" name="dayChoice" value="FAMILY"> 👨‍👩‍👧 Family day</label>
-  <label class="day-option"><input type="checkbox" name="dayChoice" value="FOOD"> 🍽️ Restaurant / Food</label>
-  <button class="rate-submit" style="margin-top:15px" onclick="generateMyDay()">CONFIRM MY DAY</button>
- </div>
- <div id="myDayResults"></div>`;
-}
-
-function generateMyDay(){
- const selected=[...document.querySelectorAll('input[name="dayChoice"]:checked')].map(x=>x.value);
- if(!selected.length){notify("Choose at least one activity.");return;}
- const result=document.getElementById("myDayResults");
- const mapping={
-  COFFEE:{title:"COFFEE",categories:["FOOD"],keywords:["cafe","coffee","قهوة","مقهى"]},
-  SHOPPING:{title:"SHOPPING",categories:["SHOPPING","CLOTHES"],keywords:[]},
-  FRIENDS:{title:"TIME WITH FRIENDS",categories:["FOOD"],keywords:["cafe","restaurant","مقهى","مطعم"]},
-  ROMANTIC:{title:"ROMANTIC DINNER",categories:["FOOD"],keywords:["restaurant","مطعم"]},
-  FAMILY:{title:"FAMILY DAY",categories:["FOOD","OTHERS"],keywords:[]},
-  FOOD:{title:"RESTAURANT",categories:["FOOD"],keywords:[]}
- };
- let html='<div class="admin-panel"><h3>YOUR MY DAY PLAN</h3><p style="font-size:12px;color:var(--muted);margin-bottom:12px">Suggestions are selected from Premium businesses and ordered by their real customer ratings.</p>';
- selected.forEach(choice=>{
-  const config=mapping[choice];
-  const candidates=database.businesses.filter(b=>{
-   if(!isPremium(b)||!config.categories.includes(b.category))return false;
-   if(config.keywords.length){const content=((b.name||"")+" "+(b.bio||"")).toLowerCase();return config.keywords.some(k=>content.includes(k.toLowerCase()));}
-   return true;
-  }).sort((a,b)=>averageRating(b.id)-averageRating(a.id));
-  html+=`<h3 style="margin-top:18px;color:var(--blue)">${config.title}</h3>`;
-  if(candidates.length){
-   const best=candidates[0];
-   html+=`<div class="day-result"><img src="${escapeHTML(getImage(best))}" onerror="this.src=imageFallback()"><div style="flex:1;min-width:0"><strong>${escapeHTML(best.name)}</strong><div style="margin-top:5px">${starsHTML(averageRating(best.id))} <strong>${averageRating(best.id)?averageRating(best.id).toFixed(1):"NEW"}</strong></div><small style="color:var(--muted)">${escapeHTML(categoryName(best.category))}</small><div style="margin-top:7px"><button class="action-btn" onclick="openBusiness('${escapeHTML(best.id)}')">VIEW PLACE</button></div></div></div>`;
-  }else html+='<p style="font-size:13px;color:var(--muted);padding:10px 0">No Premium place is available for this activity yet.</p>';
- });
- html+='<p style="font-size:11px;color:var(--muted);margin-top:15px">Recommendations are based on the ratings currently available in KELIBIA.</p></div>';
- result.innerHTML=html;
-}
-
-/* ADMIN */
-function openAdmin(){
- if(isAdmin){currentPage="admin";render();}
- else{currentPage="admin-login";render();}
- window.scrollTo(0,0);
-}
-
-function renderAdminLogin(main){
- main.innerHTML=`
- <div class="admin-login"><div style="text-align:center;font-size:42px">🔐</div><h2>ADMIN LOGIN</h2>
- <p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px">Enter your administrator password.</p>
- <div class="field"><label>ADMIN PASSWORD</label><input id="adminPassword" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')loginAdmin()"></div>
- <button class="rate-submit" onclick="loginAdmin()">LOGIN</button>
- <button class="action-btn secondary" style="width:100%;margin-top:10px" onclick="goHome()">BACK TO HOME</button></div>`;
-}
-
-function loginAdmin(){
- const password=document.getElementById("adminPassword").value;
- if(password!==ADMIN_PASSWORD){notify("Incorrect password.");return;}
- isAdmin=true;currentPage="admin";adminTab="dashboard";render();
-}
-
-function logoutAdmin(){isAdmin=false;currentPage="home";render();notify("Logged out.");}
-
-function renderAdmin(main){
- if(!isAdmin){currentPage="admin-login";render();return;}
- const tabs=[
-  ["dashboard","DASHBOARD"],
-  ["businesses","BUSINESSES"],
-  ["add","ADD PLACE"],
-  ["rentals","RENTALS"],
-  ["addRental","ADD RENTAL"],
-  ["studentRentals","STUDENT RENTALS"],
-  ["addStudentRental","ADD STUDENT RENT"],
-  ["touristPlaces","TOURIST PLACES"],
-  ["addTouristPlace","ADD TOURIST PLACE"],
-  ["settings","SETTINGS"],
-  ["reviews","REVIEWS"]
+let scanning=false;
+function startScan(){
+ if(scanning)return;
+ scanning=true;
+ $('scanButton').disabled=true;
+ let p=0;
+ const logs=[
+ 'CONNECTING TO PERSONAL PROFILE...',
+ 'ANALYZING YOUR ANSWERS...',
+ 'BUILDING YOUR PERSONAL PLAN...',
+ 'CALCULATING INITIAL INDICATORS...',
+ 'PREPARING YOUR NEW JOURNEY...',
+ 'CHECKING DAILY GOALS...',
+ 'SYNCHRONIZING LOCAL DATA...',
+ 'FINALIZING YOUR PROFILE...'
  ];
- main.innerHTML=`
- <div class="toolbar"><div><div class="section-title" style="margin:0">ADMIN PANEL</div><div class="section-sub" style="margin:5px 0 0">Manage your KELIBIA platform</div></div><button class="action-btn danger" onclick="logoutAdmin()">LOGOUT</button></div>
- <div class="admin-tabs">${tabs.map(([id,label])=>`<button class="admin-tab ${adminTab===id?"active":""}" onclick="setAdminTab('${id}')">${label}</button>`).join("")}</div>
- <div id="adminContent"></div>`;
- renderAdminContent();
-}
-
-function setAdminTab(tab){adminTab=tab;render();}
-
-function renderAdminContent(){
- const content=document.getElementById("adminContent");if(!content)return;
- if(adminTab==="dashboard")renderDashboard(content);
- else if(adminTab==="businesses")renderBusinessManager(content);
- else if(adminTab==="add")renderBusinessForm(content);
- else if(adminTab==="rentals")renderRentalManager(content);
- else if(adminTab==="addRental")renderRentalForm(content);
- else if(adminTab==="studentRentals")renderStudentRentalManager(content);
- else if(adminTab==="addStudentRental")renderStudentRentalForm(content);
- else if(adminTab==="touristPlaces")renderTouristManager(content);
- else if(adminTab==="addTouristPlace")renderTouristForm(content);
- else if(adminTab==="settings")renderSettings(content);
- else if(adminTab==="reviews")renderReviewManager(content);
-}
-
-function renderDashboard(content){
- const premiumCount=database.businesses.filter(isPremium).length;
- const silverCount=database.businesses.length-premiumCount;
- content.innerHTML=`
- <div class="admin-stats">
-  <div class="stat"><strong>${database.businesses.length}</strong><span>BUSINESSES</span></div>
-  <div class="stat"><strong>${database.rentals.length}</strong><span>RENTALS</span></div>
-  <div class="stat"><strong>${premiumCount}</strong><span>PREMIUM</span></div>
-  <div class="stat"><strong>${database.reviews.length}</strong><span>REVIEWS</span></div>
- </div>
- <div class="admin-stats">
-  <div class="stat"><strong>${silverCount}</strong><span>SILVER</span></div>
-  <div class="stat"><strong>${database.businesses.filter(hasActiveOffer).length}</strong><span>ACTIVE OFFERS</span></div>
-  <div class="stat"><strong>${database.studentRentals.length}</strong><span>STUDENT RENTALS</span></div>
-  <div class="stat"><strong>${database.touristPlaces.length}</strong><span>TOURIST PLACES</span></div>
- </div>
- <div class="admin-panel"><h3>WELCOME TO KELIBIA ADMIN</h3>
- <p style="color:var(--muted);font-size:13px;line-height:1.8">Manage businesses, subscriptions, offers, standard rentals, separate student rentals, tourist places, photos, descriptions, ratings and application settings.</p>
- <div class="action-row">
-  <button class="action-btn" onclick="setAdminTab('add')">+ ADD BUSINESS</button>
-  <button class="action-btn secondary" onclick="setAdminTab('addRental')">+ ADD RENT</button>
-  <button class="action-btn secondary" onclick="setAdminTab('addStudentRental')">+ ADD STUDENT RENT</button>
-  <button class="action-btn secondary" onclick="setAdminTab('addTouristPlace')">+ ADD TOURIST PLACE</button>
-  <button class="action-btn secondary" onclick="setAdminTab('settings')">EDIT WEBSITE</button>
- </div></div>
- <div class="admin-panel"><h3>TOP RATED BUSINESSES</h3>
- ${sortedBusinesses(database.businesses).slice(0,5).map(b=>`<div class="business-admin-row"><img src="${escapeHTML(getImage(b))}"><div class="business-admin-info"><strong>${escapeHTML(b.name)}</strong><small>${averageRating(b.id).toFixed(1)}/5 · ${reviewCount(b.id)} reviews · ${escapeHTML(b.subscription)}</small></div></div>`).join("")||"<p style='color:var(--muted)'>No businesses added yet.</p>"}
- </div>`;
-}
-
-/* BUSINESS ADMIN */
-function renderBusinessManager(content){
- content.innerHTML=`<div class="admin-panel"><h3>MANAGE BUSINESSES (${database.businesses.length})</h3><div class="field"><input id="adminSearch" placeholder="Search business..." oninput="filterAdminBusinesses(this.value)"></div><div id="businessManagerList"></div></div>`;
- filterAdminBusinesses("");
-}
-
-function filterAdminBusinesses(q){
- const list=document.getElementById("businessManagerList");if(!list)return;
- const filtered=sortedBusinesses(database.businesses.filter(b=>(b.name||"").toLowerCase().includes(q.toLowerCase())));
- list.innerHTML=filtered.map(b=>`<div class="business-admin-row"><img src="${escapeHTML(getImage(b))}" alt=""><div class="business-admin-info"><strong>${escapeHTML(b.name)}</strong><small>${escapeHTML(b.category)} · ${escapeHTML(b.subscription)} · ${averageRating(b.id).toFixed(1)} ★</small></div><div class="action-row" style="margin:0"><button class="action-btn secondary" onclick="editBusiness('${escapeHTML(b.id)}')">EDIT</button><button class="action-btn danger" onclick="deleteBusiness('${escapeHTML(b.id)}')">DELETE</button></div></div>`).join("")||"<p style='color:var(--muted);padding:20px'>No businesses found.</p>";
-}
-
-function renderBusinessForm(content,business=null){
- editingId=business?business.id:null;
- pendingImages=business?[...(business.images||[business.image].filter(Boolean))]:[];
- const b=business||{};
- const offer=b.offer||{};
- content.innerHTML=`
- <div class="admin-panel"><h3>${business?"EDIT BUSINESS":"ADD NEW BUSINESS"}</h3>
- <form id="businessForm" onsubmit="saveBusinessForm(event)">
- <div class="field"><label>BUSINESS NAME *</label><input id="bName" required maxlength="100" value="${escapeHTML(b.name||"")}" placeholder="Business name"></div>
- <div class="field"><label>CATEGORY *</label><select id="bCategory" required>${["FOOD","CLOTHES","SHOPPING","OTHERS"].map(c=>`<option value="${c}" ${b.category===c?"selected":""}>${categoryName(c)}</option>`).join("")}</select></div>
- <div class="field"><label>SUBSCRIPTION TYPE *</label><select id="bSubscription"><option value="SILVER" ${!isPremium(b)?"selected":""}>SILVER — 15 DT / MONTH</option><option value="PREMIUM" ${isPremium(b)?"selected":""}>PREMIUM — 25 DT / MONTH</option></select></div>
- <div class="field"><label>PHONE NUMBER</label><input id="bPhone" type="tel" maxlength="40" value="${escapeHTML(b.phone||"")}" placeholder="Phone number"></div>
- <div class="field"><label>INSTAGRAM USERNAME OR LINK (PREMIUM)</label><input id="bInstagram" maxlength="150" value="${escapeHTML(b.instagram||"")}" placeholder="@username or Instagram URL"></div>
- <div class="field"><label>WHATSAPP NUMBER (PREMIUM)</label><input id="bWhatsapp" type="tel" maxlength="40" value="${escapeHTML(b.whatsapp||"")}" placeholder="WhatsApp number with country code"></div>
- <div class="field"><label>BIO / DESCRIPTION</label><textarea id="bBio" maxlength="2000" placeholder="Describe this business...">${escapeHTML(b.bio||"")}</textarea></div>
- <div class="field"><label>EXACT ADDRESS *</label><input id="bAddress" required maxlength="250" value="${escapeHTML(b.address||"")}" placeholder="Address in Kelibia"></div>
- <div class="field"><label>GOOGLE MAPS LINK (OPTIONAL)</label><input id="bMap" type="url" value="${escapeHTML(b.mapUrl||"")}" placeholder="https://maps.google.com/..."></div>
- <div class="field"><label>BUSINESS PHOTOS (MAXIMUM 5)</label><div class="upload-box"><strong>UPLOAD PHOTOS</strong><p style="font-size:11px;color:var(--muted);margin-top:5px">First photo is the main image.</p><input type="file" accept="image/*" multiple onchange="handleBusinessImages(this)"><div id="imagePreviews" class="preview-images"></div></div></div>
- <div class="admin-panel" style="background:#fff8f8;border:1px solid #ffdada"><h3 style="color:#d34444">PREMIUM OFFER</h3><p style="font-size:12px;color:var(--muted);margin-bottom:12px">Offers are available only for Premium businesses.</p>
- <div class="field"><label><input id="bOfferEnabled" type="checkbox" ${offer.enabled?"checked":""} style="width:auto"> ENABLE OFFER</label></div>
- <div class="field"><label>OFFER TITLE</label><input id="bOfferTitle" maxlength="100" value="${escapeHTML(offer.title||"")}" placeholder="Example: 20% OFF"></div>
- <div class="field"><label>OFFER DETAILS</label><textarea id="bOfferDetails" maxlength="1000" placeholder="Offer details...">${escapeHTML(offer.details||"")}</textarea></div>
- <div class="field"><label>OFFER END DATE (OPTIONAL)</label><input id="bOfferEnd" type="date" value="${escapeHTML(offer.endDate||"")}"></div>
- <div class="field"><label>OFFER IMAGE (OPTIONAL)</label><div class="upload-box">${offer.image?`<img src="${escapeHTML(offer.image)}" style="width:100%;max-height:130px;object-fit:contain;margin-bottom:10px">`:"No offer image uploaded"}<input id="bOfferImage" type="file" accept="image/*"></div></div>
- </div>
- <div class="action-row"><button class="action-btn" type="submit">${business?"SAVE CHANGES":"ADD BUSINESS"}</button><button class="action-btn secondary" type="button" onclick="setAdminTab('businesses')">CANCEL</button></div>
- </form></div>`;
- renderImagePreviews();
-}
-
-function editBusiness(id){const b=database.businesses.find(x=>x.id===id);if(!b)return;adminTab="add";renderBusinessForm(document.getElementById("adminContent"),b);document.querySelector(".admin-tabs").scrollIntoView({behavior:"smooth",block:"start"});}
-
-async function deleteBusiness(id){
- const b=database.businesses.find(x=>x.id===id);if(!b)return;
- if(!confirm(`Delete "${b.name}" and all its reviews? This cannot be undone.`))return;
- const oldBusinesses=database.businesses;const oldReviews=database.reviews;
- database.businesses=database.businesses.filter(x=>x.id!==id);
- database.reviews=database.reviews.filter(x=>x.businessId!==id);
- if(!await saveDatabase()){database.businesses=oldBusinesses;database.reviews=oldReviews;return;}
- notify("Business deleted.");render();
-}
-
-async function handleBusinessImages(input){
- const files=[...input.files];
- if(pendingImages.length+files.length>5){notify("Maximum 5 photos allowed.");input.value="";return;}
- for(const file of files){
-  if(!file.type.startsWith("image/"))continue;
-  if(file.size>12*1024*1024){notify("Choose an image smaller than 12 MB.");continue;}
-  try{notify("Compressing image...");const compressed=await compressImage(file,850,.65,280000);if(compressed.length>450000){notify("Image is still too large. Please choose another image.");continue;}pendingImages.push(compressed);}
-  catch(e){console.error(e);notify("Could not load image.");}
- }
- input.value="";renderImagePreviews();
-}
-
-function renderImagePreviews(){
- const container=document.getElementById("imagePreviews");if(!container)return;
- container.innerHTML=pendingImages.map((im,i)=>`<div class="preview-item"><img src="${escapeHTML(im)}"><button type="button" onclick="removePendingImage(${i})">×</button>${i===0?'<small style="display:block;font-size:9px;color:var(--blue)">MAIN</small>':""}</div>`).join("");
-}
-function removePendingImage(i){pendingImages.splice(i,1);renderImagePreviews();}
-
-async function saveBusinessForm(event){
- event.preventDefault();
- const name=document.getElementById("bName").value.trim();
- const address=document.getElementById("bAddress").value.trim();
- if(!name||!address){notify("Name and address are required.");return;}
- const old=editingId?database.businesses.find(b=>b.id===editingId):null;
- const previous=old?{...old}:null;
- const id=editingId||(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
- const submitButton=document.querySelector('#businessForm button[type="submit"]');
- if(submitButton){submitButton.disabled=true;submitButton.textContent="SAVING...";}
- try{
-  const images=[...pendingImages];
-  const subscription=document.getElementById("bSubscription").value;
-  const oldOffer=old?.offer||{};
-  const offerImageFile=document.getElementById("bOfferImage").files[0];
-  let offerImage=oldOffer.image||"";
-  if(offerImageFile){
-   if(offerImageFile.size>12*1024*1024)throw new Error("Offer image must be smaller than 12 MB.");
-   offerImage=await compressImage(offerImageFile,850,.65,250000);
-   if(offerImage.length>450000)throw new Error("Offer image is too large.");
+ const timer=setInterval(()=>{
+  let increment;
+  if(p<15)increment=3;
+  else if(p<20)increment=0.3;
+  else if(p<65)increment=1.7;
+  else if(p<72)increment=.3;
+  else if(p<80)increment=1;
+  else increment=5;
+  p=Math.min(100,p+increment);
+  let value=Math.floor(p);
+  $('scanPercent').textContent=value+'%';
+  $('scanProgress').style.width=value+'%';
+  $('scanText').textContent=value<70?'جارٍ تحليل بياناتك وإنشاء ملفك الشخصي...':value<100?'اللمسات الأخيرة...':'اكتمل إعداد رحلتك!';
+  $('scanLog').innerHTML=logs.slice(0,Math.min(8,Math.floor(p/13)+1)).map(x=>'✓ '+x).join('<br>');
+  if(p>=100){
+   clearInterval(timer);
+   setTimeout(()=>{
+    data.started=true;
+    data.lastDate=today();
+    save();
+    openDashboard();
+   },700);
   }
-  const offerEnabled=document.getElementById("bOfferEnabled").checked;
-  if(subscription!=="PREMIUM"&&offerEnabled)throw new Error("Offers are available only for Premium businesses.");
-  const business={
-   id,name,category:document.getElementById("bCategory").value,subscription,
-   phone:document.getElementById("bPhone").value.trim(),
-   instagram:subscription==="PREMIUM"?document.getElementById("bInstagram").value.trim():"",
-   whatsapp:subscription==="PREMIUM"?document.getElementById("bWhatsapp").value.trim():"",
-   bio:document.getElementById("bBio").value.trim(),address,
-   mapUrl:document.getElementById("bMap").value.trim(),images,image:images[0]||"",
-   offer:{enabled:subscription==="PREMIUM"&&offerEnabled,title:document.getElementById("bOfferTitle").value.trim(),details:document.getElementById("bOfferDetails").value.trim(),endDate:document.getElementById("bOfferEnd").value,image:offerImage}
+ },100);
+}
+function today(){return new Date().toLocaleDateString('en-CA');}
+function openDashboard(){
+ $('nav').classList.remove('hidden');
+ updateDashboard();
+ go('dashboard');
+}
+function showPage(id,btn){
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ if(id==='statsScreen')updateStats();
+ if(id==='profilePage'){
+  $('profileName').textContent=data.name;
+  $('profileInfo').textContent=data.age+' سنة · '+data.gender;
+ }
+ go(id);
+}
+function updateDashboard(){
+ const date=new Date();
+ $('todayDate').textContent=date.toLocaleDateString('ar-TN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ $('dashName').textContent=data.name;
+ $('lossMoney').textContent=data.lossMoney.toFixed(2)+' DT';
+ $('savedMoney').textContent=data.saved.toFixed(2)+' DT';
+ $('healthPoints').textContent=data.health;
+ $('mindPoints').textContent=data.mind;
+ $('goodPoints').textContent=data.good;
+ $('streakNumber').textContent=data.streak+' يوم';
+ $('streakBig').textContent=data.streak;
+ $('weekDays').innerHTML='';
+ const days=['أحد','إثن','ثلا','أرب','خمي','جمع','سبت'];
+ let d=date.getDay();
+ for(let i=0;i<7;i++){
+  let el=document.createElement('span');
+  let past=(d-i+7)%7;
+  let day=date.getDate()-past;
+  let found=data.history.find(x=>x.date===new Date(date.getFullYear(),date.getMonth(),day).toLocaleDateString('en-CA'));
+  el.innerHTML='<i class="'+(found&&found.success?'done':'')+'">'+(found&&found.success?'✓':day)+'</i>'+days[(d-i+7)%7];
+  $('weekDays').prepend(el);
+ }
+ $('dailyMessage').textContent=data.streak>0?
+ 'رائع يا '+data.name+'! لقد التزمت '+data.streak+' يوماً. واصل التقدم.':
+ 'يا '+data.name+'، لا تحتاج أن تكون مثالياً، فقط ابدأ بخطوة جديدة اليوم.';
+}
+function checkin(success){
+ closeModals();
+ const date=today();
+ if(data.lastDate===date)return toast('لقد سجلت هذا اليوم بالفعل');
+ data.lastDate=date;
+ if(success){
+  data.days++;
+  data.streak++;
+  data.health+=2;
+  data.mind+=3;
+  data.good+=1;
+  data.saved+=data.cost;
+  toast('ممتاز! تم تسجيل يوم ناجح 🎉');
+ }else{
+  data.streak=0;
+  data.mind+=1;
+  toast('لا تستسلم. ابدأ من جديد دون جلد الذات.');
+ }
+ data.history.push({date,success});
+ save();updateDashboard();
+}
+function updateStats(){
+ $('statsMoney').textContent=data.saved.toFixed(2)+' DT';
+ $('statsHealth').textContent=data.health;
+ $('statsMind').textContent=data.mind;
+ $('historyList').innerHTML=data.history.slice().reverse().map(h=>
+ '<div class="history-item"><span>'+h.date+'</span><span class="'+(h.success?'green':'red')+'">'+(h.success?'يوم ناجح ✓':'تعثر · بداية جديدة')+'</span></div>'
+ ).join('')||'<p style="padding:15px;color:var(--muted);font-size:12px">لا توجد أيام مسجلة بعد.</p>';
+}
+function updateCost(){
+ let n=Number($('newCost').value);
+ if(!Number.isFinite(n)||n<0)return toast('أدخل مبلغاً صحيحاً');
+ data.cost=n;save();closeModals();toast('تم تحديث التكلفة');
+}
+function showModal(id){$(id).classList.add('show')}
+function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'))}
+
+const tests=[
+ {q:'ما أفضل طريقة للتعامل مع الرغبة المفاجئة؟',o:['الاستسلام فوراً','تغيير المكان والنشاط','لوم النفس','العزلة'],a:1,e:'تغيير البيئة والنشاط يساعد على تجاوز المحفز.'},
+ {q:'هل التعثر يعني انتهاء رحلة التغيير؟',o:['نعم','لا، يمكن التعلم والعودة','يجب الاستسلام','لا فائدة من المحاولة'],a:1,e:'التعثر لا يلغي تقدمك السابق.'},
+ {q:'ما فائدة تحديد المحفزات؟',o:['لا فائدة','فهم المواقف التي تسبق العادة','زيادة التوتر','تجاهل المشكلة'],a:1,e:'معرفة المحفزات تساعد على إعداد بدائل.'},
+ {q:'ما الذي يدعم الإقلاع عن التدخين؟',o:['طلب الدعم ووضع خطة','زيادة التدخين','تجاهل الرغبة','عدم المحاولة'],a:0,e:'الخطة والدعم المهني يزيدان فرص النجاح.'}
+];
+function dailyTest(){
+ let t=tests[Math.floor(Math.random()*tests.length)];
+ $('testTitle').textContent='اختبار الوعي 🧠';
+ $('testQuestion').textContent=t.q;
+ $('testResult').textContent='';
+ $('testOptions').innerHTML='';
+ t.o.forEach((o,i)=>{
+  let b=document.createElement('button');b.className='option';
+  b.textContent=o;
+  b.onclick=()=>{
+   $('testResult').textContent=i===t.a?'✓ إجابة صحيحة! '+t.e:'حاول مجدداً. '+t.e;
+   if(i===t.a){data.mind+=2;save();updateDashboard();}
   };
-  if(old){const index=database.businesses.findIndex(x=>x.id===editingId);database.businesses[index]=business;}
-  else database.businesses.push(business);
-  if(!await saveDatabase()){
-   if(old){const index=database.businesses.findIndex(x=>x.id===editingId);database.businesses[index]=previous;}
-   else database.businesses=database.businesses.filter(x=>x.id!==id);
-   if(submitButton)submitButton.disabled=false;return;
-  }
-  notify(old?"Business updated successfully.":"Business added successfully.");
-  editingId=null;pendingImages=[];adminTab="businesses";render();
- }catch(error){console.error(error);notify("Could not save business: "+error.message);if(submitButton)submitButton.disabled=false;}
+  $('testOptions').appendChild(b);
+ });
+ showModal('testModal');
 }
-
-/* STANDARD RENT ADMIN */
-function renderRentalManager(content){
- content.innerHTML=`<div class="admin-panel"><h3>MANAGE STANDARD RENTALS (${database.rentals.length})</h3><div id="rentalManagerList"></div></div>`;
- filterAdminRentals();
-}
-function filterAdminRentals(){
- const list=document.getElementById("rentalManagerList");if(!list)return;
- list.innerHTML=database.rentals.map(r=>`<div class="business-admin-row"><img src="${escapeHTML(getImage(r))}"><div class="business-admin-info"><strong>${escapeHTML(r.title)}</strong><small>${Number(r.price||0)} DT / ${r.priceType==="NIGHT"?"night":"month"}</small></div><div class="action-row" style="margin:0"><button class="action-btn secondary" onclick="editRental('${escapeHTML(r.id)}')">EDIT</button><button class="action-btn danger" onclick="deleteRental('${escapeHTML(r.id)}')">DELETE</button></div></div>`).join("")||'<p style="color:var(--muted)">No standard rentals added yet.</p>';
-}
-function renderRentalForm(content,rental=null){
- editingRentalId=rental?rental.id:null;pendingRentalImages=rental?[...(rental.images||[])]:[];const r=rental||{};
- content.innerHTML=`
- <div class="admin-panel"><h3>${rental?"EDIT RENTAL":"ADD STANDARD RENTAL LISTING"}</h3>
- <form id="rentalForm" onsubmit="saveRentalForm(event)">
- <div class="field"><label>PROPERTY TITLE *</label><input id="rTitle" required maxlength="120" value="${escapeHTML(r.title||"")}" placeholder="Apartment / House title"></div>
- <div class="field"><label>DESCRIPTION</label><textarea id="rDescription" maxlength="2000" placeholder="Describe the property...">${escapeHTML(r.description||"")}</textarea></div>
- <div class="field"><label>EXACT ADDRESS *</label><input id="rAddress" required maxlength="250" value="${escapeHTML(r.address||"")}" placeholder="Property address"></div>
- <div class="field"><label>GOOGLE MAPS LINK</label><input id="rMap" type="url" value="${escapeHTML(r.mapUrl||"")}" placeholder="https://maps.google.com/..."></div>
- <div class="field"><label>RENT PRICE *</label><input id="rPrice" type="number" min="0" step="0.5" required value="${escapeHTML(r.price??"")}" placeholder="Price in DT"></div>
- <div class="field"><label>PRICE TYPE *</label><select id="rPriceType"><option value="MONTH" ${r.priceType!=="NIGHT"?"selected":""}>PER MONTH</option><option value="NIGHT" ${r.priceType==="NIGHT"?"selected":""}>PER NIGHT</option></select></div>
- <div class="field"><label>PHONE NUMBER *</label><input id="rPhone" type="tel" required maxlength="40" value="${escapeHTML(r.phone||"")}" placeholder="Owner phone number"></div>
- <div class="field"><label>PROPERTY PHOTOS (MAXIMUM 10)</label><div class="upload-box"><strong>UPLOAD UP TO 10 PHOTOS</strong><p style="font-size:11px;color:var(--muted);margin-top:5px">First photo is the main image.</p><input type="file" accept="image/*" multiple onchange="handleRentalImages(this)"><div id="rentalImagePreviews" class="preview-images"></div></div></div>
- <div class="action-row"><button class="action-btn" type="submit">${rental?"SAVE RENTAL":"ADD RENTAL"}</button><button class="action-btn secondary" type="button" onclick="setAdminTab('rentals')">CANCEL</button></div>
- </form></div>`;
- renderRentalImagePreviews();
-}
-function editRental(id){const r=database.rentals.find(x=>x.id===id);if(!r)return;adminTab="addRental";renderRentalForm(document.getElementById("adminContent"),r);document.querySelector(".admin-tabs").scrollIntoView({behavior:"smooth",block:"start"});}
-async function deleteRental(id){
- const r=database.rentals.find(x=>x.id===id);if(!r)return;if(!confirm(`Delete "${r.title}"?`))return;
- const old=database.rentals;database.rentals=database.rentals.filter(x=>x.id!==id);
- if(!await saveDatabase()){database.rentals=old;return;}
- notify("Rental deleted.");render();
-}
-async function handleRentalImages(input){
- const files=[...input.files];if(pendingRentalImages.length+files.length>10){notify("Maximum 10 photos allowed.");input.value="";return;}
- for(const file of files){
-  if(!file.type.startsWith("image/"))continue;if(file.size>12*1024*1024){notify("Choose an image smaller than 12 MB.");continue;}
-  try{notify("Compressing rental photo...");const compressed=await compressImage(file,850,.62,230000);if(compressed.length>450000){notify("Image is too large. Choose another image.");continue;}pendingRentalImages.push(compressed);}
-  catch(e){console.error(e);notify("Could not load image.");}
- }
- input.value="";renderRentalImagePreviews();
-}
-function renderRentalImagePreviews(){
- const container=document.getElementById("rentalImagePreviews");if(!container)return;
- container.innerHTML=pendingRentalImages.map((im,i)=>`<div class="preview-item"><img src="${escapeHTML(im)}"><button type="button" onclick="removeRentalImage(${i})">×</button>${i===0?'<small style="display:block;font-size:9px;color:var(--blue)">MAIN</small>':""}</div>`).join("");
-}
-function removeRentalImage(i){pendingRentalImages.splice(i,1);renderRentalImagePreviews();}
-async function saveRentalForm(event){
- event.preventDefault();
- const title=document.getElementById("rTitle").value.trim(),address=document.getElementById("rAddress").value.trim(),phone=document.getElementById("rPhone").value.trim(),price=Number(document.getElementById("rPrice").value);
- if(!title||!address||!phone||!Number.isFinite(price)||price<=0){notify("Please complete all required rental information.");return;}
- const old=editingRentalId?database.rentals.find(r=>r.id===editingRentalId):null,previous=old?{...old}:null;
- const id=editingRentalId||(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
- const submitButton=document.querySelector('#rentalForm button[type="submit"]');
- if(submitButton){submitButton.disabled=true;submitButton.textContent="SAVING...";}
- const images=[...pendingRentalImages];
- const rental={id,title,description:document.getElementById("rDescription").value.trim(),address,mapUrl:document.getElementById("rMap").value.trim(),price,priceType:document.getElementById("rPriceType").value,phone,images,image:images[0]||"",createdAt:old?.createdAt||Date.now()};
- if(old){const index=database.rentals.findIndex(x=>x.id===editingRentalId);database.rentals[index]=rental;}else database.rentals.push(rental);
- if(!await saveDatabase()){
-  if(old){const index=database.rentals.findIndex(x=>x.id===editingRentalId);database.rentals[index]=previous;}else database.rentals=database.rentals.filter(x=>x.id!==id);
-  if(submitButton)submitButton.disabled=false;return;
- }
- notify(old?"Rental updated successfully.":"Rental added successfully.");editingRentalId=null;pendingRentalImages=[];adminTab="rentals";render();
-}
-
-/* STUDENT RENT ADMIN: SEPARATE DATABASE ARRAY AND CONTROLS */
-function renderStudentRentalManager(content){
- content.innerHTML=`<div class="admin-panel"><h3>MANAGE STUDENT RENTALS (${database.studentRentals.length})</h3><div id="studentRentalManagerList"></div></div>`;
- const list=document.getElementById("studentRentalManagerList");
- list.innerHTML=database.studentRentals.map(r=>`<div class="business-admin-row"><img src="${escapeHTML(getImage(r))}"><div class="business-admin-info"><strong>${escapeHTML(r.title)}</strong><small>${Number(r.price||0)} DT / month · ${Number(r.peopleCount||1)} participants</small></div><div class="action-row" style="margin:0"><button class="action-btn secondary" onclick="editStudentRental('${escapeHTML(r.id)}')">EDIT</button><button class="action-btn danger" onclick="deleteStudentRental('${escapeHTML(r.id)}')">DELETE</button></div></div>`).join("")||'<p style="color:var(--muted)">No student rentals added yet.</p>';
-}
-
-function renderStudentRentalForm(content,rental=null){
- editingStudentRentalId=rental?rental.id:null;
- pendingStudentImages=rental?[...(rental.images||[])]:[];
- const r=rental||{};
- content.innerHTML=`
- <div class="admin-panel"><h3>${rental?"EDIT STUDENT RENTAL":"ADD STUDENT RENTAL"}</h3>
- <p style="font-size:12px;color:var(--muted);margin-bottom:15px">These listings are stored separately from standard RENT and never appear in the standard rental section.</p>
- <form id="studentRentalForm" onsubmit="saveStudentRentalForm(event)">
- <div class="field"><label>PROPERTY TITLE *</label><input id="srTitle" required maxlength="120" value="${escapeHTML(r.title||"")}" placeholder="Student shared apartment"></div>
- <div class="field"><label>DESCRIPTION</label><textarea id="srDescription" maxlength="2000" placeholder="Describe the student property...">${escapeHTML(r.description||"")}</textarea></div>
- <div class="field"><label>EXACT ADDRESS *</label><input id="srAddress" required maxlength="250" value="${escapeHTML(r.address||"")}" placeholder="Property address"></div>
- <div class="field"><label>GOOGLE MAPS LINK</label><input id="srMap" type="url" value="${escapeHTML(r.mapUrl||"")}" placeholder="https://maps.google.com/..."></div>
- <div class="field"><label>TOTAL MONTHLY RENT PRICE (DT) *</label><input id="srPrice" type="number" min="1" step="0.5" required value="${escapeHTML(r.price??"")}" placeholder="Total monthly price"></div>
- <div class="field"><label>NUMBER OF PARTICIPANTS *</label><select id="srPeopleCount" required>${Array.from({length:10},(_,i)=>i+1).map(n=>`<option value="${n}" ${Number(r.peopleCount||1)===n?"selected":""}>${n} ${n===1?"person":"people"}</option>`).join("")}</select></div>
- <div class="field"><label>PHONE NUMBER *</label><input id="srPhone" type="tel" required maxlength="40" value="${escapeHTML(r.phone||"")}" placeholder="Owner phone number"></div>
- <div class="field"><label>PROPERTY PHOTOS (MAXIMUM 10)</label><div class="upload-box"><strong>UPLOAD UP TO 10 PHOTOS</strong><p style="font-size:11px;color:var(--muted);margin-top:5px">First photo is the main image.</p><input type="file" accept="image/*" multiple onchange="handleStudentImages(this)"><div id="studentImagePreviews" class="preview-images"></div></div></div>
- <div class="action-row"><button class="action-btn" type="submit">${rental?"SAVE STUDENT RENTAL":"ADD STUDENT RENTAL"}</button><button class="action-btn secondary" type="button" onclick="setAdminTab('studentRentals')">CANCEL</button></div>
- </form></div>`;
- renderStudentImagePreviews();
-}
-
-function editStudentRental(id){
- const r=database.studentRentals.find(x=>x.id===id);if(!r)return;
- adminTab="addStudentRental";renderStudentRentalForm(document.getElementById("adminContent"),r);
- document.querySelector(".admin-tabs").scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-async function deleteStudentRental(id){
- const r=database.studentRentals.find(x=>x.id===id);if(!r)return;
- if(!confirm(`Delete student rental "${r.title}"?`))return;
- const old=database.studentRentals;database.studentRentals=database.studentRentals.filter(x=>x.id!==id);
- if(!await saveDatabase()){database.studentRentals=old;return;}
- notify("Student rental deleted.");render();
-}
-
-async function handleStudentImages(input){
- const files=[...input.files];
- if(pendingStudentImages.length+files.length>10){notify("Maximum 10 photos allowed.");input.value="";return;}
- for(const file of files){
-  if(!file.type.startsWith("image/"))continue;
-  if(file.size>12*1024*1024){notify("Choose an image smaller than 12 MB.");continue;}
-  try{notify("Compressing student rental photo...");const compressed=await compressImage(file,850,.62,230000);if(compressed.length>450000){notify("Image is too large. Choose another image.");continue;}pendingStudentImages.push(compressed);}
-  catch(e){console.error(e);notify("Could not load image.");}
- }
- input.value="";renderStudentImagePreviews();
-}
-
-function renderStudentImagePreviews(){
- const container=document.getElementById("studentImagePreviews");if(!container)return;
- container.innerHTML=pendingStudentImages.map((im,i)=>`<div class="preview-item"><img src="${escapeHTML(im)}"><button type="button" onclick="removeStudentImage(${i})">×</button>${i===0?'<small style="display:block;font-size:9px;color:var(--blue)">MAIN</small>':""}</div>`).join("");
-}
-function removeStudentImage(i){pendingStudentImages.splice(i,1);renderStudentImagePreviews();}
-
-async function saveStudentRentalForm(event){
- event.preventDefault();
- const title=document.getElementById("srTitle").value.trim();
- const address=document.getElementById("srAddress").value.trim();
- const phone=document.getElementById("srPhone").value.trim();
- const price=Number(document.getElementById("srPrice").value);
- const peopleCount=Number(document.getElementById("srPeopleCount").value);
- if(!title||!address||!phone||!Number.isFinite(price)||price<=0||peopleCount<1||peopleCount>10){notify("Please complete all required student rental information.");return;}
- const old=editingStudentRentalId?database.studentRentals.find(r=>r.id===editingStudentRentalId):null;
- const previous=old?{...old}:null;
- const id=editingStudentRentalId||(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
- const submitButton=document.querySelector('#studentRentalForm button[type="submit"]');
- if(submitButton){submitButton.disabled=true;submitButton.textContent="SAVING...";}
- const images=[...pendingStudentImages];
- const rental={id,title,description:document.getElementById("srDescription").value.trim(),address,mapUrl:document.getElementById("srMap").value.trim(),price,peopleCount,phone,images,image:images[0]||"",createdAt:old?.createdAt||Date.now()};
- if(old){const index=database.studentRentals.findIndex(x=>x.id===editingStudentRentalId);database.studentRentals[index]=rental;}
- else database.studentRentals.push(rental);
- if(!await saveDatabase()){
-  if(old){const index=database.studentRentals.findIndex(x=>x.id===editingStudentRentalId);database.studentRentals[index]=previous;}
-  else database.studentRentals=database.studentRentals.filter(x=>x.id!==id);
-  if(submitButton)submitButton.disabled=false;return;
- }
- notify(old?"Student rental updated.":"Student rental added.");
- editingStudentRentalId=null;pendingStudentImages=[];adminTab="studentRentals";render();
-}
-
-/* TOURIST PLACES ADMIN */
-function renderTouristManager(content){
- content.innerHTML=`<div class="admin-panel"><h3>MANAGE TOURIST PLACES (${database.touristPlaces.length})</h3><div id="touristManagerList"></div></div>`;
- const list=document.getElementById("touristManagerList");
- list.innerHTML=database.touristPlaces.map(p=>`<div class="business-admin-row"><img src="${escapeHTML(getImage(p))}"><div class="business-admin-info"><strong>${escapeHTML(p.name)}</strong><small>${touristAverageRating(p.id).toFixed(1)} ★ · ${touristReviewCount(p.id)} reviews</small></div><div class="action-row" style="margin:0"><button class="action-btn secondary" onclick="editTouristPlace('${escapeHTML(p.id)}')">EDIT</button><button class="action-btn danger" onclick="deleteTouristPlace('${escapeHTML(p.id)}')">DELETE</button></div></div>`).join("")||'<p style="color:var(--muted)">No tourist places added yet.</p>';
-}
-
-function renderTouristForm(content,place=null){
- editingTouristPlaceId=place?place.id:null;
- pendingTouristImages=place?[...(place.images||[])]:[];
- const p=place||{};
- content.innerHTML=`
- <div class="admin-panel"><h3>${place?"EDIT TOURIST PLACE":"ADD TOURIST PLACE"}</h3>
- <p style="font-size:12px;color:var(--muted);margin-bottom:15px">Add beaches, landmarks, viewpoints and other public places. Maximum 5 photos.</p>
- <form id="touristForm" onsubmit="saveTouristForm(event)">
- <div class="field"><label>PLACE NAME *</label><input id="tpName" required maxlength="120" value="${escapeHTML(p.name||"")}" placeholder="Place name"></div>
- <div class="field"><label>DESCRIPTION</label><textarea id="tpDescription" maxlength="2500" placeholder="Describe this place...">${escapeHTML(p.description||"")}</textarea></div>
- <div class="field"><label>ADDRESS / LOCATION</label><input id="tpAddress" maxlength="250" value="${escapeHTML(p.address||"")}" placeholder="Location in Kelibia"></div>
- <div class="field"><label>GOOGLE MAPS LINK</label><input id="tpMap" type="url" value="${escapeHTML(p.mapUrl||"")}" placeholder="https://maps.google.com/..."></div>
- <div class="field"><label>PLACE PHOTOS (MAXIMUM 5)</label><div class="upload-box"><strong>UPLOAD UP TO 5 PHOTOS</strong><p style="font-size:11px;color:var(--muted);margin-top:5px">First photo is the main image.</p><input type="file" accept="image/*" multiple onchange="handleTouristImages(this)"><div id="touristImagePreviews" class="preview-images"></div></div></div>
- <div class="action-row"><button class="action-btn" type="submit">${place?"SAVE CHANGES":"ADD TOURIST PLACE"}</button><button class="action-btn secondary" type="button" onclick="setAdminTab('touristPlaces')">CANCEL</button></div>
- </form></div>`;
- renderTouristImagePreviews();
-}
-
-function editTouristPlace(id){
- const p=database.touristPlaces.find(x=>x.id===id);if(!p)return;
- adminTab="addTouristPlace";renderTouristForm(document.getElementById("adminContent"),p);
- document.querySelector(".admin-tabs").scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-async function deleteTouristPlace(id){
- const p=database.touristPlaces.find(x=>x.id===id);if(!p)return;
- if(!confirm(`Delete "${p.name}" and all its reviews?`))return;
- const oldPlaces=database.touristPlaces,oldReviews=database.touristReviews;
- database.touristPlaces=database.touristPlaces.filter(x=>x.id!==id);
- database.touristReviews=database.touristReviews.filter(x=>x.placeId!==id);
- if(!await saveDatabase()){database.touristPlaces=oldPlaces;database.touristReviews=oldReviews;return;}
- notify("Tourist place deleted.");render();
-}
-
-async function handleTouristImages(input){
- const files=[...input.files];
- if(pendingTouristImages.length+files.length>5){notify("Maximum 5 photos allowed.");input.value="";return;}
- for(const file of files){
-  if(!file.type.startsWith("image/"))continue;
-  if(file.size>12*1024*1024){notify("Choose an image smaller than 12 MB.");continue;}
-  try{notify("Compressing tourist place photo...");const compressed=await compressImage(file,850,.65,280000);if(compressed.length>450000){notify("Image is too large. Choose another image.");continue;}pendingTouristImages.push(compressed);}
-  catch(e){console.error(e);notify("Could not load image.");}
- }
- input.value="";renderTouristImagePreviews();
-}
-
-function renderTouristImagePreviews(){
- const container=document.getElementById("touristImagePreviews");if(!container)return;
- container.innerHTML=pendingTouristImages.map((im,i)=>`<div class="preview-item"><img src="${escapeHTML(im)}"><button type="button" onclick="removeTouristImage(${i})">×</button>${i===0?'<small style="display:block;font-size:9px;color:var(--blue)">MAIN</small>':""}</div>`).join("");
-}
-function removeTouristImage(i){pendingTouristImages.splice(i,1);renderTouristImagePreviews();}
-
-async function saveTouristForm(event){
- event.preventDefault();
- const name=document.getElementById("tpName").value.trim();
- if(!name){notify("Place name is required.");return;}
- const old=editingTouristPlaceId?database.touristPlaces.find(p=>p.id===editingTouristPlaceId):null;
- const previous=old?{...old}:null;
- const id=editingTouristPlaceId||(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
- const submitButton=document.querySelector('#touristForm button[type="submit"]');
- if(submitButton){submitButton.disabled=true;submitButton.textContent="SAVING...";}
- const images=[...pendingTouristImages];
- const place={id,name,description:document.getElementById("tpDescription").value.trim(),address:document.getElementById("tpAddress").value.trim(),mapUrl:document.getElementById("tpMap").value.trim(),images,image:images[0]||"",createdAt:old?.createdAt||Date.now()};
- if(old){const index=database.touristPlaces.findIndex(x=>x.id===editingTouristPlaceId);database.touristPlaces[index]=place;}
- else database.touristPlaces.push(place);
- if(!await saveDatabase()){
-  if(old){const index=database.touristPlaces.findIndex(x=>x.id===editingTouristPlaceId);database.touristPlaces[index]=previous;}
-  else database.touristPlaces=database.touristPlaces.filter(x=>x.id!==id);
-  if(submitButton)submitButton.disabled=false;return;
- }
- notify(old?"Tourist place updated.":"Tourist place added.");
- editingTouristPlaceId=null;pendingTouristImages=[];adminTab="touristPlaces";render();
-}
-
-/* WEBSITE SETTINGS */
-function renderSettings(content){
- const s=database.settings;
- content.innerHTML=`
- <div class="admin-panel"><h3>WEBSITE CUSTOMIZATION</h3>
- <div class="field"><label>MAIN TITLE</label><input id="sTitle" value="${escapeHTML(s.title)}"></div>
- <div class="field"><label>SUBTITLE</label><input id="sSubtitle" value="${escapeHTML(s.subtitle)}"></div>
- <div class="field"><label>HOME BIO</label><textarea id="sBio">${escapeHTML(s.bio)}</textarea></div>
- <div class="field"><label>ABOUT KELIBIA</label><textarea id="sAbout">${escapeHTML(s.about)}</textarea></div>
- <div class="field"><label>FOOTER TEXT</label><input id="sFooter" value="${escapeHTML(s.footer)}"></div>
- <div class="field"><label>APPLICATION LOGO</label><div class="upload-box">${s.logo?`<img src="${escapeHTML(s.logo)}" style="width:85px;height:85px;object-fit:contain;margin:0 auto 10px">`:"No logo uploaded"}<input type="file" accept="image/*" onchange="uploadSettingImage(this,'logo')"><button type="button" class="action-btn danger" style="margin-top:10px" onclick="removeSettingImage('logo')">REMOVE LOGO</button></div></div>
- <div class="field"><label>HOME BACKGROUND IMAGE</label><div class="upload-box">${s.hero?`<img src="${escapeHTML(s.hero)}" style="width:100%;height:100px;object-fit:cover;border-radius:8px">`:"No background uploaded"}<input type="file" accept="image/*" onchange="uploadSettingImage(this,'hero')"><button type="button" class="action-btn danger" style="margin-top:10px" onclick="removeSettingImage('hero')">REMOVE BACKGROUND</button></div></div>
- <button class="rate-submit" onclick="saveSettings()">SAVE WEBSITE SETTINGS</button></div>
- <div class="admin-panel"><h3>SUBSCRIPTION PRICES</h3><p style="font-size:13px;color:var(--muted);line-height:1.8">SILVER: 15 DT / month.<br>PREMIUM: 25 DT / month.<br>RENTAL LISTING: 15 DT / month.</p></div>
- <div class="admin-panel"><h3>IMAGE STORAGE</h3><p style="font-size:13px;color:var(--muted);line-height:1.8">Images are compressed in your browser and stored directly in Firebase Realtime Database. Firebase Storage is not used. Keep photos small to avoid database size limits.</p></div>
- <div class="admin-panel"><h3>ADMIN SECURITY</h3><p style="font-size:13px;color:var(--muted);line-height:1.8">The dashboard password is configured in this website as <strong>JIJI</strong>.</p></div>
- <div class="admin-panel"><h3>DATA MANAGEMENT</h3><p style="font-size:12px;color:var(--muted);line-height:1.7">Export your data for backup or import a previous backup.</p><div class="action-row"><button class="action-btn" onclick="exportDatabase()">EXPORT BACKUP</button><label class="action-btn secondary" style="cursor:pointer">IMPORT BACKUP<input type="file" accept=".json,application/json" style="display:none" onchange="importDatabase(this)"></label></div></div>`;
-}
-
-async function uploadSettingImage(input,key){
- const file=input.files[0];if(!file)return;
- if(!file.type.startsWith("image/")){notify("Please choose an image.");return;}
- if(file.size>12*1024*1024){notify("Image must be smaller than 12 MB.");return;}
- try{
-  notify("Compressing image...");
-  const isLogo=key==="logo";
-  const compressed=await compressImage(file,isLogo?450:900,.65,isLogo?100000:300000);
-  if(compressed.length>(isLogo?180000:450000)){notify("Image is too large after compression. Choose another image.");return;}
-  const old=database.settings[key];database.settings[key]=compressed;
-  if(!await saveDatabase()){database.settings[key]=old;return;}
-  notify("Image saved in Firebase Database.");render();
- }catch(e){console.error(e);notify("Image processing failed: "+e.message);}
-}
-
-async function removeSettingImage(key){
- if(!confirm("Remove this image?"))return;
- const old=database.settings[key];database.settings[key]="";
- if(!await saveDatabase()){database.settings[key]=old;return;}
- render();notify("Image removed.");
-}
-
-async function saveSettings(){
- const old={...database.settings};
- database.settings.title=document.getElementById("sTitle").value.trim();
- database.settings.subtitle=document.getElementById("sSubtitle").value.trim();
- database.settings.bio=document.getElementById("sBio").value.trim();
- database.settings.about=document.getElementById("sAbout").value.trim();
- database.settings.footer=document.getElementById("sFooter").value.trim();
- if(!await saveDatabase()){database.settings=old;return;}
- notify("Website settings saved.");render();
-}
-
-/* REVIEWS ADMIN */
-function renderReviewManager(content){
- content.innerHTML=`
- <div class="admin-panel"><h3>BUSINESS REVIEWS (${database.reviews.length})</h3>
- ${[...database.reviews].sort((a,b)=>b.date-a.date).map(r=>{
-  const b=database.businesses.find(x=>x.id===r.businessId);
-  return `<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><strong style="font-size:13px">${escapeHTML(r.name)}</strong><span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span></div><small style="color:var(--blue)">${escapeHTML(b?.name||"Deleted business")}</small><p style="font-size:12px;color:var(--muted);margin-top:6px">${escapeHTML(r.text||"No comment")}</p><div class="action-row"><button class="action-btn danger" onclick="deleteReview('${escapeHTML(r.id)}')">DELETE REVIEW</button></div></div>`;
- }).join("")||"<p style='color:var(--muted)'>No reviews yet.</p>"}
- </div>
- <div class="admin-panel"><h3>TOURIST PLACE REVIEWS (${database.touristReviews.length})</h3>
- ${[...database.touristReviews].sort((a,b)=>b.date-a.date).map(r=>{
-  const p=database.touristPlaces.find(x=>x.id===r.placeId);
-  return `<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><strong style="font-size:13px">${escapeHTML(r.name)}</strong><span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span></div><small style="color:var(--blue)">${escapeHTML(p?.name||"Deleted place")}</small><p style="font-size:12px;color:var(--muted);margin-top:6px">${escapeHTML(r.text||"No comment")}</p><div class="action-row"><button class="action-btn danger" onclick="deleteTouristReview('${escapeHTML(r.id)}')">DELETE REVIEW</button></div></div>`;
- }).join("")||"<p style='color:var(--muted)'>No tourist place reviews yet.</p>"}
- </div>`;
-}
-
-async function deleteReview(id){
- if(!confirm("Delete this review?"))return;
- const old=database.reviews;database.reviews=database.reviews.filter(r=>r.id!==id);
- if(!await saveDatabase()){database.reviews=old;return;}
- notify("Review deleted.");render();
-}
-
-async function deleteTouristReview(id){
- if(!confirm("Delete this tourist place review?"))return;
- const old=database.touristReviews;database.touristReviews=database.touristReviews.filter(r=>r.id!==id);
- if(!await saveDatabase()){database.touristReviews=old;return;}
- notify("Tourist review deleted.");render();
-}
-
-/* BACKUP / RESTORE */
-function exportDatabase(){
- const blob=new Blob([JSON.stringify(database,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);const a=document.createElement("a");
- a.href=url;a.download="kelibia-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);notify("Backup exported.");
-}
-
-async function importDatabase(input){
- const file=input.files[0];if(!file)return;
- const reader=new FileReader();
- reader.onload=async()=>{
-  try{
-   const data=JSON.parse(reader.result);
-   if(!Array.isArray(data.businesses)||!data.settings||!Array.isArray(data.reviews))throw new Error("Invalid backup");
-   if(!confirm("Importing will replace your current KELIBIA data in Firebase. Continue?"))return;
-   const old=database;
-   database={
-    businesses:data.businesses,
-    rentals:Array.isArray(data.rentals)?data.rentals:[],
-    studentRentals:Array.isArray(data.studentRentals)?data.studentRentals:[],
-    touristPlaces:Array.isArray(data.touristPlaces)?data.touristPlaces:[],
-    settings:{...DEFAULT_SETTINGS,...data.settings},
-    reviews:data.reviews,
-    touristReviews:Array.isArray(data.touristReviews)?data.touristReviews:[]
-   };
-   if(!await saveDatabase()){database=old;return;}
-   notify("Backup imported to Firebase successfully.");render();
-  }catch(e){notify("Invalid backup file.");}
+const challenges=[
+ 'اقضِ 20 دقيقة في المشي أو ممارسة نشاط تحبه.',
+ 'ابتعد عن الهاتف لمدة 30 دقيقة قبل النوم.',
+ 'اشرب الماء بانتظام واهتم بنومك.',
+ 'اكتب ثلاثة أسباب تجعلك تريد التغيير.',
+ 'اقضِ وقتاً مع العائلة أو الأصدقاء.',
+ 'تعلم شيئاً جديداً لمدة 15 دقيقة.'
+];
+function dailyChallenge(){
+ let c=challenges[Math.floor(Math.random()*challenges.length)];
+ $('testTitle').textContent='تحدي اليوم 🏆';
+ $('testQuestion').textContent=c;
+ $('testResult').textContent='اضغط على زر الإنجاز بعد إتمام التحدي.';
+ $('testOptions').innerHTML='';
+ let b=document.createElement('button');b.className='option';b.textContent='✓ أنجزت التحدي';
+ b.onclick=()=>{
+  data.mind+=3;data.health+=1;save();updateDashboard();
+  $('testResult').textContent='أحسنت! أضفنا نقاطاً تحفيزية إلى حسابك.';
  };
- reader.readAsText(file);input.value="";
+ $('testOptions').appendChild(b);
+ showModal('testModal');
 }
-
-/* EXPOSE FUNCTIONS FOR HTML BUTTONS */
-Object.assign(window,{
- goHome,openAdmin,showAbout,closeModal,openDirectory,updateSearch,setCategory,openBusiness,showImage,
- selectRating,submitRating,loginAdmin,logoutAdmin,setAdminTab,filterAdminBusinesses,editBusiness,
- deleteBusiness,handleBusinessImages,removePendingImage,saveBusinessForm,
- openRentals,openRental,showRentalImage,filterAdminRentals,editRental,deleteRental,handleRentalImages,
- removeRentalImage,saveRentalForm,
- openStudentRentals,updateStudentSearch,openStudentRental,showStudentRentalImage,editStudentRental,
- deleteStudentRental,handleStudentImages,removeStudentImage,saveStudentRentalForm,
- openTouristPlaces,openTouristPlace,showTouristImage,selectTouristRating,submitTouristRating,
- editTouristPlace,deleteTouristPlace,handleTouristImages,removeTouristImage,saveTouristForm,
- uploadSettingImage,removeSettingImage,saveSettings,deleteReview,deleteTouristReview,
- exportDatabase,importDatabase,generateMyDay,imageFallback
-});
+function resetApp(){
+ localStorage.removeItem(STORAGE);
+ location.reload();
+}
+load();
 </script>
 </body>
 </html>
