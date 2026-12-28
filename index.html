@@ -1,817 +1,436 @@
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#100e0c">
-<title>توقّف | TAWWAQAF</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#171512">
+<title>HAYNA — Open World</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
-
-:root{
- --bg:#100e0c;
- --panel:#1b1713;
- --panel2:#241e18;
- --brown:#9b7049;
- --gold:#c59a6b;
- --white:#f5eee5;
- --muted:#91877d;
- --red:#e45b55;
- --green:#71c58c;
- --border:rgba(255,255,255,.075);
+*{box-sizing:border-box;touch-action:none}
+body{margin:0;background:#171512;color:white;font-family:Arial,sans-serif;overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+#select{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 30%,#493026,#171512 70%);display:flex;align-items:center;justify-content:center;overflow:auto}
+.menu{width:min(650px,94vw);padding:20px}
+.logo{font-size:55px;font-weight:1000;letter-spacing:3px;text-align:center}
+.logo span{color:#e64b3d}
+.subtitle{text-align:center;color:#b6a69a;font-size:12px;letter-spacing:3px;margin-bottom:25px}
+h2{text-align:center;font-size:19px}
+.characters{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.char{background:#28231f;border:1px solid #55463b;color:white;border-radius:13px;padding:13px;text-align:right;min-height:83px}
+.char.active{border:2px solid #ef5946;background:#38231e}
+.char b{display:block;font-size:15px;margin-bottom:5px}
+.char small{color:#b5a69b}
+.char .emoji{float:left;font-size:25px}
+.start{width:100%;border:0;border-radius:12px;background:#e64b3d;color:white;padding:15px;margin-top:17px;font-weight:900;font-size:16px}
+#game{position:fixed;inset:0;display:none;background:#7eaa70}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{position:absolute;inset:0;pointer-events:none}
+.hudtop{position:absolute;top:env(safe-area-inset-top,8px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start}
+.hudbox{background:#171512d9;border:1px solid #ffffff25;border-radius:10px;padding:8px 12px;font-size:12px;box-shadow:0 3px 12px #0005}
+#nameHud{font-weight:900;color:#ffb16a}
+#moneyHud{font-weight:900}
+#eventHud{position:absolute;top:62px;left:50%;transform:translateX(-50%);background:#171512e8;border:1px solid #e6a45d;border-radius:12px;padding:10px 15px;text-align:center;max-width:85vw;width:max-content;font-size:12px;opacity:0;transition:opacity .3s}
+#eventHud.show{opacity:1}
+#controls{position:absolute;inset:0;pointer-events:none}
+#joystick{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:25px;width:125px;height:125px;border-radius:50%;background:#111a;border:2px solid #ffffff65;pointer-events:auto}
+#stick{position:absolute;width:52px;height:52px;border-radius:50%;background:#ffffffb8;border:3px solid #fff;left:34px;top:34px;box-shadow:0 3px 10px #0007}
+#actions{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));right:20px;display:flex;gap:12px;align-items:flex-end;pointer-events:auto}
+.gamebtn{width:64px;height:64px;border-radius:50%;border:2px solid #ffffffa8;background:#211d1bd9;color:white;font-weight:900;font-size:12px;box-shadow:0 4px 12px #0007}
+.gamebtn.big{width:76px;height:76px;background:#e64b3ddd}
+.gamebtn small{display:block;font-size:9px;font-weight:400;margin-top:3px}
+#hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:10px;color:#fff9;text-shadow:0 2px 4px #000;white-space:nowrap}
+#pause{position:absolute;top:60px;right:12px;pointer-events:auto;width:38px;height:38px;border:1px solid #ffffff55;border-radius:10px;background:#171512c9;color:white}
+#dialog{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,85vw);background:#211c19f2;border:1px solid #e7a15d;border-radius:15px;padding:17px;text-align:center;pointer-events:auto}
+#dialog h3{margin:0 0 8px;color:#ffb16a}
+#dialog p{font-size:13px;line-height:1.7;color:#eee}
+#dialog button{background:#e64b3d;color:white;border:0;border-radius:9px;padding:10px 20px;font-weight:bold}
+#rotate{display:none;position:fixed;inset:0;z-index:30;background:#171512;color:white;align-items:center;justify-content:center;text-align:center;padding:25px}
+#rotate div{font-size:18px;line-height:2}
+@media(orientation:portrait) and (max-width:700px){
+ #rotate{display:flex}
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- background:var(--bg);color:var(--white);
- font-family:'Cairo',sans-serif;min-height:100vh;
- overflow-x:hidden;
+@media(orientation:landscape){
+ #rotate{display:none}
 }
-button,input,select{font-family:inherit}
-button{cursor:pointer}
-#app{max-width:520px;margin:auto;min-height:100vh;position:relative;padding-bottom:90px}
-.screen{display:none;min-height:100vh;padding:30px 22px;animation:appear .35s ease}
-.screen.active{display:flex;flex-direction:column}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes pulse{50%{opacity:.4;transform:scale(.96)}}
-@keyframes float{50%{transform:translateY(-8px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes shine{0%{left:-100%}100%{left:150%}}
-.logo{
- font-size:29px;font-weight:900;letter-spacing:2px;
- color:var(--gold);text-align:center
+@media(max-height:420px){
+ #joystick{width:105px;height:105px;bottom:10px}
+ #stick{left:27px;top:27px;width:48px;height:48px}
+ .gamebtn{width:55px;height:55px}
+ .gamebtn.big{width:67px;height:67px}
+ #actions{bottom:10px}
 }
-.logo span{color:white}
-.subtitle{color:var(--muted);font-size:12px;text-align:center;margin-top:5px}
-.hero{justify-content:center;align-items:center;text-align:center}
-.hero-icon{
- width:125px;height:125px;border-radius:38px;
- background:linear-gradient(145deg,#38291c,#17120e);
- border:1px solid rgba(197,154,107,.3);
- display:grid;place-items:center;font-size:55px;
- box-shadow:0 20px 70px #0008;margin-bottom:35px;
- animation:float 4s ease-in-out infinite;
-}
-.hero h1{font-size:36px;font-weight:900;margin-bottom:10px}
-.hero h1 span{color:var(--gold)}
-.hero p{color:var(--muted);line-height:2;font-size:14px;max-width:320px}
-.primary{
- border:none;border-radius:17px;padding:16px 20px;
- background:linear-gradient(135deg,#c69a6b,#825735);
- color:#160f09;font-size:16px;font-weight:900;
- width:100%;box-shadow:0 9px 30px #a5794930;
- transition:.2s;position:relative;overflow:hidden
-}
-.primary:active,.option:active{transform:scale(.97)}
-.primary:disabled{opacity:.4}
-.secondary{
- border:1px solid var(--border);background:#ffffff08;
- color:var(--white);border-radius:15px;padding:14px;width:100%;
- font-weight:700
-}
-.spacer{flex:1}
-.field{margin:20px 0}
-.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:9px}
-.field input,.field select{
- width:100%;padding:16px;border:1px solid var(--border);
- border-radius:15px;background:var(--panel);color:white;
- font-size:16px;outline:none
-}
-.field input:focus,.field select:focus{border-color:var(--gold)}
-.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
-.step{font-size:12px;color:var(--muted)}
-.progress{height:4px;background:#ffffff12;border-radius:10px;margin-bottom:28px;overflow:hidden}
-.progress div{height:100%;background:var(--gold);width:0;transition:.3s}
-.question-number{color:var(--gold);font-size:12px;margin-bottom:12px}
-.question-title{font-size:23px;font-weight:900;line-height:1.7;margin-bottom:25px}
-.options{display:flex;flex-direction:column;gap:11px}
-.option{
- display:flex;align-items:center;gap:13px;text-align:right;
- border:1px solid var(--border);background:var(--panel);
- padding:15px;border-radius:15px;color:var(--white);
- font-size:14px;transition:.2s
-}
-.option .circle{
- width:20px;height:20px;border:1px solid #766b5d;
- border-radius:50%;flex-shrink:0
-}
-.option.selected{border-color:var(--gold);background:#b38a5b18}
-.option.selected .circle{background:var(--gold);border:5px solid #513a25}
-.question-footer{margin-top:auto;padding-top:30px;display:flex;gap:10px}
-.question-footer button{flex:1}
-.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.small-logo{font-size:22px;font-weight:900;color:var(--gold)}
-.glass{
- background:linear-gradient(145deg,#ffffff0b,#ffffff03);
- border:1px solid var(--border);border-radius:22px;
- backdrop-filter:blur(15px)
-}
-.fingerprint{
- width:150px;height:150px;border:1px solid #b78b5c66;
- border-radius:50%;display:grid;place-items:center;
- font-size:65px;color:var(--gold);
- margin:45px auto 25px;position:relative;
- box-shadow:0 0 50px #bd8b4b18
-}
-.fingerprint:after{
- content:"";position:absolute;inset:-9px;border:1px dashed #b78b5c66;
- border-radius:50%;animation:spin 15s linear infinite
-}
-.scanline{
- position:absolute;left:10%;right:10%;height:2px;
- background:var(--gold);box-shadow:0 0 15px var(--gold);
- top:30%;animation:scan 2s ease-in-out infinite alternate
-}
-@keyframes scan{to{top:75%}}
-.scan-info{text-align:center;color:var(--muted);font-size:12px;line-height:2}
-.scan-percent{font-size:43px;color:var(--gold);font-weight:900;text-align:center}
-.scan-log{
- background:#080706;border-radius:13px;padding:13px;
- margin-top:25px;height:105px;overflow:hidden;
- color:#a5b38c;font-size:10px;line-height:2.1;text-align:left;direction:ltr
-}
-.dashboard{padding:20px 17px}
-.dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.avatar{
- width:43px;height:43px;border-radius:15px;background:#493421;
- display:grid;place-items:center;color:var(--gold);font-size:20px
-}
-.welcome{font-size:12px;color:var(--muted)}
-.welcome strong{display:block;color:white;font-size:16px}
-.day-card{padding:20px;margin-bottom:16px}
-.day-card .date{font-size:12px;color:var(--muted)}
-.day-card h2{font-size:24px;margin:8px 0}
-.day-card p{font-size:12px;color:var(--muted);line-height:2}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.stat{padding:15px;border-radius:18px;background:var(--panel);border:1px solid var(--border)}
-.stat .symbol{font-size:19px;margin-bottom:8px}
-.stat .name{font-size:11px;color:var(--muted)}
-.stat .value{font-size:23px;font-weight:900;margin-top:4px}
-.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
-.section-title{font-size:16px;font-weight:900;margin:22px 0 13px}
-.streak{padding:18px;margin-bottom:15px}
-.streak-row{display:flex;justify-content:space-between;align-items:center}
-.streak-number{font-size:32px;font-weight:900;color:var(--gold)}
-.week{display:flex;justify-content:space-between;margin-top:18px}
-.week span{text-align:center;font-size:10px;color:var(--muted)}
-.week i{
- display:grid;place-items:center;width:30px;height:30px;
- border-radius:50%;background:#ffffff0c;font-style:normal;margin-bottom:5px
-}
-.week .done{background:#4b704f;color:#d4f3d9}
-.action-card{padding:17px;margin-bottom:12px;display:flex;gap:13px;align-items:center}
-.action-icon{
- width:44px;height:44px;border-radius:14px;background:#b58a5a20;
- display:grid;place-items:center;font-size:20px;flex-shrink:0
-}
-.action-card h3{font-size:13px}
-.action-card p{font-size:11px;color:var(--muted);margin-top:4px}
-.action-card button{margin-right:auto;border:0;background:#b58a5a22;color:var(--gold);padding:9px 12px;border-radius:10px;font-size:11px}
-.nav{
- position:fixed;bottom:0;left:50%;transform:translateX(-50%);
- width:100%;max-width:520px;display:flex;justify-content:space-around;
- padding:12px 8px calc(12px + env(safe-area-inset-bottom));
- background:#17130ff2;backdrop-filter:blur(20px);
- border-top:1px solid var(--border);z-index:10
-}
-.nav button{background:none;border:0;color:#81766a;font-size:10px;display:flex;flex-direction:column;gap:5px;align-items:center}
-.nav button b{font-size:21px;font-weight:400}
-.nav button.active{color:var(--gold)}
-.hidden{display:none!important}
-.modal{
- position:fixed;inset:0;background:#000b;z-index:30;
- display:none;align-items:center;justify-content:center;padding:20px
-}
-.modal.show{display:flex}
-.modal-content{background:#201a14;border:1px solid var(--border);padding:25px;border-radius:24px;width:100%;max-width:400px}
-.modal-content h2{margin-bottom:12px}
-.modal-content p{color:var(--muted);font-size:13px;line-height:2;margin-bottom:18px}
-.toast{
- position:fixed;bottom:100px;left:50%;transform:translateX(-50%);
- background:#30271e;border:1px solid #b58a5a55;color:white;
- padding:12px 20px;border-radius:13px;font-size:12px;
- z-index:50;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap
-}
-.toast.show{opacity:1}
-.chart{height:90px;display:flex;align-items:end;gap:8px;margin-top:15px}
-.chart div{flex:1;background:linear-gradient(#bd9568,#67452b);border-radius:6px 6px 2px 2px;min-height:5px}
-.history-item{padding:15px;border-bottom:1px solid var(--border);font-size:12px;display:flex;justify-content:space-between}
 </style>
 </head>
 <body>
-<div id="app">
 
-<!-- البداية -->
-<section id="welcome" class="screen active hero">
- <div class="logo">TA<span>WWAQAF</span></div>
- <div class="subtitle">رحلتك نحو نسخة أفضل منك</div>
- <div class="spacer"></div>
- <div class="hero-icon">✦</div>
- <h1>مرحباً بك في <span>توقّف</span></h1>
- <p>كل عادة تستطيع تغييرها، وكل يوم فرصة جديدة لتستعيد السيطرة على حياتك.</p>
- <div class="spacer"></div>
- <button class="primary" onclick="go('nameScreen')">ابدأ رحلتك ←</button>
- <p style="margin-top:20px;font-size:10px">خصوصيتك أولويتنا · بياناتك محفوظة على جهازك</p>
-</section>
-
-<!-- الاسم -->
-<section id="nameScreen" class="screen">
- <div class="topline"><span class="small-logo">TAWWAQAF</span><span class="step">01 / 04</span></div>
- <div class="section-title">لنبدأ بالتعارف 🤝</div>
- <h2 style="font-size:25px;line-height:1.7">ما الاسم الذي تحب أن نناديك به؟</h2>
- <p style="color:var(--muted);font-size:12px;margin-top:10px">سنستخدم اسمك أثناء رحلتك لتحفيزك.</p>
- <div class="field"><label>اسمك</label><input id="userName" placeholder="اكتب اسمك هنا..." maxlength="30"></div>
- <div class="spacer"></div>
- <button class="primary" onclick="saveName()">التالي</button>
-</section>
-
-<!-- المعلومات -->
-<section id="profileScreen" class="screen">
- <div class="topline"><span class="small-logo">TAWWAQAF</span><span class="step">02 / 04</span></div>
- <h2 style="font-size:25px">أخبرنا قليلاً عنك</h2>
- <div class="field">
-  <label>الجنس</label>
-  <select id="gender"><option value="">اختر</option><option>ذكر</option><option>أنثى</option><option>أفضل عدم الإجابة</option></select>
- </div>
- <div class="field">
-  <label>العمر</label>
-  <input id="age" type="number" min="10" max="85" placeholder="من 10 إلى 85">
- </div>
- <div class="spacer"></div>
- <button class="primary" onclick="saveProfile()">التالي</button>
-</section>
-
-<!-- اختيار العادة -->
-<section id="habitScreen" class="screen">
- <div class="topline"><span class="small-logo">TAWWAQAF</span><span class="step">03 / 04</span></div>
- <h2 style="font-size:25px;line-height:1.7">حسناً <span class="gold" id="habitName"></span>، ما الذي تريد التخلص منه؟</h2>
- <p style="color:var(--muted);font-size:12px;margin:12px 0 25px">اختر هدفك لنخصص لك تجربة تناسب حالتك.</p>
- <div class="options">
-  <button class="option" onclick="chooseHabit('masturbation',this)"><span class="circle"></span><span>🚫 العادة السرية</span></button>
-  <button class="option" onclick="chooseHabit('smoking',this)"><span class="circle"></span><span>🚭 التدخين</span></button>
-  <button class="option" onclick="chooseHabit('both',this)"><span class="circle"></span><span>🔥 الاثنان معاً</span></button>
- </div>
- <div class="spacer"></div>
- <button class="primary" id="habitNext" disabled onclick="startQuestions()">متابعة</button>
-</section>
-
-<!-- الأسئلة -->
-<section id="quizScreen" class="screen">
- <div class="topline"><span class="small-logo">TAWWAQAF</span><span class="step" id="quizStep">01 / 20</span></div>
- <div class="progress"><div id="quizProgress"></div></div>
- <div class="question-number" id="qNumber">السؤال 01</div>
- <h2 class="question-title" id="qTitle"></h2>
- <div class="options" id="qOptions"></div>
- <div class="question-footer">
-  <button class="secondary" onclick="previousQuestion()">السابق</button>
-  <button class="primary" id="nextQuestion" onclick="nextQuestion()">التالي</button>
- </div>
-</section>
-
-<!-- الخسائر -->
-<section id="lossScreen" class="screen">
- <div class="topline"><span class="small-logo">TAWWAQAF</span><span class="step">تحليل إضافي</span></div>
- <div class="progress"><div id="lossProgress"></div></div>
- <div class="question-number" id="lossNumber">01 / 05</div>
- <h2 class="question-title" id="lossTitle"></h2>
- <div class="options" id="lossOptions"></div>
- <div class="question-footer">
-  <button class="secondary" onclick="previousLoss()">السابق</button>
-  <button class="primary" onclick="nextLoss()">التالي</button>
- </div>
-</section>
-
-<!-- البصمة -->
-<section id="fingerScreen" class="screen">
- <div class="logo" style="margin-top:35px">TA<span>WWAQAF</span></div>
- <div class="fingerprint" id="finger">♧<div class="scanline"></div></div>
- <h2 style="text-align:center;font-size:21px">بصمتك، بداية جديدة</h2>
- <p class="scan-info" id="scanText" style="margin-top:12px">ضع إصبعك على الشاشة لتأكيد التزامك</p>
- <div class="scan-percent" id="scanPercent">0%</div>
- <div class="progress"><div id="scanProgress"></div></div>
- <div class="scan-log" id="scanLog">INITIALIZING SYSTEM...<br>WAITING FOR USER INPUT...</div>
- <div class="spacer"></div>
- <button class="primary" id="scanButton" onclick="startScan()">ابدأ التحقق</button>
- <p style="text-align:center;color:var(--muted);font-size:10px;margin-top:12px">هذا تفاعل رمزي وليس فحصاً بيومترياً حقيقياً.</p>
-</section>
-
-<!-- لوحة التحكم -->
-<section id="dashboard" class="screen dashboard">
- <div class="dash-header">
-  <div><div class="welcome">أهلاً بعودتك</div><strong id="dashName" style="font-size:20px"></strong></div>
-  <div class="avatar">✦</div>
- </div>
- <div class="day-card glass">
-  <div class="date" id="todayDate"></div>
-  <h2>أنت قادر على التغيير.</h2>
-  <p id="dailyMessage">كل يوم دون عادتك هو خطوة نحو حياة أفضل.</p>
- </div>
- <div class="stats">
-  <div class="stat"><div class="symbol red">↘</div><div class="name">إجمالي خسائرك السابقة</div><div class="value red" id="lossMoney">0 DT</div></div>
-  <div class="stat"><div class="symbol green">↗</div><div class="name">أموالك التي وفرتها</div><div class="value green" id="savedMoney">0 DT</div></div>
-  <div class="stat"><div class="symbol">♥</div><div class="name">نقاط صحتك التقديرية</div><div class="value green" id="healthPoints">0</div></div>
-  <div class="stat"><div class="symbol">🧠</div><div class="name">وعي عقلك</div><div class="value gold" id="mindPoints">0</div></div>
-  <div class="stat"><div class="symbol">✧</div><div class="name">نقاط حسنات تحفيزية</div><div class="value gold" id="goodPoints">0</div></div>
-  <div class="stat"><div class="symbol">🔥</div><div class="name">سلسلة الالتزام</div><div class="value gold" id="streakNumber">0 يوم</div></div>
- </div>
- <div class="section-title">رحلتك هذا الأسبوع</div>
- <div class="streak glass">
-  <div class="streak-row"><div><span style="font-size:12px;color:var(--muted)">أيام الالتزام</span><div class="streak-number" id="streakBig">0</div></div><div style="font-size:35px">🔥</div></div>
-  <div class="week" id="weekDays"></div>
- </div>
- <div class="section-title">مهمتك اليوم 🎯</div>
- <div class="action-card glass">
-  <div class="action-icon">🧩</div>
-  <div><h3>اختبار الوعي اليومي</h3><p>اختبر معرفتك وتقدمك اليوم.</p></div>
-  <button onclick="dailyTest()">ابدأ</button>
- </div>
- <div class="action-card glass">
-  <div class="action-icon">🏆</div>
-  <div><h3>تحدي اليوم</h3><p>تحدّ نفسك بخطوة إيجابية.</p></div>
-  <button onclick="dailyChallenge()">ابدأ</button>
- </div>
- <div class="section-title">تحديث حالتك</div>
- <div class="action-card glass">
-  <div class="action-icon">📋</div>
-  <div><h3>تسجيل يومك</h3><p>هل حافظت على هدفك اليوم؟</p></div>
-  <button onclick="showModal('checkinModal')">تسجيل</button>
- </div>
-</section>
-
-<!-- الإحصائيات -->
-<section id="statsScreen" class="screen">
- <div class="header"><span class="small-logo">إحصائياتي</span><span>📊</span></div>
- <div class="section-title">تطورك المالي</div>
- <div class="day-card glass">
-  <div class="name">إجمالي الأموال المدخرة</div>
-  <div class="value green" style="font-size:35px" id="statsMoney">0 DT</div>
-  <p>تقدير بناءً على المبالغ التي أدخلتها في البداية.</p>
- </div>
- <div class="section-title">تقدمك الصحي</div>
- <div class="stats">
-  <div class="stat"><div class="name">الصحة</div><div class="value green" id="statsHealth">0</div></div>
-  <div class="stat"><div class="name">الوعي</div><div class="value gold" id="statsMind">0</div></div>
- </div>
- <div class="section-title">سجل الأيام</div>
- <div class="glass" id="historyList"></div>
- <div class="section-title">ملاحظة</div>
- <p style="font-size:12px;color:var(--muted);line-height:2">النقاط المعروضة مؤشرات تحفيزية وليست قياسات طبية أو دينية. التعافي يختلف من شخص لآخر، والتقدم لا يُقاس بالأرقام وحدها.</p>
-</section>
-
-<!-- الملف الشخصي -->
-<section id="profilePage" class="screen">
- <div class="header"><span class="small-logo">حسابي</span><span>⚙️</span></div>
- <div class="day-card glass" style="text-align:center">
-  <div class="avatar" style="margin:auto;width:65px;height:65px;font-size:30px">✦</div>
-  <h2 id="profileName" style="margin-top:12px"></h2>
-  <p id="profileInfo"></p>
- </div>
- <div class="section-title">إعدادات الرحلة</div>
- <button class="secondary" style="margin-bottom:10px" onclick="showModal('priceModal')">💰 تعديل تكلفة العادة اليومية</button>
- <button class="secondary" style="margin-bottom:10px" onclick="showModal('resetModal')">🔄 إعادة ضبط الرحلة</button>
- <div class="section-title">عن توقّف</div>
- <p style="font-size:12px;color:var(--muted);line-height:2">توقّف هو تطبيق تحفيزي لمساعدتك على فهم عاداتك ومتابعة التقدم اليومي، وليس بديلاً عن الرعاية الطبية أو النفسية.</p>
-</section>
-
-<!-- النوافذ -->
-<div class="modal" id="checkinModal">
- <div class="modal-content">
-  <h2>كيف كان يومك؟</h2>
-  <p>كن صادقاً مع نفسك. لا يوجد حكم عليك، كل تسجيل يساعدك على فهم رحلتك.</p>
-  <button class="primary" style="margin-bottom:10px" onclick="checkin(true)">✅ حافظت على هدفي</button>
-  <button class="secondary" onclick="checkin(false)">لم أتمكن اليوم</button>
-  <button class="secondary" style="margin-top:10px" onclick="closeModals()">إلغاء</button>
+<div id="select">
+ <div class="menu">
+  <div class="logo">HAY<span>NA</span></div>
+  <div class="subtitle">WELCOME TO YOUR NEIGHBOURHOOD</div>
+  <h2>اختار الشخصية متاعك</h2>
+  <div class="characters" id="characters"></div>
+  <button class="start" onclick="startGame()">▶ ابدأ المغامرة</button>
+  <p style="text-align:center;color:#8f8176;font-size:10px">MADE BY JASSER NOAULI</p>
  </div>
 </div>
 
-<div class="modal" id="priceModal">
- <div class="modal-content">
-  <h2>تكلفة العادة</h2>
-  <p>أدخل المبلغ الذي كنت تنفقه يومياً بالدينار التونسي.</p>
-  <div class="field"><input id="newCost" type="number" min="0" step=".1" placeholder="مثال: 2.5"></div>
-  <button class="primary" onclick="updateCost()">حفظ</button>
-  <button class="secondary" style="margin-top:10px" onclick="closeModals()">إلغاء</button>
+<div id="game">
+ <canvas id="world"></canvas>
+ <div id="hud">
+  <div class="hudtop">
+   <div class="hudbox"><span id="nameHud">JAKSEN</span><br><span id="dayHud">DAY 01</span></div>
+   <div class="hudbox" id="moneyHud">💵 2 DT</div>
+  </div>
+  <div id="eventHud"></div>
+  <button id="pause" onclick="pauseGame()">Ⅱ</button>
+  <div id="controls">
+   <div id="joystick"><div id="stick"></div></div>
+   <div id="actions">
+    <button class="gamebtn" id="runBtn">RUN<small>جري</small></button>
+    <button class="gamebtn big" id="actionBtn">ACTION<small>تفاعل</small></button>
+   </div>
+   <div id="hint">استعمل العصا للتحرك وزر ACTION للتفاعل</div>
+  </div>
+  <div id="dialog">
+   <h3 id="dialogTitle">حدث في الحومة</h3>
+   <p id="dialogText"></p>
+   <button onclick="closeDialog()">مواصلة اللعب</button>
+  </div>
  </div>
 </div>
 
-<div class="modal" id="resetModal">
- <div class="modal-content">
-  <h2>إعادة ضبط الرحلة؟</h2>
-  <p>سيتم حذف بيانات الرحلة المحلية والعودة إلى البداية.</p>
-  <button class="primary" onclick="resetApp()">تأكيد الحذف</button>
-  <button class="secondary" style="margin-top:10px" onclick="closeModals()">إلغاء</button>
- </div>
-</div>
-
-<div class="modal" id="testModal">
- <div class="modal-content">
-  <h2 id="testTitle">اختبار اليوم</h2>
-  <p id="testQuestion"></p>
-  <div class="options" id="testOptions"></div>
-  <p id="testResult" style="margin-top:15px"></p>
-  <button class="primary" onclick="closeModals()">إغلاق</button>
- </div>
-</div>
-
-<nav class="nav hidden" id="nav">
- <button class="active" onclick="showPage('dashboard',this)"><b>⌂</b>الرئيسية</button>
- <button onclick="showPage('statsScreen',this)"><b>◷</b>الإحصائيات</button>
- <button onclick="showPage('profilePage',this)"><b>♙</b>حسابي</button>
-</nav>
-<div class="toast" id="toast"></div>
-</div>
+<div id="rotate"><div>📱<br>اقلب هاتفك إلى الوضع الأفقي<br><small>HAYNA OPEN WORLD</small></div></div>
 
 <script>
-const $=id=>document.getElementById(id);
-const STORAGE='tawwaqaf_app_v1';
+const canvas=document.getElementById('world');
+const ctx=canvas.getContext('2d');
 
-let data={
- name:'',gender:'',age:0,habit:'',
- answers:[],lossAnswers:[],
- cost:0,lossMoney:0,days:0,streak:0,
- health:0,mind:0,good:0,saved:0,
- history:[],lastDate:'',started:false
+const people={
+ JAKSEN:{real:'جاسر',emoji:'🛵',color:'#e74c3c',hair:'#171313',money:2,vehicle:'PISTA HR',speed:3.1,shirt:'#d74635',pants:'#292b36'},
+ FATROUCHA:{real:'غيث',emoji:'🏍️',color:'#e8a33c',hair:'#30251b',money:5,vehicle:'برق الليل',speed:3.3,shirt:'#e4a03c',pants:'#272727'},
+ RASKA:{real:'رسلان',emoji:'📱',color:'#4d9cdb',hair:'#171313',money:2,vehicle:'iPhone 13',speed:2.8,shirt:'#3984bd',pants:'#252b38'},
+ KEKHAA:{real:'يحيى',emoji:'🧢',color:'#9b74d4',hair:'#211a18',money:4,vehicle:'الشعبية',speed:2.7,shirt:'#9468bd',pants:'#282333'},
+ CHLNK7:{real:'أمين',emoji:'🕶️',color:'#72ad71',hair:'#171313',money:3,vehicle:'الحضور',speed:3.0,shirt:'#599a64',pants:'#252d27'},
+ MITOUMA:{real:'يوسف',emoji:'🔧',color:'#d3b34f',hair:'#30251b',money:3,vehicle:'دراجة معطلة',speed:2.9,shirt:'#c2a43d',pants:'#292820'},
+ BATI5:{real:'باتيخة',emoji:'🍟',color:'#dc8752',hair:'#34251d',money:2,vehicle:'لا شيء',speed:2.5,shirt:'#d6814c',pants:'#40302a'}
 };
+let selected='JAKSEN',player=null,world={w:2400,h:1800};
+let camera={x:0,y:0},running=false,paused=false;
+let keys={up:false,down:false,left:false,right:false,run:false};
+let joystick={x:0,y:0,active:false};
+let buildings=[],roads=[],npcs=[],props=[],day=1,turn=1;
+let lastEvent=0,nearby=null,frame=0;
 
-function save(){
- localStorage.setItem(STORAGE,JSON.stringify(data));
+function renderCharacters(){
+ const el=document.getElementById('characters');
+ el.innerHTML=Object.entries(people).map(([id,p])=>`
+ <button class="char ${id===selected?'active':''}" onclick="selectChar('${id}')">
+ <span class="emoji">${p.emoji}</span><b>${id}</b><small>${p.real} · ${p.vehicle}</small>
+ </button>`).join('');
 }
-function load(){
- try{
-  const saved=localStorage.getItem(STORAGE);
-  if(saved){
-   data={...data,...JSON.parse(saved)};
-   if(data.started)openDashboard();
-  }
- }catch(e){}
+function selectChar(id){selected=id;renderCharacters()}
+function resize(){
+ const dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
 }
-function go(id){
- document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
- $(id).classList.add('active');
-}
-function toast(message){
- const t=$('toast');t.textContent=message;t.classList.add('show');
- setTimeout(()=>t.classList.remove('show'),2500);
-}
-function sound(freq=550,duration=.07){
- try{
-  const ctx=new(window.AudioContext||window.webkitAudioContext)();
-  const osc=ctx.createOscillator(),gain=ctx.createGain();
-  osc.frequency.value=freq;osc.type='sine';
-  gain.gain.value=.035;
-  osc.connect(gain);gain.connect(ctx.destination);
-  osc.start();osc.stop(ctx.currentTime+duration);
- }catch(e){}
-}
-document.addEventListener('click',e=>{
- if(e.target.closest('button'))sound();
-});
+window.addEventListener('resize',resize);resize();
 
-function saveName(){
- const name=$('userName').value.trim();
- if(name.length<2)return toast('اكتب اسماً صحيحاً');
- data.name=name;
- $('habitName').textContent=name;
- save();go('profileScreen');
-}
-function saveProfile(){
- const gender=$('gender').value,age=Number($('age').value);
- if(!gender)return toast('اختر الجنس');
- if(age<10||age>85)return toast('العمر يجب أن يكون بين 10 و85');
- data.gender=gender;data.age=age;save();go('habitScreen');
-}
-function chooseHabit(h,el){
- data.habit=h;
- document.querySelectorAll('#habitScreen .option').forEach(x=>x.classList.remove('selected'));
- el.classList.add('selected');
- $('habitNext').disabled=false;
-}
-
-const questionBank={
- smoking:[
- ['كم سيجارة تدخن عادة في اليوم؟',['لا أدخن يومياً','1 إلى 5','6 إلى 10','11 إلى 20','أكثر من 20']],
- ['متى تدخن أول سيجارة؟',['لا أدخن','بعد الاستيقاظ بساعات','خلال أول ساعة','خلال أول 30 دقيقة','فور الاستيقاظ']],
- ['منذ متى بدأت التدخين؟',['أقل من شهر','من شهر إلى 6 أشهر','من 6 أشهر إلى سنة','من سنة إلى 5 سنوات','أكثر من 5 سنوات']],
- ['هل تشعر برغبة قوية في التدخين؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
- ['هل تدخن عندما تكون متوتراً؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
- ['هل حاولت الإقلاع سابقاً؟',['لم أحاول','مرة واحدة','مرتين','3 إلى 5 مرات','مرات عديدة']],
- ['ما الذي يدفعك للتدخين غالباً؟',['الفضول','الأصدقاء','التوتر','الملل','أسباب متعددة']],
- ['هل تدخن وحدك؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
- ['هل يؤثر التدخين على نشاطك؟',['لا ألاحظ','بشكل بسيط','بشكل متوسط','بشكل واضح','بشكل كبير']],
- ['هل تفكر في السيجارة خلال اليوم؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
- ['هل تستطيع قضاء يوم دون تدخين؟',['بسهولة','مع صعوبة بسيطة','بصعوبة متوسطة','بصعوبة كبيرة','لا أستطيع حالياً']],
- ['هل تدخن رغم عدم رغبتك؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
- ['هل يؤثر أصدقاؤك على تدخينك؟',['أبداً','قليلاً','أحياناً','غالباً','كثيراً']],
- ['هل تشعر بالندم بعد التدخين؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
- ['هل حاولت تقليل عدد السجائر؟',['لم أحاول','نجحت بسهولة','نجحت مؤقتاً','حاولت وفشلت','أحاول حالياً']],
- ['هل تدخن في أوقات ثابتة؟',['لا','نادراً','أحياناً','غالباً','دائماً']],
- ['هل تلاحظ تغيراً في التنفس؟',['لا','نادراً','أحياناً','غالباً','بشكل مستمر']],
- ['ما مدى استعدادك للإقلاع؟',['غير مستعد','قليل','متوسط','مستعد','مستعد جداً']],
- ['ما أكثر ما تخشاه عند الإقلاع؟',['التوتر','الملل','الاشتياق','ضغط الأصدقاء','لا أخاف شيئاً']],
- ['ما هدفك الأساسي؟',['الصحة','توفير المال','الرياضة والنشاط','العائلة والمستقبل','كل ما سبق']]
- ],
- masturbation:[
- ['كم مرة تمارس هذه العادة عادة؟',['أقل من مرة أسبوعياً','1 إلى 2 أسبوعياً','3 إلى 4 أسبوعياً','مرة يومياً','أكثر من مرة يومياً']],
- ['منذ متى أصبحت هذه العادة متكررة؟',['أقل من شهر','من شهر إلى 6 أشهر','6 أشهر إلى سنة','من سنة إلى 3 سنوات','أكثر من 3 سنوات']],
- ['في أي وقت تزداد الرغبة؟',['الصباح','بعد الظهر','المساء','قبل النوم','أوقات مختلفة']],
- ['ما أكثر محفز يؤثر عليك؟',['الملل','التوتر','الوحدة','المحتوى المثير','أكثر من عامل']],
- ['هل تؤثر على نومك؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
- ['هل تؤثر على دراستك أو عملك؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
- ['هل حاولت التقليل منها؟',['لم أحاول','مرة واحدة','مرتين','عدة مرات','أحاول حالياً']],
- ['كيف تشعر بعدها عادة؟',['عادي','بالراحة','بالندم','بالتعب','بمشاعر مختلفة']],
- ['هل تستخدم الهاتف عند ممارسة العادة؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
- ['هل تجد صعوبة في التحكم بالرغبة؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
- ['هل تستعملها للهروب من التوتر؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
- ['هل تؤثر على وقتك؟',['لا','قليلاً','بشكل متوسط','بشكل واضح','بشكل كبير']],
- ['هل تشعر بالعزلة بسببها؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
- ['هل تستطيع تغيير روتينك عند ظهور الرغبة؟',['بسهولة','غالباً','أحياناً','بصعوبة','لا أستطيع حالياً']],
- ['ما أكثر وقت يصعب عليك فيه التحكم؟',['عندما أكون وحدي','قبل النوم','عند استخدام الهاتف','عند التوتر','لا يوجد وقت محدد']],
- ['هل تلاحظ ارتباطها بالملل؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
- ['هل تشعر أنها أصبحت خارج سيطرتك؟',['أبداً','نادراً','أحياناً','غالباً','دائماً']],
- ['ما مدى استعدادك للتغيير؟',['غير مستعد','قليل','متوسط','مستعد','مستعد جداً']],
- ['ما أكثر شيء تريد استعادته؟',['الوقت','التركيز','الثقة بالنفس','التحكم','كل ما سبق']],
- ['ما هدفك الأساسي؟',['تحسين روتيني','زيادة التركيز','التحكم في سلوكي','الالتزام بقيمي','كل ما سبق']]
- ]
-};
-
-let questions=[],qIndex=0,lossIndex=0;
-function startQuestions(){
- const s=questionBank.smoking,m=questionBank.masturbation;
- if(data.habit==='smoking')questions=s;
- else if(data.habit==='masturbation')questions=m;
- else questions=s.map((q,i)=>i%2===0?q:m[i]);
- qIndex=0;data.answers=[];
- showQuestion();go('quizScreen');
-}
-function showQuestion(){
- const q=questions[qIndex];
- $('qNumber').textContent='السؤال '+String(qIndex+1).padStart(2,'0');
- $('quizStep').textContent=String(qIndex+1).padStart(2,'0')+' / 20';
- $('quizProgress').style.width=((qIndex+1)/20*100)+'%';
- $('qTitle').textContent=q[0];
- $('qOptions').innerHTML='';
- q[1].forEach((opt,i)=>{
-  const b=document.createElement('button');
-  b.className='option'+(data.answers[qIndex]===i?' selected':'');
-  b.innerHTML='<span class="circle"></span><span></span>';
-  b.children[1].textContent=opt;
-  b.onclick=()=>{
-   data.answers[qIndex]=i;
-   document.querySelectorAll('#qOptions .option').forEach(x=>x.classList.remove('selected'));
-   b.classList.add('selected');
-   $('nextQuestion').disabled=false;
-  };
-  $('qOptions').appendChild(b);
- });
- $('nextQuestion').disabled=data.answers[qIndex]===undefined;
-}
-function nextQuestion(){
- if(data.answers[qIndex]===undefined)return toast('اختر إجابة أولاً');
- if(qIndex<19){qIndex++;showQuestion();}
- else startLossQuestions();
-}
-function previousQuestion(){
- if(qIndex>0){qIndex--;showQuestion();}
-}
-function lossBank(){
- let arr=[];
- if(data.habit==='smoking'||data.habit==='both'){
- arr.push(
- ['كم سيجارة تدخن في اليوم؟',['لا شيء','1 إلى 5','6 إلى 10','11 إلى 20','أكثر من 20']],
- ['كم يبلغ سعر علبة السجائر؟',['لا أشتري','أقل من 5 DT','5 إلى 7 DT','7 إلى 10 DT','أكثر من 10 DT']],
- ['منذ متى وأنت تدخن؟',['أقل من شهر','1 إلى 6 أشهر','6 أشهر إلى سنة','1 إلى 5 سنوات','أكثر من 5 سنوات']]
- );
+function startGame(){
+ if(!people[selected])return;
+ const p=people[selected];
+ player={x:world.w/2,y:world.h/2+200,vx:0,vy:0,
+  name:selected,real:p.real,money:p.money,energy:100,rep:10,
+  speed:p.speed,shirt:p.shirt,pants:p.pants,hair:p.hair,
+  direction:0,walk:0};
+ document.getElementById('select').style.display='none';
+ document.getElementById('game').style.display='block';
+ if(document.documentElement.requestFullscreen){
+  document.documentElement.requestFullscreen().catch(()=>{});
  }
- if(data.habit==='masturbation'||data.habit==='both'){
- arr.push(
- ['كم مرة تلاحظ تكرار العادة أسبوعياً؟',['أقل من مرة','1 إلى 2','3 إلى 4','5 إلى 7','أكثر من 7']],
- ['كم من الوقت تشعر أنه يضيع بسببها؟',['لا وقت يذكر','أقل من 15 دقيقة يومياً','15 إلى 30 دقيقة','30 إلى 60 دقيقة','أكثر من ساعة']]
- );
+ if(screen.orientation&&screen.orientation.lock){
+  screen.orientation.lock('landscape').catch(()=>{});
  }
- arr.push(
- ['كم مرة حاولت التوقف؟',['لم أحاول','مرة','مرتين','3 إلى 5 مرات','أكثر من 5 مرات']],
- ['ما أكثر خسارة تشعر بها؟',['لا ألاحظ خسارة','الوقت','التركيز','المال','النشاط والثقة']],
- ['كيف تصف تأثير العادة على حياتك؟',['لا تأثير','تأثير بسيط','متوسط','كبير','كبير جداً']]
- );
- while(arr.length<5)arr.push(['ما الذي ترغب في تحسينه أكثر؟',['الصحة','النوم','التركيز','الوقت','الثقة بالنفس']]);
- return arr.slice(0,5);
-}
-let losses=[];
-function startLossQuestions(){
- losses=lossBank();lossIndex=0;data.lossAnswers=[];showLoss();go('lossScreen');
-}
-function showLoss(){
- let q=losses[lossIndex];
- $('lossNumber').textContent=String(lossIndex+1).padStart(2,'0')+' / 05';
- $('lossProgress').style.width=((lossIndex+1)/5*100)+'%';
- $('lossTitle').textContent=q[0];
- $('lossOptions').innerHTML='';
- q[1].forEach((opt,i)=>{
-  let b=document.createElement('button');
-  b.className='option'+(data.lossAnswers[lossIndex]===i?' selected':'');
-  b.innerHTML='<span class="circle"></span><span></span>';
-  b.children[1].textContent=opt;
-  b.onclick=()=>{
-   data.lossAnswers[lossIndex]=i;
-   document.querySelectorAll('#lossOptions .option').forEach(x=>x.classList.remove('selected'));
-   b.classList.add('selected');
-  };
-  $('lossOptions').appendChild(b);
- });
-}
-function nextLoss(){
- if(data.lossAnswers[lossIndex]===undefined)return toast('اختر إجابة أولاً');
- if(lossIndex<4){lossIndex++;showLoss();}
- else{
-  calculateInitial();
-  go('fingerScreen');
- }
-}
-function previousLoss(){if(lossIndex>0){lossIndex--;showLoss();}}
-
-function calculateInitial(){
- let smokeIndex=data.habit==='smoking'?0:data.habit==='both'?0:-1;
- let money=0;
- if(smokeIndex>=0){
-  let amount=[0,3,8,15,22][data.lossAnswers[0]??0];
-  let price=[0,4,6,8,12][data.lossAnswers[1]??0];
-  money=(amount/20)*price;
- }
- data.lossMoney=Math.round(money*100)/100;
- data.cost=money;
- save();
+ buildWorld();makeNPCs();running=true;
+ updateHUD();requestAnimationFrame(loop);
 }
 
-let scanning=false;
-function startScan(){
- if(scanning)return;
- scanning=true;
- $('scanButton').disabled=true;
- let p=0;
- const logs=[
- 'CONNECTING TO PERSONAL PROFILE...',
- 'ANALYZING YOUR ANSWERS...',
- 'BUILDING YOUR PERSONAL PLAN...',
- 'CALCULATING INITIAL INDICATORS...',
- 'PREPARING YOUR NEW JOURNEY...',
- 'CHECKING DAILY GOALS...',
- 'SYNCHRONIZING LOCAL DATA...',
- 'FINALIZING YOUR PROFILE...'
+function buildWorld(){
+ buildings=[];roads=[];props=[];
+ roads.push({x:0,y:world.h/2-100,w:world.w,h:200});
+ roads.push({x:world.w/2-100,y:0,w:200,h:world.h});
+ roads.push({x:250,y:350,w:1900,h:95});
+ roads.push({x:350,y:1200,w:1700,h:90});
+ const areas=[
+  [100,100,'دار الحاج','house'],[400,100,'قهوة الحومة','cafe'],
+  [800,100,'حانوت','shop'],[1250,100,'دار','house'],
+  [1700,100,'مغازة','shop'],[2050,100,'دار','house'],
+  [100,500,'دار','house'],[450,500,'حلاقة','shop'],
+  [850,500,'قهوة','cafe'],[1300,500,'دار','house'],
+  [1750,500,'حانوت','shop'],[2100,500,'دار','house'],
+  [100,900,'دار','house'],[500,900,'مغازة','shop'],
+  [900,900,'قهوة','cafe'],[1350,900,'دار','house'],
+  [1800,900,'حانوت','shop'],[2100,900,'دار','house'],
+  [100,1350,'دار','house'],[500,1350,'دار','house'],
+  [1000,1350,'مغازة','shop'],[1500,1350,'دار','house'],
+  [1900,1350,'قهوة','cafe']
  ];
- const timer=setInterval(()=>{
-  let increment;
-  if(p<15)increment=3;
-  else if(p<20)increment=0.3;
-  else if(p<65)increment=1.7;
-  else if(p<72)increment=.3;
-  else if(p<80)increment=1;
-  else increment=5;
-  p=Math.min(100,p+increment);
-  let value=Math.floor(p);
-  $('scanPercent').textContent=value+'%';
-  $('scanProgress').style.width=value+'%';
-  $('scanText').textContent=value<70?'جارٍ تحليل بياناتك وإنشاء ملفك الشخصي...':value<100?'اللمسات الأخيرة...':'اكتمل إعداد رحلتك!';
-  $('scanLog').innerHTML=logs.slice(0,Math.min(8,Math.floor(p/13)+1)).map(x=>'✓ '+x).join('<br>');
-  if(p>=100){
-   clearInterval(timer);
-   setTimeout(()=>{
-    data.started=true;
-    data.lastDate=today();
-    save();
-    openDashboard();
-   },700);
-  }
- },100);
-}
-function today(){return new Date().toLocaleDateString('en-CA');}
-function openDashboard(){
- $('nav').classList.remove('hidden');
- updateDashboard();
- go('dashboard');
-}
-function showPage(id,btn){
- document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
- if(id==='statsScreen')updateStats();
- if(id==='profilePage'){
-  $('profileName').textContent=data.name;
-  $('profileInfo').textContent=data.age+' سنة · '+data.gender;
+ areas.forEach((a,i)=>buildings.push({
+  x:a[0],y:a[1],w:190,h:145,name:a[2],type:a[3],
+  color:['#d9a66e','#c77c56','#e3bd83','#b77c65','#d0a078'][i%5]
+ }));
+ for(let i=0;i<75;i++){
+  props.push({x:Math.random()*world.w,y:Math.random()*world.h,
+   type:Math.random()<.5?'tree':'lamp'});
  }
- go(id);
 }
-function updateDashboard(){
- const date=new Date();
- $('todayDate').textContent=date.toLocaleDateString('ar-TN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
- $('dashName').textContent=data.name;
- $('lossMoney').textContent=data.lossMoney.toFixed(2)+' DT';
- $('savedMoney').textContent=data.saved.toFixed(2)+' DT';
- $('healthPoints').textContent=data.health;
- $('mindPoints').textContent=data.mind;
- $('goodPoints').textContent=data.good;
- $('streakNumber').textContent=data.streak+' يوم';
- $('streakBig').textContent=data.streak;
- $('weekDays').innerHTML='';
- const days=['أحد','إثن','ثلا','أرب','خمي','جمع','سبت'];
- let d=date.getDay();
- for(let i=0;i<7;i++){
-  let el=document.createElement('span');
-  let past=(d-i+7)%7;
-  let day=date.getDate()-past;
-  let found=data.history.find(x=>x.date===new Date(date.getFullYear(),date.getMonth(),day).toLocaleDateString('en-CA'));
-  el.innerHTML='<i class="'+(found&&found.success?'done':'')+'">'+(found&&found.success?'✓':day)+'</i>'+days[(d-i+7)%7];
-  $('weekDays').prepend(el);
+function makeNPCs(){
+ npcs=[];
+ const names=['عم صالح','غيث','ولد الحومة','مول القهوة','جاركم','صاحبك','العم رابح','الجار'];
+ for(let i=0;i<25;i++){
+  npcs.push({x:150+Math.random()*(world.w-300),
+   y:150+Math.random()*(world.h-300),name:names[i%names.length],
+   color:['#d85c46','#477ca8','#a17bca','#d1a14e','#6b9d6d'][i%5],
+   phase:Math.random()*6,kind:i%4});
  }
- $('dailyMessage').textContent=data.streak>0?
- 'رائع يا '+data.name+'! لقد التزمت '+data.streak+' يوماً. واصل التقدم.':
- 'يا '+data.name+'، لا تحتاج أن تكون مثالياً، فقط ابدأ بخطوة جديدة اليوم.';
 }
-function checkin(success){
- closeModals();
- const date=today();
- if(data.lastDate===date)return toast('لقد سجلت هذا اليوم بالفعل');
- data.lastDate=date;
- if(success){
-  data.days++;
-  data.streak++;
-  data.health+=2;
-  data.mind+=3;
-  data.good+=1;
-  data.saved+=data.cost;
-  toast('ممتاز! تم تسجيل يوم ناجح 🎉');
- }else{
-  data.streak=0;
-  data.mind+=1;
-  toast('لا تستسلم. ابدأ من جديد دون جلد الذات.');
+function rect(x,y,w,h,color){
+ ctx.fillStyle=color;ctx.fillRect(x,y,w,h);
+}
+function drawWorld(){
+ const W=innerWidth,H=innerHeight;
+ ctx.clearRect(0,0,W,H);
+ ctx.save();ctx.translate(-camera.x,-camera.y);
+ rect(0,0,world.w,world.h,'#719a65');
+ // Grass details
+ for(let x=0;x<world.w;x+=65)for(let y=0;y<world.h;y+=65){
+  if((x*7+y*3)%5===0){ctx.fillStyle='#ffffff0b';ctx.fillRect(x,y,3,3)}
  }
- data.history.push({date,success});
- save();updateDashboard();
-}
-function updateStats(){
- $('statsMoney').textContent=data.saved.toFixed(2)+' DT';
- $('statsHealth').textContent=data.health;
- $('statsMind').textContent=data.mind;
- $('historyList').innerHTML=data.history.slice().reverse().map(h=>
- '<div class="history-item"><span>'+h.date+'</span><span class="'+(h.success?'green':'red')+'">'+(h.success?'يوم ناجح ✓':'تعثر · بداية جديدة')+'</span></div>'
- ).join('')||'<p style="padding:15px;color:var(--muted);font-size:12px">لا توجد أيام مسجلة بعد.</p>';
-}
-function updateCost(){
- let n=Number($('newCost').value);
- if(!Number.isFinite(n)||n<0)return toast('أدخل مبلغاً صحيحاً');
- data.cost=n;save();closeModals();toast('تم تحديث التكلفة');
-}
-function showModal(id){$(id).classList.add('show')}
-function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'))}
-
-const tests=[
- {q:'ما أفضل طريقة للتعامل مع الرغبة المفاجئة؟',o:['الاستسلام فوراً','تغيير المكان والنشاط','لوم النفس','العزلة'],a:1,e:'تغيير البيئة والنشاط يساعد على تجاوز المحفز.'},
- {q:'هل التعثر يعني انتهاء رحلة التغيير؟',o:['نعم','لا، يمكن التعلم والعودة','يجب الاستسلام','لا فائدة من المحاولة'],a:1,e:'التعثر لا يلغي تقدمك السابق.'},
- {q:'ما فائدة تحديد المحفزات؟',o:['لا فائدة','فهم المواقف التي تسبق العادة','زيادة التوتر','تجاهل المشكلة'],a:1,e:'معرفة المحفزات تساعد على إعداد بدائل.'},
- {q:'ما الذي يدعم الإقلاع عن التدخين؟',o:['طلب الدعم ووضع خطة','زيادة التدخين','تجاهل الرغبة','عدم المحاولة'],a:0,e:'الخطة والدعم المهني يزيدان فرص النجاح.'}
-];
-function dailyTest(){
- let t=tests[Math.floor(Math.random()*tests.length)];
- $('testTitle').textContent='اختبار الوعي 🧠';
- $('testQuestion').textContent=t.q;
- $('testResult').textContent='';
- $('testOptions').innerHTML='';
- t.o.forEach((o,i)=>{
-  let b=document.createElement('button');b.className='option';
-  b.textContent=o;
-  b.onclick=()=>{
-   $('testResult').textContent=i===t.a?'✓ إجابة صحيحة! '+t.e:'حاول مجدداً. '+t.e;
-   if(i===t.a){data.mind+=2;save();updateDashboard();}
-  };
-  $('testOptions').appendChild(b);
+ // Roads
+ roads.forEach(r=>{
+  rect(r.x,r.y,r.w,r.h,'#56524d');
+  rect(r.x,r.y,r.w,5,'#77716a');rect(r.x,r.y+r.h-5,r.w,5,'#77716a');
+  ctx.strokeStyle='#d8c9a2';ctx.lineWidth=3;ctx.setLineDash([24,22]);
+  ctx.beginPath();
+  if(r.w>r.h){ctx.moveTo(r.x,r.y+r.h/2);ctx.lineTo(r.x+r.w,r.y+r.h/2)}
+  else{ctx.moveTo(r.x+r.w/2,r.y);ctx.lineTo(r.x+r.w/2,r.y+r.h)}
+  ctx.stroke();ctx.setLineDash([]);
  });
- showModal('testModal');
+ // Sidewalks
+ roads.forEach(r=>{
+  rect(r.x,r.y-13,r.w,13,'#a99b83');
+  rect(r.x,r.y+r.h,r.w,13,'#a99b83');
+ });
+ // buildings
+ buildings.forEach(b=>drawBuilding(b));
+ // props
+ props.forEach(p=>{
+  if(p.type==='tree')drawTree(p.x,p.y);
+  else drawLamp(p.x,p.y);
+ });
+ // NPCs
+ npcs.forEach(n=>drawPerson(n.x,n.y,n.color,n.phase,false));
+ // player
+ drawPerson(player.x,player.y,player.shirt,player.walk,true);
+ ctx.restore();
 }
-const challenges=[
- 'اقضِ 20 دقيقة في المشي أو ممارسة نشاط تحبه.',
- 'ابتعد عن الهاتف لمدة 30 دقيقة قبل النوم.',
- 'اشرب الماء بانتظام واهتم بنومك.',
- 'اكتب ثلاثة أسباب تجعلك تريد التغيير.',
- 'اقضِ وقتاً مع العائلة أو الأصدقاء.',
- 'تعلم شيئاً جديداً لمدة 15 دقيقة.'
-];
-function dailyChallenge(){
- let c=challenges[Math.floor(Math.random()*challenges.length)];
- $('testTitle').textContent='تحدي اليوم 🏆';
- $('testQuestion').textContent=c;
- $('testResult').textContent='اضغط على زر الإنجاز بعد إتمام التحدي.';
- $('testOptions').innerHTML='';
- let b=document.createElement('button');b.className='option';b.textContent='✓ أنجزت التحدي';
- b.onclick=()=>{
-  data.mind+=3;data.health+=1;save();updateDashboard();
-  $('testResult').textContent='أحسنت! أضفنا نقاطاً تحفيزية إلى حسابك.';
- };
- $('testOptions').appendChild(b);
- showModal('testModal');
+function drawBuilding(b){
+ ctx.fillStyle='#0004';ctx.fillRect(b.x+10,b.y+12,b.w,b.h);
+ rect(b.x,b.y,b.w,b.h,b.color);
+ rect(b.x-5,b.y-8,b.w+10,15,'#704e3c');
+ rect(b.x+12,b.y+18,b.w-24,8,'#f1d1a2');
+ // windows
+ rect(b.x+20,b.y+42,35,35,'#48636b');
+ rect(b.x+b.w-55,b.y+42,35,35,'#48636b');
+ rect(b.x+b.w/2-20,b.y+b.h-48,40,48,'#65432e');
+ ctx.fillStyle='#fff0d8';ctx.font='bold 13px Arial';ctx.textAlign='center';
+ ctx.fillText(b.name,b.x+b.w/2,b.y+12);
+ if(b.type==='cafe'){
+  rect(b.x+20,b.y+b.h-85,b.w-40,25,'#4c3025');
+  ctx.fillStyle='#fff';ctx.font='bold 11px Arial';ctx.fillText('CAFÉ',b.x+b.w/2,b.y+b.h-68);
+  for(let i=0;i<3;i++){
+   ctx.fillStyle='#634638';ctx.beginPath();ctx.arc(b.x+50+i*45,b.y+b.h-30,10,0,Math.PI*2);ctx.fill();
+  }
+ }
+ if(b.type==='shop'){
+  rect(b.x+12,b.y+90,b.w-24,20,'#e6c66d');
+  ctx.fillStyle='#4c3025';ctx.font='bold 11px Arial';ctx.fillText('OPEN',b.x+b.w/2,b.y+104);
+ }
 }
-function resetApp(){
- localStorage.removeItem(STORAGE);
- location.reload();
+function drawTree(x,y){
+ ctx.fillStyle='#0003';ctx.beginPath();ctx.ellipse(x+4,y+8,19,9,0,0,7);ctx.fill();
+ rect(x-4,y-5,8,25,'#72513a');
+ ctx.fillStyle='#397b43';ctx.beginPath();ctx.arc(x,y-12,22,0,7);ctx.fill();
+ ctx.fillStyle='#55934c';ctx.beginPath();ctx.arc(x-9,y-21,13,0,7);ctx.fill();
 }
-load();
+function drawLamp(x,y){
+ rect(x-2,y-20,4,35,'#48413a');
+ ctx.fillStyle='#ffdb8b';ctx.beginPath();ctx.arc(x,y-23,5,0,7);ctx.fill();
+}
+function drawPerson(x,y,color,phase,isPlayer){
+ ctx.save();ctx.translate(x,y);
+ const bob=Math.sin(phase)*2;
+ ctx.fillStyle='#0004';ctx.beginPath();ctx.ellipse(0,12,13,6,0,0,7);ctx.fill();
+ // legs
+ rect(-8,1+bob,7,13,isPlayer?player.pants:'#29252a');
+ rect(2,1-bob,7,13,isPlayer?player.pants:'#29252a');
+ // body
+ ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(-11,-19+bob,22,24,7);ctx.fill();
+ // arms
+ rect(-15,-15+bob,5,17,color);rect(10,-15-bob,5,17,color);
+ // head
+ ctx.fillStyle='#c98e69';ctx.beginPath();ctx.arc(0,-25+bob,10,0,7);ctx.fill();
+ ctx.fillStyle=isPlayer?player.hair:'#29201a';
+ ctx.beginPath();ctx.arc(0,-29+bob,10,Math.PI,Math.PI*2);ctx.fill();
+ // face
+ ctx.fillStyle='#211a16';ctx.fillRect(-4,-25+bob,2,2);ctx.fillRect(3,-25+bob,2,2);
+ if(isPlayer){
+  ctx.fillStyle='#fff';ctx.font='bold 11px Arial';ctx.textAlign='center';
+  ctx.fillText(player.name,0,-44+bob);
+  ctx.strokeStyle='#ffedaa';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-4,17,0,7);ctx.stroke();
+ }
+ ctx.restore();
+}
+function updateHUD(){
+ document.getElementById('nameHud').textContent=player.name+' · '+player.real;
+ document.getElementById('moneyHud').textContent='💵 '+player.money+' DT';
+ document.getElementById('dayHud').textContent='DAY '+String(day).padStart(2,'0')+' / TURN '+String(turn).padStart(2,'0');
+}
+function loop(){
+ if(!running)return;
+ if(!paused)update();
+ drawWorld();
+ requestAnimationFrame(loop);
+}
+function update(){
+ frame++;
+ let dx=(keys.right?1:0)-(keys.left?1:0)+joystick.x;
+ let dy=(keys.down?1:0)-(keys.up?1:0)+joystick.y;
+ const len=Math.hypot(dx,dy);
+ if(len>1){dx/=len;dy/=len}
+ let speed=player.speed*(keys.run?1.65:1);
+ player.x+=dx*speed;player.y+=dy*speed;
+ player.x=Math.max(30,Math.min(world.w-30,player.x));
+ player.y=Math.max(30,Math.min(world.h-30,player.y));
+ if(len>.08){
+  player.walk+=.22;
+  player.direction=Math.atan2(dy,dx);
+  if(frame%120===0)player.energy=Math.max(0,player.energy-1);
+ }
+ // Building collision
+ buildings.forEach(b=>{
+  if(player.x>b.x-13&&player.x<b.x+b.w+13&&player.y>b.y-8&&player.y<b.y+b.h+8){
+   let cx=b.x+b.w/2,cy=b.y+b.h/2;
+   let vx=player.x-cx,vy=player.y-cy;
+   if(Math.abs(vx/b.w)>Math.abs(vy/b.h))player.x=cx+Math.sign(vx)*(b.w/2+14);
+   else player.y=cy+Math.sign(vy)*(b.h/2+14);
+  }
+ });
+ npcs.forEach(n=>{
+  n.phase+=.04;
+  if(Math.random()<.006){n.x+=(Math.random()-.5)*80;n.y+=(Math.random()-.5)*80}
+ });
+ camera.x=Math.max(0,Math.min(world.w-innerWidth,player.x-innerWidth/2));
+ camera.y=Math.max(0,Math.min(world.h-innerHeight,player.y-innerHeight/2));
+ nearby=null;let closest=85;
+ npcs.forEach(n=>{let d=Math.hypot(player.x-n.x,player.y-n.y);if(d<closest){closest=d;nearby=n}});
+ buildings.forEach(b=>{let d=Math.hypot(player.x-(b.x+b.w/2),player.y-(b.y+b.h/2));if(d<125){closest=d;nearby=b}});
+ if(frame%30===0)updateHUD();
+ if(frame%900===0)randomEvent();
+}
+function showEvent(title,text){
+ const el=document.getElementById('eventHud');
+ el.innerHTML='<b>'+title+'</b><br>'+text;
+ el.classList.add('show');
+ clearTimeout(window.eventTimer);
+ window.eventTimer=setTimeout(()=>el.classList.remove('show'),4000);
+}
+function randomEvent(){
+ const events=[
+  ['📱 مساج جديد','صاحبك يسأل: وينك؟ القهوة عامرة اليوم!'],
+  ['🛵 موقف في الطريق','واحد في الحومة ينادي عليك باش يشوف دراجتك.'],
+  ['☕ دعوة للقهوة','مول القهوة يقولك: اليوم الحساب عليك؟'],
+  ['😂 حكاية الحومة','واحد حكى نكتة والناس الكل تضحك.'],
+  ['🔧 مشكلة صغيرة','سمعت صوت غريب من جهة الدراجة...'],
+  ['💰 فرصة','شخص عرض عليك خدمة صغيرة مقابل فلوس.']
+ ];
+ const e=events[Math.floor(Math.random()*events.length)];
+ showEvent(e[0],e[1]);
+ turn++;updateHUD();
+}
+function interact(){
+ if(!nearby){
+  showEvent('🤷 ما فما حد قريب','تحرك شوية واستكشف الحومة.');
+  return;
+ }
+ turn++;
+ if(nearby.name){
+  if(nearby.type==='cafe'){
+   if(player.money>=1){player.money--;player.energy=Math.min(100,player.energy+12);showEvent('☕ القهوة','قعدت شوية في القهوة. خلصت 1 DT واسترجعت طاقتك.');}
+   else showEvent('☕ القهوة','ما عندكش فلوس حتى لقهوة اليوم!');
+  }else if(nearby.type==='shop'){
+   showEvent('🏪 '+nearby.name,'دخلت تتفرج في الحانوت. مولاه قالك: مرحبا بيك!');
+  }else showEvent('🏠 '+nearby.name,'تفرجت في الدار وتكملت طريقك.');
+ }else{
+  showEvent('💬 '+nearby.name,'قالك: يا '+player.real+' وينك غايب؟ الحومة تسأل عليك!');
+  player.rep++;
+ }
+ updateHUD();
+}
+function pauseGame(){
+ paused=!paused;
+ document.getElementById('pause').textContent=paused?'▶':'Ⅱ';
+ if(paused)showEvent('⏸️ اللعبة متوقفة','اضغط زر التشغيل لمواصلة اللعب.');
+}
+function closeDialog(){document.getElementById('dialog').style.display='none'}
+function setRun(v){keys.run=v}
+function bindHold(id,key){
+ const el=document.getElementById(id);
+ el.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;el.setPointerCapture(e.pointerId)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>keys[key]=false));
+}
+['up','down','left','right'].forEach(k=>{});
+bindHold('runBtn','run');
+document.getElementById('runBtn').addEventListener('pointerdown',()=>keys.run=true);
+document.getElementById('runBtn').addEventListener('pointerup',()=>keys.run=false);
+document.getElementById('runBtn').addEventListener('pointercancel',()=>keys.run=false);
+document.getElementById('actionBtn').addEventListener('pointerdown',e=>{e.preventDefault();interact()});
+
+// Joystick
+const joy=document.getElementById('joystick'),stick=document.getElementById('stick');
+let joyCenter={x:0,y:0};
+function joyMove(e){
+ const r=joy.getBoundingClientRect();
+ const cx=r.left+r.width/2,cy=r.top+r.height/2;
+ let x=e.clientX-cx,y=e.clientY-cy;
+ const max=37,d=Math.hypot(x,y);
+ if(d>max){x=x/d*max;y=y/d*max}
+ stick.style.transform=`translate(${x}px,${y}px)`;
+ joystick.x=x/max;joystick.y=y/max;
+}
+joy.addEventListener('pointerdown',e=>{e.preventDefault();joy.setPointerCapture(e.pointerId);joystick.active=true;joyMove(e)});
+joy.addEventListener('pointermove',e=>{if(joystick.active)joyMove(e)});
+function resetJoy(){joystick.active=false;joystick.x=0;joystick.y=0;stick.style.transform='translate(0,0)'}
+joy.addEventListener('pointerup',resetJoy);joy.addEventListener('pointercancel',resetJoy);
+
+// Keyboard support
+window.addEventListener('keydown',e=>{
+ if(e.key==='ArrowUp'||e.key==='w')keys.up=true;
+ if(e.key==='ArrowDown'||e.key==='s')keys.down=true;
+ if(e.key==='ArrowLeft'||e.key==='a')keys.left=true;
+ if(e.key==='ArrowRight'||e.key==='d')keys.right=true;
+ if(e.key==='Shift')keys.run=true;
+ if(e.key===' '||e.key==='Enter')interact();
+});
+window.addEventListener('keyup',e=>{
+ if(e.key==='ArrowUp'||e.key==='w')keys.up=false;
+ if(e.key==='ArrowDown'||e.key==='s')keys.down=false;
+ if(e.key==='ArrowLeft'||e.key==='a')keys.left=false;
+ if(e.key==='ArrowRight'||e.key==='d')keys.right=false;
+ if(e.key==='Shift')keys.run=false;
+});
+renderCharacters();
 </script>
 </body>
 </html>
