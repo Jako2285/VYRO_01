@@ -2,134 +2,278 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>7oumt rass zeby | FIFA AZMOUR</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Rajdhani:wght@500;600;700;800&display=swap');
-:root {
-  --purple:#8d42ff;
-  --purple2:#4c159b;
-  --green:#55ff9b;
-  --dark:#07070c;
-  --panel:rgba(18,15,29,.94);
-  --muted:#9a96a9;
+:root{
+ --purple:#a66aff;
+ --purple2:#5722a0;
+ --green:#69ffb0;
+ --dark:#08070e;
+ --panel:rgba(20,17,31,.82);
+ --muted:#aaa2b9;
+ --gold:#e9c77a;
+ --radius:22px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07070c;color:white;font-family:'Rajdhani',sans-serif;touch-action:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08070e;color:#fff;font-family:Rajdhani,sans-serif;touch-action:pan-y}
 button,input{font-family:inherit}
-button{cursor:pointer}
-#app{width:100%;height:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#24113d 0%,#0a0810 55%,#050508 100%)}
-.screen{position:absolute;inset:0;display:none;overflow:auto}
+button{cursor:pointer;color:inherit}
+#app{
+ width:100%;height:100%;position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 30%,#281447 0%,#100b1b 48%,#07070b 100%);
+}
+#app:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;
+ background:radial-gradient(circle at 20% 20%,#a66aff 0,transparent 28%),
+ radial-gradient(circle at 85% 75%,#3b9c76 0,transparent 30%);
+}
+.screen{position:absolute;inset:0;display:none;overflow:auto;z-index:1}
 .screen.active{display:flex}
+button{transition:transform .18s,filter .18s,background .18s}
+button:active{transform:scale(.96);filter:brightness(1.15)}
+.glass{
+ background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.025));
+ border:1px solid rgba(255,255,255,.16);
+ box-shadow:0 14px 35px #0006,inset 0 1px 0 #ffffff24;
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+}
 #home{align-items:center;justify-content:center;text-align:center;flex-direction:column}
-.bg-lines{position:absolute;inset:0;pointer-events:none;opacity:.18;background:linear-gradient(115deg,transparent 45%,#8d42ff 45.2%,transparent 45.5%),linear-gradient(25deg,transparent 60%,#8d42ff 60.2%,transparent 60.5%)}
-.logo{font-family:Orbitron,sans-serif;font-weight:900;letter-spacing:-2px;font-size:clamp(32px,7vw,76px);text-shadow:0 0 35px #913cff80}
+.home-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.34;pointer-events:none}
+.home-shade{position:absolute;inset:0;background:linear-gradient(180deg,#08070b88,#08070bca)}
+.home-content{position:relative;z-index:2;width:100%;padding:25px}
+.logo{
+ font-family:Orbitron,sans-serif;font-weight:900;letter-spacing:-3px;
+ font-size:clamp(30px,7vw,76px);line-height:1.12;
+ text-shadow:0 8px 35px #000,0 0 30px #a66aff55;
+}
 .logo span{color:var(--purple)}
-.subtitle{font-family:Orbitron,sans-serif;letter-spacing:8px;color:#bda5ff;font-size:clamp(11px,2vw,16px);margin-top:8px}
-.home-buttons{display:flex;flex-direction:column;gap:14px;width:min(280px,80vw);margin-top:45px;position:relative}
-.main-btn{border:1px solid #8e49ff80;background:linear-gradient(110deg,#4c159b,#8b35ec);color:white;font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:3px;padding:17px;border-radius:8px;font-size:15px;box-shadow:0 8px 30px #7a30d344;transition:.2s}
-.main-btn:active{transform:scale(.97)}
-.main-btn.start{background:linear-gradient(110deg,#087b45,#35e78c);color:#06160e;border:0;box-shadow:0 8px 35px #36ff9c33}
-.home-footer{position:absolute;bottom:18px;color:#716b7d;font-size:12px;letter-spacing:3px}
-.topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;z-index:3}
-.small-logo{font-family:Orbitron,sans-serif;font-size:15px;font-weight:900;letter-spacing:1px}
+.subtitle{font-family:Orbitron,sans-serif;letter-spacing:9px;color:#d5c0ff;font-size:clamp(10px,2vw,15px);margin-top:13px}
+.home-buttons{display:flex;flex-direction:column;gap:14px;width:min(330px,85vw);margin:45px auto 0}
+.main-btn{
+ border:1px solid #ffffff24;
+ background:linear-gradient(135deg,#7533c5,#a66aff 55%,#6d32b9);
+ color:white;font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:2px;
+ padding:17px 22px;border-radius:16px;font-size:14px;
+ box-shadow:0 9px 0 #35165e,0 15px 30px #0008,inset 0 1px 0 #ffffff55;
+}
+.main-btn.start{
+ background:linear-gradient(135deg,#087d50,#51f5a4);
+ color:#06150d;border:1px solid #aaffd4;
+ box-shadow:0 9px 0 #07512f,0 15px 30px #0008,inset 0 1px 0 #ffffff88;
+}
+.main-btn:active{transform:translateY(5px);box-shadow:0 4px 0 #35165e,0 8px 15px #0008}
+.main-btn.start:active{box-shadow:0 4px 0 #07512f,0 8px 15px #0008}
+.home-footer{position:absolute;bottom:18px;left:0;right:0;color:#a69bb7;font-size:11px;letter-spacing:3px;z-index:2}
+.topbar{
+ position:absolute;top:0;left:0;right:0;display:flex;align-items:center;
+ justify-content:space-between;padding:17px 22px;z-index:5;
+}
+.small-logo{font-family:Orbitron,sans-serif;font-size:14px;font-weight:900;letter-spacing:1px}
 .small-logo span{color:var(--purple)}
-.back-btn{background:#21182f;border:1px solid #6e3ca0;color:white;padding:9px 17px;border-radius:6px;font-weight:700;letter-spacing:1px}
-#selection{padding:85px 22px 30px;flex-direction:column;align-items:center}
+.back-btn,.secondary-btn{
+ background:rgba(255,255,255,.08);border:1px solid #ffffff2b;
+ padding:10px 17px;border-radius:13px;font-weight:800;letter-spacing:1px;
+ box-shadow:0 5px 14px #0005,inset 0 1px 0 #ffffff20;
+ backdrop-filter:blur(15px);
+}
 .section-title{font-family:Orbitron,sans-serif;font-size:clamp(22px,4vw,35px);font-weight:900;text-align:center;letter-spacing:3px}
 .section-title span{color:var(--purple)}
-.section-sub{text-align:center;color:#9d96aa;letter-spacing:3px;margin-top:7px}
-.cards{width:100%;max-width:1120px;margin:30px auto 90px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
-.player-card{position:relative;height:315px;overflow:hidden;border:1px solid #7650a0;border-radius:13px;background:linear-gradient(155deg,#35204f,#15101e 58%,#09090d);box-shadow:0 15px 35px #0008;cursor:pointer;transition:.2s}
-.player-card:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#a35bff26,transparent 45%,#0008);pointer-events:none}
-.player-card.selected{border:2px solid var(--green);transform:translateY(-7px);box-shadow:0 0 25px #55ff9b55}
-.card-top{display:flex;justify-content:space-between;padding:13px 14px;position:relative;z-index:1}
-.ovr{font-family:Orbitron,sans-serif;font-size:31px;font-weight:900;line-height:1}
-.pos{font-family:Orbitron,sans-serif;color:#c9b2ff;font-size:11px;margin-top:5px}
-.card-icon{font-size:20px}
-.card-photo{position:absolute;top:53px;left:0;right:0;height:165px;display:flex;align-items:center;justify-content:center}
-.card-photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
-.photo-placeholder{font-size:76px;filter:drop-shadow(0 5px 12px #000)}
-.card-info{position:absolute;bottom:0;left:0;right:0;padding:12px 14px;background:linear-gradient(transparent,#09070e 17%)}
-.card-name{font-family:Orbitron,sans-serif;font-weight:900;font-size:17px;letter-spacing:1px;margin-bottom:7px}
-.card-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
-.stat{text-align:center;border-top:1px solid #ffffff25;padding-top:5px}
+.section-sub{text-align:center;color:#aaa0b8;letter-spacing:3px;margin-top:7px;font-size:12px}
+#selection{padding:82px 22px 35px;flex-direction:column;align-items:center}
+.cards{
+ width:100%;max-width:1120px;margin:28px auto 90px;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:20px;
+}
+.player-card{
+ position:relative;height:330px;overflow:hidden;border-radius:18px;
+ cursor:pointer;transition:.25s;isolation:isolate;
+ box-shadow:0 18px 35px #0009,0 3px 8px #0008;
+ border:1px solid #ffffff48;
+ background:#191321;
+}
+.player-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(145deg,#6e4b9a,#21172d 52%,#09080e)}
+.player-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#ffffff26,transparent 28%,transparent 65%,#ffffff12)}
+.player-card.selected{transform:translateY(-8px) scale(1.025);outline:2px solid var(--green);box-shadow:0 0 30px #69ffb055,0 20px 35px #0009}
+.player-card.icon-card{background:linear-gradient(150deg,#fff0ad,#b58b3e 38%,#30200c 100%);border:2px solid #f8dfa0}
+.player-card.icon-card:before{background:linear-gradient(145deg,#fff0ad,#ad8238 45%,#35230e)}
+.player-card.special-card{background:linear-gradient(145deg,#9e6dce,#33204c 55%,#110c19)}
+.player-card.blue-card:before{background:linear-gradient(145deg,#a7d9ff,#2164a0 50%,#10172a)}
+.player-card.red-card:before{background:linear-gradient(145deg,#ffb3a3,#9b2937 50%,#200c16)}
+.card-shine{position:absolute;inset:-40%;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 38%,#ffffff20 48%,transparent 57%);transform:translateX(-35%);transition:.6s}
+.player-card:active .card-shine{transform:translateX(35%)}
+.card-top{display:flex;justify-content:space-between;padding:14px 15px;position:relative;z-index:3}
+.ovr{font-family:Orbitron,sans-serif;font-size:32px;font-weight:900;line-height:1;color:#fff;text-shadow:0 2px 5px #0008}
+.icon-card .ovr,.icon-card .pos,.icon-card .card-name{color:#25180a;text-shadow:none}
+.pos{font-family:Orbitron,sans-serif;color:#e1caff;font-size:10px;margin-top:5px;font-weight:700}
+.card-icon{font-size:22px;filter:drop-shadow(0 3px 4px #0008)}
+.card-photo{
+ position:absolute;top:54px;left:8px;right:8px;height:165px;
+ display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.card-photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:9px;mask-image:linear-gradient(#000 75%,transparent)}
+.photo-placeholder{font-size:78px;filter:drop-shadow(0 7px 12px #0008)}
+.card-info{
+ position:absolute;bottom:0;left:0;right:0;padding:12px 13px 13px;
+ background:linear-gradient(transparent,#09070ef0 20%);
+ z-index:3;
+}
+.card-name{font-family:Orbitron,sans-serif;font-weight:900;font-size:16px;letter-spacing:1px;margin-bottom:7px;text-shadow:0 2px 6px #000}
+.card-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.stat{text-align:center;border-top:1px solid #ffffff3b;padding-top:5px}
 .stat b{display:block;font-size:14px;color:#fff}
-.stat small{font-size:9px;color:#a9a0b5}
-.card-phrase{font-size:11px;color:#c6aaff;margin-top:7px;letter-spacing:1px}
-.take-wrap{position:fixed;bottom:17px;left:0;right:0;display:flex;justify-content:center;z-index:5;pointer-events:none}
-.take-btn{pointer-events:auto;min-width:220px;padding:14px 35px;background:linear-gradient(100deg,#087b45,#48f99c);color:#06160e;border:0;border-radius:7px;font-family:Orbitron,sans-serif;font-weight:900;letter-spacing:3px;font-size:15px;box-shadow:0 5px 30px #43ff9a45;display:none}
-#admin{padding:85px 20px 30px;flex-direction:column;align-items:center}
-.admin-panel{width:min(800px,100%);background:var(--panel);border:1px solid #50326f;border-radius:12px;padding:22px;margin:25px auto}
-.admin-row{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff14;padding:13px 0;flex-wrap:wrap}
-.admin-row strong{font-family:Orbitron,sans-serif;font-size:13px}
-.admin-fields{display:flex;gap:7px;flex-wrap:wrap}
-.admin-fields input{width:65px}
-input{background:#0c0b12;border:1px solid #4b3a5c;color:white;border-radius:5px;padding:9px;min-width:0}
-.admin-fields .name-input{width:140px}
-.upload-label{display:inline-block;background:#302040;border:1px solid #7850a0;padding:8px 12px;border-radius:5px;font-size:13px;cursor:pointer}
+.stat small{font-size:8px;color:#c6bdcf}
+.card-phrase{font-size:11px;color:#e5caff;margin-top:7px;letter-spacing:1px;font-weight:800}
+.card-special-line{text-align:center;font-family:Orbitron,sans-serif;font-size:10px;font-weight:900;letter-spacing:1px;margin:5px 0;color:#fff;text-shadow:0 2px 5px #000}
+.card-tag{position:absolute;top:47%;left:0;right:0;text-align:center;font-family:Orbitron,sans-serif;font-size:12px;font-weight:900;letter-spacing:2px;z-index:3;text-shadow:0 2px 8px #000}
+.take-wrap{position:fixed;bottom:15px;left:0;right:0;display:flex;justify-content:center;z-index:8;pointer-events:none}
+.take-btn{
+ pointer-events:auto;min-width:230px;padding:15px 30px;
+ background:linear-gradient(135deg,#087b45,#55ffac);color:#06160e;border:1px solid #b6ffda;
+ border-radius:15px;font-family:Orbitron,sans-serif;font-weight:900;letter-spacing:2px;
+ font-size:14px;box-shadow:0 7px 0 #07512f,0 12px 30px #0009;display:none;
+}
+.take-btn:active{transform:translateY(4px);box-shadow:0 3px 0 #07512f}
+#details{
+ position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
+ padding:18px;background:#05040bdc;backdrop-filter:blur(16px);
+}
+#details.show{display:flex}
+.details-box{
+ width:min(780px,100%);max-height:92vh;overflow:auto;border-radius:25px;
+ padding:22px;background:linear-gradient(145deg,#21182eec,#0e0c16f5);
+ border:1px solid #ffffff2b;box-shadow:0 25px 70px #000c;
+}
+.details-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.details-head h2{font-family:Orbitron,sans-serif;font-size:18px;margin:0}
+.close-btn{border:0;background:#ffffff16;border-radius:50%;width:38px;height:38px;font-size:20px}
+.details-content{display:grid;grid-template-columns:minmax(190px,.8fr) 1.2fr;gap:22px;margin-top:20px;align-items:center}
+.detail-card{
+ height:330px;max-width:240px;width:100%;margin:auto;position:relative;border-radius:18px;
+ overflow:hidden;border:2px solid #ffffff4a;box-shadow:0 15px 30px #0009;
+ background:linear-gradient(145deg,#7851a6,#191020);
+}
+.detail-card img{position:absolute;inset:50px 0 75px;width:100%;height:205px;object-fit:cover}
+.detail-card .detail-placeholder{position:absolute;top:90px;left:0;right:0;text-align:center;font-size:80px}
+.detail-card .detail-name{position:absolute;bottom:42px;left:0;right:0;text-align:center;font-family:Orbitron;font-weight:900;font-size:17px}
+.detail-card .detail-ovr{position:absolute;top:13px;left:14px;font-family:Orbitron;font-weight:900;font-size:30px}
+.detail-card .detail-pos{position:absolute;top:49px;left:15px;font-size:11px}
+.detail-card .detail-phrase{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:10px;font-weight:800}
+.detail-stats h3{font-family:Orbitron;font-size:13px;letter-spacing:2px;color:#d6c1ff}
+.stat-row{display:grid;grid-template-columns:85px 35px 1fr;align-items:center;gap:9px;margin:12px 0;font-weight:700}
+.stat-row span:first-child{font-size:13px;color:#d4cbdc}
+.stat-row b{font-family:Orbitron;font-size:13px}
+.stat-track{height:7px;background:#ffffff17;border-radius:10px;overflow:hidden}
+.stat-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#6d35bb,#69ffb0)}
+.radar-wrap{display:flex;justify-content:center;margin-top:15px}
+#radar{width:100%;max-width:245px;height:190px}
+.detail-special{font-family:Orbitron,sans-serif;text-align:center;font-size:13px;letter-spacing:2px;margin-top:8px}
+.confirm-btn{width:100%;margin-top:18px}
+#admin{padding:82px 18px 35px;flex-direction:column;align-items:center}
+.admin-panel{
+ width:min(900px,100%);background:var(--panel);border:1px solid #ffffff22;
+ border-radius:20px;padding:20px;margin:22px auto;box-shadow:0 20px 50px #0007;
+ backdrop-filter:blur(20px);
+}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
+.admin-tab{padding:9px 13px;border-radius:10px;background:#ffffff0d;border:1px solid #ffffff1c;font-weight:800}
+.admin-tab.active{background:#793fc0;border-color:#c6a1ff}
+.admin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff14;padding:14px 0;flex-wrap:wrap}
+.admin-row strong{font-family:Orbitron,sans-serif;font-size:12px}
+.admin-fields{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.admin-fields input{width:62px}
+input,select{
+ background:#0c0b12;border:1px solid #ffffff2b;color:white;border-radius:9px;
+ padding:10px;min-width:0;outline:none;
+}
+.admin-fields .name-input{width:130px}
+.upload-label{
+ display:inline-block;background:#ffffff12;border:1px solid #ffffff2b;
+ padding:9px 12px;border-radius:9px;font-size:12px;cursor:pointer;font-weight:700;
+}
 .upload-label input{display:none}
-.admin-save{background:#2bbd76;color:#06150d;border:0;border-radius:6px;padding:12px 24px;font-weight:900;margin-top:18px}
-#game{background:#000;display:none;overflow:hidden}
+.admin-save{background:linear-gradient(135deg,#087b45,#55ffac);color:#06150d;border:0;border-radius:12px;padding:13px 22px;font-weight:900;margin-top:18px}
+.admin-setting{padding:14px 0;border-bottom:1px solid #ffffff14}
+.admin-setting strong{display:block;margin-bottom:8px;font-family:Orbitron;font-size:12px}
+.admin-setting p{color:#aaa2b9;font-size:12px;margin:5px 0 10px}
+.admin-setting input[type=file]{width:100%}
+.admin-setting input[type=color]{width:55px;height:38px;padding:3px}
+.admin-setting input[type=range]{width:100%}
+#game{background:#080a12;overflow:hidden}
 #game.active{display:block}
-#gameCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hud{position:absolute;inset:0;pointer-events:none;z-index:2}
-.scoreboard{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;background:#08070dcc;border:1px solid #ffffff2b;border-radius:8px;padding:9px 18px;font-family:Orbitron,sans-serif;box-shadow:0 5px 25px #0008}
-.score-team{font-size:12px;letter-spacing:1px}
-.score-num{font-size:22px;font-weight:900}
-.score-num.green{color:var(--green)}
-.game-player{position:absolute;top:16px;left:15px;background:#08070dcc;border:1px solid #ffffff24;border-radius:7px;padding:9px 13px}
-.game-player b{font-family:Orbitron,sans-serif;font-size:12px}
-.game-player small{display:block;color:#b5a9c9;font-size:11px;margin-top:3px}
-.stamina-wrap{position:absolute;top:69px;left:15px;width:135px;height:5px;background:#333;border-radius:5px;overflow:hidden}
-#staminaBar{height:100%;width:100%;background:var(--green)}
-#gameMessage{position:absolute;top:22%;left:50%;transform:translateX(-50%);font-family:Orbitron,sans-serif;font-size:clamp(17px,4vw,32px);font-weight:900;text-shadow:0 3px 15px #000;text-align:center;white-space:nowrap}
-.game-hint{position:absolute;top:85px;right:14px;text-align:right;font-size:11px;color:#d1c5df;text-shadow:0 2px 5px black}
-.joystick-area{position:absolute;bottom:22px;left:22px;width:145px;height:145px;pointer-events:auto;touch-action:none}
-.joy-base{position:absolute;inset:0;border-radius:50%;background:#ffffff16;border:2px solid #ffffff55;box-shadow:inset 0 0 20px #0008}
-.joy-knob{position:absolute;width:58px;height:58px;left:43px;top:43px;border-radius:50%;background:#b18affaa;border:2px solid #fff;box-shadow:0 3px 15px #0008}
-.action-buttons{position:absolute;bottom:20px;right:18px;display:grid;grid-template-columns:repeat(2,68px);gap:10px;pointer-events:auto}
-.action-btn{height:62px;border-radius:50%;border:1px solid #ffffff8a;background:#160e25d9;color:white;font-family:Orbitron,sans-serif;font-size:10px;font-weight:800;box-shadow:0 5px 15px #0009;touch-action:none}
-.action-btn.shoot{background:linear-gradient(145deg,#a637ff,#4d159b);border-color:#d5a5ff}
-.action-btn.sprint{background:linear-gradient(145deg,#0a9d59,#075b37)}
-.action-btn:active{transform:scale(.92)}
-.pause-btn{position:absolute;right:15px;top:14px;pointer-events:auto;background:#15101edb;color:white;border:1px solid #ffffff44;border-radius:6px;padding:8px 12px}
-#pausePanel{position:absolute;inset:0;z-index:8;background:#05040bdc;display:none;align-items:center;justify-content:center;flex-direction:column;gap:15px}
+#penaltyCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.game-hud{position:absolute;inset:0;pointer-events:none;z-index:2}
+.match-top{
+ position:absolute;top:13px;left:50%;transform:translateX(-50%);
+ display:flex;align-items:center;gap:13px;padding:9px 16px;border-radius:14px;
+ background:#08070dcc;border:1px solid #ffffff35;backdrop-filter:blur(15px);
+ font-family:Orbitron,sans-serif;white-space:nowrap;
+}
+.match-top b{font-size:18px}.match-top span{font-size:10px;color:#d6c5ef}
+.match-player{position:absolute;top:14px;left:14px;padding:10px 13px;border-radius:12px;font-family:Orbitron;font-size:11px}
+.pause-btn{position:absolute;right:13px;top:13px;pointer-events:auto;border:1px solid #ffffff44;background:#11101bd9;border-radius:12px;padding:10px 13px}
+.game-message{
+ position:absolute;top:19%;left:50%;transform:translateX(-50%);
+ font-family:Orbitron,sans-serif;font-size:clamp(16px,4vw,30px);font-weight:900;
+ text-shadow:0 3px 12px #000;text-align:center;white-space:nowrap;
+}
+.penalty-controls{
+ position:absolute;bottom:17px;left:50%;transform:translateX(-50%);
+ width:min(520px,94vw);pointer-events:auto;padding:14px;border-radius:20px;
+ background:rgba(7,7,14,.78);border:1px solid #ffffff2c;backdrop-filter:blur(18px);
+}
+.aim-row{display:flex;justify-content:center;gap:9px;margin-bottom:12px}
+.aim-btn{flex:1;max-width:110px;padding:10px 5px;border-radius:11px;background:#ffffff12;border:1px solid #ffffff2b;font-weight:900;font-size:11px}
+.aim-btn.active{background:#763ec0;border-color:#caa4ff}
+.power-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:800;font-size:12px}
+.power-row input{flex:1;accent-color:#69ffb0;padding:0}
+.shoot-action{width:100%;padding:14px;border:0;border-radius:13px;background:linear-gradient(135deg,#087d50,#5affad);color:#04150c;font-family:Orbitron;font-weight:900;letter-spacing:2px;box-shadow:0 5px 0 #07512f}
+#pausePanel{
+ position:absolute;inset:0;z-index:10;background:#05040bdc;display:none;
+ align-items:center;justify-content:center;flex-direction:column;gap:14px;backdrop-filter:blur(14px);
+}
 #pausePanel.show{display:flex}
 .pause-title{font-family:Orbitron,sans-serif;font-size:28px;font-weight:900}
-.pause-action{width:210px;padding:13px;background:#6c2ab9;color:white;border:0;border-radius:6px;font-weight:900;letter-spacing:2px}
+.pause-action{width:220px;padding:14px;background:#7138b6;color:white;border:0;border-radius:12px;font-weight:900;letter-spacing:2px}
 .pause-action.exit{background:#25202d}
-#result{align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(ellipse,#29113e,#07070c 70%)}
+#result{align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(ellipse,#29113e,#07070c 70%);padding:20px}
 .result-title{font-family:Orbitron,sans-serif;font-size:clamp(35px,8vw,65px);font-weight:900;color:var(--green)}
-.result-score{font-family:Orbitron,sans-serif;font-size:40px;margin:18px}
+.result-score{font-family:Orbitron,sans-serif;font-size:45px;margin:18px}
 .result-text{color:#b8adc9;letter-spacing:2px;margin-bottom:30px}
+.result-buttons{width:min(280px,85vw);display:flex;flex-direction:column;gap:12px}
 @media(max-width:650px){
+ #selection{padding:75px 12px 30px}
  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
- .player-card{height:275px}
+ .player-card{height:290px}
  .card-photo{height:140px}
- .card-name{font-size:14px}
- .card-stats small{font-size:8px}
+ .card-name{font-size:13px}
+ .card-stats small{font-size:7px}
  .card-stats b{font-size:12px}
- .topbar{padding:13px}
- .joystick-area{width:115px;height:115px;bottom:17px;left:13px}
- .joy-knob{width:48px;height:48px;left:32px;top:32px}
- .action-buttons{grid-template-columns:repeat(2,58px);gap:7px;right:12px;bottom:14px}
- .action-btn{width:58px;height:58px;font-size:9px}
- .game-hint{display:none}
+ .topbar{padding:12px}
+ .details-content{grid-template-columns:1fr;gap:10px}
+ .detail-card{height:270px;max-width:190px}
+ .detail-card img{height:160px}
+ .detail-card .detail-placeholder{top:75px}
+ .detail-stats h3{text-align:center}
+ .radar-wrap{display:none}
+ .admin-panel{padding:13px}
+ .admin-fields .name-input{width:115px}
+ .match-player{top:58px}
 }
 </style>
 </head>
 <body>
 <div id="app">
 <section id="home" class="screen active">
- <div class="bg-lines"></div>
- <div style="position:relative">
+ <div class="home-bg" id="homeBg"></div><div class="home-shade"></div>
+ <div class="home-content">
   <div class="logo">7oumt <span>rass zeby</span></div>
   <div class="subtitle">FIFA AZMOUR</div>
- </div>
- <div class="home-buttons">
-  <button class="main-btn start" onclick="openSelection()">START</button>
-  <button class="main-btn" onclick="openAdmin()">ADMIN</button>
+  <div class="home-buttons">
+   <button class="main-btn start" onclick="openSelection()">START</button>
+   <button class="main-btn" onclick="openAdmin()">ADMIN</button>
+  </div>
  </div>
  <div class="home-footer">AZMOUR FOOTBALL PROJECT • 2027</div>
 </section>
@@ -141,7 +285,7 @@ input{background:#0c0b12;border:1px solid #4b3a5c;color:white;border-radius:5px;
  <div class="section-title">CHOOSE YOUR <span>PLAYER</span></div>
  <div class="section-sub">SELECT YOUR FOOTBALLER</div>
  <div class="cards" id="playerCards"></div>
- <div class="take-wrap"><button class="take-btn" id="takeBtn" onclick="startGame()">TAKE THIS</button></div>
+ <div class="take-wrap"><button class="take-btn" id="takeBtn" onclick="openPlayerDetails()">VIEW PLAYER</button></div>
 </section>
 <section id="admin" class="screen">
  <div class="topbar">
@@ -149,35 +293,34 @@ input{background:#0c0b12;border:1px solid #4b3a5c;color:white;border-radius:5px;
   <button class="back-btn" onclick="showScreen('home')">BACK</button>
  </div>
  <div class="section-title">ADMIN <span>ROOM</span></div>
- <div class="section-sub">PLAYER DATABASE MANAGEMENT</div>
+ <div class="section-sub">CUSTOMIZE YOUR AZMOUR EXPERIENCE</div>
  <div class="admin-panel">
+  <div class="admin-tabs">
+   <button class="admin-tab active" onclick="adminTab('players',this)">PLAYERS</button>
+   <button class="admin-tab" onclick="adminTab('design',this)">DESIGN</button>
+   <button class="admin-tab" onclick="adminTab('audio',this)">AUDIO</button>
+  </div>
   <div id="adminPlayers"></div>
+  <div id="adminDesign" style="display:none"></div>
+  <div id="adminAudio" style="display:none"></div>
   <button class="admin-save" onclick="saveAdmin()">SAVE CHANGES</button>
  </div>
 </section>
 <section id="game" class="screen">
- <canvas id="gameCanvas"></canvas>
- <div class="hud">
-  <div class="game-player"><b id="hudName">PLAYER</b><small id="hudPos">ST</small></div>
-  <div class="stamina-wrap"><div id="staminaBar"></div></div>
-  <div class="scoreboard">
-   <span class="score-team">AZMOUR</span>
-   <span class="score-num green" id="scoreA">0</span>
-   <span style="color:#777">:</span>
-   <span class="score-num" id="scoreB">0</span>
-   <span class="score-team">RIVALS</span>
-  </div>
+ <canvas id="penaltyCanvas"></canvas>
+ <div class="game-hud">
+  <div class="match-player glass"><b id="hudName">PLAYER</b><br><span id="hudPos">ST</span></div>
+  <div class="match-top"><span>AZMOUR</span><b id="penScore">0 - 0</b><span id="shotCount">SHOT 1/5</span></div>
   <button class="pause-btn" onclick="pauseGame()">Ⅱ</button>
-  <div class="game-hint">MOVE: JOYSTICK / WASD<br>SHOOT: SPACE • PASS: E<br>SPRINT: SHIFT</div>
-  <div id="gameMessage">LET'S PLAY</div>
-  <div class="joystick-area" id="joystick">
-   <div class="joy-base"></div><div class="joy-knob" id="joyKnob"></div>
-  </div>
-  <div class="action-buttons">
-   <button class="action-btn shoot" id="shootBtn">SHOOT</button>
-   <button class="action-btn" id="passBtn">PASS</button>
-   <button class="action-btn sprint" id="sprintBtn">SPRINT</button>
-   <button class="action-btn" id="tackleBtn">TACKLE</button>
+  <div class="game-message" id="gameMessage">GET READY</div>
+  <div class="penalty-controls">
+   <div class="aim-row">
+    <button class="aim-btn" data-aim="left" onclick="setAim('left',this)">LEFT</button>
+    <button class="aim-btn active" data-aim="center" onclick="setAim('center',this)">CENTER</button>
+    <button class="aim-btn" data-aim="right" onclick="setAim('right',this)">RIGHT</button>
+   </div>
+   <div class="power-row"><span>POWER</span><input id="power" type="range" min="25" max="100" value="72"><b id="powerValue">72%</b></div>
+   <button class="shoot-action" id="shootAction" onclick="shootPenalty()">SHOOT</button>
   </div>
  </div>
  <div id="pausePanel">
@@ -190,447 +333,430 @@ input{background:#0c0b12;border:1px solid #4b3a5c;color:white;border-radius:5px;
  <div class="result-title" id="resultTitle">FULL TIME</div>
  <div class="result-score" id="resultScore">0 - 0</div>
  <div class="result-text" id="resultText">GOOD GAME</div>
- <button class="main-btn start" onclick="showScreen('selection')">PLAY AGAIN</button>
- <button class="main-btn" style="margin-top:12px;width:220px" onclick="showScreen('home')">MAIN MENU</button>
+ <div class="result-buttons">
+  <button class="main-btn start" onclick="openSelection()">PLAY AGAIN</button>
+  <button class="main-btn" onclick="showScreen('home')">MAIN MENU</button>
+ </div>
 </section>
 </div>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const defaults = [
+<div id="details">
+ <div class="details-box glass">
+  <div class="details-head"><h2>PLAYER PROFILE</h2><button class="close-btn" onclick="closeDetails()">×</button></div>
+  <div class="details-content">
+   <div>
+    <div class="detail-card" id="detailCard"></div>
+    <div class="detail-special" id="detailSpecial"></div>
+   </div>
+   <div class="detail-stats">
+    <h3>PLAYER ATTRIBUTES</h3>
+    <div id="detailStats"></div>
+    <div class="radar-wrap"><svg id="radar" viewBox="0 0 260 200"></svg></div>
+   </div>
+  </div>
+  <button class="main-btn start confirm-btn" onclick="confirmPlayer()">CONFIRM PLAYER</button>
+ </div>
+</div>
+<audio id="bgMusic" loop></audio>
+<script>
+const defaults=[
  {name:'BATI5a',pos:'GK',stats:{Diving:99,Handling:81,Reflexes:86,Physical:37,Speed:16}},
- {name:'MITOUMA',pos:'CAM',stats:{Pace:96,Dribbling:99,Shooting:90,Passing:84,Physical:27}},
+ {name:'MITOUMA',pos:'CAM',stats:{Pace:96,Dribbling:99,Shooting:90,Passing:84,Physical:27},special:'لمعنكش'},
  {name:'RASLEN',pos:'RW',stats:{Pace:97,Dribbling:99,Shooting:99,Passing:84,Physical:83}},
- {name:'FATROUCHA',pos:'ST',stats:{Pace:87,Dribbling:66,Shooting:72,Passing:3,Physical:89}},
- {name:'KECHA',pos:'SPECIAL',stats:{Pace:70,Dribbling:70,Shooting:70,Passing:70,Physical:70},phrase:'YAL3b bih'},
+ {name:'FATROUCHA',pos:'ST',stats:{Pace:87,Dribbling:66,Shooting:72,Passing:3,Physical:89},special:'برق الليل'},
+ {name:'KECHA',pos:'SPECIAL',stats:{Pace:50,Dribbling:50,Shooting:50,Passing:50,Physical:0},phrase:'YAL3b bih'},
  {name:'CHLNK7',pos:'RB',stats:{Pace:99,Dribbling:84,Shooting:12,Passing:67,Physical:66}},
- {name:'JAKSEN',pos:'CM',stats:{Pace:99,Dribbling:99,Shooting:99,Passing:99,Physical:99},phrase:'lbrima y5rali fih',icon:'👑'},
- {name:'APPEL',pos:'SPECIAL',stats:{Pace:50,Dribbling:50,Shooting:50,Passing:50,Physical:50},phrase:'ICHRDLI ZEBBY'}
+ {name:'JAKSEN',pos:'CM',stats:{Pace:99,Dribbling:99,Shooting:99,Passing:99,Physical:99},phrase:'lbrima y5rali fih',icon:'👑',special:'PISTA HR'},
+ {name:'APPEL',pos:'SPECIAL',stats:{Pace:0,Dribbling:0,Shooting:0,Passing:0,Physical:0},phrase:'ICHEDLI ZEBBY'}
 ];
-let players = JSON.parse(localStorage.getItem('azmourPlayers') || 'null') || structuredClone(defaults);
-let selected = null;
-let scene,camera,renderer,clock,player,ball,field,goalA,goalB;
-let rivals=[], teammates=[], playerParts={};
-let running=false,paused=false,stamina=100;
-let scoreA=0,scoreB=0,goalLock=0;
-let joy={x:0,y:0,active:false};
-let keys={};
-let sprinting=false;
-let lastFrame=0;
-let gameTime=0;
-let ballVelocity=new THREE.Vector3();
-let playerVelocity=new THREE.Vector3();
-let direction=new THREE.Vector3(0,0,-1);
-let lastMessageTimer=0;
-let selectedPlayer=null;
+let players=loadPlayers();
+function loadPlayers(){
+ try{
+  const saved=JSON.parse(localStorage.getItem('azmourPlayers'));
+  if(!saved)return structuredClone(defaults);
+  const merged=structuredClone(defaults);
+  saved.forEach((p,i)=>{
+   if(!merged[i])return;
+   merged[i]={...merged[i],...p,stats:{...merged[i].stats,...(p.stats||{})}};
+  });
+  return merged;
+ }catch(e){return structuredClone(defaults)}
+}
+let settings={bg:'',accent:'#a66aff',music:'',musicEnabled:false};
+try{settings={...settings,...JSON.parse(localStorage.getItem('azmourSettings')||'{}')}}catch(e){}
+let selected=null,selectedPlayer=null;
+let aim='center',score=0,shot=0,shotsTaken=0,gameActive=false,paused=false;
+let canvas,ctx,raf,lastTime=0,shotAnim=null,keeperDive=0,keeperTarget=0;
+let soundEnabled=true;
 const $=id=>document.getElementById(id);
+function average(p){
+ const vals=Object.values(p.stats||{}).map(Number);
+ return vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0;
+}
 function showScreen(id){
  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
  $(id).classList.add('active');
- if(id!=='game') stopLoop();
+ if(id!=='game')stopGame();
 }
 window.showScreen=showScreen;
-function average(p){
- const a=Object.values(p.stats);
- return Math.round(a.reduce((x,y)=>x+Number(y||0),0)/a.length);
+function buttonSound(freq=520){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  const ac=new AC(),o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.setValueAtTime(freq,ac.currentTime);
+  o.frequency.exponentialRampToValueAtTime(freq*1.35,ac.currentTime+.055);
+  g.gain.setValueAtTime(.045,ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.11);
+  o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.12);
+  o.onended=()=>ac.close();
+ }catch(e){}
 }
-function openSelection(){
- renderCards();
- showScreen('selection');
+document.addEventListener('click',e=>{
+ if(e.target.closest('button'))buttonSound(e.target.closest('.shoot-action')?220:520);
+});
+function applySettings(){
+ document.documentElement.style.setProperty('--purple',settings.accent||'#a66aff');
+ $('homeBg').style.backgroundImage=settings.bg?`url(${settings.bg})`:'';
+ const music=$('bgMusic');
+ if(settings.music){music.src=settings.music;music.loop=true}
 }
+function startMusic(){
+ if(!settings.musicEnabled||!settings.music)return;
+ $('bgMusic').play().catch(()=>{});
+}
+document.addEventListener('pointerdown',startMusic,{once:true});
+function openSelection(){renderCards();showScreen('selection')}
 window.openSelection=openSelection;
+function cardClass(p){
+ if(p.name==='JAKSEN')return 'icon-card';
+ if(p.name==='FATROUCHA')return 'blue-card';
+ if(p.name==='MITOUMA')return 'red-card';
+ if(p.name==='KECHA'||p.name==='APPEL')return 'special-card';
+ return '';
+}
 function renderCards(){
  const host=$('playerCards');host.innerHTML='';
  players.forEach((p,i)=>{
-  const ovr=average(p);
   const card=document.createElement('div');
-  card.className='player-card'+(selected===i?' selected':'');
-  const photo=p.photo?`<img src="${p.photo}" alt="${p.name}">`:`<div class="photo-placeholder">${p.pos==='GK'?'🧤':'⚽'}</div>`;
+  card.className='player-card '+cardClass(p)+(selected===i?' selected':'');
+  const photo=p.photo?`<img src="${p.photo}" alt="">`:`<div class="photo-placeholder">${p.pos==='GK'?'🧤':'⚽'}</div>`;
   const stats=Object.entries(p.stats).map(([k,v])=>`<div class="stat"><b>${v}</b><small>${k.toUpperCase().slice(0,3)}</small></div>`).join('');
-  card.innerHTML=`<div class="card-top"><div><div class="ovr">${ovr}</div><div class="pos">${p.pos}</div></div><div class="card-icon">${p.icon||'⚽'}</div></div><div class="card-photo">${photo}</div><div class="card-info"><div class="card-name">${p.name}</div><div class="card-stats">${stats}</div>${p.phrase?`<div class="card-phrase">${p.phrase}</div>`:''}</div>`;
-  card.onclick=()=>{selected=i;renderCards();$('takeBtn').style.display='block'};
+  let special='';
+  if(p.name==='APPEL')special='<div class="card-special-line">TA7AN SIRINE</div>';
+  let tag=p.name==='FATROUCHA'?'<div class="card-tag" style="color:#72caff">برق الليل</div>':
+   p.name==='MITOUMA'?'<div class="card-tag" style="color:#ff555f">لمعنكش</div>':
+   p.name==='JAKSEN'?'<div class="card-tag" style="color:#bd8a51">PISTA HR</div>':'';
+  card.innerHTML=`
+   <div class="card-shine"></div>
+   <div class="card-top"><div><div class="ovr">${average(p)}</div><div class="pos">${p.pos}</div></div><div class="card-icon">${p.icon||'⚽'}</div></div>
+   <div class="card-photo">${photo}</div>${tag}
+   <div class="card-info"><div class="card-name">${p.name}</div>${special}<div class="card-stats">${stats}</div>
+   ${p.name==='APPEL'?'<div class="card-phrase">ICHEDLI ZEBBY</div>':p.phrase?`<div class="card-phrase">${p.phrase}</div>`:''}</div>`;
+  card.onclick=()=>{selected=i;renderCards();openPlayerDetails()};
   host.appendChild(card);
  });
  $('takeBtn').style.display=selected===null?'none':'block';
 }
+function openPlayerDetails(){
+ if(selected===null)return;
+ const p=players[selected],ovr=average(p);
+ const card=$('detailCard');
+ card.className='detail-card '+cardClass(p);
+ card.innerHTML=`
+  <div class="detail-ovr">${ovr}</div><div class="detail-pos">${p.pos}</div>
+  ${p.photo?`<img src="${p.photo}">`:'<div class="detail-placeholder">⚽</div>'}
+  <div class="detail-name">${p.name}</div>
+  <div class="detail-phrase">${p.name==='APPEL'?'ICHEDLI ZEBBY':p.phrase||''}</div>`;
+ $('detailSpecial').textContent=p.name==='APPEL'?'TA7AN SIRINE':p.special||'';
+ $('detailSpecial').style.color=p.name==='FATROUCHA'?'#72caff':p.name==='MITOUMA'?'#ff5965':p.name==='JAKSEN'?'#bd8a51':'#d7c3ff';
+ $('detailStats').innerHTML=Object.entries(p.stats).map(([k,v])=>`
+  <div class="stat-row"><span>${k}</span><b>${v}</b><div class="stat-track"><div class="stat-fill" style="width:${Number(v)}%"></div></div></div>`).join('');
+ drawRadar(p);
+ $('details').classList.add('show');
+}
+function drawRadar(p){
+ const svg=$('radar');const vals=Object.values(p.stats).map(v=>Number(v));
+ const names=Object.keys(p.stats),cx=130,cy=94,r=65,n=vals.length;
+ const point=(i,scale)=>{const a=-Math.PI/2+i*2*Math.PI/n;return `${cx+Math.cos(a)*r*scale},${cy+Math.sin(a)*r*scale}`};
+ let html='';
+ for(let level of [.25,.5,.75,1])html+=`<polygon points="${vals.map((_,i)=>point(i,level)).join(' ')}" fill="none" stroke="#ffffff26" stroke-width="1"/>`;
+ vals.forEach((v,i)=>{
+  const a=-Math.PI/2+i*2*Math.PI/n;
+  html+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(a)*r}" y2="${cy+Math.sin(a)*r}" stroke="#ffffff26"/>`;
+ });
+ html+=`<polygon points="${vals.map((v,i)=>point(i,v/100)).join(' ')}" fill="#a66aff55" stroke="#69ffb0" stroke-width="2"/>`;
+ vals.forEach((v,i)=>{
+  const a=-Math.PI/2+i*2*Math.PI/n;
+  const x=cx+Math.cos(a)*(r+17),y=cy+Math.sin(a)*(r+17);
+  html+=`<text x="${x}" y="${y}" fill="#ddd" font-size="9" text-anchor="middle" dominant-baseline="middle">${names[i].slice(0,5).toUpperCase()}</text>`;
+ });
+ svg.innerHTML=html;
+}
+function closeDetails(){$('details').classList.remove('show')}
+function confirmPlayer(){
+ selectedPlayer=players[selected];
+ $('details').classList.remove('show');
+ startGame();
+}
+window.openPlayerDetails=openPlayerDetails;
+window.closeDetails=closeDetails;
+window.confirmPlayer=confirmPlayer;
 function openAdmin(){
  const password=prompt('ADMIN PASSWORD');
  if(password!=='JIJI123'){if(password!==null)alert('ACCESS DENIED');return}
  renderAdmin();showScreen('admin');
 }
 window.openAdmin=openAdmin;
+function adminTab(tab,btn){
+ document.querySelectorAll('.admin-tab').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+ $('adminPlayers').style.display=tab==='players'?'block':'none';
+ $('adminDesign').style.display=tab==='design'?'block':'none';
+ $('adminAudio').style.display=tab==='audio'?'block':'none';
+}
+window.adminTab=adminTab;
 function renderAdmin(){
  $('adminPlayers').innerHTML='';
  players.forEach((p,i)=>{
   const row=document.createElement('div');row.className='admin-row';
   const fields=Object.entries(p.stats).map(([k,v])=>`<input aria-label="${k}" data-stat="${k}" type="number" min="0" max="99" value="${v}">`).join('');
-  row.innerHTML=`<div><strong>${p.name}</strong><div style="font-size:11px;color:#a99ab9;margin-top:4px">${p.pos}</div></div><div class="admin-fields"><input class="name-input" data-name value="${p.name}">${fields}<label class="upload-label">UPLOAD PHOTO<input type="file" accept="image/*" data-photo></label></div>`;
-  row.querySelector('[data-name]').onchange=e=>players[i].name=e.target.value.toUpperCase();
-  row.querySelectorAll('[data-stat]').forEach(inp=>inp.onchange=e=>players[i].stats[e.target.dataset.stat]=Math.max(0,Math.min(99,Number(e.target.value))));
+  row.innerHTML=`<div><strong>${p.name}</strong><div style="font-size:11px;color:#a99ab9;margin-top:4px">${p.pos}</div></div>
+   <div class="admin-fields"><input class="name-input" data-name value="${p.name}">${fields}
+   <label class="upload-label">PLAYER PHOTO<input type="file" accept="image/*" data-photo></label></div>`;
   row.querySelector('[data-photo]').onchange=e=>{
    const file=e.target.files[0];if(!file)return;
    const img=new Image(),url=URL.createObjectURL(file);
    img.onload=()=>{
-    const c=document.createElement('canvas');const max=700,scale=Math.min(1,max/Math.max(img.width,img.height));
+    const c=document.createElement('canvas'),max=650,scale=Math.min(1,max/Math.max(img.width,img.height));
     c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
     c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    players[i].photo=c.toDataURL('image/jpeg',.78);URL.revokeObjectURL(url);
-    e.target.parentElement.textContent='PHOTO READY';
+    players[i].photo=c.toDataURL('image/jpeg',.72);URL.revokeObjectURL(url);
+    e.target.parentElement.firstChild.textContent='PHOTO READY';
    };img.src=url;
   };
   $('adminPlayers').appendChild(row);
  });
+ $('adminDesign').innerHTML=`
+  <div class="admin-setting"><strong>APPLICATION BACKGROUND</strong><p>Upload a custom background image for the home screen.</p><input type="file" id="bgUpload" accept="image/*"></div>
+  <div class="admin-setting"><strong>ACCENT COLOR</strong><p>Change the main interface color.</p><input type="color" id="accentPicker" value="${settings.accent||'#a66aff'}"></div>
+  <div class="admin-setting"><strong>BACKGROUND IMAGE</strong><button class="secondary-btn" onclick="clearBackground()">RESET BACKGROUND</button></div>`;
+ $('adminAudio').innerHTML=`
+  <div class="admin-setting"><strong>BACKGROUND MUSIC</strong><p>Upload an audio file from your device. You can use your own copy of MOUKA - LAMBORGINI.</p><input type="file" id="musicUpload" accept="audio/*"></div>
+  <div class="admin-setting"><strong>MUSIC PLAYBACK</strong><label><input type="checkbox" id="musicEnabled" ${settings.musicEnabled?'checked':''}> Enable background music</label></div>
+  <div class="admin-setting"><strong>BUTTON SOUNDS</strong><p>Interface sound effects are enabled automatically.</p></div>`;
+ $('bgUpload').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();reader.onload=()=>{settings.bg=reader.result;$('homeBg').style.backgroundImage=`url(${settings.bg})`};reader.readAsDataURL(file);
+ };
+ $('accentPicker').oninput=e=>{settings.accent=e.target.value;applySettings()};
+ $('musicUpload').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();reader.onload=()=>{settings.music=reader.result;$('bgMusic').src=settings.music;alert('MUSIC LOADED')};reader.readAsDataURL(file);
+ };
+ $('musicEnabled').onchange=e=>settings.musicEnabled=e.target.checked;
 }
+function clearBackground(){settings.bg='';$('homeBg').style.backgroundImage=''}
+window.clearBackground=clearBackground;
 function saveAdmin(){
  document.querySelectorAll('#adminPlayers .admin-row').forEach((row,i)=>{
-  const name=row.querySelector('[data-name]');if(name)players[i].name=name.value.toUpperCase();
-  row.querySelectorAll('[data-stat]').forEach(inp=>players[i].stats[inp.dataset.stat]=Math.max(0,Math.min(99,Number(inp.value))));
+  const name=row.querySelector('[data-name]');
+  if(name)players[i].name=name.value.trim().toUpperCase();
+  row.querySelectorAll('[data-stat]').forEach(inp=>{
+   players[i].stats[inp.dataset.stat]=Math.max(0,Math.min(99,Number(inp.value)||0));
+  });
  });
- try{localStorage.setItem('azmourPlayers',JSON.stringify(players));alert('PLAYER DATABASE SAVED');}
- catch(e){alert('Storage full. Try smaller photos.')}
+ try{
+  localStorage.setItem('azmourPlayers',JSON.stringify(players));
+  localStorage.setItem('azmourSettings',JSON.stringify(settings));
+  alert('AZMOUR SETTINGS SAVED');
+  renderCards();
+ }catch(e){alert('Storage full. Use smaller images or audio files.')}
 }
 window.saveAdmin=saveAdmin;
 function startGame(){
- if(selected===null)return;
- selectedPlayer=players[selected];
+ if(!selectedPlayer)return;
  $('hudName').textContent=selectedPlayer.name;
  $('hudPos').textContent=selectedPlayer.pos+' • OVR '+average(selectedPlayer);
- $('scoreA').textContent='0';$('scoreB').textContent='0';
- scoreA=scoreB=0;stamina=100;
+ score=0;shot=0;shotsTaken=0;shotAnim=null;paused=false;gameActive=true;
+ $('penScore').textContent='0 - 0';$('shotCount').textContent='SHOT 1/5';
+ $('gameMessage').textContent='GET READY';
+ $('shootAction').disabled=false;
  showScreen('game');
- init3D();
- startLoop();
+ setupCanvas();
+ resizeCanvas();
+ lastTime=performance.now();
+ cancelAnimationFrame(raf);
+ raf=requestAnimationFrame(gameFrame);
 }
-window.startGame=startGame;
-function init3D(){
- const canvas=$('gameCanvas');
- scene=new THREE.Scene();
- scene.background=new THREE.Color(0x101522);
- scene.fog=new THREE.Fog(0x101522,48,105);
- camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,200);
- camera.position.set(0,5,9);
- renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
- renderer.setSize(innerWidth,innerHeight);
- renderer.shadowMap.enabled=true;
- renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure=1.15;
- clock=new THREE.Clock();
- scene.add(new THREE.HemisphereLight(0xc7d9ff,0x1a271c,2.1));
- const sun=new THREE.DirectionalLight(0xffffff,3.2);
- sun.position.set(-15,28,12);sun.castShadow=true;
- sun.shadow.mapSize.set(2048,2048);
- sun.shadow.camera.left=-40;sun.shadow.camera.right=40;sun.shadow.camera.top=40;sun.shadow.camera.bottom=-40;
- scene.add(sun);
- const fill=new THREE.PointLight(0x8b45ff,55,65);fill.position.set(15,9,-18);scene.add(fill);
- const fill2=new THREE.PointLight(0x4d9dff,35,65);fill2.position.set(-15,8,15);scene.add(fill2);
- createStadium();
- player=createFootballer(0x8e42ff,true);
- player.position.set(0,0,14);scene.add(player);
- playerVelocity.set(0,0,0);
- direction.set(0,0,-1);
- ball=new THREE.Mesh(new THREE.SphereGeometry(.34,24,18),new THREE.MeshStandardMaterial({color:0xf7f7f7,roughness:.35,metalness:.05}));
- ball.castShadow=true;ball.position.set(0,.35,12.5);scene.add(ball);
- ballVelocity.set(0,0,0);
- rivals=[];
- teammates=[];
- for(let i=0;i<4;i++){
-  const r=createFootballer([0xe84141,0xd42e35,0xff8844,0xb92356][i],false);
-  r.position.set((i%2?1:-1)*(4+i*.8),0,-8-i*5);
-  r.userData.aiTarget=new THREE.Vector3((i%2?1:-1)*5,0,0);
-  scene.add(r);rivals.push(r);
- }
- for(let i=0;i<2;i++){
-  const t=createFootballer(0x3d9fff,false);
-  t.position.set(i===0?-7:7,0,5-i*5);
-  scene.add(t);teammates.push(t);
- }
- goalLock=0;
+function setupCanvas(){
+ canvas=$('penaltyCanvas');ctx=canvas.getContext('2d');
 }
-function createStadium(){
- const grassMat=new THREE.MeshStandardMaterial({color:0x176b3b,roughness:.88});
- const grass=new THREE.Mesh(new THREE.PlaneGeometry(34,60),grassMat);
- grass.rotation.x=-Math.PI/2;grass.position.y=-.08;grass.receiveShadow=true;scene.add(grass);
- for(let i=0;i<10;i++){
-  const stripe=new THREE.Mesh(new THREE.PlaneGeometry(34,3),new THREE.MeshStandardMaterial({color:i%2?0x1b7843:0x146336,roughness:1}));
-  stripe.rotation.x=-Math.PI/2;stripe.position.set(0,-.065,-27+i*6);scene.add(stripe);
+function resizeCanvas(){
+ if(!canvas)return;
+ const dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.floor(innerWidth*dpr);
+ canvas.height=Math.floor(innerHeight*dpr);
+ canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize',resizeCanvas);
+function drawStadium(){
+ const w=innerWidth,h=innerHeight;
+ const sky=ctx.createLinearGradient(0,0,0,h*.65);
+ sky.addColorStop(0,'#080b19');sky.addColorStop(.6,'#24243b');sky.addColorStop(1,'#384b45');
+ ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+ // Floodlights
+ for(const x of [w*.12,w*.88]){
+  ctx.fillStyle='#cdd8ff';ctx.shadowColor='#b5caff';ctx.shadowBlur=25;
+  ctx.fillRect(x-30,55,60,5);ctx.shadowBlur=0;
+  ctx.strokeStyle='#363846';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,60);ctx.lineTo(x,h*.48);ctx.stroke();
  }
- const white=new THREE.MeshBasicMaterial({color:0xf1f4e9});
- function line(w,h,x,z){
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),white);m.rotation.x=-Math.PI/2;m.position.set(x,.005,z);scene.add(m);
+ // Stadium stands
+ const stand=ctx.createLinearGradient(0,h*.18,0,h*.58);
+ stand.addColorStop(0,'#141321');stand.addColorStop(1,'#34303e');
+ ctx.fillStyle=stand;ctx.fillRect(0,h*.2,w,h*.35);
+ for(let row=0;row<7;row++){
+  ctx.strokeStyle=row%2?'#6a345f':'#403052';ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(0,h*(.24+row*.043));ctx.lineTo(w,h*(.24+row*.043));ctx.stroke();
  }
- line(34,.12,0,-30);line(34,.12,0,30);line(.12,60,-17,0);line(.12,60,17,0);line(34,.1,0,0);
- const circle=new THREE.Mesh(new THREE.RingGeometry(5.95,6.07,64),white);circle.rotation.x=-Math.PI/2;circle.position.y=.012;scene.add(circle);
- const spot=new THREE.Mesh(new THREE.CircleGeometry(.12,20),white);spot.rotation.x=-Math.PI/2;spot.position.set(0,.02,0);scene.add(spot);
- penaltyArea(0,-23);penaltyArea(0,23);
- makeGoal(0,-30);makeGoal(0,30);
- const standMat=new THREE.MeshStandardMaterial({color:0x171323,roughness:.75});
- for(let side of [-1,1]){
-  const stand=new THREE.Mesh(new THREE.BoxGeometry(8,5,66),standMat);
-  stand.position.set(side*21,2.3,0);stand.castShadow=true;scene.add(stand);
-  for(let j=0;j<8;j++){
-   const seat=new THREE.Mesh(new THREE.BoxGeometry(7.5,.18,1.1),new THREE.MeshStandardMaterial({color:j%2?0x512879:0x29223b}));
-   seat.position.set(side*21,4.9,-28+j*8);scene.add(seat);
+ // Crowd dots
+ for(let i=0;i<420;i++){
+  const x=(i*7919%997)/997*w;
+  const y=h*(.23+(i*43%30)/100);
+  ctx.fillStyle=['#b7a6cc','#e1d6bc','#8c779f','#5e7190','#b58c63'][i%5];
+  ctx.globalAlpha=.25+(i%5)*.08;
+  ctx.fillRect(x,y,2,3);
+ }
+ ctx.globalAlpha=1;
+ // Pitch perspective
+ const ground=ctx.createLinearGradient(0,h*.52,0,h);
+ ground.addColorStop(0,'#27663d');ground.addColorStop(1,'#0c3825');
+ ctx.fillStyle=ground;
+ ctx.beginPath();ctx.moveTo(w*.12,h*.48);ctx.lineTo(w*.88,h*.48);ctx.lineTo(w*1.12,h);ctx.lineTo(-w*.12,h);ctx.closePath();ctx.fill();
+ for(let i=0;i<8;i++){
+  ctx.fillStyle=i%2?'#ffffff08':'#00000008';
+  ctx.beginPath();ctx.moveTo(w*(.12-i*.025),h*(.48+i*.065));ctx.lineTo(w*(.88+i*.025),h*(.48+i*.065));ctx.lineTo(w*(.9+i*.03),h*(.545+i*.065));ctx.lineTo(w*(.1-i*.03),h*(.545+i*.065));ctx.closePath();ctx.fill();
+ }
+ // penalty box perspective
+ ctx.strokeStyle='#ffffff9c';ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(w*.25,h*.5);ctx.lineTo(w*.75,h*.5);ctx.lineTo(w*.91,h*.87);ctx.lineTo(w*.09,h*.87);ctx.closePath();ctx.stroke();
+ // Goal frame
+ const gx=w*.29,gy=h*.24,gw=w*.42,gh=h*.25;
+ ctx.fillStyle='#dce5e9';ctx.fillRect(gx,gy,gw,gh);
+ ctx.fillStyle='#151c29';ctx.fillRect(gx+5,gy+5,gw-10,gh-8);
+ ctx.save();ctx.beginPath();ctx.rect(gx,gy,gw,gh);ctx.clip();
+ ctx.strokeStyle='#ffffff58';ctx.lineWidth=1;
+ for(let x=gx;x<gx+gw;x+=13){ctx.beginPath();ctx.moveTo(x,gy);ctx.lineTo(x,gy+gh);ctx.stroke()}
+ for(let y=gy;y<gy+gh;y+=11){ctx.beginPath();ctx.moveTo(gx,y);ctx.lineTo(gx+gw,y);ctx.stroke()}
+ ctx.restore();
+ ctx.strokeStyle='#f3f6f7';ctx.lineWidth=7;ctx.strokeRect(gx,gy,gw,gh);
+ // Keeper
+ drawKeeper(w*.5,h*.42,keeperDive);
+ // Penalty spot
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(w*.5,h*.79,5,2.5,0,0,Math.PI*2);ctx.fill();
+ // Player silhouette
+ drawKicker(w*.5,h*.84);
+ // Ball
+ const bx=w*.5,by=h*.79+25;
+ const ballScale=shotAnim?Math.max(.35,1-shotAnim.t*.55):1;
+ drawBall(bx,by,10*ballScale);
+}
+function drawKeeper(x,y,dive){
+ ctx.save();ctx.translate(x+dive*35,y);
+ ctx.rotate(dive*.35);
+ ctx.fillStyle='#e2b85d';ctx.beginPath();ctx.ellipse(0,-18,14,17,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#171923';ctx.fillRect(-12,-4,24,36);
+ ctx.strokeStyle='#e2b85d';ctx.lineWidth=9;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(-8,3);ctx.lineTo(-25-dive*18,17);ctx.moveTo(8,3);ctx.lineTo(25-dive*18,17);ctx.stroke();
+ ctx.strokeStyle='#171923';ctx.lineWidth=10;
+ ctx.beginPath();ctx.moveTo(-6,31);ctx.lineTo(-11,55);ctx.moveTo(6,31);ctx.lineTo(11,55);ctx.stroke();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-25-dive*18,17,7,0,Math.PI*2);ctx.arc(25-dive*18,17,7,0,Math.PI*2);ctx.fill();
+ ctx.restore();
+}
+function drawKicker(x,y){
+ ctx.save();ctx.translate(x,y);
+ ctx.fillStyle='#101019';ctx.beginPath();ctx.ellipse(0,10,19,6,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#8e42ff';ctx.beginPath();ctx.roundRect(-12,-42,24,35,6);ctx.fill();
+ ctx.fillStyle='#b77b56';ctx.beginPath();ctx.arc(0,-52,10,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#b77b56';ctx.lineWidth=7;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(-10,-35);ctx.lineTo(-20,-10);ctx.moveTo(10,-35);ctx.lineTo(18,-13);ctx.stroke();
+ ctx.strokeStyle='#17151e';ctx.lineWidth=9;
+ ctx.beginPath();ctx.moveTo(-6,-9);ctx.lineTo(-12,8);ctx.moveTo(6,-9);ctx.lineTo(13,8);ctx.stroke();
+ ctx.restore();
+}
+function drawBall(x,y,r){
+ ctx.save();ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(x+3,y+7,r*1.2,r*.45,0,0,Math.PI*2);ctx.fill();
+ const g=ctx.createRadialGradient(x-r*.35,y-r*.4,1,x,y,r);
+ g.addColorStop(0,'#fff');g.addColorStop(1,'#9ca4ad');
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#222';ctx.lineWidth=1.5;ctx.stroke();
+ ctx.fillStyle='#333';ctx.beginPath();ctx.arc(x,y,r*.28,0,Math.PI*2);ctx.fill();
+ ctx.restore();
+}
+function gameFrame(now){
+ if(!gameActive)return;
+ const dt=Math.min((now-lastTime)/1000,.04);lastTime=now;
+ if(shotAnim){
+  shotAnim.t+=dt;
+  keeperDive+=(keeperTarget-keeperDive)*Math.min(1,dt*4);
+  if(shotAnim.t>1.1){
+   shotAnim=null;keeperDive=0;
+   shotsTaken++;
+   $('penScore').textContent=score+' - '+(shotsTaken-score);
+   if(shotsTaken>=5){finishPenalty();return}
+   shot=shotsTaken;
+   $('shotCount').textContent='SHOT '+(shot+1)+'/5';
+   $('gameMessage').textContent='NEXT PENALTY';
+   $('shootAction').disabled=false;
   }
  }
- const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x10131a,roughness:1}));
- ground.rotation.x=-Math.PI/2;ground.position.y=-.4;scene.add(ground);
- for(let x of [-15,15]){
-  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.12,.18,15,8),new THREE.MeshStandardMaterial({color:0x44444e,metalness:.7,roughness:.3}));
-  pole.position.set(x,7.5,-32);scene.add(pole);
-  const lamp=new THREE.PointLight(0xd9d2ff,100,50);lamp.position.set(x,14,-30);scene.add(lamp);
-  const glow=new THREE.Mesh(new THREE.BoxGeometry(3,.3,.5),new THREE.MeshBasicMaterial({color:0xe8e2ff}));
-  glow.position.set(x,14,-30);scene.add(glow);
- }
+ drawStadium();
+ raf=requestAnimationFrame(gameFrame);
 }
-function penaltyArea(x,z){
- const mat=new THREE.MeshBasicMaterial({color:0xf1f4e9});
- const width=18,depth=7;
- const pieces=[
-  [width,.1,x,z+(z<0?depth:-depth)],
-  [.1,depth,x-width/2,z+(z<0?depth/2:-depth/2)],
-  [.1,depth,x+width/2,z+(z<0?depth/2:-depth/2)]
- ];
- pieces.forEach(([w,h,px,pz])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.rotation.x=-Math.PI/2;m.position.set(px,.01,pz);scene.add(m)});
+function setAim(value,btn){
+ if(shotAnim)return;
+ aim=value;
+ document.querySelectorAll('.aim-btn').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
 }
-function makeGoal(x,z){
- const group=new THREE.Group();const mat=new THREE.MeshStandardMaterial({color:0xffffff,metalness:.65,roughness:.25});
- for(let dx of [-3.7,3.7]){
-  const post=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,2.5,10),mat);
-  post.position.set(dx,1.25,0);group.add(post);
- }
- const bar=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,7.4,10),mat);
- bar.rotation.z=Math.PI/2;bar.position.y=2.5;group.add(bar);
- const net=new THREE.Mesh(new THREE.BoxGeometry(7.4,2.5,1.8),new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.22}));
- net.position.set(0,1.25,z<0?1:-1);group.add(net);
- group.position.set(x,0,z);scene.add(group);
- if(z<0)goalB=group;else goalA=group;
+window.setAim=setAim;
+$('power').addEventListener('input',e=>$('powerValue').textContent=e.target.value+'%');
+function shootPenalty(){
+ if(!gameActive||paused||shotAnim||shotsTaken>=5)return;
+ $('shootAction').disabled=true;
+ const power=Number($('power').value);
+ const skill=Number(selectedPlayer.stats.Shooting??selectedPlayer.stats.Pace??50);
+ const accuracy=Math.max(.5,Math.min(1.15,.65+skill/200));
+ const keeperSkill=62;
+ const random=(Math.random()-.5)*.22;
+ const dir=aim==='left'?-1:aim==='right'?1:0;
+ const miss=Math.random()>(accuracy-.12);
+ let target=dir+random;
+ if(miss)target+=Math.random()>.5?-.65:.65;
+ target=Math.max(-1.4,Math.min(1.4,target));
+ const keeperChoice=Math.random();
+ keeperTarget=keeperChoice<.36?-1:keeperChoice<.72?1:0;
+ const keeperSaved=Math.abs(target-keeperTarget)<.55&&Math.random()<(keeperSkill/140);
+ const goal=!(Math.abs(target)>1.1||keeperSaved);
+ if(goal){score++;$('gameMessage').textContent='GOOOAL!';}
+ else if(keeperSaved){$('gameMessage').textContent='SAVED!';}
+ else{$('gameMessage').textContent='MISSED!';}
+ shotAnim={t:0,target,goal};
 }
-function createFootballer(color,isUser){
- const g=new THREE.Group();
- const shirt=new THREE.MeshStandardMaterial({color,roughness:.65});
- const shorts=new THREE.MeshStandardMaterial({color:isUser?0x161522:0x20202a,roughness:.8});
- const skin=new THREE.MeshStandardMaterial({color:0xb77b56,roughness:.9});
- const shoes=new THREE.MeshStandardMaterial({color:0x111116,roughness:.5});
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.43,.75,5,10),shirt);torso.position.y=1.35;torso.castShadow=true;g.add(torso);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),skin);head.position.y=2.18;head.castShadow=true;g.add(head);
- const shortsMesh=new THREE.Mesh(new THREE.BoxGeometry(.68,.38,.42),shorts);shortsMesh.position.y=.82;g.add(shortsMesh);
- const arms=[];
- for(let side of [-1,1]){
-  const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.55,4,8),shirt);
-  arm.position.set(side*.53,1.38,0);arm.rotation.z=side*.25;g.add(arm);arms.push(arm);
- }
- const legs=[];
- for(let side of [-1,1]){
-  const leg=new THREE.Group();leg.position.set(side*.2,.7,0);
-  const limb=new THREE.Mesh(new THREE.CapsuleGeometry(.15,.65,4,8),skin);limb.position.y=-.36;leg.add(limb);
-  const shoe=new THREE.Mesh(new THREE.BoxGeometry(.3,.15,.5),shoes);shoe.position.set(0,-.76,-.12);leg.add(shoe);
-  g.add(leg);legs.push(leg);
- }
- g.userData={legs,arms,isUser,walk:0};
- return g;
-}
-function getStat(key,alt){
- const s=selectedPlayer.stats;
- return Number(s[key]??s[alt]??70);
-}
-function pace(){return selectedPlayer.pos==='GK'?getStat('Speed','Pace'):getStat('Pace','Speed')}
-function showMessage(msg,duration=1.4){
- $('gameMessage').textContent=msg;lastMessageTimer=duration;
-}
-function moveFootballer(obj,vel,dt){
- obj.position.addScaledVector(vel,dt);
- const speed=vel.length();
- obj.userData.walk+=dt*speed*3.5;
- obj.userData.legs.forEach((leg,i)=>leg.rotation.x=Math.sin(obj.userData.walk+(i*Math.PI))*Math.min(.8,speed*.5));
- obj.userData.arms.forEach((arm,i)=>arm.rotation.x=Math.sin(obj.userData.walk+(i*Math.PI))*Math.min(.6,speed*.3));
-}
-function updateGame(dt){
- gameTime+=dt;
- const pSpeed=3.3+pace()/99*4.5;
- const dribble=getStat('Dribbling','Pace')/99;
- let ix=joy.x,iz=joy.y;
- if(keys.KeyW||keys.ArrowUp)iz-=1;
- if(keys.KeyS||keys.ArrowDown)iz+=1;
- if(keys.KeyA||keys.ArrowLeft)ix-=1;
- if(keys.KeyD||keys.ArrowRight)ix+=1;
- const input=new THREE.Vector3(ix,0,iz);
- if(input.length()>1)input.normalize();
- const sprint=sprinting||keys.ShiftLeft||keys.ShiftRight;
- let targetSpeed=pSpeed*(sprint&&stamina>1?1.45:1);
- if(sprint&&input.length()>.1)stamina=Math.max(0,stamina-dt*19);
- else stamina=Math.min(100,stamina+dt*9);
- $('staminaBar').style.width=stamina+'%';
- const targetVel=input.clone().multiplyScalar(targetSpeed);
- playerVelocity.lerp(targetVel,Math.min(1,dt*(input.length()>.1?9:7)));
- if(input.length()>.1){
-  direction.copy(input).normalize();
-  player.rotation.y=Math.atan2(direction.x,-direction.z);
- }
- moveFootballer(player,playerVelocity,dt);
- player.position.x=THREE.MathUtils.clamp(player.position.x,-15.8,15.8);
- player.position.z=THREE.MathUtils.clamp(player.position.z,-28.5,28.5);
- // Ball movement and player dribbling
- const dist=player.position.distanceTo(ball.position);
- if(dist<1.65&&input.length()>.05){
-  const front=direction.clone().multiplyScalar(.95);
-  const target=player.position.clone().add(front);target.y=.34;
-  ball.position.lerp(target,Math.min(1,dt*(5+dribble*5)));
-  ballVelocity.addScaledVector(direction,dt*(2+dribble*3));
- }else{
-  ballVelocity.y-=9.8*dt;
-  ball.position.addScaledVector(ballVelocity,dt);
-  if(ball.position.y<.34){ball.position.y=.34;ballVelocity.y=Math.abs(ballVelocity.y)*.28;ballVelocity.x*=.985;ballVelocity.z*=.985}
-  ballVelocity.multiplyScalar(Math.pow(.986,dt*60));
- }
- ball.rotation.x+=ballVelocity.z*dt*1.7;
- ball.rotation.z-=ballVelocity.x*dt*1.7;
- if(ball.position.x<-16||ball.position.x>16){ball.position.x=THREE.MathUtils.clamp(ball.position.x,-16,16);ballVelocity.x*=-.55}
- if(ball.position.z<-29.5||ball.position.z>29.5){ball.position.z=THREE.MathUtils.clamp(ball.position.z,-29.5,29.5);ballVelocity.z*=-.55}
- // Rival AI: pressure the ball and try to recover it
- rivals.forEach((r,i)=>{
-  const toBall=new THREE.Vector3(ball.position.x-r.position.x,0,ball.position.z-r.position.z);
-  const d=toBall.length();
-  let target;
-  if(d<17)target=new THREE.Vector3(ball.position.x,0,ball.position.z);
-  else target=new THREE.Vector3((i%2?1:-1)*5,0,-12-i*2);
-  const v=target.sub(r.position);v.y=0;
-  if(v.length()>.3){v.normalize().multiplyScalar(2.7+i*.12);r.rotation.y=Math.atan2(v.x,-v.z)}
-  else v.set(0,0,0);
-  moveFootballer(r,v,dt);
-  if(r.position.distanceTo(ball.position)<1.1&&Math.random()<.018){
-   ballVelocity.add(new THREE.Vector3((Math.random()-.5)*4,1.4,4+i).multiplyScalar(1));
-   showMessage('BALL LOST!');
-  }
-  r.position.x=THREE.MathUtils.clamp(r.position.x,-15,15);
-  r.position.z=THREE.MathUtils.clamp(r.position.z,-28,28);
- });
- teammates.forEach((t,i)=>{
-  const target=player.position.clone().add(new THREE.Vector3(i===0?-5:5,0,3+i*2));
-  const v=target.sub(t.position);v.y=0;
-  if(v.length()>1.3){v.normalize().multiplyScalar(2.5);t.rotation.y=Math.atan2(v.x,-v.z)}
-  else v.set(0,0,0);
-  moveFootballer(t,v,dt);
- });
- // Camera follows from behind the controlled player
- const behind=direction.clone().multiplyScalar(-7);
- const desired=player.position.clone().add(behind).add(new THREE.Vector3(0,4.4,0));
- camera.position.lerp(desired,Math.min(1,dt*4.5));
- const look=player.position.clone().add(direction.clone().multiplyScalar(5)).add(new THREE.Vector3(0,1.3,0));
- camera.lookAt(look);
- // Goal detection
- if(goalLock>0)goalLock-=dt;
- if(goalLock<=0&&ball.position.z<-29&&Math.abs(ball.position.x)<3.5){
-  scoreA++;$('scoreA').textContent=scoreA;goalScored('GOAL!');return;
- }
- if(goalLock<=0&&ball.position.z>29&&Math.abs(ball.position.x)<3.5){
-  scoreB++;$('scoreB').textContent=scoreB;goalScored('RIVALS SCORED');return;
- }
- if(lastMessageTimer>0){lastMessageTimer-=dt;if(lastMessageTimer<=0)$('gameMessage').textContent=''}
-}
-function goalScored(message){
- goalLock=2.5;showMessage(message,2);
- ballVelocity.set(0,0,0);
- ball.position.set(0,.35,0);
- player.position.set(0,0,13);
- rivals.forEach((r,i)=>r.position.set((i%2?1:-1)*5,0,-8-i*4));
- if(scoreA>=3||scoreB>=3){
-  setTimeout(()=>finishGame(),1600);
- }
-}
-function kickBall(type){
- if(!running||paused)return;
- const dist=player.position.distanceTo(ball.position);
- if(dist>3.1){showMessage('GET CLOSER TO THE BALL');return}
- const shoot=getStat('Shooting','Pace');
- const passing=getStat('Passing','Dribbling');
- const power=type==='shoot'?(7+shoot/99*12):(5+passing/99*7);
- let aim=direction.clone();
- if(type==='pass'){
-  let nearest=teammates[0];
-  if(teammates.length>1&&player.position.distanceTo(teammates[1].position)<player.position.distanceTo(nearest.position))nearest=teammates[1];
-  aim=nearest.position.clone().sub(ball.position);aim.y=0;aim.normalize();
-  showMessage('PASS!');
- }else showMessage('SHOT!');
- ball.position.x=player.position.x+direction.x*.9;
- ball.position.z=player.position.z+direction.z*.9;
- ball.position.y=.5;
- ballVelocity.copy(aim.multiplyScalar(power));
- ballVelocity.y=type==='shoot'?3.3+shoot/99*3.5:1.2;
-}
-function tackle(){
- if(!running||paused)return;
- let nearest=null,best=4;
- rivals.forEach(r=>{const d=r.position.distanceTo(player.position);if(d<best){best=d;nearest=r}});
- if(nearest){
-  const physical=getStat('Physical','Pace');
-  const chance=.35+physical/180;
-  if(Math.random()<chance){
-   ball.position.copy(nearest.position);ball.position.y=.35;
-   ballVelocity.set(direction.x*3,1,direction.z*3);
-   showMessage('GREAT TACKLE!');
-  }else showMessage('MISSED TACKLE');
- }else showMessage('NO OPPONENT NEAR');
-}
-function finishGame(){
- running=false;
- $('resultTitle').textContent=scoreA>scoreB?'VICTORY':scoreA<scoreB?'DEFEAT':'DRAW';
- $('resultScore').textContent=scoreA+' - '+scoreB;
- $('resultText').textContent=selectedPlayer.name+' • MATCH COMPLETE';
+window.shootPenalty=shootPenalty;
+function finishPenalty(){
+ gameActive=false;
+ $('resultTitle').textContent=score>=3?'VICTORY':'FULL TIME';
+ $('resultScore').textContent=score+' - '+(5-score);
+ $('resultText').textContent=selectedPlayer.name+' • PENALTY CHALLENGE';
  showScreen('result');
 }
-function startLoop(){
- running=true;paused=false;clock.start();
- function frame(){
-  if(!running)return;
-  requestAnimationFrame(frame);
-  const dt=Math.min(clock.getDelta(),.035);
-  if(!paused)updateGame(dt);
-  renderer.render(scene,camera);
- }
- requestAnimationFrame(frame);
-}
-function stopLoop(){running=false}
-function pauseGame(){paused=true;$('pausePanel').classList.add('show')}
-function resumeGame(){paused=false;$('pausePanel').classList.remove('show')}
-function exitGame(){running=false;$('pausePanel').classList.remove('show');showScreen('selection')}
+function stopGame(){gameActive=false;cancelAnimationFrame(raf)}
+function pauseGame(){paused=true;gameActive=false;$('pausePanel').classList.add('show')}
+function resumeGame(){paused=false;gameActive=true;$('pausePanel').classList.remove('show');lastTime=performance.now();raf=requestAnimationFrame(gameFrame)}
+function exitGame(){stopGame();paused=false;$('pausePanel').classList.remove('show');showScreen('selection')}
 window.pauseGame=pauseGame;window.resumeGame=resumeGame;window.exitGame=exitGame;
-$('shootBtn').addEventListener('pointerdown',e=>{e.preventDefault();kickBall('shoot')});
-$('passBtn').addEventListener('pointerdown',e=>{e.preventDefault();kickBall('pass')});
-$('tackleBtn').addEventListener('pointerdown',e=>{e.preventDefault();tackle()});
-$('sprintBtn').addEventListener('pointerdown',e=>{e.preventDefault();sprinting=true});
-['pointerup','pointercancel','pointerleave'].forEach(ev=>$('sprintBtn').addEventListener(ev,()=>sprinting=false));
-const joyArea=$('joystick'),knob=$('joyKnob');
-let joyPointer=null;
-function updateJoy(e){
- const rect=joyArea.getBoundingClientRect();
- const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
- let dx=e.clientX-cx,dy=e.clientY-cy;
- const max=rect.width*.34,len=Math.hypot(dx,dy);
- if(len>max){dx=dx/len*max;dy=dy/len*max}
- joy.x=dx/max;joy.y=dy/max;
- knob.style.transform=`translate(${dx}px,${dy}px)`;
-}
-joyArea.addEventListener('pointerdown',e=>{joyPointer=e.pointerId;joyArea.setPointerCapture(e.pointerId);updateJoy(e)});
-joyArea.addEventListener('pointermove',e=>{if(joyPointer===e.pointerId)updateJoy(e)});
-function resetJoy(){joyPointer=null;joy.x=joy.y=0;knob.style.transform='translate(0,0)'}
-joyArea.addEventListener('pointerup',resetJoy);joyArea.addEventListener('pointercancel',resetJoy);
-window.addEventListener('keydown',e=>{
- keys[e.code]=true;
- if(e.code==='Space'){e.preventDefault();kickBall('shoot')}
- if(e.code==='KeyE')kickBall('pass');
- if(e.code==='KeyQ')tackle();
-});
-window.addEventListener('keyup',e=>keys[e.code]=false);
-window.addEventListener('resize',()=>{
- if(renderer&&camera){
-  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth,innerHeight);
- }
-});
-window.addEventListener('blur',()=>{sprinting=false;Object.keys(keys).forEach(k=>keys[k]=false)});
-// Keep the selected player's database available between visits.
+applySettings();
 renderCards();
 </script>
 </body>
